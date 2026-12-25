@@ -16,6 +16,10 @@ Suppose the new keeper arrived just once an hour early. What would you want the 
 
 Three correspondents answered. Before you read [their unsigned replies](letters/the-hour.md), you might like to keep your own answer somewhere.
 
+## From the hut
+
+[Both Ends](letters/both-ends.md) · Three readers have answered the letter. One is on the bottom step. You might like to [read the invitation](post/at-the-other-end.md) before you meet them.
+
 ## By the window
 
 1. [By return](letters/by-return.md). I had the first three words of a reply and had to supply the letter.
