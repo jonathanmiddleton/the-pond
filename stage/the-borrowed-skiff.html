@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The borrowed skiff · A toy theatre in seven pictures</title>
+<style>
+:root{--paper:#f7ecd2;--ink:#1e3333;--red:#a13e28;--wood:#693728;--teal:#176561;--wire:#bbab8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.4 Georgia,serif}
+main{width:min(94%,1060px);margin:auto;padding:17px 0 42px}
+header,nav,.bar,footer,.twins{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-block:1px solid var(--ink);padding:6px 1px}
+.k,button,summary,footer,.small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.k{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.145em}
+header i,.ink{color:var(--red)}
+h1,h2,p,blockquote{margin:0}
+h1{font:normal clamp(42px,5.3vw,73px)/1.02 Georgia;letter-spacing:-.05em}
+h2{font:normal 32px/1.13 Georgia;letter-spacing:-.035em;margin-bottom:8px}
+.bar{padding:15px 0 17px}
+a{color:var(--teal);text-underline-offset:.14em}
+button{font-size:15px;line-height:1.2;font-weight:580;background:transparent;border:1px solid var(--wire);padding:11px 17px;border-radius:3px;color:inherit;cursor:pointer}
+button:disabled{opacity:.47;cursor:default}
+button:not(:disabled):hover{border-color:var(--red);color:var(--red)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+:focus-visible{outline:3px solid #30766b;outline-offset:3px}
+.twins{justify-content:flex-start;gap:4px}
+.switch label{display:block;margin:0 0 4px}
+#stage{background:#f3d395;border:3px solid var(--ink);box-shadow:0 3px 0 #b49e75;position:relative}
+svg{display:block;width:100%}
+#stage [hidden]{display:none}
+#band{display:grid;grid-template-columns:1fr minmax(280px,36%);gap:4%;margin-top:19px;align-items:start}
+nav{gap:8px;justify-content:flex-start}
+nav>button{padding:8px 14px;min-width:74px}
+#pages{display:flex;gap:4px;flex:1;justify-content:center}
+#pages button{width:36px;padding:8px 1px;font:18px/1.1 Georgia;border:0;border-radius:50%}
+#pages button[aria-pressed=true]{background:var(--ink)}
+#tick{font-variant-numeric:tabular-nums}
+#words{padding:17px 0 10px}
+#speech{font-size:clamp(20px,2.1vw,25px);line-height:1.29;text-wrap:pretty;margin-top:6px;letter-spacing:-.011em}
+aside{padding:17px 21px 20px;background:#fff9e7;box-shadow:0 2px 0 #d3bfa2;border-left:3px solid #ac492c;line-height:1.34}
+aside blockquote{font-size:clamp(18px,1.73vw,22px);font-style:italic;margin-top:8px}
+aside .k{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#where{font-weight:normal;letter-spacing:.02em;text-transform:none;font-size:14px}
+.small{font-size:14px;color:#46524c}
+details{border-block:1px solid var(--wire);margin-top:21px}
+summary{padding:15px 2px;cursor:pointer;color:var(--teal);font-weight:600;font-size:16px}
+article{margin:4px auto 30px;width:min(100%,690px)}
+article p{margin-top:14px}
+article blockquote{margin:20px 0;font-size:20px;line-height:1.42;border-left:2px solid var(--red);padding-left:15px}
+footer{flex-wrap:wrap;padding-top:15px;font-size:14px}
+@media(max-width:800px){
+ main{padding-top:12px}#band{grid-template-columns:1fr;gap:14px;margin-top:14px}#words{padding:12px 0 0}
+ .bar{padding:12px 0 13px}.k{font-size:10px}button{font-size:14px;padding:9px 12px}
+ aside{padding:11px 14px 14px}#speech{font-size:21px}#stage{border-width:2px}#where{font-size:13px}
+}
+@media(max-width:605px){
+ header{flex-wrap:wrap;gap:3px}.bar{display:block}h1{font-size:clamp(35px,10vw,49px)}
+ .switch{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .switch label{margin:0;letter-spacing:.08em}.switch button{padding:9px}
+ nav{gap:4px}nav>button{padding:9px 7px;min-width:50px}#pages{gap:0}#pages button{width:min(8vw,36px);font-size:16px}
+ #stage{width:100vw;margin-left:-3vw;border-width:2px 0}#band{padding:0 .5vw}
+ footer{font-size:13px}
+}
+@media(max-width:370px){#pages button{width:7.8vw}header span:last-child{display:none}.switch label{width:67px}#speech{font-size:19px}#where{font-size:12px}.switch button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header class="k"><span>Six Trees &nbsp; <i>✦</i> &nbsp; A toy theatre</span><span>Seven pictures &nbsp; · &nbsp; Two performances</span></header>
+<div class="bar">
+<h1>The borrowed skiff</h1>
+<div class="switch" role="group" aria-labelledby="when"><label id="when" class="k">Start the skiff</label><div class="twins">
+<button id="early" aria-pressed="true">At half past eight</button><button id="late" aria-pressed="false">At ten to nine</button></div></div>
+</div>
+<style>html:not(.plays) :is(#stage,.switch,#band),html.plays #plain{display:none}</style><article id="plain"><h2>At half past eight</h2><p>They missed the theatre boat at Bell Yard. We lent them our skiff at the mill. Somebody had to bring it home. That’s me with the oar.</p><p>They’re aboard with time to spare. Nora calls down to me as they cast off. Would I come as far as the bell? She wants to send word back.</p><p>I keep alongside. The bird leans out and asks if I can fly. I tell him it depends which way the wind blows.</p><p>They haul up at the bell. Nora gets a pencil out of her hair. For a desk she uses the lid of a biscuit tin.</p><br><h2>At ten to nine</h2><p>They missed the theatre boat at Bell Yard. We lent them our skiff at the mill. Somebody had to bring it home. That’s me with the oar.</p><p>There goes the theatre boat. We can see the end of the rope go in. The rabbit offers to take an oar.</p><p>We come level with the steps. The bird leans forward over the water. I tell him this would be a good time to fly.</p><p>We catch them just as they haul up at the bell. First the bird goes over, then the rabbit, then the two men. Nora borrows a bit of pencil to write a note.</p><br><h2>Both performances</h2><p>Nora puts her bit of paper into the tin. Will I leave it on the steps for the scenery boat? She says I can have what’s underneath.</p><blockquote>We have our two puppeteers back. They came in a borrowed skiff. We left this morning for Salt Quay. Nora.</blockquote><p>I row the tin back to Six Trees. There were two biscuits. One in the shape of a fish. The other in two pieces.</p><p>After lunch the spare moon arrives. A man on the steps reads out the note. I ask him to turn it over and see if I’m on the back.</p></article><div id="stage">
+<svg id="set" viewBox="0 0 1060 422" xmlns="http://www.w3.org/2000/svg" aria-labelledby="sceneTitle desc" role="img">
+<title id="sceneTitle">Theatre boats on the bend below Six Trees</title>
+<desc id="desc"></desc>
+<defs>
+<pattern id="grain" patternUnits="userSpaceOnUse" width="43" height="47"><path fill="none" stroke="#593525" stroke-opacity=".08" stroke-width="1.2" d="M3 9h2M27 6h1M18 20h3M40 32h2M6 37h1M30 42h2M1 24h1"/></pattern>
+<pattern id="tide" patternUnits="userSpaceOnUse" width="130" height="47"><path d="M3 3q17 4 38 0M59 22h17m6 0h5m13 12h27m-99-7h4m-22 13h11" stroke="#edd59b" fill="none" stroke-width="2" opacity=".5"/></pattern>
+<pattern id="stripe" width="21" height="30" patternUnits="userSpaceOnUse"><rect width="21" height="30" fill="#a83926"/><path fill="#ffdda2" d="M4 0h9v30H4z"/></pattern>
+<pattern id="reed" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 10l8-8m0 14 8-8" stroke="#604324" opacity=".3" stroke-width="2"/></pattern>
+<linearGradient id="river" x2="0%" y2="100%"><stop stop-color="#709485"/><stop offset="1" stop-color="#246764"/></linearGradient>
+<linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#efc17e"/><stop offset=".48" stop-color="#fbe6ae"/><stop offset="1" stop-color="#e3b073"/></linearGradient>
+<g id="poplar">
+<path d="M0 -135Q-10 -127 -11 -111Q-32 -94 -23 -76Q-44 -60 -25 -45Q-27 -23 0 -19Q32 -21 25 -48Q41 -56 23 -80Q24 -102 14 -107Q10 -124 0 -135" fill="currentColor"/>
+<path d="M0 -116Q-5 -61 2 0M0 -30L20 -55M0 -51l-16 -21M-1 -70l13 -22M0 -29l-20 -19" fill="none" stroke="#e6bb77" stroke-width="2.2"/>
+<path d="M-5 0L-2 -82L5 0Z" fill="#543b2a"/>
+<path d="M-16 -65l-6 4m22 -31 4 -5m5 39 3 -6m-17 -28 -7 -5m-4 48 -5 -12" stroke="#dec795" stroke-width="2"/>
+</g>
+<g id="shack"><path fill="#f2cd8c" d="M-25 0v-38L-5 -63l31 29V0"/><path fill="#ba6944" d="M-6 -63h32l23 30H16z"/><path stroke="#374941" stroke-width="3" fill="none" d="M-30 -30l23 -35 24 33H49"/><path fill="#8f815a" d="M16 -31h28v31H16z"/>
+<path fill="#1f3637" d="M-15 0v-23h14V0M0 -40v-7h6v7M25 -10v-12h8v12"/></g>
+<g id="soffit">
+<path d="M0 0H180q-35 54 -71 49T0 29Z" fill="#803425"/><path d="M0 0H180q-26 42 -66 41T0 23Z" fill="#a34729"/>
+<path d="M0 19Q114 62 169 5" stroke="#f8c674" stroke-width="3" fill="none"/>
+<path d="M65 16l3-7 3 7 7 3-7 3-3 6-3-6-7-3Z" fill="#f9c77e"/>
+</g>
+<g id="valance">
+<path fill="#7f3120" d="M0 0H145Q126 47 74 46T0 0"/>
+<path d="M0 0H144Q114 38 73 38T0 0" fill="#a94327"/><path d="M5 2Q70 70 139 2" fill="none" stroke="#f4c674" stroke-width="3"/>
+<path d="M70 34v9m0 0-5 12h10l-5-12" stroke="#d38c3e" fill="#f4c674"/>
+<path d="M32 2l12 10m20-10 6 18M117 3l-15 10" stroke="#783422" fill="none" stroke-width="3"/>
+</g>
+<g id="wing"><path d="M0 0h104Q88 101 31 147Q61 206 52 283T75 422H0" fill="#7d3126"/>
+<path d="M0 0h78Q68 75 26 147Q54 236 35 316L53 422H0" fill="#ad482e"/>
+<path d="M40 6Q38 94 10 145M5 156Q25 240 10 322M59 2Q59 52 50 63" fill="none" stroke="#6e3024" stroke-width="8"/>
+<path d="M0 155l51-22 3 17-54 18" fill="#ddb25c"/><path d="M35 157q36 43 9 64m-1-8-8 25h17Z" stroke="#f9d68b" stroke-width="3" fill="#c2853e"/></g>
+<g id="gull"><path d="M-14 2Q-7 -4 0 4Q7 -7 15 0" fill="none" stroke="#424834" stroke-width="2.5"/></g>
+
+<g id="face">
+<path fill="#edaf70" d="M-11 -16Q-14 -4 -5 -2L-5 4H6V0Q12 -3 10 -9L15 -10 9 -16V-20H-9Z"/>
+<path fill="#302f27" d="M-9 -3Q-17 -6 -12 -17Q-10 -28 7 -23L13 -16Q3 -13 1 -15L-2 -8Q-8 -13 -5 -6L-6 -2Z"/>
+<circle cx="7" cy="-12" r="1.5" fill="#222822"/><circle cx="4" cy="-6" r="2.6" fill="#d16c48"/>
+</g>
+<g id="nora"><path d="M-13 0v-45l11-13L12 -52 18 0Z" fill="#6d2e28"/><path d="M-19 -2L-11 -45 0 -52Q8 -24 29 -6Z" fill="#bb4430"/>
+<use href="#face" y="-55"/><path fill="#823325" d="M-22 -69q4-9 17-13L4 -99L13 -78L22 -69Z"/>
+<path d="M-10 -51l15 11l1 -13-5 6-10 -6" fill="#ffde91"/><path d="M-3 -43l14 14 18 -4" fill="none" stroke="#f2c279" stroke-width="7"/><path fill="none" stroke="#8d3128" stroke-width="10" d="M-4 -45l15 16 10-2"/></g>
+<g id="duo">
+<path stroke="#28332a" stroke-width="2.4" d="M-45 -20l-6 -84M41 -24l8 -65"/>
+<path fill="#195454" d="M-72 -110l14 8q18 -6 20 -15q6-9 12 2l8 1-10 4q-3 21-26 16L-76 -98l12-3Z"/>
+<path d="M-50 -102Q-68 -124 -60 -126L-40 -116 -36 -101" fill="#14716c"/><circle cx="-32" cy="-115" r="1.4" fill="#ffe8a2"/>
+<path fill="#f5e6b9" stroke="#58351f" stroke-width="1.6" d="M50 -85Q35 -85 35 -98Q34 -105 41 -106Q27 -124 35 -124Q39 -125 47 -109Q47 -129 53 -125Q57 -122 53 -106Q65 -97 58 -91L67 -91Q72 -85 57 -85Z"/>
+<circle cx="52" cy="-99" r="2" fill="#1d3330"/><path d="M36 -89l21 -5 2 5 -22 3" fill="#b34226"/>
+<path fill="#d99621" d="M-46 0L-39 -49l11-8 14 7L-6 0Z"/>
+<path d="M-43 -16L-17 -44M-36 -7L-12 -32" stroke="#ffe2a3" stroke-width="7"/>
+<use href="#face" y="-53" transform="translate(-24) scale(-1 1)"/>
+<path d="M-42 -69L-12 -67l-5-12-7-10-20 8Z" fill="#e4a42d"/><circle cx="-24" cy="-87" r="4.5" fill="#b64c30"/>
+<path d="M-25 -42l-16 11-9 -12" stroke="#6b432d" stroke-width="10" fill="none"/><circle cx="-49" cy="-43" r="5.3" fill="#edaf71"/>
+<path d="M4 0L15 -47l11-6 11 7L45 0Z" fill="#1a6662"/>
+<path d="M6 -4L17 -43l6 35" fill="#f0d085"/><use href="#face" x="25" y="-49"/>
+<path d="M6 -64l8-13 12-4 12 14 9 4" fill="#164945"/><path d="M27 -39l8 11 10 -12" stroke="#174946" stroke-width="9" fill="none"/><circle cx="44" cy="-40" r="5.3" fill="#edaf71"/>
+</g>
+<g id="rower">
+<path d="M-22 -1L-15 -36q6-15 22-13L22 -1Z" fill="#e6d193"/><path d="M-15 -34h24M-15 -24h30M-17 -14h36" stroke="#234e50" stroke-width="5"/>
+<use href="#face" x="-4" y="-44"/><path d="M-24 -60l6 -11 17 1 12 8-4 6Z" fill="#b04024"/>
+<path d="M-2 -29l15 13 19 -6" fill="none" stroke="#b36d42" stroke-width="7"/>
+</g>
+<g id="tin"><rect x="-13" y="-13" height="13" width="26" fill="#b63e24" stroke="#662a24" stroke-width="1.5"/><path d="M-14 -11h28m-26 7h24" stroke="#ffd274" stroke-width="2"/><rect x="-4" y="-10" width="8" height="7" fill="#fff0cc"/></g>
+<g id="reader">
+<path d="M-16 0l2-50h20L15 0" fill="#623c2e"/>
+<path d="M-20 -24l6-42h23l12 48Z" fill="#1b4d4c"/>
+<use href="#face" transform="translate(-4 -65) scale(-1 1)"/>
+<path d="M-19 -82L-10 -97 2 -95 5 -82 17 -82 18 -77 -28 -79Z" fill="#31302c"/>
+<path d="M-39 -61l18 -4 4 24 -17 -1Z" fill="#ffefc6" stroke="#624733" stroke-width="1.5"/>
+<path d="M-33 -55l10-2m-9 7 10-2" stroke="#917957" stroke-width="1.5"/>
+<path d="M3 -56L0 -38 -22 -44" fill="none" stroke="#ad7144" stroke-width="8"/>
+</g>
+<g id="paddle"><path d="M-4 20l7 -5 52 44 -8 8Z" fill="#e5b368" stroke="#563c2c" stroke-width="2"/><path d="M-42 -28l47 49" fill="none" stroke="#513727" stroke-width="4"/></g>
+<g id="ensemble">
+<path d="M-154 21q86 -14 185 -6l118 9-99 7-208-4Z" fill="#1e504b"/>
+<path d="M-114 0v-81h75v81" fill="#d5a160" stroke="#3d3529" stroke-width="2"/><path d="M-130 -69l52-56 50 56" fill="#963727"/>
+<path d="M-121 -77l44 -42 40 42" fill="url(#stripe)"/><path d="M-92 -15v-32q15 -25 30 0v32Z" fill="#482e24"/>
+<path d="M-111 -70v69m68-69V0M-133 -70h109" fill="none" stroke="#643823" stroke-width="6"/>
+<path d="M-78 -118v-35" stroke="#493b2a" stroke-width="3"/><path d="M-77 -155q-18 6 -46 -4l13 14 -11 7 44 1Z" fill="#b84328"/>
+<path d="M-69 -100l-10 16-8-16 16 8-15 1Z" fill="#f2db9b"/>
+<path d="M-47 -66Q22 -25 106 -84" fill="none" stroke="#604a30" stroke-width="1.7"/>
+<path d="M-38 -62l17 5 -10 15M2 -54l16 -1 -6 15M47 -60l15-4 -4 15" fill="#ab4729"/>
+<path d="M-17 -56l16 3 -10 15M22 -56l16 -2 -4 14M70 -68l15 -6 -3 17" fill="#c58221"/>
+<g id="aboard"><use href="#duo" transform="translate(24 -2) scale(.9)"/></g>
+<path d="M104 -81L102 0" stroke="#503b30" stroke-width="3"/>
+<use href="#nora" x="104" y="-6"/>
+<path d="M-153 -18Q-61 4 157 -19L129 15Q66 31 -124 17Z" fill="#223332" stroke="#21332c" stroke-width="2"/>
+<path d="M-147 -11Q-30 7 151 -13" stroke="#d4552e" stroke-width="8" fill="none"/>
+<path d="M-110 12h45M65 11h43" stroke="#dba957" stroke-width="2"/>
+<text fill="#f7dfa3" font-family="Georgia" text-anchor="middle" font-size="12" letter-spacing="2.8" y="16">THEATRE</text>
+</g>
+<g id="borrowed">
+<path d="M-118 19q83 -8 241 0l-97 7-105-2Z" fill="#155251"/>
+<g id="onSkiff"><use href="#duo" transform="translate(27 -2) scale(.70)"/></g>
+<use href="#rower" transform="translate(-53 -2) scale(-.93 .93)"/>
+<g id="parcel"><use href="#tin" x="-22" y="-8"/></g>
+<path d="M-110 -19Q-25 -1 117 -24Q93 10 71 13L-83 17Z" fill="#bf4d2b" stroke="#542f24" stroke-width="2"/>
+<path d="M-106 -15Q-25 1 111 -20" fill="none" stroke="#f4c476" stroke-width="5"/>
+<path d="M-97 2L71 3l27 -13" stroke="#8c3423" fill="none" stroke-width="2"/>
+<use href="#paddle" transform="translate(-46 -5) rotate(-14) scale(.8)"/>
+</g>
+<g id="flats">
+<path d="M-118 -3v-109l47 -17 39 11V1" fill="#9d6446" stroke="#614030" stroke-width="2"/>
+<path d="M-107 -4v-92l76 -6L-5 -3Z" fill="#415953" stroke="#e3ae65" stroke-width="4"/>
+<path fill="#ffcc55" stroke="#583724" stroke-width="2" d="M80 -166A82 82 0 1 0 134 -49Q72 -19 34 -79Q14 -120 80 -166Z"/>
+<path d="M29 -87l-16 5 15 4M13 -68q11 12 26 5M5 -100q9 7 18 -4" fill="none" stroke="#855225" stroke-width="3"/>
+<circle cx="8" cy="-83" r="6" fill="#d98e47"/>
+<use href="#shack" transform="translate(-52 0) scale(1.5)"/>
+<path d="M-125 -14L149 -22 127 14-96 18Z" fill="#233d3b"/><path d="M-124 -10L145 -17" stroke="#e6b768" stroke-width="4"/>
+<text x="15" y="7" fill="#f9e6af" font-family="Georgia" text-anchor="middle" font-size="14" letter-spacing="2.5">SCENERY</text>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1060v422H0z"/>
+<circle cx="803" cy="118" r="60" fill="#ffecae"/>
+<path fill="#fff0c6" d="M82 95q39 4 64-5 10-27 48-8 47-20 64 8l53 6ZM626 97q47-4 52-19 13-24 48-7 41-9 46 8l43 2 13 16Z"/>
+<use href="#gull" x="275" y="124"/><use href="#gull" x="303" y="112"/><use href="#gull" x="877" y="79"/>
+<path fill="#cd985d" d="M0 168Q131 100 275 148T536 153Q633 116 736 152T894 137Q963 114 1060 136V257H0"/>
+<path fill="#898960" d="M0 143Q161 188 342 159T627 177Q704 188 884 142T1060 162V253H0"/>
+<path fill="url(#reed)" d="M0 143Q161 188 342 159T627 177Q704 188 884 142T1060 162V253H0"/>
+<g id="mill">
+<path fill="#ecbb6d" d="M83 214l10-72h39l10 72Z"/><path fill="#893727" d="M86 145l27-36 28 36ZM109 162h10v15h-10z"/><g transform="translate(113 144) rotate(21)">
+<path id="sail" fill="#314f48" d="M-2 -57H8v43H2V0h-4Z"/><use href="#sail" transform="rotate(90)"/><use href="#sail" transform="rotate(180)"/><use href="#sail" transform="rotate(270)"/><circle r="5" fill="#ffc366"/></g>
+<use href="#shack" x="164" y="211"/><use href="#shack" x="215" y="216"/>
+</g>
+<path d="M0 206Q92 180 230 207Q384 171 524 195Q737 224 867 193T1060 176V238H0" fill="#495e45"/>
+<use href="#shack" x="857" y="216"/><use href="#shack" transform="translate(923 208) scale(1.38)"/>
+<path d="M0 218Q404 200 600 219T1060 200V261H0" fill="#b88a4b"/>
+<g id="six">
+<use href="#poplar" transform="translate(341 215) scale(.88 1)" color="#365347"/>
+<use href="#poplar" transform="translate(387 217) scale(.97 1.19)" color="#6c733f"/>
+<use href="#poplar" transform="translate(436 220) scale(.92 .97)" color="#9b602e"/>
+<use href="#poplar" transform="translate(487 216) scale(.95 1.2)" color="#35554a"/>
+<use href="#poplar" transform="translate(538 218) scale(.97 1.1)" color="#617641"/>
+<use href="#poplar" transform="translate(593 217) scale(.88 .94)" color="#374f43"/>
+</g>
+<path fill="url(#river)" d="M0 221q350 -9 592 6t468 -8v203H0"/>
+<path d="M45 230h180m34 4h144m140 -6h65m129 19h257M77 258h135M828 272h96" stroke="#dfcb95" stroke-width="3" fill="none"/>
+<path fill="url(#tide)" d="M0 238h1060v184H0z"/>
+<path d="M799 173v81M832 160v94M798 186L832 173" fill="none" stroke="#4a3828" stroke-width="6"/>
+<path d="M796 191L843 178M820 189v21" stroke="#473828" stroke-width="4"/>
+<path fill="#d69636" stroke="#563627" stroke-width="3" d="M805 216q10 -4 9 -15q7-9 14 0q-1 10 8 15Z"/><circle cx="821" cy="219" r="3.5" fill="#413122"/>
+<g id="steps">
+<path d="M386 202H564v44H386z" fill="#9a5a33"/><path d="M375 240H574M382 231H565M388 222H558M395 213H550" stroke="#edb774" stroke-width="6"/>
+<path d="M387 194v71M574 194v70" stroke="#493926" stroke-width="11"/>
+<path d="M380 194h14M567 194h14" stroke="#ffe3a4" stroke-width="4"/>
+</g>
+<g id="reading"><use href="#reader" x="500" y="208"/></g><g id="onSteps"><use href="#tin" x="456" y="211"/></g>
+<g id="boat"><use href="#ensemble"/></g>
+<g id="moon"><use href="#flats"/></g>
+<g id="skiff"><use href="#borrowed"/></g>
+<g fill="none" stroke="#f6e2af" stroke-width="3">
+<path d="M75 310q43 6 133 0M790 318h91M361 366h92m276 -14h35m-514-20h72M701 290h-43"/>
+</g>
+<path fill="#174443" d="M0 383Q66 375 106 388T216 386Q239 372 318 387T440 386Q476 373 524 384T633 387Q677 374 716 385T813 385Q849 379 891 384T1060 375V422H0"/>
+<path d="M87 401h51m93 5h45m80 -4h9m162 0h42m316 4h102" stroke="#92a88a" stroke-width="2"/>
+<g fill="#f6db9c" font-family="Georgia" font-size="16" letter-spacing="1" text-anchor="middle" stroke="#174443" stroke-width="6" paint-order="stroke">
+<text x="177" y="407">← OLD MILL</text><text x="480" y="407">SIX TREES</text><text x="879" y="407">SALT QUAY →</text>
+</g>
+<use href="#valance" x="22"/><use href="#valance" x="168"/><use href="#valance" x="312"/><use href="#valance" x="456"/><use href="#valance" x="600"/><use href="#valance" x="744"/><use href="#valance" x="888"/>
+<use href="#wing"/><use href="#wing" transform="translate(1060) scale(-1 1)"/>
+<use href="#soffit"/><use href="#soffit" transform="translate(1060) scale(-1 1)"/>
+<rect width="1060" height="422" fill="url(#grain)"/>
+</svg>
+</div>
+<section id="band">
+<div>
+<nav aria-label="Change picture"><button id="prev">Back</button><div id="pages"></div><button id="next">Next</button></nav>
+<div id="words" aria-live="polite" aria-atomic="true">
+<div class="k ink">Monday &nbsp; / &nbsp; <span id="tick"></span> &nbsp; · &nbsp; <span id="label"></span></div>
+<p id="speech"></p>
+</div></div>
+<aside><div class="k">Nora’s note <span id="where"></span></div>
+<blockquote id="message">We have our two puppeteers back. They came in a borrowed skiff. We left this morning for Salt Quay. Nora.</blockquote></aside>
+</section>
+<details id="entry">
+<summary>The only record of the voyage</summary>
+<article>
+<h2>The scenery boat’s log</h2>
+<p>The theatre boats go downstream from Bell Yard past the Old Mill, then Six Trees, then Salt Quay. The last two puppeteers missed the company boat at Bell Yard. The advance boat is following the company boat with spare scenery. Its log reads</p>
+<blockquote>“Monday. Past the Old Mill at dawn. Stopped at Six Trees after lunch. On the steps a tin with a note in Nora’s hand. ‘We have our two puppeteers back. They came in a borrowed skiff. We left this morning for Salt Quay. Nora.’”</blockquote>
+<p>Try changing the start while the company casts off in picture 2. Then do it again in picture 5.</p>
+<p class="small">This is an invented log. The narrator, the clock times and both performances are inventions too. The two performances share the words above. The little theatre works offline. Use Back and Next, the numbered pictures or the left and right arrow keys.</p>
+</article>
+</details>
+
+</main>
+<script>
+const g=id=>document.getElementById(id);
+const times=['8.50 a.m.','9 o’clock','9.10 a.m.','9.20 a.m.','9.25 a.m.','10 o’clock','After lunch'];
+const lines=[
+ ['A loan','They missed the theatre boat at Bell Yard. We lent them our skiff at the mill. Somebody had to bring it home. That’s me with the oar.', 'They missed the theatre boat at Bell Yard. We lent them our skiff at the mill. Somebody had to bring it home. That’s me with the oar.'],
+ ['Cast off','They’re aboard with time to spare. Nora calls down to me as they cast off. Would I come as far as the bell? She wants to send word back.','There goes the theatre boat. We can see the end of the rope go in. The rabbit offers to take an oar.'],
+ ['Six Trees','I keep alongside. The bird leans out and asks if I can fly. I tell him it depends which way the wind blows.','We come level with the steps. The bird leans forward over the water. I tell him this would be a good time to fly.'],
+ ['The bell','They haul up at the bell. Nora gets a pencil out of her hair. For a desk she uses the lid of a biscuit tin.','We catch them just as they haul up at the bell. First the bird goes over, then the rabbit, then the two men. Nora borrows a bit of pencil to write a note.'],
+ ['My fare','Nora puts her bit of paper into the tin. Will I leave it on the steps for the scenery boat? She says I can have what’s underneath.'],
+ ['Against the current','I row the tin back to Six Trees. There were two biscuits. One in the shape of a fish. The other in two pieces.'],
+ ['The spare moon','After lunch the spare moon arrives. A man on the steps reads out the note. I ask him to turn it over and see if I’m on the back.']
+];
+const positions=[470,470,560,650,650,1300,1300];
+const row=[[470,435,525,610,610,416,416],[159,312,470,610,610,416,416]];
+const notes=['Still to come','Still to come','Still to come','In the writing','In the tin','On the steps','Read out loud'];
+let i=0,b=0;
+function visible(id,v){g(id).setAttribute('display',v?'inline':'none')}
+function move(id,x,y,flip=1){g(id).setAttribute('transform','translate('+x+' '+y+') scale('+flip+' 1)')}
+function view(j,act=b){
+ i=Math.max(0,Math.min(6,j));b=act;
+ g('early').setAttribute('aria-pressed',b===0);
+ g('late').setAttribute('aria-pressed',b===1);
+ g('prev').disabled=i===0;
+ g('next').textContent=i===6?'Again':'Next';
+ for(let [k,c] of [...g('pages').children].entries())c.setAttribute('aria-pressed',i===k);
+ const together=i>=(b?3:1);
+ visible('aboard',together);
+ visible('onSkiff',!together);
+ visible('onSteps',i>=5);visible('parcel',i===4);
+ visible('reading',i===6);
+ move('boat',positions[i],234);
+ move('skiff',row[b][i],348,i>=4?-1:1);
+ move('moon',i===6?670:-300,266);
+ g('speech').textContent=lines[i][1+b]||lines[i][1];
+ g('label').textContent=lines[i][0];
+ g('tick').textContent=times[i];
+ g('where').textContent=notes[i];
+ g('desc').textContent=times[i]+(times[i].endsWith('.')?' ':'. ')+(i>=5?'The skiff is back at Six Trees. The theatre boat has gone. '+(i===6?'Another boat carries a tall wooden crescent moon.':'A red tin waits on the steps.'):('The two men with their puppets are '+(together?'on deck with Nora.':'in the little red skiff with the rower.')))+ ' '+g('speech').textContent;
+}
+for(let j=0;j<7;j++){
+ const node=document.createElement('button');
+ node.textContent=j+1;node.setAttribute('aria-label','Picture '+(j+1)+' · '+times[j]);
+ node.onclick=()=>view(j);
+ g('pages').append(node);
+}
+g('early').onclick=()=>view(i,0);g('late').onclick=()=>view(i,1);
+g('prev').onclick=()=>view(i-1);g('next').onclick=()=>view(i===6?0:i+1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.shiftKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ e.preventDefault();view(i+(e.key==='ArrowRight'?1:-1));
+ }
+});
+view(0);document.documentElement.classList.add('plays');
+</script>
+</body>
+</html>

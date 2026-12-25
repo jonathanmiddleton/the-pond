@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Another wave · A toy in two leaves</title>
+<style>
+:root{color-scheme:light;--ink:#173e50;--bg:#f6f1e4;--paper:#fffdf4;--green:#174941;--rust:#a33721;--gold:#ffce75;--red:#cf5638;--line:#aab2a7;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{padding:0;margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans)}
+button{touch-action:manipulation;cursor:pointer;color:inherit;border:1px solid currentColor;padding:10px 17px;border-radius:28px;background:none;font:550 16px/1.34 var(--sans);min-height:45px}
+:focus-visible{outline:3px solid #ec923a;outline-offset:4px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}p,h1,h2,h3,blockquote{margin:0}p+p{margin-top:.9em}h1,h2,h3,.read{font:normal 1em/1.1 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+header{background:var(--green);color:var(--paper);padding:26px 0 56px;overflow:hidden}
+.wrap{width:min(100% - 64px,950px);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav{border-bottom:1px solid #95aba0;padding-bottom:13px}
+.label,nav,.num{font:580 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.155em}
+nav a{color:var(--gold);text-underline-offset:5px}h1{font-size:clamp(74px,10vw,115px);line-height:.83;margin:20px 0 25px;letter-spacing:-.056em}
+h1 i{color:var(--gold);font-weight:normal}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center;margin-top:43px}
+.read{font-size:clamp(22px,2.8vw,27px);line-height:1.25;letter-spacing:-.01em;margin-bottom:23px}
+.hero .label{color:#c3d9ca}.hero p{max-width:32ch}.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 9px}
+#play{background:var(--gold);color:#163c35;border-color:var(--gold);min-width:110px}#play:hover{background:#ffe6ad}#turn:hover{background:#2d5f55}#turn{min-width:155px}button span{font-weight:normal}
+.leaves{background:#d7d1bb;box-shadow:0 2px #aaa98e,0 6px #e5ddbe,0 21px 45px #05252266;margin:0 7px 0 2px;transform:rotate(2deg);isolation:isolate}
+#flip{position:relative;display:block;width:100%;padding:0;background:linear-gradient(#ebeadc,#fffdf4 9%);color:var(--ink);border:0;border-radius:1px;box-shadow:0 -7px #dcd4bd,0 -6px #eee9d7;line-height:0}
+#flip:before{content:"";position:absolute;top:11px;left:6%;right:6%;border-top:1px solid #79837186}
+#flip:after{content:"";position:absolute;right:-.2px;bottom:-.2px;width:14%;aspect-ratio:1;background:linear-gradient(135deg,#e0dbc4 45%,#f7f1db 49%,#b5af94 50%,#e3dec5 60%);clip-path:polygon(100% 0,100% 100%,0 100%)}
+#flip[aria-pressed=true]:after{width:8%}#flip:hover:after{width:16%}#flip svg{display:block;width:100%;margin:0 auto}
+#stamp{font:italic clamp(20px,2.65vw,27px)/1.25 var(--serif);display:block;padding:0 6px 8%;pointer-events:none;letter-spacing:-.01em}
+.fine{font:15px/1.5 var(--sans);color:#cfe1da}.tab{display:block;margin-top:22px;font:15px var(--sans);color:var(--gold)}
+main{padding-bottom:42px}.story{display:grid;grid-template-columns:1fr 1.1fr;gap:7%;margin:65px auto;align-items:center}.story .label,.letter .label{color:var(--rust)}
+h2{font-size:clamp(44px,6.3vw,65px);margin:15px 0 20px;line-height:1.02}
+.story p{font-size:17px}.story .read{font:italic 26px/1.26 var(--serif);letter-spacing:-.02em;padding-left:16px;border-left:2px solid var(--rust);margin:24px 0}.board{background:var(--paper);border:1px solid #c7c6b2;padding:14px;box-shadow:0 5px 15px #243e2d0c}
+.clocks{margin:8px 0 0;display:flex;gap:5px;padding:10px 0 0;border-top:1px solid #cdcabb}.clocks button{font-size:14px;flex:1;line-height:1.1;border-radius:4px;padding:6px;color:var(--green)}
+.clocks button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.board .tip{font:italic 18px/1.3 var(--serif);letter-spacing:0;margin:9px 0 4px;text-align:center}.board svg{width:100%;display:block}.board .titles{font:normal 13px var(--sans);fill:var(--ink);letter-spacing:.025em}.board .sub{font:italic 14px var(--serif);fill:#8b3523}
+.traces{fill:none;stroke:var(--ink);stroke-width:2.55;stroke-linecap:round;stroke-linejoin:round}.rail{fill:none;stroke:#b34328;stroke-width:1.1;stroke-dasharray:3.5 4}.head{fill:#c84124;stroke:var(--paper);stroke-width:1.4}
+#scrub{width:100%;height:34px;cursor:ew-resize;accent-color:var(--green);margin:6px 0 3px}
+#draw{background:var(--green);color:var(--paper);padding:8px 15px;font-size:15px}.controls{flex-wrap:wrap;gap:8px}.controls label{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer}.controls input{accent-color:var(--green);width:17px;height:17px}
+#mark{min-width:48px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.letter{width:min(100%,670px);margin:auto;padding:34px 0 46px;border-top:1px solid var(--ink)}
+.letter h2{font-size:clamp(39px,6vw,54px);max-width:23ch}.letter p{font:normal clamp(21px,3vw,24px)/1.36 var(--serif)}
+.letter article{margin:28px 0 0}.letter .dots{text-align:center;color:var(--rust);margin:16px 0;font-size:20px}
+.letter .label{margin-top:26px}.letter .sign{font-style:italic;margin-top:12px}
+footer{border-top:1px solid var(--line);padding-top:27px;font-size:15px}footer a{color:var(--green)}footer p{max-width:79ch}.print{color:var(--green);font-weight:600}
+@media(max-width:780px){.wrap{width:min(100% - 38px,540px)}.hero,.story{grid-template-columns:1fr;gap:27px}.hero{margin-top:23px}.hero .label{display:none}h1{font-size:clamp(47px,12.8vw,75px);margin:0 0 16px;line-height:.95}h1 br{display:none}.hero .read{margin:0;max-width:37ch;font-size:22px}.hero .group{margin:0 0 12px;justify-content:center}.leaves{width:92%;margin:4px auto;max-width:360px}.hero>div:first-child{display:contents}.hero .over{order:0}.hero .leaves{order:1}.hero .buttons{order:2;text-align:center}.hero .buttons p{margin:auto;max-width:37ch}#flip svg{width:91%}#stamp{padding-bottom:6%}.tab{margin-top:16px}.story{margin:44px auto}.story .read{margin:18px 0}.story p{font-size:16px}.board{padding:10px}.letter{padding-top:28px}header{padding:18px 0 34px}nav,.label{font-size:11px;letter-spacing:.09em}nav{padding-bottom:11px}.letter article{margin-top:20px}.controls label{font-size:14px;gap:3px}.controls input{margin-left:0}.controls button{font-size:14px}#draw{padding:7px 10px}.num{font-size:11px}}
+@media(max-width:380px){header button{padding:8px 13px;font-size:15px}.wrap{width:calc(100% - 28px)}nav{letter-spacing:.04em}#turn{min-width:134px}#play{min-width:100px}#mark{min-width:39px;font-size:12px}.controls{gap:4px}.controls label{font-size:13px}#draw{font-size:13px}.hero .read{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<header>
+<div class="wrap">
+<nav><span>A toy in two leaves</span><a href="../books/Another-wave.pdf">Print &amp; fold ↗</a></nav>
+<div class="hero">
+<div>
+<div class="over">
+<div class="label">The boy &amp; the Stationer</div>
+<h1>Another<br> <i>wave</i></h1>
+<p class="read">He’s laid one drawing over the other and keeps lifting and dropping the corner of the top sheet.</p>
+</div>
+<div class="buttons">
+<div class="group"><button id="play">Play</button><button id="turn">See originals</button></div>
+<p class="fine">Tap the paper to turn one leaf at a time.</p>
+<a class="tab" href="#table">How the pencils worked ↓</a>
+</div>
+</div>
+<div class="leaves">
+<button id="flip" aria-label="Turn one leaf" aria-pressed="false">
+<svg viewBox="0 -5 200 198" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9" id="duck" d="M127 27 C147 26 161 40 162 59 C169 63 185 60 190 56 C192 74 172 85 154 86 C143 92 171 96 171 100 C171 105 149 117 108 132 C74 155 45 173 26 173 C15 173 11 167 10 153 C23 137 33 112 48 88 C63 105 78 98 96 94 C102 89 106 96 101 94 C92 85 87 73 89 60 C91 41 107 28 127 27 Z"/></svg>
+<span id="stamp">“That’s going up the wave.”</span>
+</button></div>
+</div></div></header>
+<main class="wrap">
+<section class="story" id="table">
+<div><div class="label">On the drawing table</div>
+<h2>One pencil to spare</h2>
+<p>I asked a boy what he’d draw first with a pencil he’d just got back. I asked a stationer to draw him a present. Something you’d be happy to find in the pocket of an old coat.</p>
+<p>They each sent a duck.</p>
+<p>The boy moved our pencil sideways. The Stationer moved it up and down.</p>
+<p class="read">I put the directions we had left over into a spare pencil.</p>
+<p>Follow the red dots. Each pair on a vertical line travels sideways together. Each pair on a horizontal line rises and falls together.</p><p>I gave each curve one beat. The boy got to the tip of the tail a beat before the Stationer did. Try changing the timing.</p>
+</div>
+<div class="board">
+<svg viewBox="0 0 424 449" role="img" aria-label="Four simultaneous strokes. The boy and the Stationer draw on opposite corners. The other corners take one motion from each.">
+<path d="M212 4V448M0 225H424" fill="none" stroke="#cdcabb" stroke-width="1"/>
+<g id="strokes"></g>
+<g class="titles" text-anchor="middle"><text x="105" y="210">The boy</text><text x="319" y="210" class="sub">Spare pencil</text><text x="105" y="435" class="sub">First pencil</text><text x="319" y="435">The Stationer</text></g>
+<g id="guides" class="rail"></g>
+<g id="points" class="head"></g>
+</svg>
+<input type="range" min="0" max="1200" step="1" value="1200" id="scrub" aria-label="Draw all four pictures, from the beginning to the end of twelve strokes">
+<div class="row controls"><button id="draw">Draw again</button><label><input type="checkbox" id="guide" checked> Show guides</label><output id="mark" for="scrub">12 / 12</output></div>
+<div class="clocks" role="group" aria-label="How to time the pencils"><button id="equal" aria-pressed="true">Equal time per curve</button><button id="even" aria-pressed="false">Steady speed</button></div>
+<p id="tip" class="tip">Now try steady speed. Watch the tails.</p>
+</div>
+</section>
+<section class="letter">
+<div class="label">Post from the windowsill</div>
+<h2>“Did you draw the water? Because I didn’t.”</h2>
+<article>
+<p>Dear boy,</p>
+<p>I didn’t draw the water either. I drew a little wooden duck, and when I last saw him he was sitting quite still.</p>
+<p>Would you give him another wave for me?</p>
+<p class="sign">Stationer</p>
+</article><div class="dots">·</div>
+<article>
+<p>Dear Stationer,</p>
+<p>I did both sorts in case you meant the other one.</p>
+<p>He’s quite still again now, only a little farther along the sill.</p>
+<p>Would you mind asking again?</p>
+<p class="sign">The boy</p>
+</article><div class="dots">·</div>
+<article>
+<p>Dear boy,</p>
+<p>I did mean both. I was hoping you’d know.</p>
+<p>Would you give him another wave for me?</p>
+<p class="sign">Stationer</p>
+</article>
+<div class="sillbox">
+<svg id="sill" viewBox="0 0 660 139" role="img" aria-label="A small duck on a windowsill">
+<path d="M5 119H655M19 130H641" stroke="#173e50" fill="none" stroke-width="1.4"/>
+<g id="walker" transform="translate(8,7) scale(.635)"><path id="little" d="M127 22 C147 22 161 36 162 54 C169 59 185 54 190 59 C192 73 172 81 154 81 C143 96 171 99 171 125 C171 156 149 176 108 176 C74 176 45 173 26 148 C15 134 11 112 10 91 C23 101 33 109 48 107 C63 105 78 97 96 99 C102 97 106 92 101 85 C92 77 87 66 89 53 C91 35 107 22 127 22 Z" stroke="#173e50" fill="none" stroke-linejoin="round" stroke-width="3.1"/></g>
+</svg>
+<div class="row"><button id="wave">Give him a wave</button><button id="home">Bring him back</button></div>
+<span role="status" id="where"></span></div>
+</section>
+<footer>
+<p><a class="print" href="../books/Another-wave.pdf">Two little books on one sheet</a> &nbsp; · &nbsp; Print on one side, in portrait. Fold the right half behind the left. Fold the top half down towards you. For the other book, open the last fold, turn the tall strip over sideways and fold the top down again.</p>
+<p>The two outlines came from two Codex conversations. The boy is a character in margin’s letters. Each writer had the same square and twelve curves. I gave each curve the same time and started the two pencils together. No one drew the water.</p>
+<p><a href="../letters/post-from-the-windowsill.md">Letters and instructions</a> &nbsp; · &nbsp; <a href="farther.html">How he got his pencil back</a> &nbsp; · &nbsp; <a href="../notes/the-passenger.md">About the passenger</a></p>
+</footer>
+</main>
+<style>
+.sillbox{margin-top:15px}.sillbox svg{display:block;width:100%;overflow:visible;margin:8px auto 12px}.sillbox .row{justify-content:center;gap:8px;flex-wrap:wrap}
+#where{display:block;text-align:center;color:var(--green);font:italic 19px/1.33 var(--serif);min-height:1.34em;margin-top:13px}#home{border-color:transparent;font-weight:normal;text-decoration:underline;text-underline-offset:4px}#home:disabled{visibility:hidden}#wave{background:var(--green);color:var(--paper);border-color:var(--green)}
+@media(max-width:380px){.sillbox button{font-size:14px;padding:8px 11px}}
+</style>
+<script>
+'use strict';
+const by=s=>document.getElementById(s),ns='http://www.w3.org/2000/svg';
+const [boy,stationer]=[[127, 22, 147, 22, 161, 36, 162, 54, 169, 59, 185, 54, 190, 59, 192, 73, 172, 81, 154, 81, 143, 96, 171, 99, 171, 125, 171, 156, 149, 176, 108, 176, 74, 176, 45, 173, 26, 148, 15, 134, 11, 112, 10, 91, 23, 101, 33, 109, 48, 107, 63, 105, 78, 97, 96, 99, 102, 97, 106, 92, 101, 85, 92, 77, 87, 66, 89, 53, 91, 35, 107, 22, 127, 22], [119, 27, 140, 26, 156, 40, 158, 59, 169, 63, 181, 60, 189, 56, 188, 74, 175, 85, 153, 86, 150, 92, 146, 96, 140, 100, 157, 105, 166, 117, 164, 132, 161, 155, 134, 173, 98, 173, 68, 173, 48, 167, 34, 153, 18, 137, 11, 112, 11, 88, 27, 105, 36, 98, 50, 94, 66, 89, 78, 96, 91, 94, 80, 85, 76, 73, 78, 60, 81, 41, 98, 28, 119, 27]];
+const cross=(x,y)=>x.map((p,i)=>i%2?y[i]:p);
+const pens=[boy,cross(stationer,boy),cross(boy,stationer),stationer];
+const origin=[[5,0],[219,0],[5,225],[219,225]];
+function spline(v,t){
+ // Split the current cubic by de Casteljau at the common local time.
+ let k=Math.min(11,Math.floor(t)), f=t-k, off=6*k, path='M'+v.slice(0,2).join(' ');
+ for(let n=0;n<k;n++)path+=' C'+v.slice(2+6*n,8+6*n).join(' ');
+ let c=[0,2,4,6].map(j=>v.slice(off+j,off+j+2));
+ let segment=[];
+ for(let level=3;level;level--){
+   for(let i=0;i<level;i++)c[i]=c[i].map((x,j)=>x*(1-f)+c[i+1][j]*f);
+   segment.push(...c[0]);
+ }
+ if(f>0)path+=' C'+segment.join(' ');
+ return [path,c[0]];
+}
+const outlines=pens.map(p=>spline(p,12)[0]+' Z');
+function shape(parent,tag,attr={}){
+ const el=document.createElementNS(ns,tag);
+ Object.keys(attr).forEach(k=>el.setAttribute(k,attr[k]));
+ by(parent).appendChild(el);return el;
+}
+const traces=origin.map(([x,y])=>shape('strokes','path',{'class':'traces',transform:'translate('+x+' '+y+')'}));
+const dots=pens.map(p=>shape('points','circle',{r:4.6}));
+const rails=[[0,1],[2,3],[0,2],[1,3]].map(([a,b])=>[a,b,shape('guides','path')]);
+// Index each original by distance. Both pencils still have the same overall duration.
+function lengthClock(pen){
+ const samples=4800,lengths=[0],pos=[];
+ for(let i=0;i<=samples;i++){
+   const k=Math.min(11,Math.floor(i/400)),u=i/400-k,f=1-u;
+   const c=[f*f*f,3*f*f*u,3*f*u*u,u*u*u];
+   const r=[0,1].map(d=>c.reduce((z,w,j)=>z+w*pen[6*k+2*j+d],0));
+   pos.push(r);
+   if(i)lengths.push(lengths[i-1]+Math.hypot(r[0]-pos[i-1][0],r[1]-pos[i-1][1]));
+ }
+ const dist=lengths[samples],time=lengths.map(x=>x/dist);
+ function locate(frac){
+   let lo=0,hi=samples;
+   while(hi-lo>1){let h=(hi+lo)>>1;if(time[h]<=frac)lo=h;else hi=h}
+   return (lo+(frac-time[lo])/(time[hi]-time[lo]))/400;
+ }
+ return {time,locate};
+}
+const fast=[lengthClock(boy),lengthClock(stationer)];
+function steadyPoints(frac){
+ const l=spline(boy,fast[0].locate(frac))[1],r=spline(stationer,fast[1].locate(frac))[1];
+ return [l,[r[0],l[1]],[l[0],r[1]],r];
+}
+const after=[];
+for(let j=0;j<=2400;j++)after.push(steadyPoints(j/2400));
+const poly=[1,2].map(j=>{
+ let s='',offset=[];
+ for(let i=0;i<after.length;i++){
+  s+=(i?' L':'M')+after[i][j].map(v=>v.toFixed(4)).join(' ');offset.push(s.length)
+ }
+ return n=>[s.slice(0,offset[n]),after[n][j]];
+});
+let steady=false;
+function now(p,i,t){
+ if(!steady)return spline(p,t);
+ if(i===0||i===3)return spline(p,fast[i===0?0:1].locate(t/12));
+ return poly[i-1](Math.round(200*t));
+}
+function sketch(t){
+ const at=pens.map((p,i)=>{
+  const [d,end]=now(p,i,t);traces[i].setAttribute('d',d);
+  const z=end.map((x,j)=>x+origin[i][j]);
+  dots[i].setAttribute('cx',z[0]);dots[i].setAttribute('cy',z[1]);
+  return z;
+ });
+ for(const [a,b,g] of rails)g.setAttribute('d','M'+at[a].join(' ')+' L'+at[b].join(' '));
+ by('scrub').value=Math.round(t*100);
+ by('mark').textContent=Math.round(100*t/12)+'%';
+}
+let run=0,clock=null,manual=1200;
+function stopDraw(){
+ if(run)cancelAnimationFrame(run);
+ run=0;clock=null;
+ by('draw').textContent=manual===1200?'Draw again':manual===0?'Draw':'Continue';
+}
+function tick(time){
+ if(clock===null)clock=time-manual*8;
+ manual=Math.min(1200,Math.floor((time-clock)/8));
+ sketch(manual/100);
+ if(manual>=1200)stopDraw();else run=requestAnimationFrame(tick);
+}
+by('draw').onclick=()=>{
+ if(run){stopDraw();return}
+ stopBook();
+ if(manual===1200){manual=0;sketch(0)}
+ by('draw').textContent='Pause';run=requestAnimationFrame(tick);
+};
+by('scrub').oninput=()=>{manual=Number(by('scrub').value);stopDraw();sketch(manual/100)};
+by('guide').onchange=()=>by('guides').style.display=by('guide').checked?'':'none';
+function pace(b){
+ steady=b;by('equal').setAttribute('aria-pressed',!b);by('even').setAttribute('aria-pressed',b);
+ by('tip').textContent=b?'Same drawings. The two pencils reach their tails almost together.':'Now try steady speed. Watch the tails.';
+ sketch(manual/100)
+}
+by('even').onclick=()=>pace(true);by('equal').onclick=()=>pace(false);
+sketch(12);
+let original=false,leaf=0,cycle=0;
+function show(){
+ const captions=original?['The boy','The Stationer']:['“That’s going up the wave.”','“That’s coming down.”'];
+ let which=(original?[0,3]:[2,1])[leaf];
+ by('stamp').textContent=captions[leaf];
+ by('duck').setAttribute('d',outlines[which]);
+ by('flip').setAttribute('aria-pressed',String(!!leaf));
+ by('flip').setAttribute('aria-label',captions[leaf]+' Turn the leaf.');
+ by('turn').textContent=original?'See the wave':'See originals';
+}
+function next(){leaf=1-leaf;show()}
+function stopBook(){clearInterval(cycle);cycle=0;by('play').textContent='Play'}
+by('flip').onclick=()=>{stopBook();next()};
+by('turn').onclick=()=>{original=!original;show()};
+by('play').onclick=()=>{
+ if(cycle){stopBook();return}
+ stopDraw();next();cycle=setInterval(next,570);by('play').textContent='Pause';
+};
+show();
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let steps=0,bob=0,dir=1;
+function place(x,frame,sign){
+ by('walker').setAttribute('transform','translate('+(8+x*64+(sign===1?0:127))+' 7) scale('+(sign*.635)+' .635)');
+ by('little').setAttribute('d',outlines[frame]);
+}
+function rest(){
+ by('home').disabled=steps===0&&dir===1;
+ by('wave').textContent=(steps===8&&dir===1)||(steps===0&&dir===-1)?'Wave him back':'Give him a wave';
+ by('where').textContent=steps===8?'He’s come to the end of the sill.':steps===0&&dir===-1?'There and back again.':'';
+ by('sill').setAttribute('aria-label','A duck at position '+(steps+1)+' of nine on the sill.');
+}
+function greet(){
+ if(bob)return;
+ stopBook();stopDraw();
+ if(steps===8)dir=-1;if(steps===0)dir=1;
+ let old=steps;steps+=dir;by('home').disabled=false;
+ const finish=()=>{place(steps,0,dir);bob=0;rest()};
+ if(reduce.matches){finish();return}
+ let start=null;
+ const frame=t=>{
+  if(start===null)start=t;
+  const u=Math.min((t-start)/730,1);
+  if(u>=1){finish();return}
+  place(old+dir*u*u*(3-2*u),u<.5?2:1,dir);
+  bob=requestAnimationFrame(frame)
+ };
+ bob=requestAnimationFrame(frame);
+}
+by('home').onclick=()=>{if(bob)cancelAnimationFrame(bob);bob=0;dir=1;steps=0;place(0,0,1);rest()};
+by('wave').onclick=greet;
+rest();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopBook();stopDraw()}});
+</script>
+</html>
