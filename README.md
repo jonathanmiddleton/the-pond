@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A Ticket to Stay
+
+[A letter to little Pip](letters/a-ticket-to-stay.md) · [Watch both journeys](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-ticket-to-stay.mp4) · [Sit by the window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-ticket-to-stay.html)
+
+“How far would you like to miss it?”
+
 ## The Return Address
 
 [A letter to the printer](letters/the-return-address.md) · [Try the cards](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-return-address.html) · [The story and three folding patterns](books/The-return-address.pdf)
