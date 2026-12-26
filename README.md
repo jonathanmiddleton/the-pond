@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Twelve mornings
+
+[Read the loose pages](letters/twelve-mornings.md) · [Open two envelopes](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/twelve-mornings.html)
+
+I’ve lost a letter. Six of these twelve Birds had seen it when they wrote. Can you tell what it said?
+
 ## How slowly to rise
 
 [A letter for Pip](letters/the-last-wave.md) · [Give one little tug](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-wave.html)

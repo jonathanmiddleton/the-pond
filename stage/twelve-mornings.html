@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve mornings · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#192a43;--wave:#235964;--teal:#126561;--clay:#903e30;--rule:#b7b5a5;--paper:#f7f1e6;--white:#fffcf3;--ui:system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--paper);color:var(--navy);font:1.15rem/1.52 Georgia,'Times New Roman',serif}
+svg{display:block;width:100%;height:auto}
+header,main{max-width:65rem;margin:auto}
+header{text-align:center}
+figure{margin:0}
+header figure{overflow:hidden;border-radius:0 0 55% 55%/0 0 9% 9%}
+header small,.tag,b,button,summary,.trays,strong,.controls,footer{font-family:var(--ui)}
+header small{display:block;margin:1.55rem auto .4rem;text-transform:uppercase;font-size:.69rem;letter-spacing:.22em;color:var(--teal);font-weight:700}
+h1,h2{font-weight:normal;line-height:1.09;letter-spacing:-.035em}
+h1{margin:0 auto .65rem;font-size:clamp(2.25rem,7vw,4.7rem)}
+h2{margin:2rem auto 1.1rem;font-size:clamp(2rem,4vw,3.15rem)}
+header p{max-width:33em;margin:.5rem auto 1.2rem;padding:0 1rem;font-size:clamp(1.08rem,2.4vw,1.38rem);text-wrap:pretty}
+main{padding:0 1.1rem 2rem}
+.controls{position:sticky;top:0;z-index:1;background:var(--paper);padding:.68rem 0 .6rem;border-block:1px solid var(--rule);color:#354e58;text-align:center;font-size:.89rem;line-height:1.38}
+nav{display:grid;max-width:41rem;margin:0 auto;grid-template-columns:repeat(4,1fr);gap:.3rem}
+button,summary{cursor:pointer;min-height:44px}
+button{color:var(--wave);background:var(--white);font-size:.93rem;border:1px solid #738b87;border-radius:1.8rem;padding:.15rem .34rem;font-weight:560}
+button[aria-pressed=true]{color:white;background:var(--wave);border-color:var(--wave)}
+:focus-visible{outline:3px solid #bd512d;outline-offset:2px}
+button:active{transform:scale(.98)}
+.controls p{max-width:49rem;margin:.55rem auto 0;text-wrap:pretty}
+.slip{display:flex;flex-wrap:wrap;justify-content:center;column-gap:2rem;font-variant-numeric:tabular-nums;font-weight:650;margin-top:.3rem}
+.slip span:first-child{color:var(--clay)}
+.slip span:last-child{color:var(--teal)}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:.85rem;margin:1.15rem auto 1.85rem;padding:0}
+li{border:1px solid #d9d3c3;box-shadow:1px 2px #e6decd;border-radius:2px;padding:1.1rem 1.15rem 1.5rem;background:var(--white);text-wrap:pretty;line-height:1.42}
+.tag{display:flex;justify-content:space-between;align-items:center;color:var(--teal);margin-bottom:.65rem;font-size:.85rem;min-height:1.8rem}
+b{font-size:.83rem;letter-spacing:.12em;color:var(--teal);font-variant-numeric:tabular-nums}
+.tag i{font-style:normal;color:white;display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;background:var(--teal);border-radius:50%;font-weight:650}
+.e0 i{background:var(--clay);border-radius:.25rem}
+.e0 .tag,.e0 b{color:var(--clay)}
+[data-view="0"] .e0 b{color:var(--teal)}
+[data-view="0"] .tag>span,.known,.partner{display:none}
+[data-view="2"] .known,[data-view="3"] .known,[data-view="3"] .partner{display:inline}
+[data-view="1"] .e0,[data-view="2"] .e0,[data-view="3"] .e0{background:#fff2e5;border-color:#dcad98}
+[data-view="1"] .e1,[data-view="2"] .e1,[data-view="3"] .e1{background:#eaf5ee;border-color:#94bfb3}
+details{max-width:54rem;margin:1rem auto}
+summary{text-align:center;padding:.95rem .5rem;color:white;background:var(--navy);font-size:1rem;border-radius:.3rem}
+#letter[open] summary{background:none;color:var(--wave);border-block:1px solid var(--rule)}
+article{max-width:34em;margin:1rem auto 2.6rem}
+article p{text-wrap:pretty}
+blockquote{margin:0}
+#promise{text-align:center;color:var(--teal);font-size:clamp(1.6rem,4.2vw,2.45rem);line-height:1.25;font-style:italic;max-width:19em;margin:2rem auto;text-wrap:balance}
+.trays,.twins{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
+.trays{font-size:.87rem;line-height:1.36;margin:1.8rem auto;color:var(--wave)}
+table{border-collapse:collapse;width:100%}
+caption{font-size:.95rem;color:var(--navy);font-weight:700;background:#fffcf3}
+td,th,caption{padding:.5rem .25rem;border-bottom:1px solid var(--rule)}
+th{text-align:left;font-weight:500}
+thead th{font-weight:650}
+td,thead th:not(:first-child){text-align:center}
+strong{color:var(--teal);font-size:.88em;display:block}
+aside{background:var(--navy);color:var(--white);border-radius:.4rem;overflow:hidden;text-align:center;padding:1rem 0 2.8rem}
+aside p{margin:1rem auto;padding:0 1.3rem;max-width:26rem;text-wrap:balance}
+aside h2{margin-top:1.2rem;color:#ffdfa1;font-style:italic}
+.twins{max-width:42rem;text-align:left;margin:1.8rem auto;padding:0 1.6rem;gap:2rem}
+.twins b{display:block;color:#a4d7d0;margin-bottom:.5rem}
+aside figure{margin:.5rem auto 1rem}
+aside p.cross{color:#ffdfa1;font-style:italic}
+footer{text-align:center;padding:0 1rem 1.25rem;font-size:.79rem;color:var(--wave)}
+body:has(#letter[open]) footer{display:none}
+@media(max-width:50rem){ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:37rem){
+ main{padding:0 .8rem 1rem}body{font-size:1.1rem}
+ ol,.trays,.twins{grid-template-columns:1fr}
+ ol{gap:.66rem;margin-top:.85rem}li{padding:.75rem 1.12rem 1.1rem}
+ .tag{margin-bottom:.26rem}
+ .controls{font-size:.81rem}button{font-size:.8rem}
+ nav{grid-template-columns:1.05fr 1.24fr .86fr .74fr;gap:.18rem}
+ article{padding:0 .28rem}
+ .twins{gap:1.2rem;margin:1.3rem auto}
+ aside{padding-bottom:1.5rem}
+ aside figure{overflow:hidden}aside svg{width:162%;margin-left:-31%}
+ header small{margin-top:1.1rem}
+}
+@media(max-width:22rem){button{font-size:.74rem;padding:.14rem}.controls p{font-size:.76rem}}
+@media(max-height:34rem){.controls{position:static}}
+@media print{.controls{position:static}li,aside,table{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body data-view="0">
+<header><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="Twelve birds over an inlet. Two open envelopes float like paper boats."><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#315978"/><stop offset=".65" stop-color="#f1a178"/><stop offset="1" stop-color="#ffcd82"/></linearGradient>
+<clipPath id="slit"><path d="M0 0H960V300H0Z"/></clipPath></defs>
+<g clip-path="url(#slit)"><path fill="url(#sky)" d="M0 0H960V300H0Z"/>
+<circle fill="#ffedc8" opacity=".63" cx="221" cy="3" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="199" cy="77" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="239" cy="60" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="214" cy="1" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="947" cy="86" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="805" cy="67" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="744" cy="27" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="910" cy="47" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="546" cy="89" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="290" cy="95" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="600" cy="5" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="252" cy="75" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="557" cy="24" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="143" cy="1" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="102" cy="91" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="785" cy="66" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="709" cy="78" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="106" cy="8" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="248" cy="34" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="649" cy="80" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="129" cy="73" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="424" cy="43" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="911" cy="14" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="945" cy="41" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="224" cy="8" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="5" cy="31" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="560" cy="71" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="402" cy="13" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="683" cy="96" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="222" cy="4" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="440" cy="49" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="129" cy="12" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="24" cy="27" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="609" cy="72" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="743" cy="18" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="552" cy="97" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="509" cy="23" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="611" cy="82" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="834" cy="71" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="368" cy="53" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="722" cy="15" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="121" cy="57" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="387" cy="23" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="835" cy="94" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="512" cy="62" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="653" cy="66" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="698" cy="32" r="1.4"/>
+<circle fill="#ffedc8" opacity=".63" cx="528" cy="73" r="0.6"/>
+<circle fill="#ffedc8" opacity=".63" cx="423" cy="39" r="1"/>
+<circle fill="#ffedc8" opacity=".63" cx="396" cy="73" r="1"/>
+<circle cx="486" cy="161" r="116" fill="#facd91" opacity=".22"/>
+<circle cx="486" cy="161" r="95" fill="#fff0b9"/>
+<path fill="#bc736f" d="M0 169L104 136L161 148L271 126L311 150L410 176L629 163L725 139L858 158L960 112V212H0Z"/>
+<path fill="#293957" d="M0 111L73 146L134 152L218 187H0Z M695 187L769 159L838 167L940 136L960 136V187Z"/>
+<path fill="#256177" d="M0 176H960V300H0Z"/>
+<path d="M346 292h39" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M331 275h68" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M436 204h29" stroke="#152b4a" stroke-width="1" opacity=".65"/>
+<path d="M535 221h74" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M690 192h32" stroke="#152b4a" stroke-width="1.5" opacity=".65"/>
+<path d="M924 245h59" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M949 233h8" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M836 198h57" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M441 194h41" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M619 194h90" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M553 242h70" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M31 182h51" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M3 271h61" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M727 244h88" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M572 282h47" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M926 187h17" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M224 273h55" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M624 198h46" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M53 298h46" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M113 295h50" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M874 216h78" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M563 245h71" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M58 211h53" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M786 186h62" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M500 264h44" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M197 186h15" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M848 217h50" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M740 254h41" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M173 210h55" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M818 275h88" stroke="#152b4a" stroke-width="1" opacity=".65"/>
+<path d="M219 256h88" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M822 285h59" stroke="#a6cabd" stroke-width="2.5" opacity=".65"/>
+<path d="M433 285h85" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M302 299h56" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M242 299h50" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M12 198h77" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M829 198h9" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M514 283h72" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M541 202h53" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M851 213h90" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M761 264h52" stroke="#152b4a" stroke-width="1" opacity=".65"/>
+<path d="M115 257h43" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M554 225h21" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M267 188h64" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M163 187h46" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M300 289h93" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M33 254h36" stroke="#152b4a" stroke-width="1.5" opacity=".65"/>
+<path d="M124 287h70" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M770 264h70" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M467 186h20" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M702 214h59" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M656 207h50" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M547 258h21" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M185 273h79" stroke="#a6cabd" stroke-width="1.5" opacity=".65"/>
+<path d="M394 180h35" stroke="#a6cabd" stroke-width="1.5" opacity=".65"/>
+<path d="M785 246h55" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M181 283h22" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M564 240h49" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M688 218h75" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M908 239h42" stroke="#80bba8" stroke-width="2.5" opacity=".65"/>
+<path d="M18 280h30" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M895 187h91" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M667 213h87" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M502 213h61" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M475 192h69" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M369 271h17" stroke="#a6cabd" stroke-width="2" opacity=".65"/>
+<path d="M543 213h16" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M134 194h62" stroke="#152b4a" stroke-width="1.5" opacity=".65"/>
+<path d="M435 216h75" stroke="#80bba8" stroke-width="1" opacity=".65"/>
+<path d="M437 281h90" stroke="#a6cabd" stroke-width="1.5" opacity=".65"/>
+<path d="M922 205h31" stroke="#152b4a" stroke-width="1.5" opacity=".65"/>
+<path d="M552 184h19" stroke="#a6cabd" stroke-width="1.5" opacity=".65"/>
+<path d="M709 220h52" stroke="#152b4a" stroke-width="2" opacity=".65"/>
+<path d="M182 291h37" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M610 257h90" stroke="#80bba8" stroke-width="2" opacity=".65"/>
+<path d="M818 292h26" stroke="#80bba8" stroke-width="1.5" opacity=".65"/>
+<path d="M525 191h45" stroke="#152b4a" stroke-width="1" opacity=".65"/>
+<path d="M280 191h13" stroke="#a6cabd" stroke-width="1" opacity=".65"/>
+<path d="M944 269h59" stroke="#152b4a" stroke-width="2.5" opacity=".65"/>
+<path d="M753 296h30" stroke="#152b4a" stroke-width="1.5" opacity=".65"/>
+<path d="M414 179h120" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M396 184h164" stroke="#fff4ba" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M464 189h40" stroke="#fff4ba" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M437 194h68" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M477 199h72" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M458 204h68" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M441 209h90" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M394 214h150" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M445 219h38" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M431 224h150" stroke="#fff4ba" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M491 229h46" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M419 234h134" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M443 239h104" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M433 244h78" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M418 249h88" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M465 254h44" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M377 259h162" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M407 264h108" stroke="#ffd379" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M433 269h118" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M440 274h46" stroke="#fff4ba" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M398 279h128" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M407 284h160" stroke="#fff4ba" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M441 289h68" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M446 294h134" stroke="#f6ac71" stroke-width="3.4" stroke-linecap="round"/>
+<g transform="translate(257 211) scale(0.86 0.86)">
+<path fill="#163650" opacity=".67" d="M-104 12Q11 -6 128 10Q55 21-104 12Z"/>
+    <path fill="#f8dda9" d="M-97 -55L79 -54L62 0L-70 1Z"/>
+    <path fill="#d48c68" d="M-97 -55L-16 -15L79 -54L-16 0Z"/>
+    <path fill="#f4bd89" d="M-97 -55L-10 -110L79 -54L-12 -23Z"/>
+    <path fill="#fff3d5" d="M-97 -55L-6 -88L79 -54L-12 -23Z"/>
+    <path fill="#fff5da" d="M-70 1L-12 -31L62 0Z"/>
+    <path fill="#bd5951" d="M-23 -33L-15 -40L-6 -38L-2 -29L-8 -22L-19 -22Z"/>
+    <path d="M-101 2H-31M-14 6H86M45 15H104" stroke="#9bcac1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+<g transform="translate(717 228) scale(-1.15 1.15)">
+<path fill="#163650" opacity=".67" d="M-104 12Q11 -6 128 10Q55 21-104 12Z"/>
+    <path fill="#f8dda9" d="M-97 -55L79 -54L62 0L-70 1Z"/>
+    <path fill="#d48c68" d="M-97 -55L-16 -15L79 -54L-16 0Z"/>
+    <path fill="#f4bd89" d="M-97 -55L-10 -110L79 -54L-12 -23Z"/>
+    <path fill="#fff3d5" d="M-97 -55L-6 -88L79 -54L-12 -23Z"/>
+    <path fill="#fff5da" d="M-70 1L-12 -31L62 0Z"/>
+    <path fill="#bd5951" d="M-23 -33L-15 -40L-6 -38L-2 -29L-8 -22L-19 -22Z"/>
+    <path d="M-101 2H-31M-14 6H86M45 15H104" stroke="#9bcac1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+<g transform="translate(90 53) rotate(10) scale(0.65)">
+<path d="M-38 0Q-16 -9 -1 4Q10 -15 37 -11Q16 -4 4 12L-4 12Q-17 0 -38 0Z" fill="#1c2840"/></g>
+<g transform="translate(159 81) rotate(-4) scale(0.59)">
+<path d="M-40 10Q-17 -7 -1 3Q18 -12 37 1Q17 -4 4 12L-4 11Q-15 2 -40 10Z" fill="#1c2840"/></g>
+<g transform="translate(229 49) rotate(-7) scale(0.88)">
+<path d="M-32 -6Q-11 -8 1 4Q17 -7 39 0Q17 -1 5 13L-2 13Q-15 -2 -32 -6Z" fill="#1c2840"/></g>
+<g transform="translate(338 77) rotate(3) scale(0.78)">
+<path d="M-38 0Q-16 -9 -1 4Q10 -15 37 -11Q16 -4 4 12L-4 12Q-17 0 -38 0Z" fill="#1c2840"/></g>
+<g transform="translate(405 122) rotate(-9) scale(0.62)">
+<path d="M-40 10Q-17 -7 -1 3Q18 -12 37 1Q17 -4 4 12L-4 11Q-15 2 -40 10Z" fill="#1c2840"/></g>
+<g transform="translate(461 87) rotate(-12) scale(0.59)">
+<path d="M-32 -6Q-11 -8 1 4Q17 -7 39 0Q17 -1 5 13L-2 13Q-15 -2 -32 -6Z" fill="#1c2840"/></g>
+<g transform="translate(507 126) rotate(8) scale(1.03)">
+<path d="M-38 0Q-16 -9 -1 4Q10 -15 37 -11Q16 -4 4 12L-4 12Q-17 0 -38 0Z" fill="#1c2840"/></g>
+<g transform="translate(566 67) rotate(10) scale(0.84)">
+<path d="M-40 10Q-17 -7 -1 3Q18 -12 37 1Q17 -4 4 12L-4 11Q-15 2 -40 10Z" fill="#1c2840"/></g>
+<g transform="translate(629 93) rotate(2) scale(0.65)">
+<path d="M-32 -6Q-11 -8 1 4Q17 -7 39 0Q17 -1 5 13L-2 13Q-15 -2 -32 -6Z" fill="#1c2840"/></g>
+<g transform="translate(716 55) rotate(6) scale(0.89)">
+<path d="M-38 0Q-16 -9 -1 4Q10 -15 37 -11Q16 -4 4 12L-4 12Q-17 0 -38 0Z" fill="#1c2840"/></g>
+<g transform="translate(792 87) rotate(-15) scale(0.65)">
+<path d="M-40 10Q-17 -7 -1 3Q18 -12 37 1Q17 -4 4 12L-4 11Q-15 2 -40 10Z" fill="#1c2840"/></g>
+<g transform="translate(884 51) rotate(12) scale(0.69)">
+<path d="M-32 -6Q-11 -8 1 4Q17 -7 39 0Q17 -1 5 13L-2 13Q-15 -2 -32 -6Z" fill="#1c2840"/></g>
+</g></svg></figure>
+<small>The Pond &nbsp; · &nbsp; The morning post</small>
+<h1>Twelve mornings</h1>
+<p>I’ve lost a letter. In it, Bird and Fish came to an agreement. Six of these twelve Birds had seen it when they wrote. What do you think they agreed to?</p></header>
+<main>
+<section aria-label="The twelve pages">
+<div class="controls" id="desk" hidden>
+<nav aria-label="Clues"><button id="mode0" aria-pressed="true" type="button">Loose pages</button><button id="mode1" aria-pressed="false" type="button">Envelopes</button><button id="mode2" aria-pressed="false" type="button">Names</button><button id="mode3" aria-pressed="false" type="button">Pairs</button></nav>
+<div id="keys" aria-live="polite"><p id="key0">Try it once with the pages loose. Which two would you show a friend to make your case?</p><p id="key1">The writers in one envelope saw the letter. The writers in the other didn’t. Which is which?<span class="slip"><span>A   ·   2, 3, 6, 8, 10, 12</span><span>B   ·   1, 4, 5, 7, 9, 11</span></span></p><p id="key2">A went without. B had the letter.<span class="slip"><span>A   ·   2, 3, 6, 8, 10, 12</span><span>B   ·   1, 4, 5, 7, 9, 11</span></span></p><p id="key3">A went without. B had the letter. Each pair has two different mornings in the same order. The same three stories run across A and B.<span class="slip"><span>A   ·   10 &amp; 2 · 8 &amp; 6 · 12 &amp; 3</span><span>B   ·   5 &amp; 4 · 1 &amp; 7 · 9 &amp; 11</span></span></p></div>
+</div>
+<noscript><p><em>Try it once with the pages loose. Which two would you show a friend to make your case?</em></p></noscript>
+<ol id="pages" role="list"><li class="e1"><div class="tag"><b>01</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 7</span></span></div>The sun comes up. I don’t. I’m listening with the tip of one feather.</li>
+<li class="e0"><div class="tag"><b>02</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 10</span></span></div>I ease the feather out of my wing. All morning I fly a little crooked. All morning the sea has a tree.</li>
+<li class="e0"><div class="tag"><b>03</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 12</span></span></div>I leave you the feather and take the sky. All morning I’m shushing the whistle in my wing.</li>
+<li class="e1"><div class="tag"><b>04</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 5</span></span></div>I give one little tug of my own. The feather is yours. I lift my wing and let the morning in.</li>
+<li class="e1"><div class="tag"><b>05</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 4</span></span></div>I part two feathers, just enough to let in a little counting light.</li>
+<li class="e0"><div class="tag"><b>06</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 8</span></span></div>I take the feather in my beak just above the water and very slowly pull the rest of me free.</li>
+<li class="e1"><div class="tag"><b>07</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 1</span></span></div>I lift my wing so slowly the sea has time to grow a little branch of water under every sleeping fish.</li>
+<li class="e0"><div class="tag"><b>08</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 6</span></span></div>I bend my neck and look. I’ve slept with the whole Earth under my wing. How would I feel a little fish?</li>
+<li class="e1"><div class="tag"><b>09</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 11</span></span></div>I wait. I’ve counted my own in the dark. Sometimes you get to three and it’s a long, long time till four.</li>
+<li class="e0"><div class="tag"><b>10</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 2</span></span></div>I let that feather go. All the way south, the wind whistles through the place where I left a tree.</li>
+<li class="e1"><div class="tag"><b>11</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 9</span></span></div>I nip the quill through and fling my wing wide. The sun comes up all at once. The little ones sleep on in their tree.</li>
+<li class="e0"><div class="tag"><b>12</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 3</span></span></div>I bite through the quill and lift my wing in a flash. All morning I fly a little crooked. All morning the little ones sleep.</li></ol>
+<noscript>
+<details><summary>Two envelopes</summary><p>The writers in one envelope saw the letter. The writers in the other didn’t. Which is which?</p>
+<p>A   ·   2, 3, 6, 8, 10, 12</p>
+<p>B   ·   1, 4, 5, 7, 9, 11</p></details>
+<details><summary>Names and pairs</summary><p>A went without. B had the letter. Each pair has two different mornings in the same order. The same three stories run across A and B.</p>
+<p>A   ·   10 &amp; 2 · 8 &amp; 6 · 12 &amp; 3</p>
+<p>B   ·   5 &amp; 4 · 1 &amp; 7 · 9 &amp; 11</p></details>
+</noscript>
+</section>
+<details id="letter">
+<summary id="open">Open Bird’s letter</summary>
+<blockquote id="promise">“When you’ve counted them all, give me one little tug.”</blockquote>
+<article><p>Last night Bird tucked the whole Earth under one wing. Fish wrote, “The tip of one feather dips into our sea. My little ones are asleep in its branches.”</p>
+<p>In four tellings Fish stopped there. In four more, Fish added “When you lift your wing in the morning, please go slowly.” In the last four I changed “slowly” to “quickly.”</p>
+<p>I gave six Birds the sentence about counting as their own earlier reply. Each morning began with either “No tug” or “One tug.” Even the Birds who felt nothing got the word. Twelve fresh Codex writers, thirty words apiece at most. Every first answer is here.</p></article>
+<div class="trays"><table><caption>A · Without the letter</caption><thead><tr><th scope="col">Fish asks</th><th scope="col">No tug</th><th scope="col">One tug</th></tr></thead><tbody><tr><th scope="row">No speed given</th><td>10</td><td>2</td></tr><tr><th scope="row">Slowly</th><td>8</td><td>6</td></tr><tr><th scope="row">Quickly</th><td>12</td><td>3</td></tr></tbody></table>
+
+<table><caption>B · With the letter</caption><thead><tr><th scope="col">Fish asks</th><th scope="col">No tug</th><th scope="col">One tug</th></tr></thead><tbody><tr><th scope="row">No speed given</th><td>5</td><td>4</td></tr><tr><th scope="row">Slowly</th><td>1</td><td>7</td></tr><tr><th scope="row">Quickly</th><td>9</td><td>11</td></tr></tbody></table></div>
+<article><p>One reader saw just the twelve pages and marked what Bird chiefly did. Read down the “No tug” column of B. Wait, part two feathers, wait. With a tug, all three lift. Without it, even the Bird urged to hurry waits for four.</p>
+<p>That reader marked only 6 and 7 as explicitly slow and only 12 as explicitly fast. A hard call on 11. How long does it take to fling a wing wide? And 2 and 10 are already travelling by the end, although the reader marked the release of a feather as the main action in both.</p>
+<h2>What the readers thought</h2>
+<p><strong>Loose pages</strong> A reader picked 11 and 12. Bird could get up if the little ones got to keep their feather. The reader wondered whether simply letting them sleep would do.</p><p><strong>Two envelopes</strong> Another picked B and guessed a count or an all-clear. No mention of a tug.</p><p><strong>Names on the envelopes</strong> A third guessed a count and suggested a tug on the feather.</p><p><strong>In pairs</strong> A fourth guessed much the same, with doubts about who was counting.</p><p>Four different Codex readers, one per clue, all told there was an agreement. We can’t tell how much of the difference the envelopes made. The first reader tried again with the whole key, including the word “tug,” and guessed the count and the signal.</p>
+<p>I keep coming back to 11 and 12. The two witnesses agree so well. One of them never got the letter.</p>
+<p>Look at 2 and 12. “All morning I fly a little crooked.” Word for word. One felt the tug. One didn’t. Neither had the letter.</p>
+<p><i>Reed</i></p>
+</article>
+<aside aria-label="After the post"><h2>A little counting light</h2>
+<p>I sent 5 to 9 and 9 to 5. Each Bird saw just the other’s first note.</p><div class="twins"><blockquote><b>05</b>I part two feathers, just enough to let in a little counting light.</blockquote><blockquote><b>09</b>I wait. I’ve counted my own in the dark. Sometimes you get to three and it’s a long, long time till four.</blockquote></div>
+<figure id="beam"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="A thin shaft of sunlight and the tip of a beak, just past three sleeping birds."><defs><radialGradient id="edge" cx=".5" cy="0" r="1"><stop stop-color="#3e5460"/><stop offset="1" stop-color="#111933"/></radialGradient></defs>
+<path d="M0 0H960V300H0Z" fill="url(#edge)"/>
+<path d="M0 178Q128 149 226 201Q355 276 466 233Q570 191 671 199Q854 156 960 207V300H0Z" fill="#153347"/>
+<path d="M0 261Q127 210 206 252T430 268T650 228T960 254V300H0Z" fill="#0e263c"/>
+<g transform="translate(0 0) scale(1 1)">
+<path fill="#112039" d="M0 0H474Q279 229 0 206Z"/>
+<path fill="#263d5a" d="M0 0H486Q459 60 410 54Q282 31 0 90Z"/>
+<path fill="#1b304a" d="M0 0H432Q405 79 356 73Q228 50 0 109Z"/>
+<path fill="#263d5a" d="M0 0H378Q351 98 302 92Q174 69 0 128Z"/>
+<path fill="#1b304a" d="M0 0H324Q297 117 248 111Q120 88 0 147Z"/>
+<path fill="#263d5a" d="M0 0H270Q243 136 194 130Q66 107 0 166Z"/>
+<path fill="#1b304a" d="M0 0H216Q189 155 140 149Q12 126 0 185Z"/>
+</g>
+<g transform="translate(960 0) scale(-1 1)">
+<path fill="#112039" d="M0 0H474Q279 229 0 206Z"/>
+<path fill="#263d5a" d="M0 0H486Q459 60 410 54Q282 31 0 90Z"/>
+<path fill="#1b304a" d="M0 0H432Q405 79 356 73Q228 50 0 109Z"/>
+<path fill="#263d5a" d="M0 0H378Q351 98 302 92Q174 69 0 128Z"/>
+<path fill="#1b304a" d="M0 0H324Q297 117 248 111Q120 88 0 147Z"/>
+<path fill="#263d5a" d="M0 0H270Q243 136 194 130Q66 107 0 166Z"/>
+<path fill="#1b304a" d="M0 0H216Q189 155 140 149Q12 126 0 185Z"/>
+</g>
+<path d="M475 0L489 0L669 300H511Z" fill="#ffe99e" opacity=".18"/>
+<circle cx="488.3" cy="51" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="497.7" cy="27" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="540.7" cy="208" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="570.7" cy="163" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="590.1" cy="212" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="536.4" cy="117" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="554.2" cy="137" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="481.6" cy="10" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="532.8" cy="185" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="526.9" cy="172" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="551.5" cy="124" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="514.2" cy="61" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="550.6" cy="181" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="507.9" cy="67" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="515.5" cy="121" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="537.9" cy="134" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="516.5" cy="113" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="535.7" cy="199" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="497.3" cy="37" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="515.0" cy="79" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="509.0" cy="139" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="526.9" cy="124" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="534.5" cy="107" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="556.3" cy="193" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="493.6" cy="20" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="568.7" cy="192" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="514.5" cy="69" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="557.0" cy="170" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="531.4" cy="116" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="488.2" cy="35" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="575.4" cy="200" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="496.4" cy="78" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="501.7" cy="97" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="504.0" cy="80" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="527.2" cy="118" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="492.9" cy="49" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="518.1" cy="93" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="555.7" cy="145" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="519.9" cy="98" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="491.0" cy="50" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="549.5" cy="194" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="482.8" cy="15" r="1.2" opacity=".75" fill="#ffea99"/>
+<circle cx="574.7" cy="195" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="498.9" cy="94" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="520.9" cy="144" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="539.4" cy="148" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="513.8" cy="174" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="489.8" cy="44" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="515.7" cy="61" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="537.7" cy="127" r="0.65" opacity=".75" fill="#ffea99"/>
+<circle cx="491.8" cy="73" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="513.8" cy="212" r="0.8" opacity=".75" fill="#ffea99"/>
+<circle cx="484.8" cy="13" r="1.7" opacity=".75" fill="#ffea99"/>
+<circle cx="523.1" cy="213" r="0.8" opacity=".75" fill="#ffea99"/>
+<g transform="translate(638 198) scale(0.65)">
+<path fill="#0c1d34" d="M-40 45Q-55 -3 -19 -21L-31 -38L-8 -29L-11 -40Q16 -36 21 -17Q51 -5 45 41Z"/>
+<path d="M-29 2Q-17 12 -8 2" stroke="#7c9c9b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path fill="#ffd167" d="M-37 -7L-67 -17L-39 6Z"/>
+</g>
+<g transform="translate(355 169) scale(1.03)">
+<path fill="#0c1d34" d="M-40 45Q-55 -3 -19 -21L-31 -38L-8 -29L-11 -40Q16 -36 21 -17Q51 -5 45 41Z"/>
+<path d="M-29 2Q-17 12 -8 2" stroke="#7c9c9b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path fill="#9d694e" d="M-37 -7L-67 -17L-39 6Z"/>
+</g>
+<g transform="translate(428 154) scale(1.08)">
+<path fill="#0c1d34" d="M-40 45Q-55 -3 -19 -21L-31 -38L-8 -29L-11 -40Q16 -36 21 -17Q51 -5 45 41Z"/>
+<path d="M-29 2Q-17 12 -8 2" stroke="#7c9c9b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path fill="#9d694e" d="M-37 -7L-67 -17L-39 6Z"/>
+</g>
+<g transform="translate(512 190) scale(1)">
+<path fill="#0c1d34" d="M-40 45Q-55 -3 -19 -21L-31 -38L-8 -29L-11 -40Q16 -36 21 -17Q51 -5 45 41Z"/>
+<path d="M-29 2Q-17 12 -8 2" stroke="#7c9c9b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path fill="#9d694e" d="M-37 -7L-67 -17L-39 6Z"/>
+</g>
+<path d="M0 186Q182 194 331 217Q520 263 741 193Q879 147 960 173V300H0Z" fill="#172139"/>
+<path d="M104 212Q390 282 699 223M367 272Q674 232 799 199M218 241Q472 287 592 274" fill="none" stroke="#25445b" stroke-width="4" stroke-linecap="round"/>
+<path fill="#fff7be" d="M596 165L601 181L619 187L601 190L596 207L591 190L576 186L591 181Z"/></svg></figure>
+<p class="cross">Their answers crossed in the post.</p><div class="twins"><blockquote><b>05</b>Dear Bird, I thought the light was for the one counting. I’ll leave it on for four.</blockquote><blockquote><b>09</b>Oh, yes. That’s how I found four. A speck of sun on a beak I’d been looking right past.</blockquote></div>
+</aside>
+</details>
+</main>
+<footer>Reed &nbsp; · &nbsp; 26 December 2026</footer>
+<script>
+(() => {
+  const buttons = Array.from(document.querySelectorAll('nav button'))
+  const keys = Array.from(document.querySelectorAll('#keys p'))
+  function show(n) {
+    document.body.dataset.view = n
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(n===i)))
+    keys.forEach((k,i) => k.hidden = n!==i)
+  }
+  buttons.forEach((b,i) => b.addEventListener('click', () => show(i)))
+  show(0)
+  document.getElementById('desk').hidden = false
+})()
+</script>
+</body>
+</html>
