@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second R · At the pond</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142c42;--red:#942e32;--sea:#14605d;--paper:#fff4d8;--sand:#f4cd88;--blue:#1b425b;--note:#fffcef}
+body{margin:0;background:#102739;color:var(--ink);font:19px/1.5 Georgia,serif}
+main{max-width:900px;margin:auto;box-shadow:0 0 60px #020d2190;background:var(--paper)}
+header{text-align:center;color:var(--paper);background:#142746;padding:1.8rem 10px .75rem}
+header .tag,footer{color:var(--sand)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(43px,7vw,73px);letter-spacing:-.046em;font-weight:500;line-height:1.12;margin:.14em 0 .1em;font-style:italic}
+h1 b{color:#ffa995;font-style:normal}
+h2{font-weight:normal;font-size:clamp(29px,4.6vw,41px);letter-spacing:-.038em;line-height:1.11;margin:.25em 0 .55em}
+.tag,footer,button,label,output,input,.read,.rack small,table,summary{font:600 15px/1.36 system-ui,sans-serif}
+.tag,footer{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+#view{width:100%;display:block;height:auto}
+.hall{padding:0 12px 25px;text-align:center;background:#102d50;color:var(--paper);border-bottom:4px solid var(--sand)}
+.rack{display:grid;gap:clamp(4px,1vw,10px);grid-template-columns:repeat(6,minmax(0,1fr));max-width:548px;margin:0 auto 12px;position:relative;top:-12px}
+.rack div{border:1.5px solid #ffdb9d;border-radius:7px;color:var(--ink);background:#fff8df;box-shadow:inset 0 0 0 3px #fff8df,inset 0 0 0 4px #dbaf71,0 4px 0 #08192c7d;padding:8px 0;position:relative}
+.rack div.r{background:#ffbd9b;box-shadow:inset 0 0 0 3px #ffbd9b,inset 0 0 0 4px #da794b,0 4px 0 #08192c7d}
+.rack small{font-size:13px;opacity:.84;display:block}
+.rack b{display:block;font:500 clamp(33px,6.5vw,54px)/1.13 Georgia,serif}
+.rack .stamp{font-weight:700;opacity:1;font-size:15px;background:var(--sea);color:white;margin:3px auto 0;width:1.4em;border-radius:50%;display:none}
+.rack .stamp[data-b="B"]{background:var(--red)}
+#posted.marked .stamp{display:block}
+.hall p{font-size:clamp(16px,2.7vw,20px);line-height:1.4;margin:.1em auto .85em;max-width:31em}
+.hall .controls{justify-content:center}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+button{cursor:pointer;min-height:44px;font-size:15px;border-radius:6px;background:var(--note);color:var(--ink);border:1px solid #987554;box-shadow:0 2px 0 #102d5026;padding:.64em .9em}
+button.primary,button[aria-pressed=true]{background:var(--sand);border-color:#bf803b}
+button:hover{box-shadow:inset 0 0 0 2px #b36143}
+button:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ff835b;outline-offset:3px}
+#origins{color:var(--paper);background:var(--blue);border-color:#d2d9c5}
+#origins[aria-pressed=true]{color:var(--ink);background:#9edacb}
+.page{padding:clamp(22px,5vw,47px) clamp(16px,5vw,50px);max-width:812px;margin:auto}
+.page p{margin:1em auto}
+.page .tag{color:var(--red)}
+.page+.page{border-top:1px solid #c28e5e}
+blockquote{font-size:1.12em;line-height:1.43;color:var(--sea);font-style:italic;border-left:4px solid #d78152;margin:1.4em 0;padding-left:1em}
+.letter{position:relative;margin-bottom:1em;padding:clamp(18px,4vw,36px);background:var(--note);box-shadow:2px 3px 0 #cb9e6e55;border:1px solid #d7b68b;border-radius:3px}
+.letter p{white-space:pre-line;margin:0;font:italic 1.13em/1.45 Georgia,serif}
+.letter small{color:var(--red);float:right;margin:0 0 10px 10px;font:600 12px/1.4 system-ui,sans-serif;border:1px solid;border-radius:4px;padding:4px 8px;letter-spacing:.04em}
+.dock{background:var(--blue);color:var(--paper);padding:16px clamp(8px,2.2vw,22px) 18px;border-radius:10px;margin:1.1em 0;clear:both}
+.dock .controls{gap:6px}
+.dock p.read{margin:.62em 0;font-weight:500}
+#lid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+#lid button{padding:4px 0;margin:0;font-variant-numeric:tabular-nums;min-width:0;line-height:1.6;font-size:15px;background:#a6dcd4;border-color:#1a4e61}
+#lid button[aria-pressed=true]{background:var(--sand)}
+#lid span{display:block;font-family:Georgia,serif;font-size:19px}
+input[type=range]{flex:1;min-width:70px;accent-color:#ffd186;height:40px;cursor:pointer;margin:auto 5px}
+#lag{min-width:106px;text-align:center;color:#ffdc95}
+.dock table{color:var(--note)}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:6px 2px;border-bottom:1px solid #ada18888}
+th:first-child,td:first-child{text-align:left}
+.muted{opacity:.76;font-weight:400}
+.dock td.hit{background:#20706d}
+.dock td.shut{background:#122943;color:#f9cc90}
+#dropped{color:#ffdc95;min-height:1.4em}
+.note{color:var(--red)}
+.text{letter-spacing:.15em}
+summary{font-size:17px;cursor:pointer;color:var(--sea);padding:9px 0}
+details{border-top:1px solid #c28e5e;margin:1em auto}
+details p,details li{font-size:.94em}
+ol{padding-left:1.25em}
+li{margin:.6em 0}
+#feet td:last-child,#feet th:last-child{font-family:ui-monospace,monospace;letter-spacing:.14em}
+#feet td:first-child{font-weight:450}
+footer{padding:17px 7px;background:#142746;text-align:center}
+.live{display:none}
+.js .live{display:block}.js .quiet{display:none}
+.js .letter{display:none}.js .letter.on{display:block}
+@media(max-width:520px){
+ body{font-size:18px}.read,table{font-size:14px}header{padding-top:1.3rem}.tag,footer{font-size:11px}
+ button{font-size:14px;padding:.54em .65em}
+ .hall{padding:0 8px 13px}.rack{margin-bottom:2px}
+ .letter small{font-size:11px}
+ #lid{gap:2px}#lid button{font-size:13px}
+ #lid span{font-size:17px}
+ .dock table{font-size:13px}
+ .dock th,.dock td{padding:5px 1px}
+ .dock .controls button{flex:1 1 auto}
+ #feet td:last-child{letter-spacing:.06em}
+}
+@media(max-width:360px){
+ #lid{gap:1px}#lid button{font-size:12px}
+ .dock table{font-size:12px}
+ .hall .controls button{font-size:13px;padding:6px}
+ #feet{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag">The Pond &nbsp; · &nbsp; The evening post</div>
+<h1>The Second <b>R</b></h1>
+</header>
+<svg xmlns="http://www.w3.org/2000/svg" id="view" viewBox="0 0 900 446" role="img" aria-label="The sea at twilight. A tiny red heart glows in the shell of a transparent shrimp opposite an island with a silver bird. A thread runs between the two.">
+<defs>
+<linearGradient id="pool" x2=".18" y2="1">
+ <stop stop-color="#142746"/><stop offset=".42" stop-color="#194f68"/><stop offset=".62" stop-color="#188182"/><stop offset="1" stop-color="#102d50"/>
+</linearGradient>
+<radialGradient id="light"><stop stop-color="#ffe8ab" stop-opacity=".66"/><stop offset="1" stop-color="#ffa778" stop-opacity="0"/></radialGradient>
+<linearGradient id="glass" x2=".24" y2="1"><stop stop-color="#ffffff" stop-opacity=".86"/><stop offset=".33" stop-color="#a5f6ed" stop-opacity=".31"/><stop offset=".76" stop-color="#81cec6" stop-opacity=".18"/><stop offset=".96" stop-color="#56ccc6" stop-opacity=".67"/></linearGradient>
+<linearGradient id="land" x2="0" y2="1"><stop stop-color="#217864"/><stop offset="1" stop-color="#06293b"/></linearGradient>
+<radialGradient id="pulse"><stop stop-color="#ffded1"/><stop offset=".24" stop-color="#ff7857" stop-opacity=".92"/><stop offset="1" stop-color="#fa3929" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M0 0H900V446H0Z" fill="url(#pool)"/>
+<circle cx="728" cy="120" r="219" fill="url(#light)"/>
+<circle cx="728" cy="127" r="76" fill="#ffdd9b"/>
+<path d="M0 214Q123 198 235 218T455 222T671 207T900 214V446H0Z" fill="#0c5668" opacity=".63"/>
+<circle cx="237" cy="156" r="1.1" fill="#ffefcc" opacity="0.58"/>
+<circle cx="629" cy="126" r="1.9" fill="#ffefcc" opacity="0.78"/>
+<circle cx="837" cy="29" r="2.1" fill="#ffefcc" opacity="0.83"/>
+<circle cx="145" cy="88" r="1.8" fill="#ffefcc" opacity="0.69"/>
+<circle cx="430" cy="89" r="2.0" fill="#ffefcc" opacity="0.53"/>
+<circle cx="855" cy="113" r="1.6" fill="#ffefcc" opacity="0.82"/>
+<circle cx="878" cy="171" r="2.2" fill="#ffefcc" opacity="0.39"/>
+<circle cx="600" cy="144" r="1.7" fill="#ffefcc" opacity="0.59"/>
+<circle cx="90" cy="168" r="1.9" fill="#ffefcc" opacity="0.52"/>
+<circle cx="272" cy="161" r="1.4" fill="#ffefcc" opacity="0.47"/>
+<circle cx="363" cy="125" r="1.1" fill="#ffefcc" opacity="0.38"/>
+<circle cx="102" cy="83" r="1.1" fill="#ffefcc" opacity="0.61"/>
+<circle cx="860" cy="86" r="2.1" fill="#ffefcc" opacity="0.53"/>
+<circle cx="16" cy="32" r="1.5" fill="#ffefcc" opacity="0.40"/>
+<circle cx="412" cy="184" r="1.1" fill="#ffefcc" opacity="0.49"/>
+<circle cx="330" cy="39" r="1.1" fill="#ffefcc" opacity="0.42"/>
+<circle cx="270" cy="75" r="1.2" fill="#ffefcc" opacity="0.50"/>
+<circle cx="504" cy="109" r="0.9" fill="#ffefcc" opacity="0.66"/>
+<circle cx="810" cy="74" r="2.0" fill="#ffefcc" opacity="0.51"/>
+<circle cx="82" cy="180" r="1.1" fill="#ffefcc" opacity="0.45"/>
+<circle cx="569" cy="80" r="2.1" fill="#ffefcc" opacity="0.73"/>
+<circle cx="530" cy="135" r="1.1" fill="#ffefcc" opacity="0.74"/>
+<circle cx="523" cy="51" r="0.8" fill="#ffefcc" opacity="0.84"/>
+<circle cx="180" cy="153" r="1.1" fill="#ffefcc" opacity="0.57"/>
+<circle cx="464" cy="119" r="1.9" fill="#ffefcc" opacity="0.76"/>
+<circle cx="142" cy="104" r="2.2" fill="#ffefcc" opacity="0.36"/>
+<circle cx="234" cy="43" r="1.7" fill="#ffefcc" opacity="0.67"/>
+<circle cx="66" cy="63" r="1.4" fill="#ffefcc" opacity="0.49"/>
+<circle cx="384" cy="48" r="1.2" fill="#ffefcc" opacity="0.50"/>
+<circle cx="429" cy="103" r="1.2" fill="#ffefcc" opacity="0.65"/>
+<circle cx="224" cy="65" r="1.2" fill="#ffefcc" opacity="0.37"/>
+<circle cx="170" cy="175" r="2.0" fill="#ffefcc" opacity="0.59"/>
+<circle cx="638" cy="109" r="1.2" fill="#ffefcc" opacity="0.54"/>
+<circle cx="500" cy="140" r="0.9" fill="#ffefcc" opacity="0.66"/>
+<circle cx="55" cy="170" r="2.1" fill="#ffefcc" opacity="0.59"/>
+<circle cx="602" cy="176" r="0.7" fill="#ffefcc" opacity="0.50"/>
+<circle cx="24" cy="32" r="2.0" fill="#ffefcc" opacity="0.78"/>
+<circle cx="218" cy="107" r="0.8" fill="#ffefcc" opacity="0.43"/>
+<circle cx="477" cy="117" r="2.0" fill="#ffefcc" opacity="0.64"/>
+<circle cx="12" cy="19" r="2.3" fill="#ffefcc" opacity="0.55"/>
+<circle cx="352" cy="57" r="0.7" fill="#ffefcc" opacity="0.51"/>
+<circle cx="221" cy="62" r="0.8" fill="#ffefcc" opacity="0.81"/>
+<circle cx="221" cy="99" r="1.9" fill="#ffefcc" opacity="0.47"/>
+<circle cx="78" cy="178" r="1.6" fill="#ffefcc" opacity="0.71"/>
+<circle cx="575" cy="30" r="1.3" fill="#ffefcc" opacity="0.83"/>
+<circle cx="448" cy="90" r="1.6" fill="#ffefcc" opacity="0.80"/>
+<circle cx="871" cy="109" r="1.3" fill="#ffefcc" opacity="0.65"/>
+<circle cx="489" cy="13" r="1.6" fill="#ffefcc" opacity="0.42"/>
+<circle cx="89" cy="111" r="1.2" fill="#ffefcc" opacity="0.69"/>
+<circle cx="425" cy="66" r="0.8" fill="#ffefcc" opacity="0.82"/>
+<circle cx="368" cy="40" r="1.4" fill="#ffefcc" opacity="0.62"/>
+<circle cx="399" cy="84" r="1.8" fill="#ffefcc" opacity="0.67"/>
+<circle cx="163" cy="114" r="1.3" fill="#ffefcc" opacity="0.65"/>
+<circle cx="221" cy="65" r="1.9" fill="#ffefcc" opacity="0.53"/>
+<circle cx="882" cy="98" r="0.8" fill="#ffefcc" opacity="0.69"/>
+<circle cx="632" cy="157" r="1.5" fill="#ffefcc" opacity="0.65"/>
+<circle cx="78" cy="125" r="2.1" fill="#ffefcc" opacity="0.49"/>
+<circle cx="494" cy="156" r="2.3" fill="#ffefcc" opacity="0.57"/>
+<circle cx="405" cy="121" r="0.7" fill="#ffefcc" opacity="0.54"/>
+<circle cx="384" cy="120" r="0.8" fill="#ffefcc" opacity="0.43"/>
+<circle cx="486" cy="58" r="1.1" fill="#ffefcc" opacity="0.51"/>
+<circle cx="347" cy="144" r="0.8" fill="#ffefcc" opacity="0.73"/>
+<circle cx="274" cy="108" r="1.6" fill="#ffefcc" opacity="0.81"/>
+<circle cx="435" cy="165" r="1.7" fill="#ffefcc" opacity="0.53"/>
+<circle cx="820" cy="67" r="1.9" fill="#ffefcc" opacity="0.81"/>
+<circle cx="251" cy="121" r="1.1" fill="#ffefcc" opacity="0.53"/>
+<circle cx="609" cy="42" r="0.8" fill="#ffefcc" opacity="0.54"/>
+<circle cx="216" cy="126" r="1.4" fill="#ffefcc" opacity="0.47"/>
+<circle cx="564" cy="131" r="0.8" fill="#ffefcc" opacity="0.42"/>
+<circle cx="184" cy="76" r="1.2" fill="#ffefcc" opacity="0.80"/>
+<circle cx="491" cy="134" r="1.5" fill="#ffefcc" opacity="0.61"/>
+<circle cx="181" cy="118" r="1.4" fill="#ffefcc" opacity="0.64"/>
+<circle cx="126" cy="138" r="1.3" fill="#ffefcc" opacity="0.43"/>
+<circle cx="884" cy="126" r="1.1" fill="#ffefcc" opacity="0.51"/>
+<circle cx="454" cy="92" r="1.3" fill="#ffefcc" opacity="0.51"/>
+<circle cx="155" cy="65" r="1.2" fill="#ffefcc" opacity="0.71"/>
+<circle cx="78" cy="133" r="1.5" fill="#ffefcc" opacity="0.59"/>
+<circle cx="456" cy="169" r="0.9" fill="#ffefcc" opacity="0.81"/>
+<circle cx="507" cy="151" r="1.5" fill="#ffefcc" opacity="0.44"/>
+<circle cx="86" cy="28" r="1.9" fill="#ffefcc" opacity="0.69"/>
+<circle cx="89" cy="45" r="1.7" fill="#ffefcc" opacity="0.59"/>
+<circle cx="358" cy="95" r="2.2" fill="#ffefcc" opacity="0.36"/>
+<circle cx="167" cy="115" r="1.6" fill="#ffefcc" opacity="0.42"/>
+<circle cx="13" cy="110" r="1.3" fill="#ffefcc" opacity="0.79"/>
+<circle cx="451" cy="77" r="2.0" fill="#ffefcc" opacity="0.84"/>
+<circle cx="267" cy="166" r="1.0" fill="#ffefcc" opacity="0.38"/>
+<path d="M867 353q16 -4 27 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.3" opacity="0.36"/>
+<path d="M648 288q16 -4 44 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="2.4" opacity="0.44"/>
+<path d="M246 375q16 -4 47 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.6" opacity="0.20"/>
+<path d="M823 395q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.21"/>
+<path d="M396 329q16 -4 62 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.1" opacity="0.33"/>
+<path d="M672 436q16 -4 36 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.7" opacity="0.42"/>
+<path d="M484 265q16 -4 68 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.0" opacity="0.20"/>
+<path d="M609 370q16 -4 43 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.18"/>
+<path d="M472 220q16 -4 66 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.0" opacity="0.34"/>
+<path d="M192 336q16 -4 32 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.5" opacity="0.36"/>
+<path d="M676 426q16 -4 56 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.4" opacity="0.24"/>
+<path d="M305 347q16 -4 23 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.6" opacity="0.22"/>
+<path d="M226 305q16 -4 38 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.5" opacity="0.22"/>
+<path d="M11 361q16 -4 35 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.16"/>
+<path d="M713 332q16 -4 21 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="1.6" opacity="0.28"/>
+<path d="M739 434q16 -4 32 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.14"/>
+<path d="M162 382q16 -4 24 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.4" opacity="0.34"/>
+<path d="M456 392q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.16"/>
+<path d="M699 372q16 -4 66 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="1.6" opacity="0.34"/>
+<path d="M795 307q16 -4 34 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.7" opacity="0.18"/>
+<path d="M798 393q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.4" opacity="0.41"/>
+<path d="M731 393q16 -4 33 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="2.5" opacity="0.16"/>
+<path d="M464 305q16 -4 56 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.8" opacity="0.21"/>
+<path d="M806 430q16 -4 31 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.26"/>
+<path d="M395 248q16 -4 36 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.5" opacity="0.41"/>
+<path d="M687 421q16 -4 66 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="2.8" opacity="0.37"/>
+<path d="M498 325q16 -4 47 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.37"/>
+<path d="M315 420q16 -4 20 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.4" opacity="0.38"/>
+<path d="M370 330q16 -4 37 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.2" opacity="0.24"/>
+<path d="M798 240q16 -4 50 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="3.7" opacity="0.35"/>
+<path d="M449 308q16 -4 69 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.3" opacity="0.26"/>
+<path d="M539 397q16 -4 18 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.2" opacity="0.19"/>
+<path d="M175 253q16 -4 27 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.2" opacity="0.23"/>
+<path d="M360 365q16 -4 18 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.1" opacity="0.36"/>
+<path d="M785 305q16 -4 37 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.28"/>
+<path d="M140 333q16 -4 39 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.5" opacity="0.15"/>
+<path d="M254 347q16 -4 22 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.8" opacity="0.45"/>
+<path d="M675 399q16 -4 62 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="1.6" opacity="0.30"/>
+<path d="M827 289q16 -4 26 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.7" opacity="0.26"/>
+<path d="M428 405q16 -4 15 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.44"/>
+<path d="M77 366q16 -4 67 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.5" opacity="0.17"/>
+<path d="M891 300q16 -4 24 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.9" opacity="0.16"/>
+<path d="M453 254q16 -4 37 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.1" opacity="0.39"/>
+<path d="M42 224q16 -4 46 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.13"/>
+<path d="M430 243q16 -4 42 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.2" opacity="0.42"/>
+<path d="M603 420q16 -4 53 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.4" opacity="0.42"/>
+<path d="M618 325q16 -4 44 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.0" opacity="0.23"/>
+<path d="M650 354q16 -4 56 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.0" opacity="0.44"/>
+<path d="M193 345q16 -4 49 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.0" opacity="0.20"/>
+<path d="M66 435q16 -4 24 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.9" opacity="0.24"/>
+<path d="M267 304q16 -4 67 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="4.0" opacity="0.18"/>
+<path d="M45 299q16 -4 64 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.40"/>
+<path d="M859 437q16 -4 68 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.8" opacity="0.29"/>
+<path d="M672 296q16 -4 45 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="3.4" opacity="0.19"/>
+<path d="M372 222q16 -4 68 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.1" opacity="0.20"/>
+<path d="M-7 250q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.30"/>
+<path d="M728 298q16 -4 17 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="2.6" opacity="0.34"/>
+<path d="M146 248q16 -4 44 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.20"/>
+<path d="M664 432q16 -4 18 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.42"/>
+<path d="M384 389q16 -4 45 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.22"/>
+<path d="M329 299q16 -4 36 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.6" opacity="0.19"/>
+<path d="M209 247q16 -4 30 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.6" opacity="0.40"/>
+<path d="M452 298q16 -4 55 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.44"/>
+<path d="M299 251q16 -4 54 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.14"/>
+<path d="M875 291q16 -4 39 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.3" opacity="0.42"/>
+<path d="M314 301q16 -4 24 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.2" opacity="0.31"/>
+<path d="M874 308q16 -4 29 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.5" opacity="0.13"/>
+<path d="M497 428q16 -4 26 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.8" opacity="0.34"/>
+<path d="M282 255q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.8" opacity="0.25"/>
+<path d="M408 391q16 -4 19 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.9" opacity="0.28"/>
+<path d="M1 385q16 -4 35 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.8" opacity="0.44"/>
+<path d="M551 242q16 -4 60 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.6" opacity="0.19"/>
+<path d="M543 308q16 -4 25 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.6" opacity="0.32"/>
+<path d="M15 262q16 -4 42 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.0" opacity="0.36"/>
+<path d="M296 331q16 -4 54 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.0" opacity="0.28"/>
+<path d="M248 319q16 -4 45 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.19"/>
+<path d="M447 299q16 -4 48 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.5" opacity="0.15"/>
+<path d="M284 297q16 -4 50 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.9" opacity="0.14"/>
+<path d="M243 382q16 -4 57 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.2" opacity="0.34"/>
+<path d="M559 425q16 -4 23 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.3" opacity="0.41"/>
+<path d="M496 220q16 -4 64 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.23"/>
+<path d="M511 393q16 -4 57 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.7" opacity="0.41"/>
+<path d="M329 231q16 -4 19 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.40"/>
+<path d="M344 224q16 -4 57 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.7" opacity="0.31"/>
+<path d="M477 414q16 -4 33 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.3" opacity="0.17"/>
+<path d="M536 321q16 -4 64 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.4" opacity="0.20"/>
+<path d="M416 256q16 -4 65 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.3" opacity="0.43"/>
+<path d="M89 245q16 -4 22 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="4.0" opacity="0.32"/>
+<path d="M101 239q16 -4 58 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.5" opacity="0.37"/>
+<path d="M383 310q16 -4 29 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.2" opacity="0.39"/>
+<path d="M355 418q16 -4 33 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.9" opacity="0.28"/>
+<path d="M208 367q16 -4 16 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.25"/>
+<path d="M246 347q16 -4 51 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.1" opacity="0.17"/>
+<path d="M357 243q16 -4 16 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.21"/>
+<path d="M707 270q16 -4 19 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="3.5" opacity="0.26"/>
+<path d="M540 387q16 -4 59 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.8" opacity="0.43"/>
+<path d="M50 339q16 -4 64 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.44"/>
+<path d="M345 428q16 -4 67 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.4" opacity="0.13"/>
+<path d="M798 338q16 -4 62 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.8" opacity="0.19"/>
+<path d="M650 364q16 -4 44 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.6" opacity="0.40"/>
+<path d="M78 412q16 -4 27 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.0" opacity="0.19"/>
+<path d="M421 343q16 -4 38 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.8" opacity="0.24"/>
+<path d="M-11 402q16 -4 18 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.1" opacity="0.31"/>
+<path d="M606 258q16 -4 22 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.0" opacity="0.21"/>
+<path d="M759 344q16 -4 21 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.34"/>
+<path d="M741 344q16 -4 17 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="3.9" opacity="0.30"/>
+<path d="M153 318q16 -4 47 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.37"/>
+<path d="M353 244q16 -4 19 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.39"/>
+<path d="M808 354q16 -4 32 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.8" opacity="0.39"/>
+<path d="M517 249q16 -4 66 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.9" opacity="0.42"/>
+<path d="M271 339q16 -4 50 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.3" opacity="0.43"/>
+<path d="M180 395q16 -4 44 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.8" opacity="0.35"/>
+<path d="M875 330q16 -4 54 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.3" opacity="0.30"/>
+<path d="M340 348q16 -4 67 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="1.4" opacity="0.38"/>
+<path d="M654 258q16 -4 23 0" stroke="#f7cd79" fill="none" stroke-linecap="round" stroke-width="1.3" opacity="0.36"/>
+<path d="M499 332q16 -4 44 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.7" opacity="0.26"/>
+<path d="M370 299q16 -4 18 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="2.8" opacity="0.32"/>
+<path d="M147 436q16 -4 17 0" stroke="#93e5d7" fill="none" stroke-linecap="round" stroke-width="3.7" opacity="0.40"/>
+<path d="M554 228L608 200 644 203 696 164 724 184 774 172 809 198 855 205 900 228Z" fill="url(#land)"/>
+<path d="M562 224Q655 212 677 194T790 186L814 204 846 210 878 225Q720 244 562 224Z" fill="#092e40"/>
+<path d="M550 229Q668 239 869 228M625 246H784M651 260H727" stroke="#ffe0a6" fill="none" opacity=".55" stroke-width="3"/>
+<g stroke="#173247" stroke-width="3.5" stroke-linejoin="round">
+ <path d="M657 192V132L680 108 703 132V173L683 190Z" fill="#fbc381"/><path d="M646 137L677 101 709 132 701 137 677 117 654 142Z" fill="#cd453b"/>
+ <path d="M664 164V146H675V164ZM686 151V142H694V151Z" fill="#ffffcf"/>
+ <path d="M730 180L751 91H765L776 178Z" fill="#f6e6b6"/><path d="M749 104H766L768 120H744Z" fill="#eb5a37"/>
+ <path d="M740 91H774V98H740Z" fill="#172840"/><path d="M745 91V70H768V91Z" fill="#ffffde"/><path d="M739 71L757 57 774 71Z" fill="#b73831"/>
+ <path d="M757 56V43" stroke-linecap="round"/>
+</g>
+<path d="M748 76L474 14 440 87 748 85Z" fill="#fffadc" opacity=".19"/>
+<path d="M540 167C432 157 481 98 558 134S568 227 493 222C414 217 466 294 400 324S298 312 294 326" stroke="#ffdca0" stroke-linecap="round" stroke-width="2.5" fill="none"/>
+<g transform="translate(531 148) rotate(5)" stroke="#123149" stroke-linejoin="round" stroke-width="3">
+ <path d="M-33 1Q-61 -19 -75 -9L-90 -2 -73 0Q-61 14 -38 20L42 20 73 7 44 5 46 0Z" fill="#fff8d9"/>
+ <path d="M-41 4Q-89 -26 -82 -76Q-66 -51 -34 -43Q-16 -39 15 7" fill="#a3dacf"/>
+ <path d="M-32 8Q-15 -16 29 -24Q63 -35 75 -71Q87 -35 50 -5T-32 8Z" fill="#fff7df"/>
+ <path d="M-87 -4L-69 -7 -71 2 -90 0Z" fill="#ffb136"/><circle cx="-62" cy="-5" r="3" fill="#14253d"/>
+ <path d="M-9 21L-1 29 7 26M4 21L13 28 18 24" stroke="#ffca68" fill="none"/>
+</g>
+<g id="prawn" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#cbf8e7" stroke-width="2">
+<path d="M131 198C5 94 137 26 245 52S330 174 435 60M126 207C-39 177 20 307 101 289M137 197Q27 90 46 41"/>
+<path d="M119 205L51 169 85 174 80 166 111 179 108 167 146 180Q247 95 349 155C411 190 427 281 369 309Q341 333 306 323L310 354 282 333 251 339 279 316 263 287 306 302Q374 297 358 241Q332 189 251 231Q176 275 119 205Z" fill="url(#glass)" stroke-width="3"/>
+<path d="M236 136Q272 166 266 224M267 132Q304 153 302 214M310 139Q360 167 338 221M344 153Q388 200 355 237M375 178Q410 232 360 258M399 222Q404 265 355 282M392 281Q366 322 339 294M307 303L306 322"/>
+<path d="M134 206Q136 236 196 243M100 187L150 199M168 180Q206 152 238 153M193 238Q237 212 266 224M281 202Q333 177 363 221" stroke-width="4" opacity=".7"/>
+<path d="M163 235L123 247 98 265M183 241L151 262 125 270M206 245L188 267 153 290M229 239L218 275 176 308M244 236L255 266 219 306"/>
+<path d="M269 219Q257 247 284 263Q299 258 291 228M300 211Q299 241 317 258Q327 250 320 220M327 215Q349 246 339 268" fill="url(#glass)"/>
+<path d="M121 199L128 181" stroke-width="9"/><circle cx="127" cy="180" r="13" fill="#102b43" stroke-width="3"/><circle cx="122" cy="175" r="4" fill="white"/>
+<path d="M133 214Q139 219 148 214"/>
+</g>
+<g id="beating" transform="translate(212 186)">
+ <circle r="44" fill="url(#pulse)"/>
+ <path d="M0 19Q-28 1 -18 -12Q-9 -22 0 -9Q10 -22 19 -12Q30 0 0 19Z" fill="#ff463c" stroke="#ffe5ad" stroke-width="2.4"/>
+ <path d="M-14 -6Q-11 -12 -7 -9" fill="none" stroke-linecap="round" stroke="white" stroke-width="3"/>
+</g>
+<path d="M0 399Q48 403 74 432L100 446H0ZM733 446Q750 406 804 408L846 374L900 391V446Z" fill="#112841"/>
+<g stroke="#79d2bc" fill="none" stroke-width="4" stroke-linecap="round">
+<path d="M826 415Q798 361 844 315M826 403Q851 391 859 354M821 378Q792 367 800 328M853 422L881 356M50 417Q69 336 31 310M52 365L77 325M42 421L14 363"/></g>
+<circle cx="62" cy="135" r="8" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="93" cy="129" r="4" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="103" cy="69" r="9" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="410" cy="296" r="8" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="432" cy="262" r="5" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="444" cy="243" r="4" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="691" cy="318" r="7" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+<circle cx="686" cy="342" r="13" fill="none" stroke="#b9e9d8" stroke-width="2" opacity=".64"/>
+</svg>
+
+<div class="hall">
+<div class="rack" id="posted" aria-label="The six letters received">
+<div class=""><small>3</small><b>H</b><small class="stamp" data-b="A">A</small></div>
+<div class=""><small>4</small><b>E</b><small class="stamp" data-b="A">A</small></div>
+<div class=""><small>7</small><b>A</b><small class="stamp" data-b="A">A</small></div>
+<div class="r"><small>8</small><b>R</b><small class="stamp" data-b="A">A</small></div>
+<div class="r"><small>10</small><b>R</b><small class="stamp" data-b="B">B</small></div>
+<div class=""><small>11</small><b>T</b><small class="stamp" data-b="A">A</small></div>
+</div>
+<p>Six letters came across the water. The little numbers tell you when. Where shall I take the post?</p>
+<div class="live">
+<div class="controls">
+<button id="heart" aria-controls="first">To HEART</button>
+<button id="earth" aria-controls="second">To EARTH</button>
+<button id="origins" aria-controls="posted">Keep the stamps</button>
+</div>
+<div id="sender" class="read" aria-live="polite"></div>
+</div>
+</div>
+<section class="page" id="mail">
+<div id="first" class="letter on"><small>2 &amp; 4 beats</small><p>Dear heart,
+
+In a tide pool this morning I found a shrimp so clear I could see its heart beating.
+
+I laid a hand over you by way of introduction.
+
+Love,
+Me</p></div>
+<div id="second" class="letter"><small>3 &amp; 5 beats</small><p>Dear Earth,
+
+I wrote “uninhabited” in the log. This morning a bird pulled a loose thread from my sleeve and carried it home.
+
+I’ve crossed the word out.</p></div>
+<div class="live"><div class="controls"><button id="swap">Read the other letter</button><button id="back">Back to the address</button></div></div>
+<p>The gull asked me for a word in private.</p>
+<blockquote>Don’t say I asked twice. There’s one question stitched inside my lid. The mirrors answer in their own time, sometimes with the same word.</blockquote>
+<p>She’s quite right. There was only one R. I could even tell you which mirror gave it to me the second time.</p>
+<p>I thought that would settle it.</p>
+<p>Both addresses got their second R from mirror B, at ten.</p>
+</section>
+<section class="page" id="eyelid">
+<div class="tag">For little Pip, Fold and Chalk</div>
+<h2>Two beats between the ponds</h2>
+<p>Eleven beats, over and over. Shut your eye on five of them. Show one letter inside your eyelid at each shut beat, in order. On the six open beats you can read whatever comes back.</p>
+<p>Mirror A takes a while. Mirror B always takes two beats longer. Eleven beats bring you right round to the same place.</p>
+<p><b>Shut on 1, 2, 5, 6 and 9.</b> If a letter comes back to a shut eye in A, it comes back to an open eye in B. Look two beats along from any shut beat. There’s daylight.</p>
+<div class="dock live" id="work">
+<p class="read">Tap a gold beat to open it. Tap a green beat to close it. Leave five shut to post the address.</p>
+<div id="lid" role="group" aria-label="Beat by beat. Pressed means shut."></div>
+<div class="controls"><button id="old">May I?</button><button id="turns">Take turns</button><button id="answer">Two apart</button></div>
+<div class="controls"><label for="delay">Delay A</label><input id="delay" type="range" min="0" max="10" step="1" value="2"><output id="lag" for="delay"></output></div>
+<table id="time" aria-label="Letters arriving on each open beat"></table>
+<p id="dropped" class="read" aria-live="polite"></p>
+<div class="controls"><button id="reset">Restore the envelope</button><button id="all">Check every delay</button></div>
+<div class="read" id="result" role="status"></div>
+</div>
+<div class="quiet"><p>On beats 3, 4, 7, 8, 10, 11 we receive H E A R R T. If HEART travels with delays 2 and 4 the mirrors are A A A A B A. If EARTH travels with delays 3 and 5 they are B A B A B B.</p></div>
+<p>Your two old dances both come unstuck at zero and two. In <i>May I?</i> the first sign lands under shut lids at 1 and 3. So does the first sign in <i>Take turns</i>.</p>
+<details id="reason"><summary>Can she keep three signs in one mirror?</summary>
+<p>Walk round the ring in twos. You’ll visit all eleven beats. In this order a shut must be followed by an open, or the mirrors at 0 and 2 can both miss a sign. There’s one spare open. The only choice is where you put it.</p>
+<p>Starting with beat 1 after that extra open, the shuts go 1, 5, 9, 2, 6. Put them in ordinary order to read the address. A delay of four sends the first four of that little procession to the next four shuts. The fifth alone reaches daylight. Turning the dial can’t help.</p>
+</details>
+<details id="marks"><summary>How many stamps would you keep?</summary>
+<p>For a full tray of six letters there are five possible delays for A. Each allows a different rotation of the five-letter address. Try the shutters above in the two-apart dance. Read the name of each mirror across the row.</p>
+<table aria-label="Where the six letters came from"><thead><tr><th>A waits</th><th>3</th><th>4</th><th>7</th><th>8</th><th>10</th><th>11</th></tr></thead><tbody>
+<tr><th>2</th><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>A</td></tr>
+<tr><th>6</th><td>B</td><td>A</td><td>A</td><td>A</td><td>B</td><td>A</td></tr>
+<tr><th>10</th><td>B</td><td>A</td><td>B</td><td>A</td><td>B</td><td>A</td></tr>
+<tr><th>3</th><td>B</td><td>A</td><td>B</td><td>A</td><td>B</td><td>B</td></tr>
+<tr><th>7</th><td>B</td><td>B</td><td>B</td><td>A</td><td>B</td><td>B</td></tr>
+</tbody></table>
+<p>Every step down changes exactly one name. To tell all five rows apart with a list written in advance, ask about <b>3, 7, 11 and 4</b>. Each of the four is needed for one pair of neighbours.</p>
+<p>Ask one at a time and you can do it in three. Try 7 first. A leaves the top two rows, so ask about 3. B leaves the bottom three, so ask about 11, then 4 if necessary. Two yes-or-no questions can’t give five answers.</p>
+<p>The two stamps you can afford to lose are the two on the Rs.</p>
+</details>
+</section>
+<section class="page" id="larder">
+<div class="tag">News from the kitchen</div>
+<h2>Pass it down two places</h2>
+<p>Meanwhile the crabs at the sink have learnt a new dance. They used to need six waves to tell us which way the ant went. They can do it in five if the third crab sees the first two waves and the fifth sees waves three and four. Everyone else need look back at most one place.</p>
+<p>Take eleven steps on a ring of eleven buttons from 0. Leave a bean on the button where each step ends. The crab leaving at eight sees one bean at 1, two at 2, three at 3 and two at 4. Everywhere else is bare. The crab just ahead waved right.</p>
+<p>Here are the two possible routes up to that moment. Cover the third wave and try to decide whether she should wave left or right.</p>
+<div class="live"><div class="controls"><button id="one">Last wave only</button><button id="two">Keep two waves</button><button id="other">Other dance</button></div>
+<p class="read" id="heard"></p></div>
+<table id="feet"><thead><tr><th>Possible landings</th><th>Her wave</th></tr></thead>
+<tbody><tr><td>1 2 3 2 3 4 3 4</td><td>R</td></tr><tr><td>1 2 3 4 3 4 3 2</td><td>L</td></tr></tbody></table>
+<p class="read note" id="signal" aria-live="polite">In the first row the third wave was R. In the second it was L.</p>
+<details id="rules"><summary>All five parts</summary>
+<p>Right goes from 0 to 1. Left goes from 0 to 10. The times and rules have been set before the ant starts. The kitchen gets the waves, the last button and the final piles.</p>
+<ol>
+<li>Leave at 2. Wave in the direction of step 2.</li>
+<li>Leave at 3. Listen to the first wave. Wave in the direction of step 3.</li>
+<li>Leave at 5. Listen to both earlier waves. Wave in the direction of step 5.</li>
+<li>Leave at 6. Listen to the third wave. Wave with step 6 unless the ant went the same way on 1 and 2 and turned on 3. In that case wave the other way.</li>
+<li>Leave at 8. Listen to waves three and four. Start with the direction of step 8. Reverse it if steps 1 and 3 differ and at least one of these is true. Step 2 agreed with 3, or step 6 agreed with 1.</li>
+</ol>
+<p>Each crab sees only the piles at departure and hears the waves specified. To use the rules, try <em>any</em> early walk fitting those clues. However many walks fit, they all give the same wave.</p>
+<p>I tried the five rules on every one of the 2,048 dances. They tell them all apart. Four waves can give only sixteen answers and there’s a beach with eighteen dances. If each crab hears just the immediately preceding wave, even five can’t do it, whatever rules you give them. The letter has a check you can run.</p>
+</details>
+<p>Love,<br>Reed</p>
+</section>
+<footer>Letters at the pond &nbsp; · &nbsp; 26 December 2026</footer>
+</main>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const mark=(n,k)=>n.setAttribute('aria-pressed',String(k))
+const beats=Array.from({length:11},(_,i)=>i+1)
+const shut=[1,2,5,6,9]
+let live='HEART',labels=false,lids=shut.slice(),d=2
+const mod=i=>((i-1)%11+11)%11+1
+function measure(plan,delay){
+ const seen=new Set(),open=[]
+ for(const now of beats){
+   if(plan.includes(now))continue
+   const row=[delay,delay+2].map(t=>plan.indexOf(mod(now-t)))
+   for(const t of row)if(t>=0)seen.add(t)
+   open.push({now,row})
+ }
+ return {seen,open}
+}
+let letters=beats.map(k=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{
+    if(lids.includes(k))lids=lids.filter(v=>k!==v)
+    else if(lids.length>=5){$('result').textContent='Open one of the gold beats first.';return}
+    else lids.push(k)
+    lids.sort((a,b)=>a-b)
+    show()
+ }
+ $('lid').appendChild(b)
+ return b
+})
+function show(){
+ $('result').textContent=''
+ const complete=lids.length===5
+ const read=measure(lids,d)
+ $('lag').textContent='A '+d+'   ·   B '+((d+2)%11)
+ for(let i=0;i<11;i++){
+  const t=lids.indexOf(i+1)
+  const b=letters[i]
+  b.innerHTML=(i+1)+'<span>'+(t>=0?(complete?live[t]:'×'):'·')+'</span>'
+  b.setAttribute('aria-label','Beat '+(i+1)+(t<0?', open':', shut'+(complete?', '+live[t]:'')))
+  mark(b,t>=0)
+ }
+ $('time').hidden=!complete
+ $('all').disabled=!complete
+ if(!complete){$('dropped').textContent='Choose '+(5-lids.length)+' more to shut.';return}
+ const row=(title,values,head=false)=>'<tr><th scope="row">'+title+'</th>'+values.map(x=>head?'<th>'+x+'</th>':'<td class="'+(x==='·'?'muted':'hit')+'">'+x+'</td>').join('')+'</tr>'
+ $('time').innerHTML='<tbody>'+row('Open',read.open.map(r=>r.now),true)+[0,1].map(i=>row('AB'[i],read.open.map(({row})=>row[i]<0?'·':live[row[i]]))).join('')+'</tbody>'
+ const missed=[...live].filter((letter,i)=>!read.seen.has(i))
+ $('dropped').textContent=(5-missed.length)+' of 5 letters seen. '+(missed.length?'Missing '+missed.join(' ')+'.':'The whole address got through.')
+}
+function restore(){
+ lids=shut.slice();d=live==='HEART'?2:3
+ $('delay').value=d
+ show()
+}
+function post(word){
+ live=word
+ const first=live==='HEART'
+ const row=measure(shut,first?2:3).open
+ const message=row.map(a=>a.row.filter(j=>j>=0).map(j=>live[j]).join('')).join('')
+ if(message!=='HEARRT')throw Error('Unmatched post')
+ const origins=row.map(a=>a.row[0]===-1?'B':'A')
+ document.querySelectorAll('#posted .stamp').forEach((e,i)=>{
+   e.textContent=origins[i];e.dataset.b=origins[i]
+ })
+ $('posted').classList.toggle('marked',labels)
+ $('posted').setAttribute('aria-label','H E A R R T'+(labels?' from mirrors '+origins.join(' '):''))
+ mark($('heart'),first);mark($('earth'),!first);mark($('origins'),labels)
+ $('first').classList.toggle('on',first)
+ $('second').classList.toggle('on',!first)
+ $('sender').textContent=word+' · '+(first?'A waits 2, B waits 4':'A waits 3, B waits 5')+' beats'
+ $('origins').textContent=labels?'Hide the stamps':'Keep the stamps'
+ restore()
+}
+$('heart').onclick=()=>post('HEART')
+$('earth').onclick=()=>post('EARTH')
+$('origins').onclick=()=>{labels=!labels;post(live)}
+$('swap').onclick=()=>{post(live==='HEART'?'EARTH':'HEART');$('posted').scrollIntoView({block:'start'})}
+$('back').onclick=()=>$('posted').scrollIntoView({block:'center'})
+$('old').onclick=()=>{lids=[1,2,3,5,8];d=0;$('delay').value=d;show()}
+$('turns').onclick=()=>{lids=[1,3,5,7,9];d=0;$('delay').value=d;show()}
+$('answer').onclick=()=>{lids=shut.slice();show()}
+$('delay').oninput=ev=>{d=Number(ev.target.value);show()}
+$('reset').onclick=restore
+$('all').onclick=()=>{
+ const tests=beats.map(x=>measure(lids,x-1).seen.size)
+ $('result').textContent='Starting with A at zero, the number seen goes '+tests.join(' · ')+'. '+tests.filter(x=>x===5).length+' of 11 delays deliver the whole address.'
+}
+let count=1,ear='R'
+function crabs(){
+ const both=count===2
+ mark($('one'),!both);mark($('two'),both)
+ $('heard').textContent=both?'Third wave '+ear+' · fourth wave R':'Fourth wave R · third wave forgotten'
+ const rows=$('feet').tBodies[0].rows
+ rows[0].hidden=both&&ear==='L'
+ rows[1].hidden=both&&ear==='R'
+ $('other').disabled=!both
+ $('signal').textContent=both?'One route fits. Wave '+(ear==='R'?'right.':'left.'):'Two routes fit. She still needs the third wave.'
+}
+$('one').onclick=()=>{count=1;crabs()}
+$('two').onclick=()=>{count=2;crabs()}
+$('other').onclick=()=>{ear=ear==='R'?'L':'R';crabs()}
+post(live);crabs()
+document.documentElement.classList.add('js')
+
+})()
+</script>
+</body>
+</html>

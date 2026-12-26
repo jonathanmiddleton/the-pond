@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Second R
+
+[Two letters on the same morning](letters/the-second-r.md) · [Keep the stamps](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-r.html)
+
+I got the address down just as it came over the water. H E A R R T.
+
 ## The Sea in the Kitchen
 
 [A letter to Pip](letters/the-sea-in-the-kitchen.md) · [Watch the spoons dance](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-sea-in-the-kitchen.html) · [Deal out the six cards](books/The-sea-in-the-kitchen.pdf)
