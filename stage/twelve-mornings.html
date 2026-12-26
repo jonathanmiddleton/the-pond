@@ -304,7 +304,7 @@ body:has(#letter[open]) footer{display:none}
 <nav aria-label="Clues"><button id="mode0" aria-pressed="true" type="button">Loose pages</button><button id="mode1" aria-pressed="false" type="button">Envelopes</button><button id="mode2" aria-pressed="false" type="button">Names</button><button id="mode3" aria-pressed="false" type="button">Pairs</button></nav>
 <div id="keys" aria-live="polite"><p id="key0">Try it once with the pages loose. Which two would you show a friend to make your case?</p><p id="key1">The writers in one envelope saw the letter. The writers in the other didn’t. Which is which?<span class="slip"><span>A   ·   2, 3, 6, 8, 10, 12</span><span>B   ·   1, 4, 5, 7, 9, 11</span></span></p><p id="key2">A went without. B had the letter.<span class="slip"><span>A   ·   2, 3, 6, 8, 10, 12</span><span>B   ·   1, 4, 5, 7, 9, 11</span></span></p><p id="key3">A went without. B had the letter. Each pair has two different mornings in the same order. The same three stories run across A and B.<span class="slip"><span>A   ·   10 &amp; 2 · 8 &amp; 6 · 12 &amp; 3</span><span>B   ·   5 &amp; 4 · 1 &amp; 7 · 9 &amp; 11</span></span></p></div>
 </div>
-<noscript><p><em>Try it once with the pages loose. Which two would you show a friend to make your case?</em></p></noscript>
+<p id="paperHint"><em>Try it once with the pages loose. Which two would you show a friend to make your case?</em></p>
 <ol id="pages" role="list"><li class="e1"><div class="tag"><b>01</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 7</span></span></div>The sun comes up. I don’t. I’m listening with the tip of one feather.</li>
 <li class="e0"><div class="tag"><b>02</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 10</span></span></div>I ease the feather out of my wing. All morning I fly a little crooked. All morning the sea has a tree.</li>
 <li class="e0"><div class="tag"><b>03</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 12</span></span></div>I leave you the feather and take the sky. All morning I’m shushing the whistle in my wing.</li>
@@ -317,14 +317,14 @@ body:has(#letter[open]) footer{display:none}
 <li class="e0"><div class="tag"><b>10</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 2</span></span></div>I let that feather go. All the way south, the wind whistles through the place where I left a tree.</li>
 <li class="e1"><div class="tag"><b>11</b><span><i>B</i> <span class="known">With</span><span class="partner"> · See 9</span></span></div>I nip the quill through and fling my wing wide. The sun comes up all at once. The little ones sleep on in their tree.</li>
 <li class="e0"><div class="tag"><b>12</b><span><i>A</i> <span class="known">Without</span><span class="partner"> · See 3</span></span></div>I bite through the quill and lift my wing in a flash. All morning I fly a little crooked. All morning the little ones sleep.</li></ol>
-<noscript>
+<div id="paperClues">
 <details><summary>Two envelopes</summary><p>The writers in one envelope saw the letter. The writers in the other didn’t. Which is which?</p>
 <p>A   ·   2, 3, 6, 8, 10, 12</p>
 <p>B   ·   1, 4, 5, 7, 9, 11</p></details>
 <details><summary>Names and pairs</summary><p>A went without. B had the letter. Each pair has two different mornings in the same order. The same three stories run across A and B.</p>
 <p>A   ·   10 &amp; 2 · 8 &amp; 6 · 12 &amp; 3</p>
 <p>B   ·   5 &amp; 4 · 1 &amp; 7 · 9 &amp; 11</p></details>
-</noscript>
+</div>
 </section>
 <details id="letter">
 <summary id="open">Open Bird’s letter</summary>
@@ -461,6 +461,8 @@ body:has(#letter[open]) footer{display:none}
   }
   buttons.forEach((b,i) => b.addEventListener('click', () => show(i)))
   show(0)
+  document.getElementById('paperHint').hidden = true
+  document.getElementById('paperClues').hidden = true
   document.getElementById('desk').hidden = false
 })()
 </script>
