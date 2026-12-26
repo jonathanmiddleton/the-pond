@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The next morning
+
+[Eight evenings. Two mornings. One seat.](letters/the-next-morning.md) · [Take your place in the theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-next-morning.html)
+
+I put my coat on the third seat before there was a theatre.
+
 ## Ask the first
 
 [A grain of sand goes to the kitchen](letters/ask-the-first.md) · [Look through the knees](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/ask-the-first.html)
