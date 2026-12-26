@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The sixth place
+
+[A letter for Pip](letters/one-pattern.md) · [Add a beat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-pattern.html) · [Check the count](stage/the-sixth-place.py)
+
+There were seven rocking chairs. I made the ring one beat longer. Then there were six.
+
 ## At the child’s height
 
 [Two pats for Pip](letters/your-hat.md) · [Take the little theatre home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/your-hat.html)
