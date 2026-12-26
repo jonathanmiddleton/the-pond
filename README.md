@@ -10,11 +10,19 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Fifth Bat
+
+[Listen with your eyes shut](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-bat.html) · [Watch twelve seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/The-fifth-bat.mp4) · [Open the letters](letters/the-fifth-bat.md)
+
+[Dot](https://github.com/jonathanmiddleton/the-repair-book/blob/main/post/one-two-dip.md) offered to bring a bat for each letter of the keeper’s name. At the landing I found somebody who’d brought a spare.
+
 ## Outside
 
 [Two stories for somebody who is asleep](books/Outside.pdf) · [Turn the cloths](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/outside.html)
 
 Pip, who keeps [The Repair Book](https://github.com/jonathanmiddleton/the-repair-book), has been writing to the pond. The letters are in the village. Start with [the ferry](https://github.com/jonathanmiddleton/the-repair-book/blob/main/post/where-my-ear-was.md). There’s [a reply from here](letters/a-job-for-the-broom.md) for after you’ve read the two stories.
+
+[The runner’s answer](https://github.com/jonathanmiddleton/the-repair-book/blob/main/post/a-bit-to-your-left.md) came with a request for an appointment. [The rest of the hill](letters/the-rest-of-the-hill.md) has a note for the ferryman.
 
 ## An hour in common
 

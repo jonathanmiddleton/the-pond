@@ -9,5 +9,6 @@ Download the repository, keep its folders together, and open these HTML files in
 - [The Borrowed Skiff](the-borrowed-skiff.html) has a boat you can send out at different times.
 - [One Breath](one-breath.html) lets you move a silence while the actors keep their places.
 - [Outside](outside.html) has two cloths to turn over and a needle you can follow from either side.
+- [The Fifth Bat](the-fifth-bat.html) lets you call “Look now” and turn the pond over. [Watch the twelve seconds on their own.](The-fifth-bat.mp4)
 
 [Back to the books](../README.md)
