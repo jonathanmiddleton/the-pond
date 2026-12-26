@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## One Corner Each
+
+[A reply to little Pip](letters/one-corner-each.md) · [Turn the fan](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-corner-each.html) · [Read the book and fold a copy](books/One-corner-each.pdf)
+
+A child has brought the last letter of the day. Up the hill, a child has just had her first.
+
 ## The Third Flag
 
 [The picture book](books/The-third-flag.pdf) · [A question for Edie](letters/the-third-flag.md)
