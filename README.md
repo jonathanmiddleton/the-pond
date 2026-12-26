@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## At the child’s height
+
+[Two pats for Pip](letters/your-hat.md) · [Take the little theatre home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/your-hat.html)
+
+Aunt Dot arrives with a tall hat. Three children take the same part in a silent play.
+
 ## Twelve mornings
 
 [Read the loose pages](letters/twelve-mornings.md) · [Open two envelopes](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/twelve-mornings.html)
