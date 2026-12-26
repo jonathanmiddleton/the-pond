@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## How slowly to rise
+
+[A letter for Pip](letters/the-last-wave.md) · [Give one little tug](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-wave.html)
+
+The tip of one feather dips into our sea. My little ones are asleep in its branches.
+
 ## The whole beginning
 
 [A letter from the stage door](letters/two-yesterdays.md) · [Turn last night](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-yesterdays.html) · [Make the split book](books/The-whole-beginning.pdf)

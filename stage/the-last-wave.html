@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How slowly to rise · The Pond</title>
+<style>*{box-sizing:border-box}
+html{background:#151736;color:#fff3d8}
+body{max-width:1010px;margin:auto;font:clamp(18px,2.25vw,22px)/1.48 Georgia,serif}
+header,footer{text-align:center;padding:1.5em 1em .38em}
+h1{font-weight:normal;letter-spacing:-.025em;font-size:clamp(2em,7vw,3.3em);line-height:1.12;margin:.23em auto}
+header p{margin:0 auto .3em;line-height:1.4;font-size:1em}
+p{margin:.68em auto}
+h2{font-weight:normal;font-size:1.8em;margin:.23em auto}
+figure{margin:0;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+svg text{text-anchor:middle}
+small,label,.legend,summary,button,.row,.prompt,table,footer,svg text{font-family:-apple-system,system-ui,sans-serif}
+small{font-size:.7em;font-weight:650;letter-spacing:.13em;color:#ffcca0}
+a{color:#addfeb;text-underline-offset:.2em}
+button{cursor:pointer;color:#fff1d3;border:1px solid #8db1bf;border-radius:7px;background:transparent;min-height:45px;line-height:1.2;padding:.66em .94em;font-size:1em;font-weight:560}
+button:hover,button[aria-pressed=true],#after{background:#edbd78;color:#192341;border-color:#edbd78}
+button:disabled{opacity:.5;cursor:default;background:transparent;color:#bccee0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #83e0e5;outline-offset:3px}
+.live,[hidden]{display:none!important}
+.on .live{display:block!important}
+.prompt,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6em;font-size:.8em}
+.on .row.live,.on .prompt.live{display:flex!important}
+.prompt{background:#071d38;gap:2em;padding:.5em .7em 1em}
+#notes{max-width:33em;margin:1.25em auto 2em;padding:0 5%}
+#letters{display:grid;margin:1em 0;background:#fff5dd;color:#253554;padding:1em 8%;border-radius:4px}
+article{padding:.25em 0}
+article+article{border-top:1px solid #cbbf99}
+#letters small{color:#873c37}
+.on #letters article{grid-area:1/1;border:0;align-self:center}
+.on #letters article[aria-hidden=true]{visibility:hidden}
+#after{min-width:11em}
+#place{width:3em;text-align:center;color:#ade1e8}
+#clock{background:#0d2540;padding:1.5em 5.5% 2em}
+#clock>p,.title,details{max-width:30em;margin-left:auto;margin-right:auto}
+.title{text-align:center;text-wrap:balance}
+#play{margin:1.2em auto}
+.work{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:.8em}
+#dial{max-width:400px;margin:0 auto}
+#desk{font-size:.92em}
+input{accent-color:#f3c982}
+#wait{display:block;width:100%;min-height:42px;cursor:pointer}
+#reply{border-top:1px solid #588aa4;margin:1em 0 0}
+#reply p{margin:.4em 0}
+#choices{justify-content:start}
+#choices button{padding:.45em .8em}
+b,output,#answer,#proof{color:#a6ecff}
+.legend{font-size:.74em;line-height:1.6;text-align:center;max-width:42em;color:#b4d9e2}
+details{border-top:1px solid #58708a;margin-top:1em}
+summary{font-size:.91em;cursor:pointer;color:#91deeb;font-weight:600;padding:.86em 0 .45em}
+table{font-size:.78em;margin:1em auto;width:100%;line-height:1.4;border-collapse:collapse;text-align:left}
+td,th{border-bottom:1px solid #547080;padding:.55em .4em}
+th{color:#f4ce8d}
+label{font-size:.8em;font-weight:550}
+#length{display:block;background:#fef5d9;color:#10253b;font-size:1.04em;width:6em;line-height:1.5;padding:.2em .4em;border:0;border-radius:4px;margin:.4em 0}
+footer{font-size:.73em;padding:1.8em 1em;color:#abd2de}
+@media(max-width:670px){
+.work{display:block}#desk{font-size:1em}#clock{padding:1em 4.5% 1.5em}
+#notes{padding:0 4%}#letters{padding:.66em 7%}
+header{padding:.8em .35em .2em}header p{font-size:.93em}
+.prompt{gap:1.1em}
+.row{gap:.47em}#play .row{font-size:.86em}
+#choices button{padding:.5em .63em}
+#after{min-width:10.4em}
+#dial{max-width:330px}
+h2{font-size:1.5em}
+}
+@media print{
+html,#clock{background:white;color:black}
+body.on .live,body.on .row.live,body.on .prompt.live{display:none!important}
+body.on #letters article{grid-area:auto;visibility:visible!important}
+article{break-inside:avoid}
+small,summary{color:#253554}
+}</style>
+</head>
+<body>
+<header><small>THE POND &nbsp; / &nbsp; THE NIGHT POST</small><h1>How slowly to rise</h1>
+<p>Bird has tucked the Earth under one wing.<br>One feather is still in the water.</p></header>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 530" role="img" aria-labelledby="seaTitle">
+<title id="seaTitle">A blue bird asleep around a green and amber Earth. Her lowest feather trails into the sea. Four little fish sleep in its branches while their mother watches.</title>
+<defs>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#151736"/><stop offset="1" stop-color="#694575"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#176576"/><stop offset="1" stop-color="#071d38"/></linearGradient>
+<radialGradient id="globe" cx=".28" cy=".15" r=".85"><stop stop-color="#6ac4b2"/><stop offset="1" stop-color="#146586"/></radialGradient>
+<clipPath id="globeclip"><circle cx="520" cy="214" r="149"/></clipPath>
+</defs>
+<path fill="url(#dusk)" d="M0 0H1024V354H0Z"/>
+<path fill="#ffdda0" d="M97 115 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="230" cy="175" r="1" fill="#9ac5d6"/>
+<circle cx="839" cy="186" r="1.4" fill="#ffdbc3"/>
+<circle cx="311" cy="167" r="1.4" fill="#9ac5d6"/>
+<circle cx="129" cy="132" r="2.1" fill="#C0ADC7"/>
+<circle cx="581" cy="46" r="2.1" fill="#ffdbc3"/>
+<circle cx="195" cy="60" r="1.4" fill="#ffdbc3"/>
+<path fill="#ffdda0" d="M623 47 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="242" cy="124" r="1.4" fill="#9ac5d6"/>
+<circle cx="912" cy="197" r="2.1" fill="#C0ADC7"/>
+<circle cx="221" cy="179" r="2.1" fill="#ffdbc3"/>
+<circle cx="36" cy="191" r="1" fill="#9ac5d6"/>
+<circle cx="146" cy="101" r="2.1" fill="#ffdbc3"/>
+<path fill="#ffdda0" d="M948 121 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="987" cy="217" r="2.1" fill="#9ac5d6"/>
+<circle cx="1002" cy="243" r="1" fill="#ffdbc3"/>
+<circle cx="30" cy="220" r="1" fill="#9ac5d6"/>
+<circle cx="24" cy="78" r="2.1" fill="#C0ADC7"/>
+<path fill="#ffdda0" d="M954 278 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="24" cy="254" r="1.4" fill="#C0ADC7"/>
+<circle cx="32" cy="240" r="2.1" fill="#ffdbc3"/>
+<circle cx="736" cy="55" r="1.4" fill="#ffdbc3"/>
+<circle cx="965" cy="257" r="2.1" fill="#C0ADC7"/>
+<circle cx="981" cy="68" r="2.1" fill="#ffdbc3"/>
+<circle cx="334" cy="249" r="1.4" fill="#ffdbc3"/>
+<circle cx="967" cy="291" r="1.4" fill="#9ac5d6"/>
+<circle cx="108" cy="229" r="1.4" fill="#9ac5d6"/>
+<circle cx="931" cy="99" r="2.1" fill="#9ac5d6"/>
+<circle cx="146" cy="77" r="1.4" fill="#9ac5d6"/>
+<circle cx="795" cy="66" r="1.4" fill="#C0ADC7"/>
+<circle cx="345" cy="18" r="1" fill="#9ac5d6"/>
+<circle cx="53" cy="270" r="1" fill="#C0ADC7"/>
+<circle cx="202" cy="247" r="1" fill="#ffdbc3"/>
+<path fill="#ffdda0" d="M192 61 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="34" cy="152" r="2.1" fill="#C0ADC7"/>
+<circle cx="792" cy="159" r="1" fill="#ffdbc3"/>
+<circle cx="266" cy="192" r="1" fill="#C0ADC7"/>
+<circle cx="957" cy="140" r="1.4" fill="#9ac5d6"/>
+<circle cx="240" cy="67" r="2.1" fill="#C0ADC7"/>
+<circle cx="160" cy="286" r="1.4" fill="#9ac5d6"/>
+<circle cx="105" cy="113" r="1.4" fill="#C0ADC7"/>
+<circle cx="330" cy="275" r="1" fill="#9ac5d6"/>
+<circle cx="126" cy="105" r="2.1" fill="#C0ADC7"/>
+<circle cx="53" cy="31" r="1" fill="#ffdbc3"/>
+<circle cx="851" cy="113" r="1" fill="#C0ADC7"/>
+<circle cx="193" cy="280" r="1" fill="#9ac5d6"/>
+<circle cx="156" cy="292" r="1" fill="#ffdbc3"/>
+<circle cx="81" cy="261" r="1" fill="#C0ADC7"/>
+<circle cx="908" cy="166" r="2.1" fill="#C0ADC7"/>
+<circle cx="107" cy="239" r="1" fill="#ffdbc3"/>
+<circle cx="306" cy="118" r="1.4" fill="#ffdbc3"/>
+<path fill="#ffdda0" d="M897 21 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="921" cy="286" r="1.4" fill="#9ac5d6"/>
+<circle cx="489" cy="26" r="1" fill="#9ac5d6"/>
+<circle cx="966" cy="211" r="1.4" fill="#9ac5d6"/>
+<circle cx="263" cy="110" r="2.1" fill="#ffdbc3"/>
+<circle cx="440" cy="36" r="1.4" fill="#9ac5d6"/>
+<circle cx="855" cy="37" r="1" fill="#9ac5d6"/>
+<circle cx="236" cy="239" r="1" fill="#9ac5d6"/>
+<circle cx="131" cy="88" r="2.1" fill="#ffdbc3"/>
+<circle cx="769" cy="77" r="1.4" fill="#C0ADC7"/>
+<circle cx="73" cy="199" r="2.1" fill="#9ac5d6"/>
+<circle cx="229" cy="279" r="1" fill="#C0ADC7"/>
+<path fill="#ffdda0" d="M921 272 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="822" cy="55" r="1.4" fill="#ffdbc3"/>
+<circle cx="828" cy="66" r="1.4" fill="#9ac5d6"/>
+<circle cx="768" cy="84" r="1" fill="#ffdbc3"/>
+<circle cx="284" cy="132" r="1.4" fill="#ffdbc3"/>
+<circle cx="165" cy="69" r="1.4" fill="#C0ADC7"/>
+<circle cx="867" cy="254" r="2.1" fill="#9ac5d6"/>
+<path fill="#ffdda0" d="M116 90 l2 8 7 2 -7 2 -2 9 -2 -9 -7 -2 7 -2Z"/>
+<circle cx="924" cy="230" r="1.4" fill="#C0ADC7"/>
+<circle cx="42" cy="59" r="2.1" fill="#9ac5d6"/>
+<circle cx="769" cy="268" r="1.4" fill="#ffdbc3"/>
+<circle cx="67" cy="79" r="1.4" fill="#C0ADC7"/>
+<circle cx="123" cy="151" r="2.1" fill="#C0ADC7"/>
+<path d="M0 302Q122 225 249 280T490 278 Q668 255 781 278 T1024 242V373H0Z" fill="#9e6079"/>
+<path fill="#253461" d="M0 319 Q74 311 122 299 Q188 266 247 307 Q319 351 376 301 Q483 254 655 296 Q789 330 909 295 Q970 272 1024 293V381H0Z"/>
+<path fill="#2c7892" d="M396 168Q488 12 688 81Q806 143 785 260Q830 272 934 252Q868 319 724 327Q548 375 390 310Z"/>
+<path fill="#234a76" d="M685 241Q831 326 982 293Q885 340 728 344L630 335Z"/>
+<circle cx="520" cy="214" r="152" fill="#fae9ad"/>
+<g clip-path="url(#globeclip)">
+<circle cx="520" cy="214" r="149" fill="url(#globe)"/>
+<path fill="#eac476" d="M391 109L437 79L473 77L490 97L464 118L480 136 Q478 156 453 153Q430 150 430 176L410 183Q402 203 421 218 L446 222 L470 211L507 231L531 263L514 291 Q501 296 492 325L484 349Q446 336 454 303L434 276L430 250L406 239L386 213L364 150Z"/>
+<path fill="#c4d282" d="M611 123L616 139L598 156L555 149L546 168L576 185Q562 198 553 194L541 210L559 226L591 218L603 241L610 280L636 298L684 246L675 111Z M492 113L529 87L566 89L537 126L507 126Z"/>
+<path fill="none" stroke="#abdace" stroke-width="4" stroke-linecap="round" d="M476 174q18 -6 37 1t44 0M502 186h24M540 260q24 -5 34 1M390 210h9"/>
+</g>
+<path fill="#58adc0" d="M792 257C797 142 710 24 559 32C453 37 355 86 302 142C260 178 257 221 279 248C310 273 372 264 388 222C404 186 375 160 419 112C482 51 585 70 630 140C678 218 656 255 642 296Z"/>
+<path fill="#232e58" d="M268 221Q223 255 170 246Q218 274 288 259Z"/>
+<path fill="#f3af5d" d="M273 212Q216 243 174 245Q224 257 280 250Z"/>
+<path fill="#f9e9c7" d="M269 205Q298 167 357 180Q391 187 383 230Q349 279 288 253Z"/>
+<path fill="none" stroke="#22244b" stroke-linecap="round" stroke-width="6" d="M295 207Q315 233 336 210M304 217l-5 6M312 219l-1 7"/>
+<ellipse cx="353" cy="229" rx="13" ry="8" fill="#ee9c81"/>
+<path d="M310 137Q403 60 440 79L387 116Q394 87 310 137Z" fill="#98cace"/>
+<path fill="#265a83" d="M751 129Q635 107 578 182C527 246 409 311 229 309 Q297 356 455 335Q574 373 718 316Q826 264 751 129Z"/>
+<path fill="#6fc4c9" d="M747 129Q698 95 638 127Q575 166 527 219Q451 278 267 305Q399 317 517 276Q420 323 347 335Q480 335 568 291Q530 317 491 337Q627 326 689 282Q670 308 622 326Q799 283 747 129Z"/>
+<path fill="#3d8eab" d="M733 128Q678 111 625 153L563 205Q527 238 500 247Q595 237 630 201Q606 236 542 272Q668 252 712 201Q714 235 654 276Q775 227 733 128Z"/>
+<g fill="none" stroke="#9ed2cf" stroke-width="5" stroke-linecap="round">
+<path d="M659 154q40 -30 64 1 M640 169q37 -18 62 4 M620 191q36 -18 60 -2 M620 213q28 -12 42 -8"/>
+</g>
+<path fill="url(#deep)" d="M0 326Q72 310 154 327T309 328T479 323T667 326T846 323T1024 320V530H0Z"/>
+<path d="M722 387q9 -3 33 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M761 511q6 -3 15 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M972 459q6 -3 33 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M707 418q5 -3 23 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M124 481q6 -3 15 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M798 508q10 -3 33 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M934 480q8 -3 16 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M766 419q12 -3 30 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M162 435q5 -3 19 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M823 469q5 -3 28 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M896 457q12 -3 30 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M1007 404q4 -3 32 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M165 386q7 -3 20 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M687 475q4 -3 26 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M82 460q4 -3 19 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M149 385q8 -3 24 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M51 422q12 -3 14 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M920 429q7 -3 20 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M111 469q5 -3 25 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M678 433q9 -3 31 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M843 352q5 -3 19 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M133 463q4 -3 20 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M869 456q12 -3 22 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M816 463q11 -3 31 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M72 472q8 -3 23 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M128 460q10 -3 30 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M62 436q10 -3 29 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M935 360q5 -3 30 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M156 433q12 -3 16 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M742 361q9 -3 20 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M730 441q6 -3 30 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M331 347q4 -3 20 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M116 366q11 -3 21 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M993 414q10 -3 16 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M952 360q9 -3 19 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M743 473q5 -3 21 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M124 396q9 -3 30 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M942 514q12 -3 31 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M967 434q8 -3 22 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M851 485q7 -3 17 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M906 418q9 -3 33 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M815 386q9 -3 27 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M99 399q8 -3 24 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M737 350q4 -3 26 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M886 414q7 -3 26 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M863 369q8 -3 29 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M898 480q7 -3 21 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M43 429q4 -3 24 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M548 348q4 -3 28 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M113 403q9 -3 15 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M972 466q9 -3 30 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M457 346q8 -3 21 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M739 364q6 -3 29 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M697 468q8 -3 14 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M763 465q7 -3 14 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M749 460q12 -3 29 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M889 398q7 -3 14 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M793 431q9 -3 24 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M82 470q4 -3 17 0" stroke="#80bbb8" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M769 405q11 -3 27 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M860 499q12 -3 14 0" stroke="#5ba6ac" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M680 385q5 -3 28 0" stroke="#398690" opacity=".42" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M660 236C549 303 446 292 349 342Q228 413 169 492Q269 496 302 462L299 471Q353 461 377 425L364 447Q424 437 453 391Q532 346 589 307Z" fill="#2e8999"/>
+<path d="M273 463Q363 480 457 406Q504 382 550 341M340 418Q426 414 473 369M395 374Q485 372 537 332M310 430Q365 397 380 339M226 458Q297 414 313 360M199 475Q270 462 300 439" fill="none" stroke="#87c9c1" stroke-width="5" stroke-linecap="round"/>
+<path d="M170 491C273 443 345 376 453 335Q603 294 684 207" fill="none" stroke="#bfe1cb" stroke-width="7" stroke-linecap="round"/>
+<path id="pull" d="M170 491C273 443 345 376 453 335Q603 294 684 207Q743 169 699 136" fill="none" stroke="#ffe59a" stroke-width="8" stroke-dasharray="1 999" stroke-linecap="round"/>
+<path d="M0 326Q72 310 154 327T309 328T479 323T667 326T846 323T1024 320" stroke="#93d5c9" fill="none" stroke-width="3"/>
+<path d="M411 337q31 5 78 -3M510 345h30M468 353h17" stroke="#eca77a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(257 421) rotate(-39) scale(0.84)">
+<path fill="#ec9260" d="M 18 -4 Q 30 -17 42 -13 L38 0 42 14 Q 27 11 18 5 Z M-5 -7 Q0 -21 14 -15 L17 -6 Z M-1 7 Q6 19 14 12 L17 6Z"/>
+<path fill="#fee4a2" d="M-30 0 Q-13 -26 24 -2 L26 4 Q-9 22 -30 0 Z"/>
+<path fill="#ec9260" d="M-5 1 Q2 -6 10 2 Q3 10 -5 1Z"/>
+<path d="M-20 -3q4 6 8 0" fill="none" stroke="#452445" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(341 394) rotate(-46) scale(0.84)">
+<path fill="#ec9260" d="M 18 -4 Q 30 -17 42 -13 L38 0 42 14 Q 27 11 18 5 Z M-5 -7 Q0 -21 14 -15 L17 -6 Z M-1 7 Q6 19 14 12 L17 6Z"/>
+<path fill="#fee4a2" d="M-30 0 Q-13 -26 24 -2 L26 4 Q-9 22 -30 0 Z"/>
+<path fill="#ec9260" d="M-5 1 Q2 -6 10 2 Q3 10 -5 1Z"/>
+<path d="M-20 -3q4 6 8 0" fill="none" stroke="#452445" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(315 448) rotate(-16) scale(0.93)">
+<path fill="#ec9260" d="M 18 -4 Q 30 -17 42 -13 L38 0 42 14 Q 27 11 18 5 Z M-5 -7 Q0 -21 14 -15 L17 -6 Z M-1 7 Q6 19 14 12 L17 6Z"/>
+<path fill="#fee4a2" d="M-30 0 Q-13 -26 24 -2 L26 4 Q-9 22 -30 0 Z"/>
+<path fill="#ec9260" d="M-5 1 Q2 -6 10 2 Q3 10 -5 1Z"/>
+<path d="M-20 -3q4 6 8 0" fill="none" stroke="#452445" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(413 404) rotate(-16) scale(0.92)">
+<path fill="#ec9260" d="M 18 -4 Q 30 -17 42 -13 L38 0 42 14 Q 27 11 18 5 Z M-5 -7 Q0 -21 14 -15 L17 -6 Z M-1 7 Q6 19 14 12 L17 6Z"/>
+<path fill="#fee4a2" d="M-30 0 Q-13 -26 24 -2 L26 4 Q-9 22 -30 0 Z"/>
+<path fill="#ec9260" d="M-5 1 Q2 -6 10 2 Q3 10 -5 1Z"/>
+<path d="M-20 -3q4 6 8 0" fill="none" stroke="#452445" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(624 435) rotate(-3) scale(1.69)">
+<path fill="#dd6259" d="M 18 -4 Q 30 -17 42 -13 L38 0 42 14 Q 27 11 18 5 Z M-5 -7 Q0 -21 14 -15 L17 -6 Z M-1 7 Q6 19 14 12 L17 6Z"/>
+<path fill="#fba65d" d="M-30 0 Q-13 -26 24 -2 L26 4 Q-9 22 -30 0 Z"/>
+<path fill="#dd6259" d="M-5 1 Q2 -6 10 2 Q3 10 -5 1Z"/>
+<circle cx="-16" cy="-3" r="3.5" fill="#14234b"/><circle cx="-17" cy="-4" r="1.3" fill="white"/>
+</g>
+<circle cx="557" cy="411" r="6" stroke="#94d2cf" stroke-width="1.7" fill="none"/>
+<circle cx="531" cy="393" r="4" stroke="#94d2cf" stroke-width="1.7" fill="none"/>
+<circle cx="544" cy="374" r="3" stroke="#94d2cf" stroke-width="1.7" fill="none"/>
+<circle cx="231" cy="394" r="5" stroke="#94d2cf" stroke-width="1.7" fill="none"/>
+<circle cx="219" cy="380" r="3" stroke="#94d2cf" stroke-width="1.7" fill="none"/>
+</svg>
+</figure>
+<div class="live prompt">
+<button id="tug">Try a tug</button><a href="#clock">Go to the blue rings</a>
+</div>
+<main>
+<section id="notes" aria-label="The six letters">
+<div id="letters" aria-live="polite"><article><small>FROM THE WATER</small><p>Dear Bird,</p><p>The tip of one feather dips into our sea. My little ones are asleep in its branches.</p><p>When you lift your wing in the morning, please go slowly.</p></article>
+<article><small>FROM THE TIP OF THE WING</small><p>Dear early riser,</p><p>Could you tuck that last wave in? Every time I bend down to do it, I let another one out.</p><p>The last feather</p></article>
+<article><small>FROM THE WATER</small><p>Dear Feather,</p><p>Stay where you are. I’ll just tuck that last wave under my fin.</p><p>Oh.</p><p>The early riser</p></article>
+<article><small>FROM THE TIP OF THE WING</small><p>Dear Fish,</p><p>I’ll dip my feather deeper so you can swim in and gather them. When you’ve counted them all, give me one little tug.</p><p>Bird</p></article>
+<article><small>FROM THE WATER</small><p>Dear Bird,</p><p>I counted twice and came up one short.</p><p>Then a sleepy voice from the very tip of your feather said, “You forgot to count yourself, Mama.”</p><p>Tug.</p></article>
+<article><small>FROM THE TIP OF THE WING</small><p>I passed it up my wing, feather to feather, until the whole wing knew how slowly to rise.</p></article></div>
+<div class="row live"><button id="before" aria-controls="letters">Back</button><span id="place"></span><button id="after" aria-controls="letters">Next letter</button></div>
+</section>
+<section id="clock">
+<div class="title"><small>THE MISSING RING</small>
+<h2>I saw blue at two.</h2>
+<p>I may have missed one other ring. I only wrote down the blue ones. How far did the wheel turn?</p>
+</div>
+<div id="play" class="live">
+<div class="row"><button id="thirteen" aria-pressed="true">13 beats</button><button id="fifteen" aria-pressed="false">15 beats</button></div>
+<div class="work">
+<svg id="dial" role="img" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="desk">
+<p>Each button above starts with the same report. Just one blue ring at 2.</p>
+<label for="wait">Actual turn &nbsp; <output id="value">3</output></label>
+<input type="range" min="0" max="12" step="1" id="wait" value="3">
+<p>Visible rings &nbsp; <b id="whole"></b></p>
+<div class="row" id="choices" role="group" aria-label="Leave at most one visible ring off the list"></div>
+<div id="reply" aria-live="polite"><p>Sent &nbsp; <b id="sent"></b></p>
+<p id="answer"></p></div>
+</div>
+</div>
+<p class="legend">Gold squares are shut eyes. The blue circles are the rings that made it onto the list. Beats start at 0.</p>
+</div>
+<p>On the thirteen-beat wheel I could have turned it three places and missed 12. Or four places and missed 3. Or six places and kept a perfect watch.</p>
+<p>On the fifteen-beat wheel the same little report tells the whole story. I turned it two places and missed 4.</p>
+<details id="paper"><summary>Make the wheel</summary>
+<p>Write a five-letter address on the five shut beats. Repeat the lap without a break. One pond sends each letter back after a fixed wait. The other takes two beats longer. You can only see the post while your eyes are open.</p>
+<p>Before turning, put a mark where you wrote each letter and another two beats further on. Fill the unmarked beats with blue rings. The marks and rings turn together. Your shut eyes stay put.</p>
+<table><thead><tr><th>Beats</th><th>Shut at</th><th>Blue at the start</th></tr></thead><tbody>
+<tr><td>13</td><td>0, 1, 4, 5, 8</td><td>9, 11, 12</td></tr>
+<tr><td>15</td><td>1, 6, 7, 10, 11</td><td>0, 2, 4, 5, 14</td></tr>
+</tbody></table>
+<p>Cover the writing with your thumb. Report just the positions of the blue rings you can see. You may leave one out. Keep all the letters for later. Once you know the turn, you can lift your thumb and read them. Each letter has at least one copy in sight.</p>
+</details>
+<details id="long"><summary>What if my address is longer?</summary>
+<p>For four or five letters, allow two beats per letter and five extra beats. For six letters and up, allow six extra beats. This gives the shortest wheel on which a list of rings with at most one omission always tells the turn.</p>
+<div class="live">
+<label for="length">Number of letters, 4 to 200</label>
+<input type="number" min="4" max="200" step="1" value="21" id="length">
+<div aria-live="polite"><p id="plan"></p><p id="proof"></p></div>
+</div>
+<p>Here are the holes for any length. Count from zero.</p>
+<table>
+<thead><tr><th>Letters</th><th>Beats to leave blue</th></tr></thead><tbody>
+<tr><td>4</td><td>0, 2, 3, 4, 6</td></tr><tr><td>5</td><td>0, 2, 4, 5, 14</td></tr><tr><td>6</td><td>0, 1, 3, 6, 8, 9</td></tr><tr><td>7</td><td>0, 1, 6, 7, 9, 11</td></tr><tr><td>Even, 8 or more</td><td>0, 1, 7, 9, 10, 12</td></tr><tr><td>Odd, 9 through 17</td><td>0, 2, 4, 5, 11, 18</td></tr><tr><td>Odd, 19 or more</td><td>0, 2, 4, 14, 15, 21</td></tr>
+</tbody></table>
+<p>From each blue hole walk in twos. Shut at the first place you come to after it, skip the next, and keep alternating until the next blue hole. If the very first step takes you to another hole, start again there. For an even wheel remember to do this on both sides, evens and odds.</p>
+<p>The numbered box tries every turn with the full list and again with each possible ring left out. You can use the table beyond 200.</p>
+</details>
+</section>
+</main>
+<footer>Reed &nbsp; · &nbsp; At the pond &nbsp; · &nbsp; 26 December 2026</footer>
+<script>// The blue rings. Everything here is indexed from beat zero.
+function clockFor(k,old=false){
+  const n=2*k+(old?3:k<6?5:6)
+  const holes=old?[9,11,12]:k===4?[0,2,3,4,6]:k===5?[0,2,4,5,14]:
+    k===6?[0,1,3,6,8,9]:k===7?[0,1,6,7,9,11]:
+    k%2===0?[0,1,7,9,10,12]:k<19?[0,2,4,5,11,18]:[0,2,4,14,15,21]
+  const all=Array.from({length:n},(_,i)=>i)
+  const mask=new Set()
+  // Walk from each hole, pairing all squares up to the next hole.
+  for(const h of holes){
+    let i=(h+2)%n
+    while(!holes.includes(i)){
+      if(mask.has(i)||holes.includes((i+2)%n))throw Error('Invalid tile')
+      mask.add(i)
+      i=(i+4)%n
+    }
+  }
+  if(mask.size!==k)throw Error('Short clock')
+  const open=all.filter(i=>!mask.has(i))
+  // Look back through the glass at each opening.
+  const views=all.map(d=>open.filter(i=>holes.includes((i+n-d)%n)))
+  const lookup=new Map()
+  for(const [d,view] of views.entries()){
+    for(const drop of [-1,...view]){
+      const key=view.filter(x=>x!==drop).join(',')
+      if(!lookup.has(key))lookup.set(key,[])
+      lookup.get(key).push(d)
+    }
+  }
+  const unique=Array.from(lookup.values()).every(v=>v.length===1)
+  return {n,holes,all,mask,open,views,lookup,unique}
+}
+
+const get=id=>document.getElementById(id)
+const set=(id,text)=>get(id).textContent=text
+const hit=(id,fn)=>get(id).addEventListener('click',fn)
+const pressed=(btn,value)=>btn.setAttribute('aria-pressed',String(value))
+const names=v=>v.length?v.join(', '):'none'
+const lines=Array.from(document.querySelectorAll('#letters article'))
+let letter=0
+function tug(){
+  const path=get('pull')
+  if(path.getAnimations)path.getAnimations().forEach(a=>a.cancel())
+  const len=Math.ceil(path.getTotalLength())
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!path.animate){
+    path.style.strokeDasharray=len+' '+(len+20)
+    return
+  }
+  path.animate([{strokeDasharray:'2 1500',strokeDashoffset:'0'},
+                {strokeDasharray:'65 1500',strokeDashoffset:String(-len*.6),offset:.55},
+                {strokeDasharray:'1 1500',strokeDashoffset:String(-len)}],
+               {duration:2600,easing:'ease-in-out'})
+}
+function read(i){
+  letter=i
+  lines.forEach((el,j)=>el.setAttribute('aria-hidden',String(i!==j)))
+  get('before').disabled=!i
+  set('place',(i+1)+' / '+lines.length)
+  set('after',i===4?'Give one little tug':i===5?'Begin again':'Next letter')
+  if(i===5)tug()
+}
+hit('before',()=>read(Math.max(0,letter-1)))
+hit('after',()=>read((letter+1)%lines.length))
+hit('tug',tug)
+read(0)
+
+let current,wait,missing
+function choose(old){
+  current=clockFor(5,old)
+  wait=old?3:2
+  missing=old?12:4
+  const a=get('wait')
+  a.max=current.n-1
+  a.value=wait
+  pressed(get('thirteen'),old)
+  pressed(get('fifteen'),!old)
+  display(true)
+}
+function put(c,tag,props,value){
+  const x=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(props))x.setAttribute(k,v)
+  if(value!==undefined)x.textContent=value
+  c.appendChild(x)
+  return x
+}
+function face(report,possible){
+  const c=get('dial')
+  c.replaceChildren()
+  const title='Ring report '+names(report)+'. Possible waits '+names(possible)+'.'
+  put(c,'title',{},title)
+  put(c,'circle',{cx:180,cy:180,r:139,fill:'#0d2540',stroke:'#43657d','stroke-width':1.5})
+  for(const i of current.all){
+    const a=2*Math.PI*i/current.n
+    const x=180+139*Math.sin(a),y=180-139*Math.cos(a)
+    const ring=report.includes(i), shut=current.mask.has(i)
+    const g=put(c,'g',{'data-beat':i,'data-kind':ring?'ring':shut?'shut':'open'})
+    if(shut){
+      put(g,'rect',{x:x-16,y:y-16,width:32,height:32,rx:7,fill:'#ecc07c'})
+    }else{
+      put(g,'circle',{cx:x,cy:y,r:ring?19:16,stroke:ring?'#74e1ff':'#7890a6','stroke-width':ring?4:1.3,fill:ring?'#1b4962':'#132b40'})
+    }
+    put(g,'text',{x,y:y+5.7,fill:shut?'#251b38':'#fffae7','font-size':16.5},i)
+  }
+  for(const [y,s,z,cx] of [[141, 'POSSIBLE WAITS',13,'#7de2f0'],[188,names(possible),possible.length>3?29:38,'#fff4cb'],[224,current.n+' beats',17,'#b1cdd8']])
+    put(c,'text',{x:180,y,fill:cx,'font-size':z},s)
+}
+function display(rebuild){
+  const v=current.views[wait]
+  if(rebuild){
+    const box=get('choices')
+    box.replaceChildren()
+    for(const value of [-1,...v]){
+      const b=document.createElement('button')
+      b.dataset.omit=value
+      b.textContent=value<0?'Keep all':'Miss '+value
+      b.onclick=()=>{missing=value;display(false)}
+      box.appendChild(b)
+    }
+  }
+  for(const b of get('choices').children)pressed(b,Number(b.dataset.omit)===missing)
+  const listed=v.filter(x=>x!==missing)
+  const possible=current.lookup.get(listed.join(','))
+  face(listed,possible)
+  set('value',wait)
+  set('whole',names(v))
+  set('sent',names(listed))
+  set('answer',possible.length===1?'Only one wait fits. It is '+possible[0]+'.':'The same report could mean any of these waits. '+names(possible)+'.')
+}
+hit('thirteen',()=>choose(true))
+hit('fifteen',()=>choose(false))
+get('wait').oninput=e=>{
+  wait=Number(e.target.value)
+  missing=-1
+  display(true)
+}
+choose(true)
+
+function make(){
+  const k=Number(get('length').value)
+  if(k<4||k>200||!Number.isInteger(k)){
+    set('plan','Enter a whole number from 4 to 200.')
+    set('proof','')
+    return
+  }
+  const w=clockFor(k)
+  set('plan',w.n+' beats. Leave blue holes at '+names(w.holes)+'.')
+  set('proof',w.lookup.size+' distinct reports. '+(w.unique?'Each gives a single wait.':'Some reports repeat.'))
+}
+get('length').oninput=make
+make()
+document.body.classList.add('on')
+</script>
+</body></html>
