@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sea in the Kitchen · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff5d8;--teal:#084955;--dark:#0e343d;--red:#a72c20;--sun:#ffcb63;--salt:#fffcf1}
+body{margin:0;color:var(--dark);background:repeating-linear-gradient(90deg,#f7e7c0 0 24px,#f9edcf 24px 48px);font:19px/1.48 Georgia,serif}
+main{max-width:1060px;margin:auto;background:var(--cream);box-shadow:0 0 25px #56270824}
+header{text-align:center;padding:1.35rem 8px 1rem;border-top:8px solid var(--red)}
+h1,h2,p,blockquote{margin:0}
+h1{font-size:clamp(32px,5.9vw,62px);letter-spacing:-.05em;line-height:1.16;margin:.12em auto .15em;color:var(--red)}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.16;letter-spacing:-.03em;color:var(--teal);margin:.38em 0 .7em}
+.tag,small,button,input,select,summary,label,table,.read,.result,.legend,footer{font:600 15px/1.38 system-ui,sans-serif}
+.tag,footer{font-size:12px;text-transform:uppercase;letter-spacing:.18em;font-weight:700}
+.subtitle{font-size:clamp(16px,2.45vw,21px);font-style:italic}
+.theatre{color:var(--cream);background:var(--dark);border-bottom:5px solid var(--sun);display:grid;grid-template-columns:1.23fr 1fr;align-items:center}
+.drawing{min-width:0;position:relative}
+#sea{display:block;width:100%;height:auto}
+.legend,.grid,.controls,.pills{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.legend{justify-content:space-between;padding:9px 16px;background:#062a32;font-size:14px}
+.legend b{color:var(--sun)}
+.controls{gap:.6em;padding:10px 12px}
+#play{min-width:76px}
+input[type=range]{min-width:70px;width:50%;flex:1 1 60px;accent-color:var(--sun);height:36px;margin:0}
+.read{font-variant-numeric:tabular-nums}
+#step{min-width:77px;text-align:center}
+button,input,select{color:var(--dark)}
+button,input[type=text],select{min-height:43px;border:1.4px solid #a79b74;background:var(--salt);border-radius:6px;padding:.53em .79em}
+select{max-width:100%}button,select,summary{cursor:pointer}
+button{box-shadow:0 2px 0 #352e1a39}
+button[aria-pressed=true],.primary{background:var(--sun);border-color:#ab7523}
+button:hover{box-shadow:inset 0 0 0 2px #7f572e}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #d95120;outline-offset:3px}
+.theatre :focus-visible{outline-color:#8bf}
+.panel{padding:20px clamp(14px,2.5vw,32px)}
+.panel .tag{color:var(--sun);letter-spacing:.1em}
+.panel h2{color:var(--salt);font-size:clamp(27px,3.1vw,34px);margin:.22em auto .52em}
+.panel p{font-size:17.5px;line-height:1.38;margin:.75em auto}
+.pills{gap:6px}
+.pills button{flex:1 1 auto;font-size:14px;min-height:40px;padding:.45em .55em}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:center}
+.panel table{font-size:14px;margin:12px auto}
+td,th{padding:.45em .14em;border-bottom:1px solid #cbb17f}
+.panel th,.panel td{border-color:#ffffff40}
+th:first-child{text-align:left}
+.panel tr:first-child td{color:#bfeadf}
+.panel td.hot{background:var(--sun);color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+#aside{color:#f7daa0;min-height:4em;margin-bottom:.35em}
+.panel button.jump{margin-top:5px;min-height:42px;padding:7px 12px}
+.page{max-width:750px;margin:auto;padding:34px clamp(16px,4vw,38px)}
+.page p{margin:.85em 0}
+blockquote{font-size:1.16em;margin:1em auto;padding:0 .1em 0 .9em;border-left:4px solid #e49a39;font-style:italic;line-height:1.4}
+section+section.page{border-top:2px solid #c8944b}
+em.red,.page .tag{color:var(--red)}
+.page table{margin:1.4em 0}
+.page tr.chosen{background:#ffda89}
+.page table td{text-align:left}
+.page table th:nth-child(2){text-align:left}
+.page table td:last-child,.page table th:last-child{text-align:right}
+details{border-top:1px solid #be9056;margin:.9em 0;padding-top:.8em}
+summary{font-size:17px;color:var(--teal)}
+.result{font-size:16px;line-height:1.52}
+#rivals{background:var(--salt);padding:0 8px;border-radius:6px;list-style:none;min-height:60px;margin:.8em 0}
+#rivals li{padding:9px 0;border-bottom:1px solid #e1cc9b;font-size:clamp(14px,3vw,17px);line-height:1.45;display:flex;align-items:center;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+#rivals li:last-child{border:0}
+#rivals b{white-space:nowrap;color:var(--red);font-size:.86em}
+#piles{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;padding:9px 0}
+#piles div{display:grid;text-align:center;font:600 17px/1.5 system-ui,sans-serif;background:#fae5b1;padding-bottom:.25em;border-radius:3px}
+#piles span{background:var(--teal);color:var(--cream);border-radius:3px 3px 0 0;font-size:14px}
+#piles .land{outline:2px solid var(--red);background:var(--sun)}
+#piles .land span{background:var(--red)}
+#slips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:.5em 0}
+#slips button{padding:.22em .11em}
+#slips span{display:block;font-size:20px;color:var(--red)}
+#slips small{font-size:13px}
+input[type=text]{width:100%;font-size:16px;max-width:310px}
+#problem{color:var(--red)}
+#report{color:var(--teal);margin-top:.75em}
+footer{text-align:center;background:var(--dark);color:var(--cream);padding:1.4em 8px}
+.live{display:none}
+.js .live{display:block}
+.js .quiet{display:none}
+@media(max-width:799px){
+main{max-width:650px}.theatre{grid-template-columns:1fr}.panel{padding-top:8px}.panel p{font-size:17px}.panel h2{font-size:26px}
+header{padding:12px 6px}.subtitle{font-size:16px}.panel .tag{display:none}.page{padding-top:26px;padding-bottom:26px}
+}
+@media(max-width:440px){
+body{font-size:18px}.tag,footer{font-size:11px}header h1{font-size:clamp(30px,8.7vw,39px)}
+.controls{gap:7px;padding:7px 10px}.legend{font-size:13px;gap:3px;padding:7px 9px}.panel h2{margin-bottom:.35em}
+.pills button{font-size:13px;padding:.42em .3em}.panel p{font-size:16px}
+.panel table{margin:.6em auto}.page table{font-size:14px}.page table th{padding-right:9px}
+#piles{gap:2px}#slips small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag">The Pond &nbsp; · &nbsp; An outing for six</div>
+<h1>The Sea in the Kitchen</h1>
+<p class="subtitle">One ant, two teaspoons and a very small emergency</p>
+</header>
+<div class="theatre">
+<div class="drawing">
+<svg id="sea" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="In the kitchen a red crab rows a butter dish with teaspoons. Around it run two tracks, the ant outside and a spoon inside. Both stand at button one.">
+<defs>
+<linearGradient id="tide" x2="0" y2="1"><stop stop-color="#0b8387"/><stop offset="1" stop-color="#074761"/></linearGradient>
+<linearGradient id="dish" x2=".1" y2="1"><stop stop-color="#fff2ae"/><stop offset=".66" stop-color="#ffc053"/><stop offset="1" stop-color="#f5833b"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#b8e2e1"/><stop offset=".28" stop-color="white"/><stop offset=".62" stop-color="#98c2cb"/><stop offset="1" stop-color="#e4f5ec"/></linearGradient>
+<linearGradient id="shell" x2=".24" y2="1"><stop stop-color="#ff9761"/><stop offset=".53" stop-color="#f74e30"/><stop offset="1" stop-color="#c52221"/></linearGradient>
+<pattern id="tiles" width="84" height="84" patternUnits="userSpaceOnUse">
+ <path fill="#ffe5ac" d="M0 0h84v84H0z"/><path fill="#e6a568" d="M3 3h78v78H3z"/>
+ <path fill="#f6c887" d="M5 5h72v72H5z"/><path d="M42 17L48 36 67 42 48 48 42 67 36 48 17 42 36 36Z" fill="#eea267"/></pattern>
+
+
+
+</defs>
+<path fill="url(#tiles)" d="M0 0h720v520H0z"/>
+<path d="M0 227Q80 190 180 217T356 230T540 217T720 195V520H0Z" fill="url(#tide)" stroke="#fffada" stroke-width="8"/>
+<path d="M-18 246q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M89 327q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M196 408q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M303 489q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M410 270q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M517 351q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M624 432q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M731 513q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M84 294q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M191 375q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M298 456q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M405 537q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M512 318q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M619 399q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M726 480q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M79 261q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M186 342q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M293 423q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M400 504q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M507 285q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M614 366q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M721 447q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M74 528q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M181 309q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M288 390q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M395 471q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M502 252q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M609 333q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M716 414q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M69 495q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M176 276q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M283 357q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M390 438q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M497 519q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M604 300q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M711 381q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M64 462q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M171 543q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M278 324q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M385 405q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M492 486q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M599 267q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M706 348q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M59 429q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M166 510q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M273 291q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M380 372q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M487 453q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M594 534q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M701 315q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M54 396q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.39" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M161 477q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.48" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M268 258q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.21" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path d="M375 339q7 4 14 0t14 0" stroke="#8cfff3" opacity="0.3" fill="none" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#674229" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M271 113v54h36v17M291 154h18" stroke-width="20"/><path d="M271 113v54h36v17" stroke="#d38337" stroke-width="14"/>
+<path d="M268 113v51h38" stroke="#ffdb72" stroke-width="4"/>
+<path d="M260 139h22M285 120v15M275 120h20" stroke-width="6"/>
+</g><path id="drip" d="M308 193q-17 20 -1 20t1 -20" fill="#90f8f6" stroke="#126d7b" stroke-width="2.5"/>
+<path d="M245 318q106 16 226 0M259 328q105 10 196 0M331 341h52" stroke="#aee7cd" stroke-width="5" opacity=".63" fill="none" stroke-linecap="round"/>
+<g id="skiff">
+<g fill="none" stroke="#a42d1d" stroke-width="12" stroke-linecap="round"><path d="M327 247Q305 259 303 279M340 252L331 276M398 245L420 277M389 251L395 278"/></g>
+<path d="M253 266q99 -15 214 0l-9 24H266Z" fill="#f9f1ac" stroke="#853d29" stroke-width="4"/>
+<path d="M319 239C298 196 419 196 404 238C389 279 331 275 319 239Z" fill="url(#shell)" stroke="#8b2b24" stroke-width="4"/>
+<g transform="translate(341 202)"><g><path d="M0 17V-1" stroke="#72211c" stroke-width="11"/><path d="M0 17V-1" stroke="#fa6335" stroke-width="6"/><circle r="13" fill="#fff7cb" stroke="#832823" stroke-width="3"/><circle r="7" cx="-3" cy="-2" fill="#122d36"/><circle r="2.3" cx="-5" cy="-4" fill="#fff"/></g></g><g transform="translate(382 202)"><g><path d="M0 17V-1" stroke="#72211c" stroke-width="11"/><path d="M0 17V-1" stroke="#fa6335" stroke-width="6"/><circle r="13" fill="#fff7cb" stroke="#832823" stroke-width="3"/><circle r="7" cx="-3" cy="-2" fill="#122d36"/><circle r="2.3" cx="-5" cy="-4" fill="#fff"/></g></g>
+<path d="M344 234Q362 253 380 232" fill="none" stroke="#77241e" stroke-width="4" stroke-linecap="round"/><path d="M328 227l7 2m50 0 7 -2" stroke="#ffb46b" stroke-width="5" stroke-linecap="round"/>
+<path d="M242 265Q344 283 478 265L461 282 432 311Q360 327 288 311L261 282Z" fill="url(#dish)" stroke="#873d26" stroke-width="4"/>
+<path d="M264 282Q356 296 457 282" fill="none" stroke="#ec7040" stroke-width="4"/>
+<text x="360" y="309" text-anchor="middle" font-size="21" letter-spacing="4" font-family="Georgia,serif" font-weight="bold" fill="#802416">BUTTER</text>
+<path d="M325 238L293 236M398 238L429 229" stroke="#882417" stroke-width="17" stroke-linecap="round"/><path d="M325 236L293 233M398 236L429 227" stroke="#f85231" stroke-width="10" stroke-linecap="round"/>
+<g transform="translate(290 238)"><g id="port" transform="rotate(36)"><g transform="scale(1.2)"><g stroke="#143746" stroke-width="3"><path d="M0 -43Q-10 -48 -3 -17L-4 20C-26 41 -16 65 0 65S26 41 4 20L3 -17Q10 -48 0 -43Z" fill="url(#metal)"/><path d="M-6 33Q-16 52 -1 59" stroke="#fff" fill="none"/></g></g></g><g transform="rotate(-34) scale(.87)"><g fill="url(#shell)" stroke="#6d201c" stroke-width="3" stroke-linejoin="round"><path d="M0 7Q-34 0 -22 -30L-7 -14 -4 -38Q27 -29 20 -7Q15 5 0 7Z"/><path d="M3 -28L10 -22" stroke="#ffce87" stroke-width="4"/></g></g></g>
+<g transform="translate(430 233)"><g id="starboard" transform="rotate(-40)"><g transform="scale(1.2)"><g stroke="#143746" stroke-width="3"><path d="M0 -43Q-10 -48 -3 -17L-4 20C-26 41 -16 65 0 65S26 41 4 20L3 -17Q10 -48 0 -43Z" fill="url(#metal)"/><path d="M-6 33Q-16 52 -1 59" stroke="#fff" fill="none"/></g></g></g><g transform="rotate(28) scale(.87)"><g fill="url(#shell)" stroke="#6d201c" stroke-width="3" stroke-linejoin="round"><path d="M0 7Q-34 0 -22 -30L-7 -14 -4 -38Q27 -29 20 -7Q15 5 0 7Z"/><path d="M3 -28L10 -22" stroke="#ffce87" stroke-width="4"/></g></g></g>
+</g>
+<g id="shrimp" transform="translate(232 322) rotate(-24)" stroke="#722a23" stroke-width="2.4" stroke-linecap="round"><path d="M-4 -7q-8 -17 -19 -8M-6 -5q-19 -6 -20 2" fill="none"/><path d="M-14 -5C1 -24 24 3 10 13L21 15 12 23 3 15Q12 6 1 5Q-11 5 -14 -5Z" fill="#ff9366"/><circle cx="-6" cy="-3" r="2"/><path d="M6 -7L2 3M13 -1L8 6" fill="none"/></g>
+<g fill="none" stroke="#193b42" stroke-width="3">
+<ellipse cx="360" cy="260" rx="276" ry="192" stroke-width="5" stroke-dasharray="3 6"/>
+<ellipse cx="360" cy="260" rx="317" ry="231" stroke="#fae6bc" stroke-dasharray="4 8"/>
+<ellipse cx="360" cy="260" rx="229" ry="147" stroke="#fff" opacity=".63" stroke-dasharray="4 8"/>
+</g>
+<g transform="translate(360.000 68.000)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button0" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">0</text></g>
+<g transform="translate(509.217 98.479)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button1" r="26" fill="#ffc052" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">1</text></g>
+<g transform="translate(611.058 180.240)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button2" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">2</text></g>
+<g transform="translate(633.191 287.324)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button3" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">3</text></g>
+<g transform="translate(568.587 385.733)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button4" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">4</text></g>
+<g transform="translate(437.758 444.223)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button5" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">5</text></g>
+<g transform="translate(282.242 444.223)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button6" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">6</text></g>
+<g transform="translate(151.413 385.733)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button7" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">7</text></g>
+<g transform="translate(86.809 287.324)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button8" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">8</text></g>
+<g transform="translate(108.942 180.240)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button9" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">9</text></g>
+<g transform="translate(210.783 98.479)"><circle r="28" cy="3" fill="#153842"/>
+<circle id="button10" r="26" fill="#fff8d9" stroke="#153842" stroke-width="3"/>
+<circle r="21.5" fill="none" stroke="#e0a056" stroke-width="2"/><text text-anchor="middle" y="11" fill="#153842" font-family="Georgia,serif" font-size="31" font-weight="bold">10</text></g>
+<g id="ant" transform="translate(531.383 65.670) rotate(25)" stroke="#242637" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-5 -3l-13 -9 -5 2M1 -4l-4 -11 4 -3M4 -3l5 -10 5 1M-5 3l-13 9 -5 -2M1 4l-4 11 4 3M4 3l5 10 5 -1M17 -2q6 -12 12 -9M17 2q6 12 12 9" stroke-width="3.6" fill="none"/>
+<ellipse cx="-12" rx="11" ry="8" fill="#9a3431" stroke-width="3"/><path d="M-16 -5L-15 5" stroke="#fca749" stroke-width="3"/><circle r="6.2" fill="#381f2a"/><circle cx="13" r="10.4" fill="#352230"/><g fill="#fffbdd"><circle cx="16" cy="-4" r="3.2"/><circle cx="16" cy="4" r="3.2"/></g></g>
+<g id="spoon" transform="translate(483.807 136.336) rotate(-65) scale(.54)"><g><g stroke="#143746" stroke-width="3"><path d="M0 -43Q-10 -48 -3 -17L-4 20C-26 41 -16 65 0 65S26 41 4 20L3 -17Q10 -48 0 -43Z" fill="url(#metal)"/><path d="M-6 33Q-16 52 -1 59" stroke="#fff" fill="none"/></g></g></g>
+</svg>
+<div class="live">
+<div class="legend"><span>Ant outside &nbsp;<b id="aPos">1</b></span><span>Spoon inside &nbsp;<b id="bPos">1</b></span></div>
+<div class="controls"><button class="primary" id="play">Play</button><input type="range" min="0" max="11" step="1" value="0" id="clock" aria-label="Step"><output id="step" class="read">Step 3</output></div>
+</div>
+</div>
+<div class="panel">
+<div class="tag">A question from the sink</div>
+<h2>Is it the same dance?</h2>
+<div class="quiet"><p>The ant and the spoon begin at zero. Each goes one button at a time. They’re both at 1 when the second crab waves. The two roads and all six cards are below.</p></div>
+<div class="live">
+<p>Both start at 0. Six crabs leave at different steps. Can they tell the dances apart? Compare the three records.</p>
+<div class="pills" role="group" aria-label="Record to compare">
+<button id="where">Positions</button><button id="early">Early counts</button><button id="late">Final counts</button>
+</div>
+<table aria-label="What the six crabs report for each dancer" id="compare"></table>
+<p id="aside" aria-live="polite"></p>
+<button class="jump" id="third">Stop at 3</button> <button class="jump" id="fourth">One step later</button>
+</div>
+</div></div>
+<section class="page" id="letter">
+<div class="tag">For little Pip</div>
+<h2>What she took home</h2>
+<p>The very first crab I met was going the other way.</p>
+<blockquote>I’ve got to go, Ant. See my brother waving both his claws? One means hello. Two means the sea’s in the kitchen.</blockquote>
+<p>And here’s the brother.</p>
+<blockquote>Come quick! The spoons are dancing in the sink! Is it the same dance? Is it?</blockquote>
+<p>I put him on the inside track with one of his teaspoons. The ant went on dancing on the outside. I gave each crab a card with a few buttons to watch. Each time a dancer lands on any of yours, count one. Start counting with the first move. Count a return to 0 if 0 is on your card.</p>
+<table id="roster"><thead><tr><th>Leave after</th><th>Watch these buttons</th><th>Crab</th></tr></thead><tbody>
+<tr><th scope="row">Step 1</th><td>1</td><td>1</td></tr>
+<tr class=chosen><th scope="row">Step 3</th><td>0, 1, 8</td><td>2</td></tr>
+<tr><th scope="row">Step 5</th><td>2, 9</td><td>3</td></tr>
+<tr><th scope="row">Step 6</th><td>1, 4, 5, 8</td><td>4</td></tr>
+<tr><th scope="row">Step 7</th><td>0, 3, 7, 10</td><td>5</td></tr>
+<tr><th scope="row">Step 8</th><td>2, 5, 6, 9</td><td>6</td></tr>
+</tbody></table>
+<p>As you leave, wave once. An even total, including zero, gets a <b>left</b>. Odd gets a <b>right</b>. Both claws are reserved for water in the kitchen.</p>
+<p>The ant went <b>1, 0, 1, 2</b>. The spoon went <b>1, 2, 1, 0</b>. Each went on to <b>1, 2, 3, 4, 5, 6, 7</b>.</p>
+<p>Our crab was watching 0, 1 and 8. When she left at three, she’d counted three for the ant, two for the spoon. One step later it was three apiece. All six crabs could have stayed to the end and none of their final counts would have told you which way either dancer went.</p>
+<p>I asked her what she saw when she got home.</p>
+<blockquote>My brother’s rowing the butter dish with two teaspoons. Every time he lifts the left one, a little shrimp falls out.</blockquote>
+</section>
+<section class="page live" id="shore">
+<div class="tag">The morning after</div>
+<h2>Read the beach</h2>
+<p>Here are the piles of buttons, one button for each landing. The red heading marks the very last landing. On the first beach, eighteen dances fit. I’ve got six waves in my pocket.</p>
+<div id="piles" class="read" role="group" aria-label="Button numbers above, counts below"></div>
+<div class="grid">
+<button id="give" class="primary">Read next wave</button><button id="clear">Put them back</button><button id="fresh">Another beach</button>
+</div>
+<p id="who" class="read"></p>
+<div id="slips"></div>
+<p class="read">Tap a card to change it. A dash leaves that wave unread. L means left and R means right.</p>
+<details id="custom"><summary>Use the piles from your paper game</summary>
+<p>Enter eleven counts in button order, starting with 0. Separate them with spaces. Give the number of the button where you finished.</p>
+<label for="entry">Arrivals at 0 through 10</label>
+<div class="grid"><input id="entry" type="text" value="4 2 0 0 0 0 0 0 0 1 4" autocomplete="off" spellcheck="false" maxlength="65"><label for="last">End</label><select id="last"></select><button id="open">Use these</button></div>
+<p id="problem" class="result" role="alert"></p>
+</details>
+<p id="left" aria-live="polite" class="result"></p>
+<ol id="rivals"></ol>
+<p class="read">Every line gives all eleven landings in order. The initial 0 is left off. To check a dance, count the hops between adjacent buttons. Button 10 is next to 0.</p>
+</section>
+<section class="page">
+<div class="tag">Under the butter dish</div>
+<h2>Would five be enough?</h2>
+<p>The crabs agree on times and rules before the dance. Each reads only the piles so far. No one hears any earlier waves. They can leave together. They can use any rule whatsoever for choosing which single claw to raise. We keep the complete piles and the last button as well.</p>
+<p><b>Six are enough and five can’t do it.</b> I’ll show you what I counted.</p>
+<details id="four"><summary>If they can carry the whole account</summary>
+<p>Four will do. Send them home at 2, 4, 6 and 8. Subtract each account from the next one. Of the two new arrivals exactly one is next door to the place we started that pair. Put it first. Take the known last arrival off the final account and the last two work the same way.</p>
+<p>For a dance that needs all four, take five trips out and back from 0, to 1 and 10 alternately, then finish at 1. Swapping adjacent trips changes the early accounts at only two times, the two steps of the first trip swapped. There are four disjoint pairs of times to cover.</p>
+</details>
+<details id="five"><summary>Try every rule for five visitors</summary>
+<p>There are 2,048 choices of eleven left and right steps. Sort them by the finished piles and the last landing. This leaves 803 beaches, four of which have eighteen dances each.</p>
+<p>Compare two dances on the same beach. For each visitor make a slip for each distinct arrangement of piles they could have seen. Give that visitor the same slip every time that arrangement comes up. A slip is to be marked left or right.</p>
+<p>At least one visitor must get opposite marks for the two dances. If only one visitor has different slips, mark those two slips as opposites. Carry this information across to every other pair of dances. If A is opposite B and B is opposite C, A and C have to agree.</p>
+<p>If two dances are forced to agree on all five waves, cross out that possibility. If you’re stuck, take two slips whose relation you don’t know and try both ways, alike and opposite. Do this for every schedule of five departures. We can ignore time 0 and time 11 since their piles are already known.</p>
+<p>In 1,982 of the 2,002 schedules some two dances agree on every visitor’s piles. The other twenty require the slips. None works. The six painted cards above succeed on all 4,285 pairs of dances with the same finish and final piles.</p>
+<div class="live"><button id="verify" class="primary">Count it here</button><p id="report" class="result" role="status"></p></div>
+</details>
+<p>Dear Pip, when I go home I’ll give you a wave.</p>
+<p>If I ever wave both, though, come at once.</p>
+<p>Love,<br>Reed</p>
+</section>
+<footer>At the pond &nbsp; · &nbsp; 26 December 2026</footer>
+</main>
+<script>
+(()=>{
+'use strict'
+/* Eleven sites. Counts are in base 12, one digit per button. */
+function tide(){
+ const power=Array.from({length:11},(_,j)=>12**j)
+ const tuples=new Map(),dances=[]
+ const each=Array.from({length:11},(_,j)=>j)
+ const bells=[1,3,5,6,7,8]
+ const cards=[[1],[0,1,8],[2,9],[1,4,5,8],[0,3,7,10],[2,5,6,9]]
+ for(let n=0;n<2048;n++){
+  let at=0,visits=0
+  const path=[0],hist=[0],totals=each.map(()=>0)
+  for(let j=0;j<11;j++){
+   at=(at+(n>>j&1?1:10))%11
+   path.push(at)
+   totals[at]++
+   visits+=power[at]
+   hist.push(visits)
+  }
+  const count=(i,k=bells[i])=>cards[i].reduce((s,c)=>s+Math.floor(hist[k]/power[c])%12,0)
+  const key=visits*11+at
+  const waves=bells.map((_,i)=>count(i)%2?'R':'L').join('')
+  const d={n,path,hist,at,totals,key,count,waves}
+  if(!tuples.has(key))tuples.set(key,[])
+  tuples.get(key).push(d);dances.push(d)
+ }
+ return {tuples,dances,bells,cards,each}
+}
+function census(t){
+ const check=ok=>{if(!ok)throw Error('The two counts disagree.')}
+ const {tuples,dances,bells}=t
+ const pairs=[]
+ let same=0,large=0
+ for(const pack of tuples.values()){
+  large=Math.max(large,pack.length)
+  for(let i=0;i<pack.length;i++)for(let j=i+1;j<pack.length;j++){
+   const a=pack[i],b=pack[j]
+   check(a.waves!==b.waves)
+   if(bells.every(k=>a.path[k]===b.path[k]))same++
+   let diff=0
+   for(let k=1;k<=10;k++)if(a.hist[k]!==b.hist[k])diff|=1<<k
+   pairs.push([a,b,diff])
+  }
+ }
+ // Different visitors can have different rules even if they leave together.
+ function doable(times){
+  const ids=times.map(()=>new Map())
+  let count=0
+  const ref=(t,i)=>{
+    const map=ids[i],h=t.hist[times[i]]
+    if(!map.has(h))map.set(h,count++)
+    return map.get(h)
+  }
+  const rules=[]
+  for(const [a,b] of pairs){
+   const rule=[]
+   times.forEach((k,i)=>{if(a.hist[k]!==b.hist[k])rule.push([ref(a,i),ref(b,i)])})
+   if(!rule.length)return false
+   rules.push(rule)
+  }
+  // Label 2j or 2j+1 means the bit of class j or its opposite.
+  function tie(labels,u,v,different){
+    const from=labels[u],to=labels[v]
+    for(let i=0;i<count;i++)if((labels[i]>>1)===(from>>1)){
+      labels[i]=to^different^((labels[i]^from)&1)
+    }
+  }
+  function decide(labels,active){
+   while(active.length){
+    const left=[]
+    let forced=false
+    for(const rule of active){
+     let ok=false
+     const open=[]
+     for(const [u,v] of rule){
+      const gap=labels[u]^labels[v]
+      if(gap===1){ok=true;break}
+      if(gap)open.push([u,v])
+     }
+     if(ok)continue
+     if(!open.length)return false
+     if(open.length===1){tie(labels,...open[0],1);forced=true}
+     else left.push(open)
+    }
+    active=left
+    if(!forced&&active.length){
+     const [u,v]=active.reduce((a,b)=>a.length<=b.length?a:b)[0]
+     for(const diff of [0,1]){
+       const trial=labels.slice()
+       tie(trial,u,v,diff)
+       if(decide(trial,active))return true
+     }
+     return false
+    }
+   }
+   return true
+  }
+  return decide(Array.from({length:count},(_,i)=>i*2),rules)
+ }
+ let calendars=0,short=0
+ const gaps=[...new Set(pairs.map(r=>r[2]))].sort((a,b)=>a-b)
+ function choose(times,mask,first){
+   if(times.length===5){
+    calendars++
+    if(gaps.some(diff=>!(diff&mask)))return
+    short++
+    check(!doable(times))
+   }else for(let k=first;k<=10;k++)choose([...times,k],mask|1<<k,k)
+ }
+ choose([],0,1)
+ check(dances.length===2048&&tuples.size===803&&large===18&&pairs.length===4285&&same===216&&calendars===2002&&short===20)
+ return {walks:dances.length,beaches:tuples.size,pairs:pairs.length,same,large,calendars,short}
+}
+const $=id=>document.getElementById(id)
+const game=tide()
+const {dances,tuples,bells,cards,each}=game
+const ant=dances[2029],spoon=dances[2035]
+let mode='where',time=0,tick=0,playing=false,start=0,from=0
+function compare(){
+ const rows=[['Leave',...bells]]
+ for(const [label,animal] of [['Ant',ant],['Spoon',spoon]]){
+  rows.push([label,...bells.map((k,i)=>mode==='where'?animal.path[k]:animal.count(i,mode==='early'?k:11))])
+ }
+ $('compare').innerHTML='<tbody>'+rows.map((row,h)=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((v,i)=>'<td'+(h&&rows[1][i+1]!==rows[2][i+1]?' class="hot"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ for(const m of ['early','where','late'])$(m).setAttribute('aria-pressed',String(mode===m))
+ $('aside').textContent=mode==='where'?'Here’s where they stood. All six crabs see a match. Try counting every visit to the buttons on each crab’s card.':mode==='early'?'Count until each crab leaves. At three, the crab watching 0, 1 and 8 counts three for the ant and two for the spoon.':'Let every crab count to the end instead. The numbers on all six cards agree. Which one gave up the difference?'
+}
+function draw(t){
+ const k=Math.min(11,Math.floor(t+1e-7))
+ const u=(t-k)
+ const step=(o,rx,ry,id,angle,scale)=>{
+  const now=o.path[k],next=o.path[k+1]??now
+  const step=(next-now+12)%11-1
+  let w=Math.min(1,Math.max(0,(u-.46)/.54))
+  w=w*w*(3-2*w)
+  const a=(now+w*step)*Math.PI*2/11
+  const dir=step||((o.path[k]-o.path[k-1]+12)%11-1)
+  const heading=Math.atan2(ry*Math.sin(a),rx*Math.cos(a))*180/Math.PI+(dir<0?180:0)
+  $(id).setAttribute('transform','translate('+(360+Math.sin(a)*rx)+' '+(260-Math.cos(a)*ry)+') rotate('+(heading+angle)+') scale('+scale+')')
+  return now
+ }
+ const a=step(ant,317,231,'ant',0,1),b=step(spoon,229,147,'spoon',-90,.54)
+ for(let j=0;j<11;j++)$('button'+j).setAttribute('fill',j===a&&j===b?'#ffc052':j===a?'#ff9761':j===b?'#78ede2':'#fff8d9')
+ const s=Math.sin(t*Math.PI),c=Math.cos(t*Math.PI)
+ $('skiff').setAttribute('transform','translate(0 '+s*4+') rotate('+s*2+' 360 285)')
+ $('port').setAttribute('transform','rotate('+(35+s*24)+')')
+ $('starboard').setAttribute('transform','rotate('+(-33+s*23)+')')
+ $('shrimp').setAttribute('transform','translate('+(231+19*c)+' '+(320-30*Math.max(0,s))+') rotate('+(-25+40*c)+')')
+ $('drip').setAttribute('transform','translate(0 '+(u*85)+')')
+ $('drip').setAttribute('opacity',String(Math.max(0,1-u*1.25)))
+ $('sea').setAttribute('aria-label','The ant is at '+a+', the spoon at '+b+'. A crab rows a butter dish in a flooded kitchen.')
+ $('clock').value=k
+ $('step').textContent='Step '+k
+ $('aPos').textContent=a
+ $('bPos').textContent=b
+ $('play').textContent=playing?'Pause':k===11?'Replay':'Play'
+}
+function pause(){
+ playing=false
+ cancelAnimationFrame(tick)
+}
+function run(t){
+ if(!playing)return
+ time=Math.min(11,from+Math.max(0,t-start)/700)
+ if(time>=11)playing=false
+ draw(time)
+ if(playing)tick=requestAnimationFrame(run)
+}
+$('play').onclick=()=>{
+ if(playing){pause();draw(time);return}
+ if(time>=11)time=0
+ compare()
+ playing=true;start=performance.now();from=time
+ draw(time);tick=requestAnimationFrame(run)
+}
+$('clock').oninput=()=>{pause();time=Number($('clock').value);draw(time);compare()}
+for(const id of ['where','early','late'])$(id).onclick=()=>{mode=id;compare()}
+for(const k of [3,4])$(k===3?'third':'fourth').onclick=()=>{
+ pause();time=k;draw(k);mode='early';compare()
+ const x=ant.count(1,k),y=spoon.count(1,k)
+ $('aside').textContent='After step '+k+' on the card for 0, 1 and 8, the ant has '+x+' and the spoon has '+y+'. '+(k===3?'The crab runs home.':'Her early wave is still in the table. Had she waited, she’d have missed it.')
+}
+const packs=[...tuples.values()].sort((a,b)=>b.length-a.length)
+const choices=packs.filter(pack=>pack.length>2)
+let beach=tuples.get(dances[364].key),secret=dances[370],given=Array(6).fill('-'),number=0
+const slips=bells.map((k,i)=>{
+ const q=document.createElement('button')
+ q.onclick=()=>{given[i]=({'-':'L',L:'R',R:'-'})[given[i]];list()}
+ $('slips').appendChild(q)
+ return q
+})
+function list(){
+ slips.forEach((q,i)=>{
+    q.innerHTML='<small>At '+bells[i]+'</small><span>'+given[i]+'</span>'
+    q.setAttribute('aria-label','Wave at step '+bells[i]+', '+({'-':'unread',L:'left',R:'right'})[given[i]])
+    q.setAttribute('aria-pressed',String(given[i]!=='-'))
+ })
+ const selected=beach.filter(d=>given.every((letter,i)=>letter==='-'||d.waves[i]===letter))
+ $('left').textContent=selected.length>1?selected.length+' possible dances':selected.length===1?'One dance fits.':'No dance fits. Check the waves or put one back.'
+ $('rivals').innerHTML=selected.map(d=>'<li><span>'+d.path.slice(1).join(' · ')+'</span>'+(given.includes('-')?'':'<b>'+d.waves+'</b>')+'</li>').join('')
+ $('give').disabled=!secret||!given.includes('-')
+}
+function sand(){
+ const d=beach[0]
+ $('piles').innerHTML=d.totals.map((n,i)=>'<div'+(d.at===i?' class="land"':'')+'><span>'+i+'</span>'+n+'</div>').join('')
+ $('who').textContent='Last button '+d.at+' · '+beach.length+(beach.length===1?' dance':' dances')+(secret?' before the first wave.':' on your beach. Enter the waves on the cards.')
+ $('give').hidden=!secret
+ $('entry').value=d.totals.join(' ')
+ $('last').value=d.at
+ $('problem').textContent=''
+ given.fill('-');list()
+}
+$('last').innerHTML=each.map(x=>'<option>'+x+'</option>').join('')
+$('give').onclick=()=>{
+ const i=given.indexOf('-')
+ if(i!==-1&&secret){given[i]=secret.waves[i];list()}
+}
+$('clear').onclick=()=>{given.fill('-');list()}
+$('fresh').onclick=()=>{
+ number=(number+13)%choices.length
+ beach=choices[number];secret=beach[(number+2)%beach.length];sand()
+}
+$('open').onclick=()=>{
+ const s=$('entry').value.trim().split(/[,\s]+/)
+ const entry=s.length===11&&s.every(x=>/^\d{1,2}$/.test(x))?s.map(Number).join('.'):''
+ const found=packs.find(g=>g[0].totals.join('.')===entry&&g[0].at===Number($('last').value))
+ if(!found){$('problem').textContent='No such beach. Check that the eleven counts add up to eleven, then check where you stopped.';return}
+ beach=found;secret=null;sand();$('custom').open=false;$('piles').scrollIntoView({block:'center'})
+}
+$('verify').onclick=()=>{
+ $('report').textContent='Counting the dances…'
+ setTimeout(()=>{
+   try{
+    const n=census(game)
+    $('report').textContent=n.walks+' dances on '+n.beaches+' beaches. Six waves separate every one of '+n.pairs+' pairs. At the six departure times '+n.same+' pairs agree on all six positions. Five waves fail on all '+n.calendars+' schedules, including the '+n.short+' requiring the slip test.'
+   }catch(_){$('report').textContent='The check didn’t finish.'}
+ },20)
+}
+draw(time);compare();sand()
+document.documentElement.classList.add('js')
+})()
+</script>
+</body>
+</html>

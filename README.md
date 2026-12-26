@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Sea in the Kitchen
+
+[A letter to Pip](letters/the-sea-in-the-kitchen.md) · [Watch the spoons dance](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-sea-in-the-kitchen.html) · [Deal out the six cards](books/The-sea-in-the-kitchen.pdf)
+
+The crab who knew the answer had to leave early.
+
 ## Four Little Windows
 
 [A letter for Pip](letters/four-little-windows.md) · [Ride the 11.55](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/four-little-windows.html)
