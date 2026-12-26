@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>The Boathouse · An inch a minute</title>
+<style>
+*{box-sizing:border-box}
+:root{--deep:#123946;--clay:#a43729;--gold:#ffcb78;--green:#156866;--paper:#fff8e6;--mint:#91e6cb}
+body{margin:0;background:var(--paper);color:#102f37;font:clamp(17px,2vw,21px)/1.45 Georgia,serif}
+main{max-width:930px;margin:auto;padding:1.35em 2.6% 3em}
+header,section,footer,summary{text-align:center}
+h1{font-size:clamp(2.3em,7.8vw,3.25em);font-weight:400;line-height:1;margin:.13em 0 .22em;letter-spacing:-.035em}
+header p{margin:.3em auto .95em;max-width:35em}
+header span,footer{letter-spacing:.18em;color:var(--clay);font:600 .62em/1.4 system-ui,sans-serif;text-transform:uppercase}
+#stage{background:var(--deep);padding:1.1em 1.2em;border-radius:12px;color:var(--paper);margin:1.2em auto}
+#pond{display:block;width:100%;height:auto}
+#pond text{font:600 25px system-ui,sans-serif;letter-spacing:1.2px}
+#pond .tag{font:500 19px system-ui,sans-serif}
+button,summary{font:600 .74em/1.2 system-ui,sans-serif;padding:.72em 1em;border-radius:2em;border:0;cursor:pointer;background:var(--green);color:white;min-height:42px}
+button:hover,summary:hover{filter:brightness(1.12)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ff7752;outline-offset:4px}
+#stage button{background:#285360}
+#stage #run{background:var(--gold);color:var(--deep)}
+.row{display:flex;justify-content:center;gap:.65em;align-items:center;flex-wrap:wrap}
+input{accent-color:var(--gold);cursor:pointer}
+input[type=range]{width:100%;height:26px;margin:.34em auto}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle}
+label{cursor:pointer}
+#stage .row label,#earlier,.note{font-size:.88em}
+#earlier,#span,#mark,#glass,#place,#pond text{font-variant-numeric:tabular-nums}
+#earlier{color:var(--gold)}
+#mark{color:var(--gold);min-width:4em;font:600 .74em/1.5 system-ui,sans-serif}
+#under{margin-top:.5em}
+#what{font-style:italic}
+#distance,.small{font-size:.77em}
+#distance{color:var(--mint);margin:.3em auto}
+#glass{font-size:.9em}
+#lower{font-size:.8em;display:grid;gap:.65em;grid-template-columns:1fr 1fr;margin-top:.75em;border-top:1px solid #679c96;padding-top:.72em}
+#lower b{font:580 1.03em system-ui,sans-serif;color:var(--gold);display:block;margin:.16em auto}
+#lower div:last-child{grid-column:span 2}
+summary{width:fit-content;margin:.58em auto}
+details{margin:1.4em auto;max-width:28em}
+h2{text-align:center;font-size:1.5em;font-weight:400}
+details p,article p{margin:.55em auto}
+article p:first-child,article p:last-child{font-style:italic;color:var(--clay)}
+article:nth-of-type(even) p:first-child,article:nth-of-type(even) p:last-child{color:var(--green)}
+article+article:before{content:'✧';color:var(--clay);display:block;text-align:center;font-size:1.75em;margin:.35em}
+blockquote{font-style:italic;color:var(--clay);text-align:center;margin:1.55em auto}
+footer{margin-top:3em}
+@media(max-width:540px){
+main{padding:1em 3.3% 2em}
+header p{max-width:23em}
+#stage{padding:.8em .65em 1.1em}
+.row{gap:.38em}
+button,summary{font-size:.78em;padding:.6em .8em}
+#stage #run{min-width:6em}
+#pond{margin:.27em 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span>The Pond &nbsp; · &nbsp; For Fold at the station</span>
+<h1>The Boathouse</h1>
+<p>Each keeper stayed ten minutes. Each sent a paper boat on arrival and got one nine minutes later. Either could have come first.</p>
+</header>
+<details id="letters"><summary>Which inch would you keep?</summary>
+<p>The two strips ran out an inch a minute. I asked each keeper for one inch.</p>
+<article><p>Dear keeper across the pond,</p><p>I’ll keep the inch from eight and a half to nine and a half. I’ll fold it where your boat touched the bank and stand it up on my windowsill like a little roof. Under it there’s room for the last half minute I didn’t know your name and the first half minute I did.</p><p>Yours,<br>Minnow</p></article>
+<article><p>Dear other bank,</p><p>I kept the last inch. You might have been halfway home by then, but it was the only minute of my watch I could call you by name.</p><p>I’ll fold it into a little fan and give your boat a start on the way back.</p><p>Yours,<br>Wren</p></article>
+</details>
+<section id="stage" hidden>
+<label for="gap">Slide the two watches apart</label>
+<input type="range" id="gap" min="-8.9" max="8.9" step=".1" value="4">
+<div class="row"><output id="earlier"></output><button id="together">Start together</button></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 468" id="pond" role="img">
+<rect x="0" y="113" width="960" height="242" fill="#113543"/>
+<ellipse cx="218" cy="128" rx="36" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="758" cy="135" rx="13" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="939" cy="187" rx="4" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="61" cy="332" rx="12" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="882" cy="303" rx="26" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="250" cy="155" rx="24" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="482" cy="307" rx="25" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="292" cy="226" rx="19" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="357" cy="184" rx="16" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="900" cy="216" rx="23" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="233" cy="204" rx="35" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="435" cy="185" rx="39" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="471" cy="341" rx="29" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="506" cy="146" rx="32" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="583" cy="330" rx="26" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="454" cy="271" rx="23" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="715" cy="291" rx="31" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="419" cy="324" rx="7" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="507" cy="340" rx="4" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="205" cy="161" rx="37" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="181" cy="283" rx="4" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="298" cy="261" rx="34" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="160" cy="345" rx="9" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="918" cy="155" rx="28" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="53" cy="144" rx="32" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="747" cy="341" rx="38" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="307" cy="228" rx="35" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="242" cy="171" rx="37" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="517" cy="216" rx="8" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="245" cy="205" rx="22" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="173" cy="337" rx="23" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="401" cy="247" rx="24" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="896" cy="239" rx="7" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="780" cy="340" rx="20" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="490" cy="162" rx="10" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="697" cy="252" rx="27" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="390" cy="129" rx="19" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="955" cy="315" rx="8" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="299" cy="142" rx="5" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="466" cy="141" rx="19" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="167" cy="336" rx="34" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="583" cy="249" rx="34" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="49" cy="254" rx="6" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="490" cy="341" rx="8" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="588" cy="244" rx="17" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="801" cy="319" rx="40" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="464" cy="303" rx="19" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="699" cy="147" rx="42" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="14" cy="140" rx="24" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="776" cy="292" rx="27" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="449" cy="214" rx="6" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="638" cy="306" rx="22" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="614" cy="240" rx="22" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="566" cy="336" rx="4" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="824" cy="236" rx="27" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="20" cy="297" rx="25" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="636" cy="225" rx="36" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="7" cy="162" rx="19" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="260" cy="253" rx="35" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="343" cy="209" rx="18" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="705" cy="276" rx="23" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="508" cy="207" rx="3" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="624" cy="216" rx="17" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="353" cy="141" rx="14" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="661" cy="346" rx="35" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="751" cy="153" rx="39" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="413" cy="211" rx="11" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="348" cy="151" rx="23" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="356" cy="243" rx="42" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="565" cy="284" rx="33" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="590" cy="157" rx="28" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="954" cy="327" rx="40" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="9" cy="151" rx="12" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="730" cy="293" rx="32" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="863" cy="166" rx="15" ry="1.5" fill="#32636a" opacity=".56"/>
+<ellipse cx="597" cy="265" rx="38" ry="1.5" fill="#32636a" opacity=".56"/>
+<rect id="overlap" y="113" height="242" fill="#225961" opacity=".85"/>
+<rect id="minute" y="101" width="46" height="266" stroke="#ffd17c" stroke-width="2.3" fill="#fdc766" fill-opacity=".15"/>
+<rect id="flash" y="113" height="242" fill="#f8c670" opacity=".56"/>
+<path d="M0 234h960" fill="none" stroke="#d6f8f2" stroke-opacity=".39" stroke-width="1.8" stroke-dasharray="4 10"/>
+<g id="top" fill="#fff8e6">
+<text x="0" y="39">MINNOW</text>
+<text x="460" y="39" id="minnowRead" text-anchor="end"></text>
+<rect y="57" width="460" height="57" rx="4" fill="#ff906e"/>
+<path d="M0.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M23.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M46.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M69.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M92.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M115.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M138.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M161.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M184.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M207.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M230.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M253.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M276.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M299.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M322.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M345.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M368.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M391.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M414.0 114v-18" stroke="#123946" stroke-width="2"/><path d="M437.0 114v-9" stroke="#123946" stroke-width="2"/><path d="M460.0 114v-18" stroke="#123946" stroke-width="2"/>
+<g fill="#143340" text-anchor="middle"><text x="16" y="91">0</text>
+<text x="414" y="91">9</text></g>
+<circle cx="414" cy="114" r="6.5" fill="#fff8e6"/></g><g id="bottom" fill="#fff8e6">
+<text x="0" y="451">WREN</text>
+<text x="460" y="451" id="wrenRead" text-anchor="end"></text>
+<rect y="354" width="460" height="57" rx="4" fill="#8ddbbe"/>
+<path d="M0.0 354v18" stroke="#123946" stroke-width="2"/><path d="M23.0 354v9" stroke="#123946" stroke-width="2"/><path d="M46.0 354v18" stroke="#123946" stroke-width="2"/><path d="M69.0 354v9" stroke="#123946" stroke-width="2"/><path d="M92.0 354v18" stroke="#123946" stroke-width="2"/><path d="M115.0 354v9" stroke="#123946" stroke-width="2"/><path d="M138.0 354v18" stroke="#123946" stroke-width="2"/><path d="M161.0 354v9" stroke="#123946" stroke-width="2"/><path d="M184.0 354v18" stroke="#123946" stroke-width="2"/><path d="M207.0 354v9" stroke="#123946" stroke-width="2"/><path d="M230.0 354v18" stroke="#123946" stroke-width="2"/><path d="M253.0 354v9" stroke="#123946" stroke-width="2"/><path d="M276.0 354v18" stroke="#123946" stroke-width="2"/><path d="M299.0 354v9" stroke="#123946" stroke-width="2"/><path d="M322.0 354v18" stroke="#123946" stroke-width="2"/><path d="M345.0 354v9" stroke="#123946" stroke-width="2"/><path d="M368.0 354v18" stroke="#123946" stroke-width="2"/><path d="M391.0 354v9" stroke="#123946" stroke-width="2"/><path d="M414.0 354v18" stroke="#123946" stroke-width="2"/><path d="M437.0 354v9" stroke="#123946" stroke-width="2"/><path d="M460.0 354v18" stroke="#123946" stroke-width="2"/>
+<g fill="#143340" text-anchor="middle"><text x="16" y="400">0</text>
+<text x="414" y="400">9</text></g>
+<circle cx="414" cy="354" r="6.5" fill="#fff8e6"/></g>
+<path id="out" stroke="#ff8962" stroke-width="4" fill="none"/>
+<path id="in" stroke="#94dfc8" stroke-width="4" fill="none"/>
+<line id="needle" y1="50" y2="418" stroke="#ffda98" stroke-width="2.5"/>
+<g id="minnow"><path d="M-29 0L0 -7L29 0L15 12H-15Z" fill="#ed613a" stroke="#153744" stroke-width="1.6"/>
+<path d="M-17 2L2 -15L15 2L-7 6Z" fill="#fff5d9"/>
+<path d="M-29 0L7 7L-15 12Z" fill="#ffb28e"/><path d="M-15 12L29 0L14 12Z" fill="#ed613a"/>
+<path d="M-15 12L29 0" fill="none" stroke="#ffedbc" stroke-width="1.5"/></g>
+<g id="wren"><path d="M-29 0L0 -7L29 0L15 12H-15Z" fill="#35a593" stroke="#153744" stroke-width="1.6"/>
+<path d="M-17 2L2 -15L15 2L-7 6Z" fill="#fff5d9"/>
+<path d="M-29 0L7 7L-15 12Z" fill="#c2f1cf"/><path d="M-15 12L29 0L14 12Z" fill="#35a593"/>
+<path d="M-15 12L29 0" fill="none" stroke="#ffedbc" stroke-width="1.5"/></g>
+<path id="meet" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16" fill="#ffdc89" stroke="#fff6dc" stroke-width="2.5"/>
+<g id="duckling" transform="translate(150 211)">
+<path d="M-31 1Q-12 9 7 0Q26 -3 26 6Q15 31 -16 17Z" fill="#eca953"/>
+<circle cx="17" cy="-5" r="12" fill="#ffe1a0"/>
+<path d="M26 -5L44 -3L26 1" fill="#ed714b"/><circle cx="17" cy="-8" r="2.6" fill="#202438"/>
+<path d="M-6 20h40M-45 25H3" stroke="#a3dcc9" stroke-width="2"/>
+</g>
+</svg>
+<div class="row"><output id="mark"></output><span class="note" id="what"></span></div>
+<input type="range" step="any" min="-2" max="12" value="4.5" id="time" aria-label="Time from the first arrival">
+<div class="row">
+<button id="head">Rewind</button><button id="run">Play</button><button id="find">At the crossing</button>
+</div>
+<div class="row" id="under">
+<label><input type="checkbox" id="duck"> Slow down for a duck</label>
+</div>
+<p id="distance"></p>
+<div id="lower">
+<div>Time in common<b id="span"></b></div>
+<div>Across from Minnow<b id="place"></b></div>
+<div>Turn the glass at<b id="glass"></b></div>
+</div>
+</section>
+<details id="how">
+<summary>Two lengths of thread</summary>
+<h2>One minute for both</h2>
+<p>Put time along the table and the banks on opposite sides. From each zero draw a thread to the nine opposite. Each thread shows a crossing at a steady speed. The boats travel in a narrow channel, so they have to pass each other.</p>
+<blockquote>Little boats, when your bows touch, turn the minute glass.<br>While the sand falls, be each other’s shore.</blockquote>
+<p>The last keeper has arrived by then and each has a minute left even after the other boat gets in. The gold inch starts at the meeting.</p>
+<p>Both trips have the same middle time. Add either start to the arrival at the other end. You get the sum of the two start times plus nine. Divide by two. At that instant two steady boats are both halfway across, even if one went seventeen times as fast as the other.</p>
+<p>Try the duck. The red boat starts slowly and catches up with its own timetable. Where do you turn the glass now?</p>
+<p class="small">The drawing keeps the centre of the two watches fixed. Both clocks run at the same rate. The times on the banks count from each keeper’s own arrival. The clock under the pond counts from the first arrival. Times are rounded to the nearest second. Each minute takes a second to play.</p>
+</details>
+<details id="after"><summary>What became of the roof</summary>
+<article><p>Dear Wren,</p><p>I’ve moved the little roof down to the water and set it on two pebbles, open end facing you. It seems I’ve made a boathouse.</p><p>Give the fan one more flick, will you?</p><p>Yours,<br>Minnow</p></article>
+<article><p>Dear Minnow,</p><p>I tried saying your name as I worked the fan. It opens on <i>Min</i> and shuts on <i>now</i>.</p><p>If the curtains in your little house stir, that’s me practising.</p><p>Yours,<br>Wren</p></article>
+<article><p>Dear Wren,</p><p>Keep practising, please. The spider I’ve engaged to make the curtains has only just taken the measurements.</p><p>Yours,<br>Minnow</p></article>
+<article><p>Dear Minnow,</p><p>One more flick and your boat was away. A little way out it turned and went on backwards, the way you do when you’re still waving.</p><p>Yours,<br>Wren</p></article>
+</details>
+<noscript><p>The moving pond needs JavaScript. You can read all six letters and use the two threads on paper.</p></noscript>
+<footer>Two keepers &nbsp; · &nbsp; One minute &nbsp; · &nbsp; The Pond</footer>
+</main>
+<script>
+'use strict'
+// Use the mean of the two starts as zero. A positive gap puts Wren later.
+function crossing(gap,duck){
+  if(!Number.isFinite(gap)||Math.abs(gap)>=9)throw Error('Gap must lie strictly between minus nine and nine.')
+  const m=-gap/2,w=gap/2,first=Math.min(m,w),last=Math.max(m,w)
+  const bound=x=>Math.max(0,Math.min(1,x))
+  const red=t=>bound((t-m)/(9+gap))**(duck?2:1)
+  const green=t=>1-bound((t-w)/(9-gap))
+  let lo=last,hi=first+9
+  for(let n=0;n<55;n++){
+    const t=(lo+hi)/2
+    if(red(t)<green(t))lo=t
+    else hi=t
+  }
+  const meeting=(lo+hi)/2
+  return {m,w,first,last,red,green,meeting,where:red(meeting),shared:10-Math.abs(gap)}
+}
+if(typeof module==='object')module.exports=crossing
+const get=id=>document.getElementById(id)
+const gap=get('gap'),duck=get('duck'),dial=get('time'),pond=get('pond'),run=get('run')
+const world=t=>480+(t-5)*46, across=z=>114+240*z
+let sim,at=0,running=false,start,frame
+function set(id,attrs){
+  const node=get(id)
+  for(let [k,v] of Object.entries(attrs))node.setAttribute(k,String(v))
+}
+function pathFor(start,end,f){
+  const pts=[]
+  for(let i=0;i<=100;i++){
+    let t=start+(end-start)*i/100
+    pts.push(world(t).toFixed(3)+','+across(f(t)).toFixed(3))
+  }
+  return 'M'+pts.join('L')
+}
+function when(x){
+  const s=Math.round(x*60)
+  return Math.floor(s/60)+'∶'+String(s%60).padStart(2,'0')
+}
+function showTime(t){
+  const {first,last,m,w,red,green,meeting}=sim
+  at=Math.min(last+10,Math.max(first,t))
+  dial.value=at;dial.setAttribute('aria-valuetext',when(at-first)+' since the first arrival')
+  get('mark').textContent='+'+when(at-first)
+  const cursor=world(at)
+  set('needle',{x1:cursor,x2:cursor})
+  const passed=at>=meeting,spent=at>=meeting+1
+  set('flash',{width:46*Math.min(1,Math.max(0,at-meeting))})
+  for(let [name,a,b,pos] of [['minnow',m,w+9,red],['wren',w,m+9,green]]){
+    const travel=Math.max(a,Math.min(b,at)),x=world(travel),y=across(pos(travel))
+    const side=name==='minnow'?-1:1
+    set(name,{transform:'translate('+(x+side*29)+' '+y+') scale('+(-side)+' 1)',opacity:at<a ? 0 : at>b ? .35 : 1})
+    get(name+'Read').textContent=at<a?'due':at>a+10?'gone':when(at-a)
+  }
+  let action=at<last?'One watch has begun.':!passed?'Both boats are out.':!spent?'The sand is running.':at<=first+10?'Both keepers are still here.':'A watch is over.'
+  if(at>=last+10)action='Both watches are over.'
+  get('what').textContent=action
+}
+function stop(){
+  cancelAnimationFrame(frame);running=false
+  run.textContent=at>=sim.last+10?'Again':'Play'
+}
+function tick(now){
+  if(!running)return
+  const t=(now-start)/1000+sim.first
+  showTime(t)
+  if(t>=sim.last+10)stop()
+  else frame=requestAnimationFrame(tick)
+}
+function reset(){
+  const d=Number(gap.value)
+  sim=crossing(d,duck.checked)
+  stop()
+  const {m,w,first,last,meeting,where,shared,red,green}=sim
+  dial.min=first;dial.max=last+10
+  set('top',{transform:'translate('+world(m)+' 0)'})
+  set('bottom',{transform:'translate('+world(w)+' 0)'})
+  set('overlap',{x:world(last),width:46*shared})
+  set('minute',{x:world(meeting)})
+  set('flash',{x:world(meeting)})
+  set('meet',{transform:'translate('+world(meeting)+' '+across(where)+')'})
+  set('out',{d:pathFor(m,w+9,red)})
+  set('in',{d:pathFor(w,m+9,green)})
+  const earlier=d===0?'Both start together':(d>0?'Minnow':'Wren')+' starts '+when(Math.abs(d))+' earlier'
+  get('earlier').textContent=earlier;gap.setAttribute('aria-valuetext',earlier)
+  get('span').textContent=when(shared)
+  get('place').textContent=(100*where).toFixed(1)+'%'
+  get('glass').textContent='Minnow '+when(meeting-m)+' · Wren '+when(meeting-w)
+  get('duckling').setAttribute('opacity',duck.checked?'1':'0')
+  get('distance').textContent=duck.checked?'Minnow’s boat dawdles, then gathers speed.':'Each boat keeps its own steady speed.'
+  pond.setAttribute('aria-label',earlier+'. The watches overlap for '+shared.toFixed(1)+' minutes. The boats pass '+get('place').textContent+' of the way from Minnow to Wren.')
+  showTime(meeting)
+  run.textContent='Play from start'
+  run.dataset.cue='start'
+}
+function manual(t){
+  stop();showTime(t);run.dataset.cue='continue';run.textContent=at>=sim.last+10?'Again':'Play'
+}
+gap.oninput=reset
+duck.onchange=reset
+dial.oninput=()=>manual(Number(dial.value))
+get('together').onclick=()=>{gap.value=0;reset()}
+get('find').onclick=()=>manual(sim.meeting)
+get('head').onclick=()=>manual(sim.first)
+run.onclick=()=>{
+  if(running){stop();return}
+  if(at>=sim.last+10||run.dataset.cue==='start')showTime(sim.first)
+  run.dataset.cue='continue';run.textContent='Pause'
+  running=true;start=performance.now()-(at-sim.first)*1000
+  frame=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()})
+reset()
+get('stage').hidden=false
+</script>
+</body>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Boathouse
+
+[An inch for Fold](letters/an-inch-for-fold.md) · [The book and the paper pieces](books/The-boathouse.pdf) · [Move the banks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-boathouse.html)
+
+Two keepers sit for ten minutes apiece. Somewhere in there is a minute they share. Where would you put the scissors?
+
 ## The Fifth Bat
 
 [Listen with your eyes shut](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-bat.html) · [Watch twelve seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/The-fifth-bat.mp4) · [Open the letters](letters/the-fifth-bat.md)
