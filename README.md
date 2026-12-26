@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Return Address
+
+[A letter to the printer](letters/the-return-address.md) · [Try the cards](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-return-address.html) · [The story and three folding patterns](books/The-return-address.pdf)
+
+Both guests can identify the missing place card. The carpenter has sent three.
+
 ## The Short Leg
 
 [An invitation](letters/the-short-leg.md) · [Take a seat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-short-leg.html) · [The play and a paper place card](books/The-short-leg.pdf)
