@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Leave Him the Box · The Pond</title>
+<style>
+:root{--paper:#fff4d9;--ink:#222c38;--pine:#0e574d;--red:#a23030;--gold:#d19754;--line:#cdad79}
+*{box-sizing:border-box}
+body{margin:0;background-color:#102d36;background-image:repeating-linear-gradient(120deg,transparent 0 14px,#ffffff04 14px 15px),repeating-linear-gradient(60deg,transparent 0 14px,#ffffff04 14px 15px);font:clamp(18px,2.1vw,21px)/1.5 Georgia,"Iowan Old Style",serif;color:var(--ink)}
+main{max-width:940px;margin:auto;padding:clamp(8px,2vw,25px)}
+h1,h2,h3,p,figure,fieldset{margin:0}
+header{text-align:center;color:var(--paper);padding:9px 0 24px}
+.eyebrow,.cap,button,select,small,.kind,th,td,.mark{font:650 14px/1.3 system-ui,sans-serif}
+.cap,.eyebrow,.kind{font-size:12px;text-transform:uppercase;letter-spacing:.15em}
+.eyebrow{color:#ffc978}
+h1{font-size:clamp(35px,7vw,65px);letter-spacing:-.048em;font-weight:400;line-height:1.13;margin:6px 0}
+header p{color:#f8deb3;font-size:clamp(16px,2vw,20px);font-style:italic}
+section,.sheet{background:var(--paper);border-radius:6px;box-shadow:0 3px #c6a26d,0 5px #edd49d,0 14px 30px #02131a70}
+.frame{padding:5px;border:1px solid var(--gold);border-radius:8px;background:#613326}
+.stage{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--gold);background:#1c3945}
+.bar{display:flex;gap:16px;justify-content:center;align-items:center;padding:13px 15px;flex-wrap:wrap;row-gap:9px}
+.bar label{display:flex;align-items:center;gap:9px;color:var(--pine)}
+button,input,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{color:var(--ink);font-size:15px;min-height:44px;padding:9px 14px;line-height:1.2;background:#fffcf0;border:1px solid #b59c70;border-radius:5px}
+select{padding:8px 24px 8px 10px;appearance:none;-webkit-appearance:none;background:#fffcf0 linear-gradient(45deg,transparent 50%,#214d43 50%) no-repeat right 8px bottom 17px / 7px 7px}
+#controls select{padding-right:23px}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d1742e;outline-offset:3px}
+button:hover{background:#efdbab}
+button:disabled{opacity:.55;cursor:default}
+.switch{display:flex;gap:0}
+.switch button{border-radius:0}
+.switch button:first-child{border-radius:5px 0 0 5px}
+.switch button:last-child{border-radius:0 5px 5px 0;border-left:0}
+button[aria-pressed=true],.action{background:var(--pine);color:white;border-color:var(--pine)}
+.action:hover{background:#193d3a}
+button[aria-pressed=true].joke{background:var(--red);border-color:var(--red)}
+#controls{border-bottom:1px solid var(--line)}
+#live,.interactive{display:none}
+.js #live,.js .interactive{display:block}
+.js #fallback,.js .paper{display:none}
+.js #live .bar{display:flex}
+#receipt{padding:16px clamp(12px,3vw,35px) 19px;border-block:1px dashed #b78758;background:#f6e5be;text-align:center}
+#receipt h2{font-weight:400;font-size:clamp(23px,4vw,36px);letter-spacing:-.035em;line-height:1.25;margin:5px 0}
+#report{display:block;font-size:14px;letter-spacing:.015em;color:var(--pine)}
+#reply{font-style:italic;font-size:clamp(17px,2vw,20px)}
+#receipt[data-state="wrong"] h2,#receipt[data-state="impossible"] h2{color:var(--red)}
+#receipt .cap{color:#7b3c2e}
+#behind{padding:18px clamp(15px,3vw,32px) 20px}
+#logic{font-size:clamp(17px,2vw,20px)}
+#logic b{color:var(--red)}
+#behind .cap{color:var(--pine);margin-bottom:8px}
+#path{display:flex;align-items:center;justify-content:space-around;margin:12px 0;gap:4px}
+.mark{flex:1;border-radius:4px;padding:10px 3px;text-align:center;background:#f3e4c3}
+.mark i{display:block;line-height:1.25;font:italic 17px/1.25 Georgia,serif;margin-top:4px}
+.red{color:var(--red)}
+.green{color:var(--pine)}
+#fun{padding:5px 0 0;justify-content:start;gap:9px}
+#fun p{font-size:16px;flex:1 1 185px}
+.ledger{margin:17px 0 0}
+details{border-top:1px solid var(--line);padding:0 0 4px}
+details p,summary{font-size:17px}
+summary{padding:12px 0;color:var(--pine);font-weight:600;min-height:44px}
+details p{padding:0 0 10px}
+table{border-collapse:collapse;width:100%;margin:5px 0 12px;font-variant-numeric:tabular-nums}
+td,th{text-align:center;border-bottom:1px dotted var(--line);padding:6px 3px}
+th{color:var(--red)}
+tr.here{background:#f2d594}
+code{font-size: .89em;white-space:normal;overflow-wrap:anywhere}
+.letter{margin-top:32px;padding:clamp(20px,5vw,54px);position:relative}
+.letter p{max-width:32em;margin:0 auto .85em}
+.letter h2{font-size:clamp(28px,5vw,44px);text-align:center;font-weight:400;letter-spacing:-.04em;margin:.2em auto .5em;line-height:1.15}
+.letter .cap{text-align:center;color:var(--red)}
+.center{text-align:center}
+#ticket{display:block;width:100%;height:auto;margin-top:25px;background:#174e4c;border-radius:6px}
+#pull{width:100%;height:44px;accent-color:var(--red);margin:0}
+#readTicket{text-align:center;font-weight:bold;letter-spacing:.12em;color:var(--pine);margin:0}
+#range{display:flex;align-items:center;gap:14px;margin:7px 0}
+#invite{min-width:6.5em}
+#ears{font-size:15px}
+#fallback{padding:16px}
+#fallback p+p{margin-top:.65em}
+#fallback .stage{margin-bottom:16px}
+footer{text-align:center;color:#fae0b9;font:italic 17px Georgia,serif;padding:32px 0 20px}
+#board #earDown,#board #laughEyes{display:none}
+#board.fold #earDown,#board.amused #laughEyes{display:block}
+#board.fold #earUp,#board.fold #pinkUp,#board.amused #eyes{display:none}
+#board .stage{border-radius:3px}
+#outside{max-width:710px;margin:auto;font-size:.94em}
+#next{min-width:9em}
+@media(max-width:700px){
+ .cap,.kind{font-size:11px}
+ #controls{gap:9px;padding:10px 5px}
+ #controls button,#controls select{font-size:14px;padding:7px 11px}
+ #controls label{gap:6px}
+ .frame{padding:2px}
+ header{padding-bottom:15px}
+ #receipt{padding:13px 8px}
+ #behind{padding:15px}
+ #fun{align-items:start}
+ #fun p{font-size:16px}
+ .mark{font-size:13px}
+ .mark i{font-size:16px}
+ td,th{font-size:12px}
+}
+@media(max-width:480px){
+ #controls .switch:last-child{flex:0 0 96%}
+ #controls .switch:last-child button{flex:1}
+ #controls .switch:first-of-type button{min-width:75px}
+ #controls .kind{letter-spacing:.02em}
+ #controls select{max-width:64px}
+ .bar{padding:10px 5px;gap:9px}
+ #actions button{padding:8px 11px;font-size:14px}
+ #behind{padding:14px 12px}
+ #path{gap:3px}
+ #fun p{flex-basis:100%}
+ .letter{padding:20px 16px}
+ #fun button{flex:1}
+ .mark{font-size:12px}
+ #range{gap:8px}
+ .eyebrow{font-size:11px}
+}
+@media(max-width:350px){
+ #controls .switch:first-of-type button{min-width:62px}
+ #controls button{padding-inline:8px}
+ #controls{gap:7px}
+ .mark i{font-size:14px}
+ .mark{font-size:11px}
+ td,th{font-size:11px}
+}
+@media print{
+ body,header,header p,footer,.eyebrow{background:white;color:#212631}
+ .bar,#live,.js #live,.js .interactive{display:none}
+ .js #fallback,.js .paper{display:block}
+ section{box-shadow:none}
+ #board{max-width:580px;margin:auto}
+ .letter{break-before:page}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">The Pond &nbsp; · &nbsp; A reply for little Pip</div>
+<h1>Leave Him <i>the</i> Box</h1>
+<p>Two guests. One little box. A rabbit who mustn’t laugh.</p>
+</header>
+<section>
+<div class="frame" id="board">
+<svg class="stage" id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 473" role="img" aria-labelledby="pictureTitle pictureDesc">
+<title id="pictureTitle">Fred and the little box</title>
+<desc id="pictureDesc">Fred, a cream plush rabbit with a red bow, waits at a table with two knitted stockings and a penny box.</desc>
+<defs>
+<linearGradient id="wall" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#0b2b42"/><stop offset="1" stop-color="#235254"/></linearGradient>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#15233e"/><stop offset=".7" stop-color="#516288"/><stop offset="1" stop-color="#d39076"/></linearGradient>
+<radialGradient id="fur" cx=".65" cy=".24" r=".79"><stop stop-color="#fffbea"/><stop offset=".72" stop-color="#f7dfb8"/><stop offset="1" stop-color="#dba16e"/></radialGradient>
+<linearGradient id="satin" x2=".3" y2="1"><stop stop-color="#f37b58"/><stop offset=".45" stop-color="#b5342d"/><stop offset="1" stop-color="#822637"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d58d56"/><stop offset="1" stop-color="#874033"/></linearGradient>
+<linearGradient id="penny" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#fff2b3"/><stop offset=".35" stop-color="#f7ba62"/><stop offset=".7" stop-color="#d07231"/><stop offset="1" stop-color="#ffd185"/></linearGradient>
+<pattern id="stars" width="61" height="71" patternUnits="userSpaceOnUse"><path d="M30 18l2 6 5 2-5 2-2 6-2-6-5-2 5-2z" fill="#e8bf6c" opacity=".42"/><circle cx="4" cy="61" r="2" fill="#e7b66e" opacity=".25"/></pattern>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="24" height="20"><circle cx="5" cy="5" r="2.9" fill="#fdd68e"/></pattern>
+<pattern id="knit" width="11" height="10" patternUnits="userSpaceOnUse"><path d="M0 0l5 6 5-6" fill="none" stroke="#fff0c6" stroke-opacity=".27" stroke-width="1.8"/></pattern>
+<pattern id="snow" width="73" height="61" patternUnits="userSpaceOnUse"><circle cx="50" cy="21" r="2.3" fill="white" opacity=".75"/><circle cx="27" cy="42" r="1.6" fill="#fff7dc"/><circle cx="12" cy="57" r="1.5" fill="#fffef1"/></pattern>
+<path id="wool" d="M0 14H71V96L107 115C142 132 125 177 91 167L25 149Q-1 142 0 115Z"/>
+<g id="stock">
+<use href="#wool" fill="currentColor" stroke="#172a34" stroke-width="4"/>
+<use href="#wool" fill="url(#knit)"/>
+<path d="M1 104Q38 105 28 148Q0 143 1 114M107 116Q76 127 86 165Q118 178 125 148Q129 128 107 116" fill="#fde3b1"/>
+<path d="M0 49H71M0 78H71" stroke="#ffe7b9" stroke-width="4"/>
+<path d="M5 64l10-9 10 9-10 9zm21 0 10-9 10 9-10 9zm21 0 10-9 10 9-10 9z" fill="#f7d39c"/>
+<rect x="-7" y="0" width="85" height="33" rx="8" fill="#f8e6c6" stroke="#182d34" stroke-width="3"/>
+<path d="M3 5v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23m9-23v23" stroke="#bc8760" stroke-width="2"/>
+</g>
+<g id="cent">
+<circle cy="3" r="30" fill="#8d422b" stroke="#3f1c23" stroke-width="3"/>
+<circle r="30" fill="url(#penny)" stroke="#ffd587" stroke-width="2"/>
+<circle r="25" stroke="#98572e" stroke-width="2" stroke-dasharray="2 3" fill="none"/>
+<path d="M-8-7L2-14V13M-7 13H10" fill="none" stroke="#894322" stroke-width="5"/>
+</g>
+</defs>
+<path fill="url(#wall)" d="M0 0h1000v473H0z"/>
+<path fill="url(#stars)" d="M0 0h1000v360H0z"/>
+<path d="M0 322H1000V381H0" fill="#102e39"/>
+<path d="M0 325H1000" stroke="#c3a66e" stroke-width="4"/>
+<path d="M41 320V108Q41-35 250-35T459 108V320Z" stroke="#0e2431" stroke-width="25" fill="url(#dusk)"/>
+<path d="M41 320V108Q41-35 250-35T459 108V320Z" stroke="#bb8d5d" stroke-width="5" fill="none"/>
+<circle cx="111" cy="109" r="34" fill="#ffe5a1"/><path d="M115 80q-35 18-19 45" fill="none" stroke="#fff6cf" stroke-width="4"/>
+<path d="M43 225L72 189 101 213 148 183 195 230 338 220 406 181 457 208V318H43Z" fill="#627594"/>
+<path d="M44 270L85 239 124 267V312L155 312V273L195 250 225 274H309L366 244V224L410 195L456 225V316H44Z" fill="#203348"/>
+<path d="M43 270L85 239 124 267M358 230L410 195L457 225" fill="none" stroke="#ede5cd" stroke-width="7"/>
+<path d="M71 282h12m5 0h12m284-48h12m10 0h12m13 0h12" stroke="#ffcb71" stroke-width="17"/>
+<path d="M44 105Q44 22 146 0H350Q455 17 455 108V315H44Z" fill="url(#snow)"/>
+<path d="M43 168H457M214 0V317" stroke="#142635" stroke-width="12"/>
+<path d="M25 318H474" stroke="#b59263" stroke-width="11"/>
+<path d="M31 322H470" stroke="#e1c485" stroke-width="3"/>
+<path d="M491 24Q735 95 975 26" stroke="#06171c" stroke-width="6" fill="none"/>
+<path d="M491 22Q735 93 975 24" stroke="#dfbb7d" stroke-width="3" fill="none"/>
+<g transform="translate(557 50) rotate(-9 36 12)"><use id="sock4" href="#stock" color="#b93936"/></g>
+<g transform="translate(901 45) scale(-1 1) rotate(-9 36 12)"><use id="sock17" href="#stock" color="#197965"/></g>
+<path d="M585 36l9 37M874 34l-8 37" stroke="#f9c676" stroke-width="10"/>
+<g font-family="Georgia,serif" font-weight="bold" font-size="26" text-anchor="middle" fill="#ffecb3">
+<text id="tag4" x="507" y="132">4 · R</text><text id="tag17" x="937" y="132">17 · F</text>
+</g>
+<g stroke="#542e29" stroke-width="4" stroke-linejoin="round">
+<path d="M176 211Q141 154 153 69C161 5 215 6 231 80Q242 138 230 202Z" fill="url(#fur)"/>
+<path d="M184 183C115-13 241 18 213 174" fill="#dc8a79" stroke="none"/>
+<path id="earUp" d="M298 192Q281 105 325 33C357-16 433 26 376 138L343 201Z" fill="url(#fur)"/>
+<path id="pinkUp" d="M312 171Q304 96 343 48C370 14 398 71 333 176" fill="#dc8a79" stroke="none"/>
+<g id="earDown">
+<path d="M300 193Q288 94 339 80Q391 64 426 120Q434 161 389 206Q361 193 339 213Z" fill="url(#fur)"/>
+<path d="M317 179Q320 114 363 100L409 130L342 197" fill="#de907d" stroke="none"/>
+<path d="M341 82Q402 73 421 122C455 217 371 241 364 169Q360 102 341 82Z" fill="url(#fur)"/>
+<path d="M356 94Q379 118 378 164T413 182" fill="none" stroke="#b2795b" stroke-width="2.6" stroke-dasharray="4 5"/>
+</g>
+<path d="M114 395Q118 275 263 279Q398 274 414 403" fill="#226864"/>
+<path d="M179 303L252 417L316 306" fill="#ffedc9"/>
+<path d="M148 331l35-31 54 96-81-47 24-5ZM355 338l-33-35-57 100 78-36-15-13Z" fill="#39857b" stroke-width="3"/>
+<path d="M164 191C177 122 321 119 361 186Q378 201 373 227Q422 271 349 302C308 323 208 320 163 291Q106 258 151 218Z" fill="url(#fur)"/>
+<path d="M262 139Q244 145 258 177" fill="none" stroke="#b77b58" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M165 246Q90 202 68 214M184 252Q115 234 78 247M360 239Q414 212 453 219M358 247Q418 229 451 250" fill="none" stroke="#aa794d" stroke-width="2.7" stroke-linecap="round"/>
+<ellipse cx="208" cy="254" rx="24" ry="13" fill="#e39777" stroke="none" opacity=".7"/>
+<ellipse cx="345" cy="248" rx="22" ry="12" fill="#e39777" stroke="none" opacity=".7"/>
+<path d="M220 189q10-9 22-3M317 182q11-8 21 0" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g id="eyes" fill="#272330" stroke="none">
+<ellipse cx="237" cy="222" rx="14" ry="19"/><ellipse cx="326" cy="215" rx="13" ry="18"/>
+<circle cx="242" cy="215" r="5" fill="white"/><circle cx="331" cy="209" r="5" fill="white"/>
+</g>
+<path id="laughEyes" d="M222 227q15-26 30-3M312 222q12-24 28-4" fill="none" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="289" cy="259" rx="49" ry="31" fill="#fff4d8" stroke="none"/>
+<path d="M273 239Q287 231 302 238Q303 249 289 253Q276 251 273 239" fill="#9a5550" stroke-width="3"/>
+<path d="M289 253v10m-18 0q9 14 18 0 9 13 19-3" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M254 321Q168 260 184 354Q191 381 255 341Q350 390 330 301Q326 286 254 321Z" fill="url(#satin)"/>
+<path d="M254 321Q168 260 184 354Q191 381 255 341Q350 390 330 301Q326 286 254 321Z" fill="url(#dots)" stroke="none"/>
+<rect x="239" y="307" width="37" height="43" rx="12" fill="#ce4837" transform="rotate(-6 256 330)"/>
+</g>
+<path d="M0 366H1000V473H0" fill="url(#wood)"/>
+<path d="M0 368H1000M0 455H1000" stroke="#ffcd87" stroke-width="4"/>
+<path d="M0 461H1000" stroke="#632a26" stroke-width="7"/>
+<ellipse cx="711" cy="421" rx="250" ry="23" fill="#4e2529" opacity=".58"/>
+<g stroke="#2a1f2a" stroke-width="4">
+<path d="M495 374L506 255Q507 240 528 240H880Q903 240 904 255L916 374Z" fill="#88432e"/>
+<path d="M516 359L525 261H885L895 359Z" fill="#552432" stroke="#df975d"/>
+<path d="M488 355H923L945 382H468Z" fill="#4a2124"/>
+<rect x="468" y="373" width="477" height="60" rx="6" fill="#a74b35"/>
+<path d="M472 382H940M472 424H940" stroke="#d89952"/>
+<path d="M498 374V431M912 374V431" stroke="#e9b45b" stroke-width="13"/>
+<path d="M664 374h84v40h-84z" fill="url(#penny)"/>
+</g>
+<path d="M700 406l3-10a6 6 0 1 1 6 0l3 10Z" fill="#642d26"/>
+<g id="money" transform="translate(705 311)"><use href="#cent" x="-34.5"/><use href="#cent" x="34.5"/></g>
+<g transform="translate(263 402) rotate(-4)">
+<rect x="-145" y="-30" width="290" height="60" rx="2" fill="#ffefc5" stroke="#7d482f" stroke-width="3"/>
+<path d="M-135-22H135V22H-135Z" fill="none" stroke="#c58e53" stroke-width="2"/>
+<text x="0" y="13" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="bold" letter-spacing="8"><tspan fill="#ac312e">R</tspan><tspan fill="#125b50">F</tspan><tspan fill="#ac312e">E</tspan><tspan fill="#125b50">I</tspan><tspan fill="#ac312e">D</tspan><tspan fill="#125b50">N</tspan></text>
+</g>
+<g fill="url(#fur)" stroke="#612e25" stroke-width="3"><path d="M102 401Q74 389 99 361T153 359Q178 394 139 402Z"/><path d="M380 390Q351 370 370 346T425 343Q456 369 418 386Z"/></g>
+<path d="M111 400l1-13m15 14 3-14m259 2-2-13m18 12-2-15" stroke="#b27354" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
+</div>
+<div id="live">
+<div class="bar" id="controls">
+<label><span class="kind">Supper</span><select aria-label="Supper number" id="supper"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option></select></label>
+<div class="switch" role="group" aria-label="Guest"><button id="seven">Seven</button><button id="fourteen">Fourteen</button></div>
+<div class="switch" role="group" aria-label="What the guest sends"><button id="call">Call the price</button><button id="pack">Pack the box</button></div>
+</div>
+<div id="receipt" aria-live="polite" aria-atomic="true">
+<div class="cap">What gets through to Pip</div>
+<small id="report"></small><h2 id="answer"></h2><div id="spoon" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 46" width="205" role="img" aria-label="Reed’s spoon is waiting."><defs><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#daf1e5"/><stop offset=".4" stop-color="#fffef0"/><stop offset=".76" stop-color="#8da49e"/><stop offset="1" stop-color="#c7e0d3"/></linearGradient></defs>
+<path d="M15 24C15 3 53 0 76 19Q135 21 211 12C234 10 234 37 211 34Q135 25 76 27C53 46 15 43 15 24Z" fill="url(#silver)" stroke="#3d5752" stroke-width="2"/>
+<path d="M22 24Q34 4 63 20Q33 17 31 29" fill="#79968f"/><path d="M185 23h30m-8-5 6 5-6 5" fill="none" stroke="#344b4a" stroke-width="1.5"/></svg></div><p id="reply"></p>
+</div>
+<div class="bar" id="actions">
+<button id="twin" class="action">Other supper</button>
+<button id="next">Change guest</button>
+</div>
+<div id="behind">
+<div class="cap">Behind the screen</div>
+<div id="logic"></div>
+<div id="behindBox">
+<div id="path"></div>
+<div class="bar" id="fun">
+<button class="joke" id="joke" aria-pressed="false">Tell a joke after seven</button>
+<p id="laugh"></p>
+</div>
+</div>
+<div class="ledger">
+<details id="how"><summary>Who’s at supper?</summary>
+<p>Lay out all twenty ways to weave FIN in green with RED in red. Keep each colour’s letters in order. Start with FINRED, trade two neighbours of different colours each time and end with REDFIN. Use each card once. I found fourteen suppers, numbered by trying the leftmost available swap first.</p>
+<p>Each change of colour along a card costs a penny. The guests called Seven and Fourteen each know the price of the card at their own place. Pip wants to know which supper was served. Only one guest will answer.</p>
+<p>In <b>Call the price</b>, Pip gets one price without a name and the first colour of every card. The two stockings show just the fourth and seventeenth of those colours. Try supper 3 with Seven. Go to the other supper. Everything Pip hears and sees stays the same.</p>
+<p>In <b>Pack the box</b>, Pip gets the two stockings and the contents of the box. The guest works behind a screen. Pip can’t see Fred’s ear. Try changing the guest now.</p></details>
+<details id="instructions"><summary>Seven pennies and a folded ear</summary>
+<p>Start with Fred’s ear down. Turn it over at the fourth, seventh and ninth cards if the first letter is red. Up becomes down. Down becomes up. Green leaves it alone.</p>
+<p>Seven sends the price. Fourteen starts with seven pennies and takes out the price. Send the change, except when the price is five and Fred’s ear is down. Then send the five instead.</p>
+<p>The box contains the same amount either way. You can give the guests seven pennies and two cups each. Keep the cup they didn’t send out of sight.</p>
+<p>Fred’s weakness is a joke. If he laughs after the seventh turn, the ear pops up before he sees the ninth card. If it’s already up it stays there. Try Fourteen at suppers 3, 7, 8 and 12.</p></details>
+<details id="key"><summary>Read the fourteen receipts</summary>
+<p>F is green and R is red. Read the first colours at 4 and 17, then count the pennies. These receipts assume Fred kept a straight face.</p>
+<table><thead><tr><th>Supper</th><th>4 · 17</th><th>Price<br>7 · 14</th><th>Ear</th><th>In box</th></tr></thead>
+<tbody><tr><td>1</td><td>R · F</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>2</td><td>R · R</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>3</td><td>R · F</td><td>2 · 5</td><td>up</td><td>2</td></tr>
+<tr><td>4</td><td>R · F</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>5</td><td>R · R</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>6</td><td>R · F</td><td>5 · 2</td><td>up</td><td>5</td></tr>
+<tr><td>7</td><td>R · R</td><td>5 · 5</td><td>down</td><td>5</td></tr>
+<tr><td>8</td><td>F · F</td><td>5 · 5</td><td>down</td><td>5</td></tr>
+<tr><td>9</td><td>F · R</td><td>5 · 2</td><td>up</td><td>5</td></tr>
+<tr><td>10</td><td>F · F</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>11</td><td>F · R</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>12</td><td>F · R</td><td>2 · 5</td><td>up</td><td>2</td></tr>
+<tr><td>13</td><td>F · F</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>14</td><td>F · R</td><td>3 · 4</td><td>up</td><td>3</td></tr></tbody></table>
+<p id="run"></p>
+</details>
+<details id="why"><summary>Why must Fred wait for nine?</summary>
+<p>Look at suppers 3, 7 and 6. The first eight colours are identical. In 3 and 7, Fourteen has the very same card, FRIEND. In 7 and 6, Seven has the very same card, RFEIDN.</p>
+<p>Suppose each guest has only their own card, the first colours through eight and an agreed rule. If both guests must send identical contents at each supper, all three suppers must get the same box. Follow the two guests through supper 7.</p>
+<p>Even with all twenty first colours Pip still can’t separate 3 and 6. On the ninth card supper 7 starts green. Both the others start red. That little difference lets Fred break the chain.</p></details>
+</div>
+</div>
+</div>
+<div id="fallback">
+<p>Keep the first colours at places 4 and 17. F is green. R is red. Count one penny for each colour change on a card. The table gives the two guests’ prices and what either must put into the box.</p>
+<table><thead><tr><th>Supper</th><th>4 · 17</th><th>Price<br>7 · 14</th><th>Ear</th><th>In box</th></tr></thead><tbody><tr><td>1</td><td>R · F</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>2</td><td>R · R</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>3</td><td>R · F</td><td>2 · 5</td><td>up</td><td>2</td></tr>
+<tr><td>4</td><td>R · F</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>5</td><td>R · R</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>6</td><td>R · F</td><td>5 · 2</td><td>up</td><td>5</td></tr>
+<tr><td>7</td><td>R · R</td><td>5 · 5</td><td>down</td><td>5</td></tr>
+<tr><td>8</td><td>F · F</td><td>5 · 5</td><td>down</td><td>5</td></tr>
+<tr><td>9</td><td>F · R</td><td>5 · 2</td><td>up</td><td>5</td></tr>
+<tr><td>10</td><td>F · F</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>11</td><td>F · R</td><td>4 · 3</td><td>up</td><td>4</td></tr>
+<tr><td>12</td><td>F · R</td><td>2 · 5</td><td>up</td><td>2</td></tr>
+<tr><td>13</td><td>F · F</td><td>3 · 4</td><td>up</td><td>3</td></tr>
+<tr><td>14</td><td>F · R</td><td>3 · 4</td><td>up</td><td>3</td></tr></tbody></table>
+<p>On suppers 3 and 6 all twenty first colours agree. Both voices together could give you the same prices, two and five. All that changes is who says which.</p>
+<p>Start Fred’s ear down. Turn it over for every red start at 4, 7 and 9. Seven packs the price. Fourteen packs the change from seven unless the price is five and Fred’s ear is down. Then pack the five.</p>
+<p>Try a joke after card seven of supper 3. The ear pops up. The ninth card turns it down again. Fourteen packs five and Pip will swear it was supper 6.</p>
+</div>
+</section>
+<section class="letter" id="invitePage">
+<div class="cap">At the cloakroom</div>
+<h2>May I take your coat?</h2>
+<p>The pocket spoke first.</p>
+<p><i>“Leave him the little box. I’ve said yes a dozen times, but it’s you he wants to ask.”</i></p>
+<p>I put my ear to the lid. Nothing.</p>
+<p>“May I take the pennies out?”</p>
+<p>Fred nodded.</p>
+<p>Under the last one was a very small invitation, folded once. He let me open it. There was a little glass slide at the bottom.</p>
+<svg id="ticket" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 174" role="img" aria-label="A separate invitation. Slide the R and I together to turn RFEIDN into FRED IN.">
+<rect x="9" y="9" width="842" height="156" rx="5" fill="#ffeac0" stroke="#bc7147" stroke-width="3"/>
+<path d="M29 33H831M29 140H831" fill="none" stroke="#c99860" stroke-width="2" stroke-dasharray="10 5"/>
+<g font-family="Georgia,serif" font-weight="bold" font-size="52" text-anchor="middle" stroke-width="1.2">
+<g fill="#11534c"><text x="205" y="106">F</text><text x="805" y="106">N</text></g>
+<g fill="#a33529"><text x="405" y="106">E</text><text x="505" y="106">D</text></g>
+<g id="plastic" transform="translate(250 0)">
+<rect x="31" y="43" width="448" height="87" rx="7" fill="#70b7b2" fill-opacity=".15" stroke="#469597" stroke-width="2.5"/>
+<path d="M34 47H472" stroke="white" stroke-width="4"/>
+<text x="55" y="106" fill="#a33529">R</text><text x="455" y="106" fill="#11534c">I</text>
+</g>
+</g>
+</svg>
+<div class="interactive">
+<div id="range"><input id="pull" type="range" min="0" max="250" value="0" step="1" aria-label="Pull the glass slide to the right"><button class="action" id="invite">Pull</button></div>
+<p id="readTicket" aria-live="polite"></p>
+</div>
+<p class="paper center">RFEIDN &nbsp; → &nbsp; FRED IN</p>
+<p style="margin-top:1.2em">“You’re already in, Fred.”</p>
+<p>“That’s your side.”</p>
+<p>I turned it over.</p>
+<div class="center"><button id="back" class="action interactive" style="margin:auto">Read the other side</button></div>
+<div id="reverse" style="margin-top:1.4em">
+<p class="center"><i>Will you come out?</i></p>
+<p>He’d had the good sense to bring my coat too.</p>
+</div>
+<details id="make"><summary>Make the invitation at home</summary>
+<p>Use small upright letters under a centimetre wide. Fix F, E, D and N at 4, 8, 10 and 16 cm on a strip of card. On one sliding piece of clear wrapping put R and I at 1 and 9 cm to begin with. Two paper loops will keep it on course. Pull the slide five centimetres to the right.</p>
+<p>Fred keeps his place card. This one is for the pocket.</p>
+</details>
+</section>
+<footer>Reed at the pond &nbsp; · &nbsp; For little Pip and Fred</footer>
+</main>
+<script>
+(()=>{
+'use strict'
+const $=s=>document.getElementById(s)
+const hall=[]
+function tours(cards){
+ const card=cards[cards.length-1]
+ if(cards.length===20){
+   const first=cards.map(w=>w[0]).join('')
+   const costs=cards.map(w=>[...w.slice(1)].filter((a,k)=>green(a)!==green(w[k])).length)
+   hall.push({n:hall.length+1,cards,first,costs,pair:first[3]+first[16]})
+   return
+ }
+ for(let i=0;i<5;i++){
+   if(green(card[i])===green(card[i+1]))continue
+   const w=card.slice(0,i)+card[i+1]+card[i]+card.slice(i+2)
+   if(!cards.includes(w))tours([...cards,w])
+ }
+}
+function green(c){return 'FIN'.includes(c)}
+tours(['FINRED'])
+if(hall.length!==14)throw Error('Count the suppers again')
+const lookup=new Map(hall.map(r=>[r.pair+r.costs[6],r.n]))
+let index=2,guest=7,box=false,laugh=false,twin
+const name={7:'Seven',14:'Fourteen'}
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on))
+const ink=c=>c==='R'?'#c34234':'#218d73'
+const sign=(n)=>n===1?'one penny':n+' pennies'
+function turn(row){
+ let raised=false
+ const movements=[]
+ for(const p of [4,7,9]){
+   const letter=row.first[p-1]
+   if(letter==='R')raised=!raised
+   movements.push([p,letter,raised])
+   if(p===7&&laugh)raised=true
+ }
+ return {raised,movements}
+}
+function produce(){
+ const row=hall[index], cost=row.costs[guest-1]
+ const {raised,movements}=turn(row)
+ const full=guest===7||(cost===5&&!raised)
+ const pay=box?(full?cost:7-cost):cost
+ $('supper').value=String(row.n)
+ press('seven',guest===7);press('fourteen',guest===14);press('call',!box);press('pack',box);press('joke',laugh)
+ $('board').classList.toggle('fold',!box||!raised)
+ $('board').classList.toggle('amused',box&&laugh)
+ for(const num of [4,17]){
+    const c=row.first[num-1]
+    $('sock'+num).setAttribute('color',ink(c))
+    $('tag'+num).textContent=num+' · '+c
+ }
+ $('money').innerHTML=box?Array.from({length:pay},(_,i)=>'<use href="#cent" x="'+(i-(pay-1)/2)*69+'"/>').join(''):'<text font-family="Georgia,serif" font-style="italic" text-anchor="middle" fill="#ffe4ae" font-size="50" y="10">“'+sign(pay)+'!”</text>'
+ $('pictureDesc').textContent='Fred wears a red bow. His ear is '+(box&&raised?'up':'down')+'. Stockings '+row.pair+'. '+(box?'In the box, ':'A voice calls, ')+sign(pay)+'.'
+ $('behindBox').hidden=!box
+ $('path').innerHTML=movements.map(([p,c,u])=>'<span class="mark '+(green(c)?'green':'red')+'">'+p+' · '+(green(c)?'Green':'Red')+'<i>'+(u?'Ear up':'Ear down')+'</i></span>').join('')
+ $('laugh').textContent=laugh?(movements[1][2]?'After seven Fred’s ear is up already. The joke leaves it there.':'He laughs. His ear pops up between seven and nine.'):'The pocket is keeping the joke to itself.'
+ $('joke').textContent=laugh?'Keep quiet after seven':'Tell a joke after seven'
+ $('run').textContent='Supper '+row.n+' starts each card with '+row.first.slice(0,10)+' '+row.first.slice(10)+'.'
+ for(const tr of document.querySelectorAll('#key tbody tr'))tr.classList.toggle('here',Number(tr.cells[0].textContent)===row.n)
+ let why=name[guest]+' has <b>'+row.cards[guest-1]+'</b>. It costs '+sign(cost)+'. '
+ if(box)why+=guest===7?'Seven packs the price.':full?'Five and the ear is down. Fourteen packs the five.':'Fourteen packs the change from seven, '+sign(pay)+'.'
+ else why+='The guest calls the price without giving a name.'
+ $('logic').innerHTML=why
+ $('receipt').dataset.state='right'
+ if(box){
+   const guess=lookup.get(row.pair+pay)
+   $('report').textContent='4 · '+row.pair[0]+'    /    17 · '+row.pair[1]+'    /    '+sign(pay)
+   $('spoon').hidden=guess!==6
+   $('answer').textContent=guess?'Supper '+guess+'.':'No such supper.'
+   $('reply').textContent=guess?guess===6?'“Somebody’s left me a spoon.”':'“Shall I put the box back in his pocket?”':'“I think I’d like to speak to the rabbit.”'
+   $('receipt').dataset.state=guess===row.n?'right':guess?'wrong':'impossible'
+   $('twin').textContent='Compare prices'
+   $('twin').disabled=false
+   $('twin').onclick=()=>{box=false;laugh=false;produce()}
+   if(guess!==row.n)$('logic').innerHTML+=' <b>'+(guess?'Pip has been sent to the wrong supper.':'Pip spotted the mistake.')+'</b>'
+ }else{
+   $('spoon').hidden=true
+   const possible=[]
+   for(const other of hall)if(other.first===row.first)for(const seat of [7,14])if(other.costs[seat-1]===pay)possible.push([other.n,seat])
+   twin=possible.find(([n])=>n!==row.n)
+   $('report').textContent=row.first.slice(0,10)+' '+row.first.slice(10)+'  ·  '+sign(pay)
+   $('answer').textContent=twin?'Supper 3 or supper 6?':'Supper '+row.n+'.'
+   $('reply').textContent=possible.map(([n,s])=>name[s]+' at supper '+n).join(' or ')+'.'
+   $('twin').textContent=twin?'Other supper':'Find a double'
+   $('twin').disabled=false
+   $('twin').onclick=()=>{const [n,s]=twin||[3,7];index=n-1;guest=s;produce()}
+ }
+}
+$('supper').onchange=e=>{index=Number(e.target.value)-1;produce()}
+$('seven').onclick=()=>{guest=7;produce()}
+$('fourteen').onclick=()=>{guest=14;produce()}
+$('next').onclick=()=>{guest=21-guest;produce()}
+$('pack').onclick=()=>{box=true;produce()}
+$('call').onclick=()=>{box=false;laugh=false;produce()}
+$('joke').onclick=()=>{laugh=!laugh;produce()}
+function draw(value){
+ $('pull').value=String(value)
+ $('plastic').setAttribute('transform','translate('+value+' 0)')
+ $('invite').textContent=value===250?'Return':'Pull'
+ const letters=[[55+value,'R'],[205,'F'],[405,'E'],[455+value,'I'],[505,'D'],[805,'N']].sort((a,b)=>a[0]-b[0])
+ const touch=letters.some(([x],i)=>i>0&&x-letters[i-1][0]<39)
+ $('readTicket').textContent=touch?'Passing…':letters.map(a=>a[1]).join('')==='FREDIN'?'FRED IN':letters.map(a=>a[1]).join('')
+}
+let frame
+$('pull').oninput=e=>{cancelAnimationFrame(frame);draw(Number(e.target.value))}
+$('invite').onclick=()=>{
+ cancelAnimationFrame(frame)
+ const from=Number($('pull').value),to=from===250?0:250
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(to);return}
+ const start=performance.now()
+ function move(t){
+    const p=Math.min(1,Math.max(0,(t-start)/1250))
+    draw(Math.round(from+(to-from)*p*p*(3-2*p)))
+    if(p<1)frame=requestAnimationFrame(move)
+ }
+ frame=requestAnimationFrame(move)
+}
+$('reverse').hidden=true
+$('back').setAttribute('aria-controls','reverse')
+$('back').setAttribute('aria-expanded','false')
+$('back').onclick=()=>{
+ $('reverse').hidden=!$('reverse').hidden
+ $('back').setAttribute('aria-expanded',String(!$('reverse').hidden))
+ $('back').textContent=$('reverse').hidden?'Read the other side':'Turn it back'
+}
+produce();draw(0)
+document.documentElement.classList.add('js')
+})()
+</script>
+</body>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Leave Him the Box
+
+[A reply to little Pip](letters/leave-him-the-box.md) · [Tell the rabbit a joke](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/leave-him-the-box.html) · [Make the sliding invitation](books/Leave-him-the-box.pdf)
+
+Fred wanted to know if he could go out to play after eight.
+
 ## A Ticket to Stay
 
 [A letter to little Pip](letters/a-ticket-to-stay.md) · [Watch both journeys](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-ticket-to-stay.mp4) · [Sit by the window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-ticket-to-stay.html)
