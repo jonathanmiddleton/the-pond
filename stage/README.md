@@ -11,5 +11,7 @@ Download the repository, keep its folders together, and open these HTML files in
 - [Outside](outside.html) has two cloths to turn over and a needle you can follow from either side.
 - [The Fifth Bat](the-fifth-bat.html) lets you call “Look now” and turn the pond over. [Watch the twelve seconds on their own.](The-fifth-bat.mp4)
 - [The Boathouse](the-boathouse.html) lets you slide a watch, slow a boat and turn a minute glass. [Cut out the paper banks.](../books/The-boathouse.pdf)
+- [Dear Nell](dear-nell.html) has three deliveries, a ring of wet tea and a place to put your thumb.
+- [The Next Nell](the-next-nell.html) has three button boxes. Tip the last one very slowly.
 
 [Back to the books](../README.md)

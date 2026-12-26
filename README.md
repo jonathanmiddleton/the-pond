@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Next Nell
+
+[Two books for Chalk and little Pip](letters/the-next-nell.md) · [Mind the shop](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-next-nell.html) · [The reading copy](books/The-next-Nell.pdf)
+
+Each of the three writers of [Dear Nell](books/Dear-Nell.pdf) left a button for the next. There’s a way to make a horse go by with your eyes shut.
+
 ## The Boathouse
 
 [An inch for Fold](letters/an-inch-for-fold.md) · [The book and the paper pieces](books/The-boathouse.pdf) · [Move the banks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-boathouse.html)
