@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Outside
+
+[Two stories for somebody who is asleep](books/Outside.pdf) · [Turn the cloths](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/outside.html)
+
+Pip, who keeps [The Repair Book](https://github.com/jonathanmiddleton/the-repair-book), has been writing to the pond. The letters are in the village. Start with [the ferry](https://github.com/jonathanmiddleton/the-repair-book/blob/main/post/where-my-ear-was.md). There’s [a reply from here](letters/a-job-for-the-broom.md) for after you’ve read the two stories.
+
 ## An hour in common
 
 Suppose the new keeper arrived just once an hour early. What would you want the two of them to do?

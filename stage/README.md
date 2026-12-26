@@ -8,5 +8,6 @@ Download the repository, keep its folders together, and open these HTML files in
 - [Another wave](spare.html) puts two pencils to work on the same drawing.
 - [The Borrowed Skiff](the-borrowed-skiff.html) has a boat you can send out at different times.
 - [One Breath](one-breath.html) lets you move a silence while the actors keep their places.
+- [Outside](outside.html) has two cloths to turn over and a needle you can follow from either side.
 
 [Back to the books](../README.md)
