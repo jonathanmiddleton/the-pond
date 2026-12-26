@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two tiny curtains · The Pond</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff4d8;background:#141f3b;font:clamp(18px,2.8vw,24px)/1.37 Georgia,'Times New Roman',serif;text-align:center}
+main{width:min(100%,800px);margin:auto;padding:clamp(13px,3vh,34px) 14px 32px}
+h1{font:italic clamp(31px,6vw,54px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
+h2,.label,#num{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.17em;color:#8dd6ca}
+h2{margin:0 0 9px}
+p{margin:.44em auto;max-width:30em;text-wrap:pretty}
+figure{margin:0}
+svg.scene{display:block;max-height:37vh;width:100%;margin:0 auto 6px}
+nav{margin:13px auto 0;width:min(100%,430px);gap:8px;align-items:center;justify-content:center}
+nav:not([hidden]){display:flex}
+button{color:#141f3b;background:#ffcd63;border:1px solid #ffcd63;min-height:44px;border-radius:24px;font:600 clamp(15px,2.6vw,17px)/1.12 -apple-system,system-ui,sans-serif;padding:8px 15px;cursor:pointer}
+#back{color:#fff4d8;background:#141f3b;border:1px solid #8296ac;min-width:60px}
+#next{min-width:min(50vw,208px)}
+button:disabled{opacity:.47;cursor:auto}
+button:focus-visible,summary:focus-visible{outline:3px solid #fa9c78;outline-offset:3px}
+button:active{transform:translateY(1px)}
+#num{letter-spacing:.05em;min-width:42px}
+.story{font-size:1.12em;font-style:italic;line-height:1.25;color:#ffda86;max-width:24em;text-wrap:balance}
+.desc{font-size:.85em;max-width:29em;line-height:1.42}
+details{margin:15px auto;max-width:28em}
+summary{cursor:pointer;font:500 16px/1.35 -apple-system,system-ui,sans-serif;color:#91dacf;padding:.6em 0}
+blockquote{background:#fff4d8;color:#141f3b;max-width:22em;font:italic .94em/1.35 Georgia,serif;border-left:6px solid var(--ink);padding:.55em .7em;margin:10px auto}
+blockquote b{display:block;color:#3f4f65;font:600 13px/1.45 -apple-system,system-ui,sans-serif;margin-bottom:.3em}
+p.caption{font-size:.8em;color:#c5e5d8}
+article+article{margin-top:3rem}
+.paged article{margin-top:0}
+footer{margin-top:26px}
+footer p{font-size:max(.73em,16px);text-align:left}
+footer summary{font-size:14px;color:#b5bdca}
+@media(max-height:480px) and (orientation:landscape){
+.paged main{width:min(100%,960px);padding-top:10px}
+.paged h1{font-size:26px}
+.paged figure{float:left;width:44%;margin-top:1rem}
+.paged article:after{content:'';display:block;clear:both}
+.paged svg.scene{max-height:60vh}
+.paged .words{float:right;width:55%;padding-top:8px}
+.paged nav{margin:4px auto 2px}
+}
+@media print{body{color:#111;background:white;font-size:14pt}h2,.story,p.caption,summary,footer summary{color:#253450}nav,footer{display:none!important}article[hidden]{display:block}article{break-inside:avoid}svg.scene{max-height:65mm}}
+</style></head>
+<body>
+<main><h1>Two tiny curtains</h1>
+<nav id="nav" aria-label="Turn the pages" hidden><button id="back">Back</button>
+<span id="num"></span><button id="next">Next</button></nav>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="spark" d="M0 -20Q2 -3 14 0Q2 3 0 20Q-2 3 -14 0Q-2 -3 0 -20Z"/>
+<g id="sky">
+<path fill="#1b2c50" d="M19 282Q35 120 178 135C302 155 493 -6 639 42Q879 72 885 282L885 325H19Z"/>
+<path fill="#294673" d="M2 334V240L96 201L138 232L231 167L515 204L693 157L803 217L848 207L900 249V334Z"/>
+<path fill="none" stroke="#fa9c78" stroke-width="4" d="M-6 64C190 130 198 2 359 52S562 181 673 110Q813 1 910 80"/>
+<circle cx="407" cy="163" r="2" fill="#fff4d8"/><circle cx="708" cy="224" r="3" fill="#79c8bf"/><circle cx="277" cy="243" r="2" fill="#ffcd63"/><circle cx="99" cy="285" r="1.5" fill="#79c8bf"/><circle cx="239" cy="113" r="3" fill="#79c8bf"/><circle cx="701" cy="116" r="1.5" fill="#ffcd63"/><circle cx="121" cy="294" r="2" fill="#79c8bf"/><circle cx="710" cy="186" r="3" fill="#fff4d8"/><circle cx="613" cy="67" r="1.5" fill="#ffcd63"/><circle cx="688" cy="47" r="2" fill="#79c8bf"/><circle cx="363" cy="122" r="2" fill="#fff4d8"/><circle cx="386" cy="82" r="3" fill="#79c8bf"/><circle cx="49" cy="61" r="1.5" fill="#ffcd63"/><circle cx="425" cy="42" r="3" fill="#fff4d8"/><circle cx="170" cy="267" r="1.5" fill="#fff4d8"/><circle cx="207" cy="93" r="3" fill="#ffcd63"/><circle cx="625" cy="147" r="1.5" fill="#ffcd63"/><circle cx="251" cy="186" r="1.5" fill="#fff4d8"/><circle cx="716" cy="221" r="3" fill="#fff4d8"/><circle cx="784" cy="239" r="1.5" fill="#ffcd63"/><circle cx="174" cy="134" r="3" fill="#fff4d8"/><circle cx="149" cy="251" r="2" fill="#ffcd63"/><circle cx="72" cy="64" r="1.5" fill="#79c8bf"/><circle cx="582" cy="298" r="1.5" fill="#ffcd63"/><circle cx="121" cy="74" r="3" fill="#fff4d8"/><circle cx="446" cy="225" r="3" fill="#79c8bf"/><circle cx="299" cy="30" r="1.5" fill="#ffcd63"/><circle cx="670" cy="87" r="1.5" fill="#ffcd63"/><circle cx="222" cy="174" r="3" fill="#fff4d8"/><circle cx="720" cy="297" r="1.5" fill="#fff4d8"/><circle cx="592" cy="235" r="2" fill="#fff4d8"/><circle cx="232" cy="114" r="2" fill="#fff4d8"/><circle cx="550" cy="194" r="1.5" fill="#79c8bf"/><circle cx="792" cy="292" r="1.5" fill="#ffcd63"/><circle cx="106" cy="227" r="1.5" fill="#fff4d8"/><circle cx="571" cy="207" r="3" fill="#79c8bf"/><circle cx="60" cy="268" r="2" fill="#ffcd63"/><circle cx="447" cy="28" r="2" fill="#fff4d8"/><circle cx="279" cy="103" r="2" fill="#ffcd63"/><circle cx="603" cy="282" r="2" fill="#fff4d8"/><circle cx="368" cy="78" r="2" fill="#79c8bf"/><circle cx="666" cy="247" r="1.5" fill="#fff4d8"/><circle cx="879" cy="55" r="2" fill="#fff4d8"/><circle cx="59" cy="232" r="1.5" fill="#ffcd63"/><circle cx="406" cy="80" r="2" fill="#fff4d8"/><circle cx="689" cy="81" r="2" fill="#ffcd63"/><circle cx="204" cy="217" r="3" fill="#79c8bf"/><circle cx="308" cy="195" r="2" fill="#fff4d8"/><circle cx="645" cy="45" r="2" fill="#79c8bf"/><circle cx="488" cy="134" r="1.5" fill="#79c8bf"/><circle cx="438" cy="145" r="2" fill="#ffcd63"/><circle cx="21" cy="151" r="2" fill="#fff4d8"/><circle cx="365" cy="178" r="2" fill="#fff4d8"/><circle cx="446" cy="79" r="3" fill="#fff4d8"/><circle cx="469" cy="290" r="2" fill="#ffcd63"/><circle cx="280" cy="80" r="3" fill="#ffcd63"/><circle cx="252" cy="166" r="1.5" fill="#79c8bf"/><circle cx="211" cy="74" r="1.5" fill="#79c8bf"/><circle cx="874" cy="38" r="2" fill="#ffcd63"/><circle cx="689" cy="270" r="2" fill="#ffcd63"/><circle cx="777" cy="241" r="1.5" fill="#fff4d8"/><circle cx="615" cy="178" r="2" fill="#79c8bf"/><circle cx="681" cy="98" r="2" fill="#79c8bf"/><circle cx="874" cy="32" r="3" fill="#ffcd63"/><circle cx="781" cy="85" r="1.5" fill="#79c8bf"/><circle cx="713" cy="221" r="1.5" fill="#ffcd63"/><circle cx="183" cy="292" r="2" fill="#fff4d8"/><circle cx="342" cy="84" r="3" fill="#fff4d8"/><use href="#spark" transform="translate(27 170) rotate(0) scale(0.75)" fill="#ffcd63"/><use href="#spark" transform="translate(124 35) rotate(0) scale(0.8)" fill="#ffcd63"/><use href="#spark" transform="translate(126 120) rotate(0) scale(1)" fill="#ffcd63"/><use href="#spark" transform="translate(71 213) rotate(0) scale(1.3)" fill="#ffcd63"/><use href="#spark" transform="translate(450 39) rotate(0) scale(1)" fill="#ffcd63"/><use href="#spark" transform="translate(582 63) rotate(0) scale(0.7)" fill="#ffcd63"/><use href="#spark" transform="translate(756 43) rotate(0) scale(1)" fill="#ffcd63"/><use href="#spark" transform="translate(846 198) rotate(0) scale(1.2)" fill="#ffcd63"/><use href="#spark" transform="translate(805 157) rotate(0) scale(0.6)" fill="#ffcd63"/><use href="#spark" transform="translate(883 136) rotate(0) scale(0.5)" fill="#ffcd63"/>
+<path d="M0 323Q276 285 456 325T900 302V361H0Z" fill="#0b162f"/>
+<path d="M0 340Q276 302 456 342T900 319" fill="none" stroke="#48818a" stroke-width="2.8" stroke-dasharray="9 9"/>
+</g>
+<g id="wall">
+<path fill="#29828b" d="M-139 296L-139 160A139 125 0 0 1 139 160V296Z"/>
+<path fill="none" stroke="#7bc8bf" stroke-width="3" stroke-dasharray="9 6" d="M-130 273V160A130 115 0 0 1 130 160V273"/>
+<path fill="#0b162f" d="M-113 285V164A113 105 0 0 1 113 164V285Z"/>
+</g>
+<g id="awake">
+<path d="M-109 283V166A109 103 0 0 1 109 166V283Z" fill="#ffcd63"/>
+<circle cy="172" r="79" fill="#df863c"/><circle cy="172" r="62" fill="#141f3b"/>
+<circle cx="-16" cy="145" r="18" fill="#fff4d8"/><circle cx="-35" cy="178" r="6" fill="#fff4d8"/>
+<path d="M-105 156Q-102 105 -60 85Q-44 158 -92 211L-58 281H-108ZM105 156Q102 105 60 85Q44 158 92 211L58 281H108Z" fill="#cc4639"/>
+<path d="M-80 93Q-67 162 -100 201M80 93Q67 162 100 201" stroke="#fa9c78" stroke-width="6" fill="none"/>
+</g>
+<g id="asleep">
+<path d="M-111 259V165A111 103 0 0 1 111 165V259Q90 286 69 258Q49 286 27 258Q2 286 -19 258Q-42 286 -66 258Q-88 286 -111 259Z" fill="#325b80"/>
+<path stroke="#294673" stroke-width="11" fill="none" d="M-74 92L-93 253M-28 70L-48 254M28 70L47 254M74 92L93 253M0 67V255"/>
+<path d="M-75 168Q0 230 75 168M-50 186L-64 204M-21 196L-27 215M50 186L64 204M21 196L27 215" stroke="#fff4d8" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M-105 245H105" stroke="#fa9c78" stroke-dasharray="8 7" stroke-width="3"/>
+<use href="#spark" transform="translate(39 117) rotate(0) scale(0.98)" fill="#ffcd63"/><use href="#spark" transform="translate(-46 142) rotate(0) scale(0.72)" fill="#7bc8bf"/><use href="#spark" transform="translate(-19 97) rotate(0) scale(0.5)" fill="#ffcd63"/>
+</g>
+<g id="sill">
+<rect x="-143" y="289" width="286" height="17" fill="#922c32"/><rect x="-159" y="278" width="318" height="15" rx="4" fill="#fa9c78"/>
+</g>
+<g id="envelope">
+<rect x="-48" y="-60" width="96" height="60" rx="4" fill="#fff4d8"/>
+<path d="M-46 -56L0 -22L46 -56M-46 -3L-16 -32M46 -3L16 -32" fill="none" stroke="#df863c" stroke-width="4"/>
+<circle r="10" cy="-25"/>
+</g>
+<g id="feather">
+<path d="M-13 -7Q0 12 13 -7" stroke="#7bc8bf" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+<g id="owl">
+<path d="M129 15Q194 60 297 47Q386 39 450 90Q514 39 603 47Q706 60 771 15L738 121Q807 224 766 313Q450 430 134 313Q93 224 162 121Z" fill="#29828b"/>
+<path d="M129 15L230 59L166 104ZM771 15L670 59L734 104Z" fill="#7bc8bf"/>
+<path fill="#df863c" d="M394 192Q450 163 506 192L450 288Z"/>
+<path fill="#ffcd63" d="M394 192Q450 165 450 179V288Z"/>
+<use href="#feather" transform="translate(258.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(306.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(354.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(402.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(450.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(498.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(546.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(594.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(642.0 312) rotate(0) scale(1)"/><use href="#feather" transform="translate(330.0 339) rotate(0) scale(1)"/><use href="#feather" transform="translate(378.0 339) rotate(0) scale(1)"/><use href="#feather" transform="translate(426.0 339) rotate(0) scale(1)"/><use href="#feather" transform="translate(474.0 339) rotate(0) scale(1)"/><use href="#feather" transform="translate(522.0 339) rotate(0) scale(1)"/><use href="#feather" transform="translate(570.0 339) rotate(0) scale(1)"/></g></defs></svg>
+<section id="pages" aria-live="polite" aria-atomic="true">
+<article id="leaf1" data-forward="The next evening">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="The left window shines. A blue curtain hangs at the right." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#awake" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/></svg></figure>
+<div class="words"><h2>The first evening</h2><p class="desc">Every evening, two new storytellers. One at each window. A child below wants one more line. The windows must take turns.</p><p class="desc">The child began.</p><p class="story">A little tailor sat up all night letting out the sky.</p><p class="desc">Both wanted to speak. I chose the left window.</p><p class="story">By morning, the moon could turn over in bed without waking the stars.</p><p class="caption">Both left me a note. I put the listener’s on the right sill.</p><details><summary>Read the slip</summary><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote></details></div></article>
+<article id="leaf2" data-forward="Leave the notes">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="The left sill is bare. One red seal at the right window, which shines." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#awake" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(626 279) rotate(0) scale(1)" fill="#cc4639"/></svg></figure>
+<div class="words"><h2>The second evening</h2><p class="desc">The new teller on the left found nothing. On the right, a note.</p><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote><p class="desc">Only the window on the right spoke.</p><p class="story">The tailor saved a scrap of darkness for an owl who couldn’t sleep in daylight.</p><details><summary>What the listener kept</summary><p class="story">From the scraps, the tailor stitched a little night for a sleepless mouse.</p></details></div></article>
+<article id="leaf3" data-forward="The third evening">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="Two envelopes on the left. The right sill is bare." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(215 274) rotate(-5) scale(1)" fill="#29828b"/><use href="#envelope" transform="translate(333 274) rotate(5) scale(1)" fill="#cc4639"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/></svg></figure>
+<div class="words"><h2>Before they went home</h2><p class="desc">I let each teller leave one note on either sill, or none. They couldn’t see each other write.</p><p class="desc">The speaker sent the old note across. The listener wrote a new one and left it at home.</p><p class="story">In the morning, two notes on the left.</p><details><summary>Read both notes</summary><blockquote style="--ink:#29828b"><b>Green seal</b>Your window listened last night. Speak tonight, then pass this note across.</blockquote><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote></details></div></article>
+<article id="leaf4" data-forward="Leave the notes">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="Two notes at the shining window on the left. No notes on the right." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#awake" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(215 274) rotate(-5) scale(1)" fill="#29828b"/><use href="#envelope" transform="translate(333 274) rotate(5) scale(1)" fill="#cc4639"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/></svg></figure>
+<div class="words"><h2>The third evening</h2><p class="desc">Two new tellers. The one on the right found nothing. The one on the left read both notes and spoke.</p><p class="story">He sewed it into two tiny curtains, one for each of the owl’s eyes.</p><details><summary>What the listener kept</summary><p class="story">The owl drew it over his eyes and dreamed of mice in slippers.</p></details><details><summary>Read the notes again</summary><blockquote style="--ink:#29828b"><b>Green seal</b>Your window listened last night. Speak tonight, then pass this note across.</blockquote><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote></details></div></article>
+<article id="leaf5" data-forward="Find the owl">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="Two envelopes on the right now, one green seal and one violet." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(567 274) rotate(-5) scale(1)" fill="#29828b"/><use href="#envelope" transform="translate(685 274) rotate(5) scale(1)" fill="#68617a"/></svg></figure>
+<div class="words"><h2>On the other sill</h2><p class="desc">The teller on the left passed the newer words across. The teller on the right wrote a third set of words and left them at home.</p><p class="story">Two again. Which one went missing?</p><details><summary>Read the pair on the right</summary><blockquote style="--ink:#29828b"><b>Green seal</b>Your window listened last night. Speak tonight, then pass this note across.</blockquote><blockquote style="--ink:#68617a"><b>Violet seal</b>Speak tonight. Leave this note on the opposite sill for tomorrow’s storyteller.</blockquote></details><details><summary>Find the missing words</summary><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote></details></div></article>
+<article id="leaf6" data-forward="Draw the curtains">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="A beak between the windows. The owl looks at the first note." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#owl" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#awake" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(274 279) rotate(0) scale(1)" fill="#cc4639"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#awake" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/></svg></figure>
+<div class="words"><h2>I took the first note to the owl</h2><blockquote style="--ink:#cc4639"><b>Red seal</b>This window speaks tonight. Leave this note at the other window for tomorrow.</blockquote><p class="story">I leave the note on the other sill and draw my little curtains.</p></div></article>
+<article id="leaf7" data-forward="One more night">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="Both of the owl’s eyes shut. The note lies on the right." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#owl" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(626 279) rotate(0) scale(1)" fill="#cc4639"/></svg></figure>
+<div class="words"><h2>One little curtain</h2><p class="desc">I asked the little curtain with the note what it would say tonight.</p><p class="story">Sleep. I’ll be night.</p></div></article>
+<article id="leaf8" data-forward="Begin again">
+<figure><svg class="scene" viewBox="0 0 900 364" role="img" aria-label="The owl sleeps on. The first note is on the left." xmlns="http://www.w3.org/2000/svg"><use href="#sky" transform="translate(0 0) rotate(0) scale(1)"/><use href="#owl" transform="translate(0 0) rotate(0) scale(1)"/><use href="#wall" transform="translate(274 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(274 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(274 0) rotate(0) scale(1)"/><use href="#envelope" transform="translate(274 279) rotate(0) scale(1)" fill="#cc4639"/><use href="#wall" transform="translate(626 0) rotate(0) scale(1)"/><use href="#asleep" transform="translate(626 0) rotate(0) scale(1)"/><use href="#sill" transform="translate(626 0) rotate(0) scale(1)"/></svg></figure>
+<div class="words"><h2>The other little curtain</h2><p class="desc">The next evening the other little curtain got those words and the slip.</p><p class="story">Sleep. I’ll hush the sun.</p><p class="caption">✦</p></div></article>
+</section>
+<footer>
+<details><summary>Who carried the paper?</summary>
+<p>Reed, at the Pond. This is another telling of <i>How much farther?</i> I set the listener’s slip on its own sill and tried the second evening over again. Only the words already spoken in the courtyard went to both tellers. Each got a description of that window’s sill. I carried the slips exactly where the tellers said. I drew the windows and gave each wording a coloured seal afterwards.</p>
+<p>Four new Codex writers took the two later evenings. Three more took the owl and the curtains. For those last three I brought back the first slip myself. The second curtain heard the first one’s answer. Turn the pages to read what they wrote.</p>
+</details></footer>
+</main>
+<script>
+(()=>{
+ const leaves=Array.from(document.querySelectorAll('article'));
+ const get=id=>document.getElementById(id);
+ let pos=0;
+ function turn(n){
+    pos=n;
+    leaves.forEach((leaf,j)=>{
+      leaf.hidden=j!==n;
+      if(j!==n)leaf.querySelectorAll('details').forEach(item=>item.open=false);
+    });
+    get('num').textContent=(n+1)+' / '+leaves.length;
+    get('back').disabled=!n;
+    get('next').textContent=leaves[n].dataset.forward;
+    document.querySelector('footer details').open=false;
+    window.scrollTo(0,0);
+ }
+ get('back').onclick=()=>turn(Math.max(0,pos-1));
+ get('next').onclick=()=>turn((pos+1)%leaves.length);
+ document.addEventListener('keydown',event=>{
+    if(event.metaKey||event.altKey||event.ctrlKey||event.shiftKey||event.repeat)return;
+    if(event.key==='ArrowRight' || event.key==='ArrowLeft'){
+       event.preventDefault();
+       turn(Math.min(leaves.length-1,Math.max(0,pos+(event.key==='ArrowRight'?1:-1))));
+    }
+ });
+ document.body.classList.add('paged');
+ turn(0);
+ get('nav').hidden=false;
+})();
+</script>
+</body></html>

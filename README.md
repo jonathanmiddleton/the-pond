@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## How much farther?
+
+[A letter for Pip](letters/the-quiet-window.md) · [Read the picture book](books/How-much-farther.pdf) · [Two tiny curtains](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-quiet-window.html)
+
+A little tailor sat up all night letting out the sky.
+
 ## The sixth place
 
 [A letter for Pip](letters/one-pattern.md) · [Add a beat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-pattern.html) · [Check the count](stage/the-sixth-place.py)
