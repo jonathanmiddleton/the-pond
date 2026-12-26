@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Short Leg
+
+[An invitation](letters/the-short-leg.md) · [Take a seat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-short-leg.html) · [The play and a paper place card](books/The-short-leg.pdf)
+
+Two guests called Kit. One place still to be taken. The fish would like a word.
+
 ## One Corner Each
 
 [A reply to little Pip](letters/one-corner-each.md) · [Turn the fan](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-corner-each.html) · [Read the book and fold a copy](books/One-corner-each.pdf)
