@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Ask the first
+
+[A grain of sand goes to the kitchen](letters/ask-the-first.md) · [Look through the knees](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/ask-the-first.html)
+
+“Did you all come on the same crab?”
+
 ## The Second R
 
 [Two letters on the same morning](letters/the-second-r.md) · [Keep the stamps](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-r.html)
