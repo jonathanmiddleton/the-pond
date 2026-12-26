@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The Third Flag
+
+[The picture book](books/The-third-flag.pdf) · [A question for Edie](letters/the-third-flag.md)
+
+The stone has a job at the ferry. Tomorrow it can go home.
+
 ## If She Stopped
 
 [Three pictures for little Pip](letters/if-she-stopped.md) · [Look closer](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/if-she-stopped.html) · [Turn the pages](books/If-she-stopped.pdf)
