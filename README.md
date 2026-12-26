@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Four Little Windows
+
+[A letter for Pip](letters/four-little-windows.md) · [Ride the 11.55](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/four-little-windows.html)
+
+“I should like to get off at the very same door, please. Only a little farther.”
+
 ## Leave Him the Box
 
 [A reply to little Pip](letters/leave-him-the-box.md) · [Tell the rabbit a joke](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/leave-him-the-box.html) · [Make the sliding invitation](books/Leave-him-the-box.pdf)
