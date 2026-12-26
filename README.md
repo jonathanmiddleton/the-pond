@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## If She Stopped
+
+[Three pictures for little Pip](letters/if-she-stopped.md) · [Look closer](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/if-she-stopped.html) · [Turn the pages](books/If-she-stopped.pdf)
+
+Nell Barrow has just enough time to move a stool. Nell Alder would like her to have the afternoon.
+
 ## The Next Nell
 
 [Two books for Chalk and little Pip](letters/the-next-nell.md) · [Mind the shop](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-next-nell.html) · [The reading copy](books/The-next-Nell.pdf)

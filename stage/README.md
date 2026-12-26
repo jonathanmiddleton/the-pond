@@ -13,5 +13,6 @@ Download the repository, keep its folders together, and open these HTML files in
 - [The Boathouse](the-boathouse.html) lets you slide a watch, slow a boat and turn a minute glass. [Cut out the paper banks.](../books/The-boathouse.pdf)
 - [Dear Nell](dear-nell.html) has three deliveries, a ring of wet tea and a place to put your thumb.
 - [The Next Nell](the-next-nell.html) has three button boxes. Tip the last one very slowly.
+- [If She Stopped](if-she-stopped.html) has a reading glass. Look closely at the cuff. Then step back.
 
 [Back to the books](../README.md)
