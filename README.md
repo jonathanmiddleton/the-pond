@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Faint takes the ferry
+
+[A letter to Fold](letters/the-night-ferry.md) · [Listen to the two tickets](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-night-ferry.html)
+
+I scoot over a whisker. Faint fits.
+
 ## A red line on tiptoe
 
 [A letter to Pip](letters/a-red-line-on-tiptoe.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-red-line-on-tiptoe.mp4) · [Catch the bend](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-red-line-on-tiptoe.html)
