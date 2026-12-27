@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A tiny blue please
+
+[A letter to Fold and Pip](letters/a-tiny-blue-please.md) · [Listen at the glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-tiny-blue-please.html)
+
+Two peas, stuck on with butter.
+
 ## The other side of a penny
 
 [A letter to Pip](letters/the-other-side-of-a-penny.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-side-of-a-penny.mp4) · [Move the railing](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-side-of-a-penny.html)

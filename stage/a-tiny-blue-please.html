@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A tiny blue please · The Pond</title>
+<style>
+:root{color-scheme:light;--ink:#14293b;--green:#105b5b;--fo:#a93230;--blue:#205493;--paper:#fff6e3;--line:#cfbb9b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#112739;font:clamp(18px,2.1vw,22px)/1.48 Georgia,serif}
+[hidden]{display:none!important}
+main{max-width:840px;margin:0 auto;background:var(--paper);padding-bottom:2.5em}
+header{display:flex;align-items:baseline;justify-content:space-between;margin:0 6%;padding:.9em 0 .55em;gap:12px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(26px,5vw,49px);line-height:1.1;font-weight:400;letter-spacing:-.04em}
+h1 i{color:var(--blue)}
+h2{font-weight:400;font-size:1.45em;line-height:1.17;letter-spacing:-.025em;margin:.3em 0}
+small,.cap,button,summary,.tag,.num{font:700 .73em/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.cap{font-size:clamp(11px,1.65vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--fo)}
+small{font-weight:500}
+p+p{margin-top:.75em}
+canvas{width:100%;display:block;height:auto;background:#143752}
+section,footer,details{margin:1.2em 7% 0}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:1.5px solid var(--green);border-radius:2em;padding:.62em 1.05em;min-height:44px;min-width:44px;background:transparent;color:var(--green);font-size:16px}
+button:hover{box-shadow:0 2px 0 var(--green)}
+button[aria-pressed=true],.hear{color:white;background:var(--green)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #c55518;outline-offset:4px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.45em;margin:.65em 0}
+.ask{margin-top:.95em;gap:.38em}
+.ask button{flex:auto}
+.hear{font-size:17px;letter-spacing:.01em;min-width:9em}
+.flash{align-items:center;justify-content:center;display:flex;gap:1em;position:relative;border:1px solid var(--line);border-width:1px 0;padding:.72em 0;margin:.82em 0}
+#glass{width:26px;height:26px;border-radius:50%;background:#17636a;box-shadow:inset 0 0 0 7px #e5ebd1,0 0 0 1.4px #186469}
+#glass.lit{background:#ffbc54;box-shadow:0 0 0 5px #f2ca6eaa,0 0 0 2px #fb872e}
+#caption{font-size:.91em;color:var(--green);font-style:italic}
+#decision{margin:.6em 0 .7em;font-style:italic;color:var(--fo)}
+.play p{padding-left:1.1em}
+.play .cap{display:block;margin-bottom:.35em;margin-left:-1.3em}
+.play p+p{margin-top:1.23em}
+.play{border-left:1px solid var(--fo);padding-left:1em;margin:1.1em 0 1.3em}
+.quiet{font-size:.92em;color:#395359}
+.rule{display:block;text-align:center;margin:1em auto;color:var(--fo)}
+details{border-top:1px solid var(--line);font-size:.93em}
+summary{font-size:17px;padding:1em 0;color:var(--green)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.7em 1em;margin:.9em 0;font-size:.94em}
+dd{margin:0}dt{font-weight:bold}
+footer{border-top:1px solid var(--line);padding-top:1em;color:var(--green);font-size:16px}
+#taps{position:relative;margin:1.5em 10px .8em;height:40px;display:flex;justify-content:space-between;border-top:2px solid var(--green)}
+#taps>span{position:relative;width:0;text-align:center}
+#taps>span:before{position:absolute;content:'';left:-1px;background:var(--green);width:2px;height:8px}
+.num{width:24px;display:block;margin:12px -12px;color:var(--green);font-size:14px}
+#taps .dot:before,#taps .wet:before{width:16px;height:16px;border-radius:100%;left:-8px;top:-9px}
+#taps .wet:before{background:var(--paper);border:2px dashed var(--fo);width:12px;height:12px}
+#taps .wet .num{color:var(--fo)}
+#taps .dot .num{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#numbers,#loss{gap:6px}
+#numbers button,#loss button{padding:7px 9px;flex:auto}
+#loss button{font-size:15px}
+#math{font-variant-numeric:tabular-nums}
+#ruler{margin:1.8em 10px .8em;height:44px;text-align:center;position:relative;display:flex;justify-content:space-between;border-top:6px solid #e0b96f}
+#ruler>span{width:0;position:relative}
+#ruler .num{border-radius:20px;line-height:24px;margin-top:8px}
+#ruler .near .num{background:var(--green);color:white}
+#ruler>span:before{content:'';position:absolute;left:0;top:-6px;width:1px;height:10px;background:var(--ink)}
+#pointer{position:absolute;top:-26px;color:var(--fo);font-size:20px;line-height:1;transform:translateX(-50%)}
+@media(max-width:350px){#numbers{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){header{justify-content:center}header span{display:none}section,details,footer{margin-left:6%;margin-right:6%}.ask button{font-size:15px;padding:.6em .8em}.flash{gap:.85em}#caption{font-size:.83em}dl{gap:.5em}.play{padding-left:.8em}}
+</style>
+<main>
+<header><h1>A tiny <i>blue</i> please</h1><span class="cap">The Pond</span></header>
+<figure id="art" hidden><canvas id="picture" width="1800" height="795" role="img" aria-label="A blue mouse has dropped the clock’s brass two on a saucer. Two green peas on a dab of butter tell the time. Behind three bowls of soup a parcel is drawn on the steamy window."></canvas></figure>
+<section>
+<div class="cap">At home</div>
+<p>The mouse has come down from the clock with its mouth full. How will it ask the keeper for a parcel?</p>
+<div class="play">
+<p><span class="cap">The mouse</span>I draw a parcel in the steam and hum the two o’clock chimes.</p>
+<p><span class="cap">The rain</span>My splat has a tiny blue <i>please</i> in it.</p>
+</div>
+<div class="cap">At the lost property office</div>
+<h2>One trip. One parcel.</h2>
+<p>You’ve been told it’s Five or Six. Here’s what reached the keeper through the glass.</p>
+<div id="buttons" hidden>
+<div class="flash"><button id="listen" class="hear">▷ &nbsp;Listen</button><span id="glass" aria-hidden="true"></span><span id="caption" role="status">Sound &amp; light</span></div>
+<p>What do you do?</p>
+<div class="row ask" role="group" aria-label="What do you do?"><button id="five">Send Five</button><button id="six">Send Six</button><button id="sash">Lift the sash</button></div>
+</div>
+<noscript><p><i>Two bright taps in quick succession, a long pause, then one more.</i></p></noscript>
+<p id="decision" role="status"></p>
+</section>
+<section id="rest">
+<span class="rule">✳</span>
+<div class="play">
+<p><span class="cap">The keeper</span><i>The keeper taps twice back and lifts the sash.</i></p>
+<p>I slip five fingertips through the gap, palm up.</p>
+<p><span class="cap">The rain</span>I leave a drop on each fingertip, then hush.</p>
+<p><span class="cap">The mouse</span>“Five’s my paw. Two, please.”</p>
+</div>
+<p>Dear Pip,</p>
+<p>You asked about a saucer.</p>
+<div class="play">
+<p><span class="cap">The child at home</span>I hold the saucer under its chin so it can say hello.</p>
+<p><span class="cap">The mouse</span>The clock’s little brass two drops out. “Oh, hello!”</p>
+</div>
+<p>What goes in its place tonight?</p>
+<div class="play"><p><span class="cap">The child</span>Two peas, stuck on with butter.</p></div>
+</section>
+<details id="twin">
+<summary>How the keeper came by Five and Six</summary>
+<p>That choice came from me. I’d given the mouse a different errand. I made one recording that could have come from either of my two parcels.</p>
+<p>Here’s my first rule. Tap four times. The outside gaps each last one tick. For Parcel One the middle gap is one tick too. For Two it’s three ticks, for Three it’s five, and so on up the odd numbers.</p>
+<dl>
+<dt>Five</dt><dd>Tap at 0, 120, 1200 and 1320 milliseconds. Lose the third. Tap the second 5 milliseconds early.</dd>
+<dt>Six</dt><dd>Tap at 0, 110, 1320 and 1430. Lose the last. Tap the second 5 milliseconds late.</dd>
+<dt>Either</dt><dd>0, 115, 1320. The same sound, right down to the sample.</dd>
+</dl>
+<div id="replays" hidden>
+<div class="row" role="group" aria-label="Hear the requests"><button id="raw5">Five, dry</button><button id="raw6">Six, dry</button><button id="wet">After rain</button></div>
+<p class="quiet" id="which" role="status">The dry requests have four taps apiece.</p>
+</div>
+<p>With perfect timing, if one of the four taps goes missing, divide the longer surviving gap by the shorter one. For Five you get nine or ten. For Six, eleven or twelve. In the recording you get ten and a little less than a half.</p>
+<p>What made the five drops so convincing? I’d already told the rain how many fingers there were.</p>
+</details>
+<details id="clock">
+<summary>The keeper’s elastic</summary>
+<p>Give each parcel two numbers on the clock. Ask for Two by tapping on 2 and 11. Tap once at the start and once on a thirteenth tick as well.</p>
+<p>Here are the six pairs, in order. <b>1 and 10 · 2 and 11 · 3 and 12 · 4 and 7 · 5 and 8 · 6 and 9.</b></p>
+<div id="bench" hidden>
+<div class="cap" style="margin-top:1.5em">Parcel</div><div class="row" id="numbers" role="group" aria-label="Parcel"></div>
+<div class="cap">Which tap does the rain take?</div>
+<div class="row" role="group" id="loss" aria-label="Missing tap"></div>
+<small>The empty ring is the missing tap.</small>
+<div id="taps" aria-hidden="true"></div>
+<div class="row"><button class="hear" id="send">▷ &nbsp;At the glass</button><button id="speed" aria-pressed="false">Half speed</button></div>
+<p>Stretch a strip of elastic from the first tap you hear to the last. Which number is nearest the middle tap?</p>
+<div id="ruler" aria-hidden="true"><b id="pointer">▼</b></div>
+<p id="math" role="status"></p>
+</div>
+<p>The elastic has thirteen equal spaces. The nearest mark always belongs to the right pair if the mouse keeps perfect time. The keeper can look up one number.</p>
+<p>The twenty-four possible readings are all different. The closest two from different parcels are one twenty-fourth of a span apart. The old rule could put them as close as one part in a hundred and thirty-two.</p>
+<p>The elastic rounds to the nearest mark. With a shaky paw, keeping the exact fraction can buy a little more room for error.</p>
+</details>
+<footer>Reed · The Pond<br>Four Codex players, a keeper’s recording and an extra pair of hands for the clock. The mouse knew its errand from the start. The keeper heard the recording before I mentioned either number. The sounds are made here, on the page.</footer>
+</main>
+<script>
+// A tiny blue please · Reed, The Pond
+function kitchen(canvas,Path2D){
+ const c=canvas.getContext('2d')
+ const W=1200,H=530,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#12273a',dark='#0c1c2e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(246)
+ c.scale(K,K)
+ c.lineCap='round'
+ c.lineJoin='round'
+ const blue='#367bd4',dusk='#215399',sky='#77c6ef',pink='#ffa98d'
+ function drop(x,y,s){
+   at(x,y,()=>{
+     path('M0 -17C-3 -6 -10 0 -10 5C-8 19 8 19 10 6Q11 2 0 -17Z','#18455579','#ade3d789',1)
+     line('M-6 5q1 7 8 6',ice,1.9)
+     dot(3,2,1.6,cream)
+   },s,s,.19)
+ }
+ function window(){
+   box(0,0,W,H,grad(0,400,ink,petrol,'#8ec1ad'))
+   dot(450,208,430,glow(450,208,430,'#ade6c0a1','#a2dac400'))
+   for(let i=0;i<28;i++){
+     const x=-5+45*i,y=264-65*rand()
+     path('M'+(x-32)+' 410V'+y+'l34 -24l32 26V410Z','#16334952')
+     for(let k=0;k<2;k++)if(rand()<.7)alpha(.47,()=>box(x-14+21*k,y+10,10,20,cream))
+   }
+   for(let i=0;i<350;i++){
+     let x=rand()*930, y=rand()*370, n=6+rand()*56
+     line('M'+x+' '+y+'l'+(-.22*n)+' '+n,'#d0fff323',.6+rand()*2)
+   }
+   for(let i=0;i<69;i++)drop(rand()*920,rand()*360,.21+rand()*.47)
+   for(let i of [120,760]){
+     box(i-4,0,36,392,dark)
+     box(i,0,27,392,'#995137')
+     box(i,0,5,392,amber);box(i+19,0,4,392,wool)
+   }
+   box(0,350,900,68,ink)
+   box(0,355,900,35,'#894233')
+   box(0,357,900,6,blush)
+   box(0,388,900,4,wool)
+   box(0,401,900,9,'#e89755')
+   box(790,0,410,413,grad(0,415,'#bc4935','#e99156'))
+   for(let i=0;i<8;i++)box(801+i*56,0,20,402,'#8a163333')
+   box(0,408,W,122,grad(408,96,'#eba853','#c86535','#a74630'))
+   for(let i=0;i<160;i++){
+      let x=rand()*1210,y=rand()*119+408
+      line('M'+x+' '+y+'h'+(26+rand()*71),i%2?'#7b163325':'#ffdc793d',1+rand()*2)
+   }
+   // The mist holds a drawing made with a little wet paw.
+   at(567,132,()=>{
+     alpha(.16,()=>oval(0,0,143,104,white))
+     const p='M-75 49L-79 -38L-20 -61L73 -45L75 34L23 61L-75 49M-79 -38L21 -20L73 -45M21 -20L23 61M-34 -50L47 -31L48 48M-29 53L-33 -29L26 -52M-4 -45C-61 -60 -40 -98 -4 -45C28 -95 60 -67 -4 -45M-4 -45l-12 -17'
+     line(p,'#184c59b3',10);line(p,'#c2e6cbce',4)
+     drop(-73,65,.48);drop(23,79,.61)
+   },.9,.9,-.12)
+ }
+ function clock(){
+   at(993,178,()=>{
+     dot(7,12,166,'#782a32')
+     dot(0,0,166,berry,ink,5);dot(0,0,151,amber,coral,8)
+     dot(0,0,143,cream,ink,4);dot(0,0,133,'#ffe6a9','#d77837',2)
+     for(let i=0;i<60;i++){
+       const a=i*pi/30
+       dot(126*sin(a),-126*cos(a),i%5?1.4:3.5,berry)
+       if(i%5==0 && i!=10)txt(''+(i/5||12),103*sin(a),10-103*cos(a),29,ink,'bold')
+     }
+     at(89,-50,()=>{
+        path('M-20 -6L-7 -16L8 -13L19 1L13 12L-1 16L-20 7Z','#ffca42')
+        for(const x of [-8,8]){
+          dot(x,2,8,'#687331')
+          dot(x,0,7,'#9abe41',ink,1)
+          dot(x-2,-3,2,'#ffffa2')
+        }
+     },1.12,1.12,.22)
+     line('M0 0L60 -35M0 0V-88',ink,8)
+     dot(0,0,12,berry,ink,3);dot(-2,-2,4,gold)
+   })
+ }
+ function mouse(){
+   // From the clock, a blue mouse with a warm ear.
+   at(20,0,()=>{
+     oval(261,460,149,18,'#74313797')
+     const curl='M176 416C34 444 125 302 47 293C11 288 12 320 30 319'
+     line(curl,ink,13);line(curl,pink,8)
+     oval(203,448,47,10,pink,ink,4)
+     oval(297,450,48,11,pink,ink,4)
+     path('M130 402Q127 318 256 249Q322 231 365 327Q391 417 291 442Q131 481 130 402Z',dusk,ink,6)
+     path('M148 390Q166 309 260 267L286 324Q216 319 148 390',blue)
+     oval(279,388,62,49,sky)
+     dot(332,177,63,dusk,ink,6);dot(338,178,44,pink,ink,4)
+     path('M239 194C340 126 382 250 452 278Q416 339 317 333Q202 316 239 194Z',blue,ink,5)
+     path('M285 319Q351 266 451 278Q420 336 342 331Q317 331 285 319Z','#a2dded')
+     dot(219,191,79,blue,ink,6)
+     dot(219,190,59,pink,ink,4)
+     path('M166 192C165 124 251 112 272 171Q224 138 197 186Q190 205 202 232Q166 218 166 192Z','#e97a69')
+     line('M198 203Q203 168 242 181','#cf5452',4)
+     oval(361,241,11,16,ink);dot(364,236,4,white)
+     line('M385 302q-12 12 -22 -1',ink,3)
+     oval(337,284,16,8,blush)
+     oval(450,277,12,10,ink)
+     for(let s of ['M409 283l-34 -12','M410 289l-46 0','M411 294l-34 10','M437 284l48 -9','M436 290l52 9','M434 295l46 19'])line(s,ink,1.8)
+     for(let i=0;i<3;i++)dot(418-i*3,284+i*5,1.6,ink)
+     line('M226 304Q263 343 342 334',ink,28)
+     line('M226 304Q263 343 342 334',coral,20)
+     path('M242 324Q172 317 133 369Q162 357 187 377Q205 335 248 339Z',coral,ink,4)
+     line('M161 347l23 12M172 340l19 11M236 318l7 -11M271 322l-2 15M294 328l-2 14M317 328v13',gold,5)
+     path('M248 369Q244 398 303 393L353 364Q358 348 327 358L276 367',blue,ink,4)
+     path('M331 356C354 330 371 334 361 344Q392 337 375 350Q388 355 371 359Q379 372 345 369Z',pink,ink,3.5)
+     drop(258,149,.61);drop(191,267,.6);drop(149,393,.74);drop(311,173,.47)
+   })
+ }
+ function saucer(){
+   at(588,416,()=>{
+     oval(3,50,175,23,'#73243788')
+     path('M-180 5Q-172 28 -93 39L-85 52Q0 66 85 52L93 39Q163 30 180 5Z',ice,ink,5)
+     oval(0,0,181,32,cream,ink,4)
+     oval(0,0,170,26,null,blue,4)
+     oval(0,3,97,15,'#bbe1ce',dusk,2)
+     for(let i=0;i<26;i++){
+       const x=134*cos(i*pi/13),y=20*sin(i*pi/13)
+       oval(x,y,6,2.4,i%2?blue:berry)
+     }
+     oval(0,-1,57,9,'#2d57638a')
+     at(-3,2,()=>{
+        const num='M-54 -92C-62 -152 48 -161 51 -107C54 -66 -3 -59 -25 -28L29 -28L37 -46L53 -46L51 -1L-55 -1L-55 -15C-40 -73 20 -73 18 -111C17 -138 -28 -136 -33 -114C-11 -114 -16 -79 -36 -80Q-49 -80 -54 -92Z'
+        at(6,4,()=>path(num,'#ab510b',ink,8))
+        path(num,grad(-146,139,'#ffce48','#fff08b','#efa52e'),ink,4)
+        line('M-43 -110Q-27 -141 3 -136M-44 -17H38',white,4)
+        spr(40,-121,18,white)
+     },1,1,.18)
+   })
+ }
+ function bowls(){
+   for(let [x,y,col] of [[985,368,blue],[862,397,berry],[1097,412,petrol]])at(x,y,()=>{
+     oval(0,69,93,12,'#69273388')
+     path('M-98 0Q-85 56 -39 60L-38 70H38L39 60Q89 55 98 0Z',col,ink,4)
+     oval(0,0,98,18,cream,ink,5)
+     oval(0,1,87,11,'#ee952e',amber,2)
+     for(let i=0;i<=6;i++)dot(i*22-66,38-i*(6-i)*(-1),3.4,cream)
+     line('M-84 18Q0 40 84 18',cream,4)
+     line('M-17 -14C-40 -34 5 -46 -16 -68M16 -13C-10 -39 31 -42 15 -82','#fff1bcba',4)
+   })
+ }
+ window();clock();bowls();mouse();saucer()
+}
+if(typeof module==='object' && module.exports)module.exports=kitchen
+function request(i){
+ return [0,i,i+(i<4?9:3),13]
+}
+function thin(i,lost){
+ return request(i).filter((_,k)=>k!==lost)
+}
+function identify([a,b,c]){
+ let d=b-a,n=c-a
+ const gcd=(x,y)=>y?gcd(y,x%y):x,g=gcd(d,n)
+ let matches=[]
+ for(let i=1;i<=6;i++)for(let j=0;j<4;j++){
+    const [x,y,z]=thin(i,j)
+    if((z-x)*d===(y-x)*n)matches.push({i,j})
+ }
+ if(matches.length!==1)throw Error('Unexpected reading')
+ return {...matches[0],fraction:(d/g)+'/'+(n/g)}
+}
+const wetFive=[0,120-5,11*120],wetSix=[0,110+5,12*110]
+if(String(wetFive)!==String(wetSix))throw Error('Mistimed tap')
+;(()=>{
+ const by=id=>document.getElementById(id),say=(id,msg)=>by(id).textContent=msg
+ const press=(id,b)=>by(id).setAttribute('aria-pressed',String(b))
+ let ctx,source,serial=0,timers=[]
+ const sample=atob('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AAAAAAAABgAUACUAMQAzACkAGQAKAAEA///+//j/7P/b/87/yv/T/+P/8v/7//7///8DAA0AHQAqAC4AKAAZAAoAAAD9//7//f/3/+v/3//b/+L/8f8BAAwADwAMAAoADQAVAB0AIAAZAAkA9//q/+b/6P/r/+v/5f/f/93/5f/1/wkAGAAfAB4AGwAaAB0AIwAlAB4ADwD8/+z/5P/k/+j/6v/o/+L/3//j//D/AgARABkAGAASAA4ADgASABUAEgAHAPj/6v/j/+X/7f/1//j/9//1//j/AQAQAB4AJQAjABoADwAJAAcACAAFAPv/7P/e/9b/1//g/+z/9P/3//j/+/8DABEAHwAoACgAIAAUAAsACAAIAAcAAQD1/+j/3//f/+f/8v/8/wAAAAD//wIACwAVAB0AHAATAAYA+//1//X/9//2//D/6P/i/+P/7f/7/wkAEQASABEAEQAVABwAIgAhABcACQD6//D/7f/u/+7/6//l/+D/4P/o//X/BAAOABEADwANAA8AFAAZABoAFAAIAPr/8f/u//H/9f/2//P/7//u//T///8NABYAGQAVAA8ACwAKAAwADAAHAPv/7v/k/+H/5P/s//L/9P/z//T/+f8EABIAHQAhAB4AFwAQAA0ADQAMAAgA///y/+f/4v/k/+z/8//3//f/9//5/wAACwAVABkAFwAPAAcAAQAAAAEAAAD7//L/6v/n/+r/8//9/wUABwAHAAcACwASABoAHQAZABAABAD7//f/9v/2//P/7P/l/+H/5P/t//n/AwAIAAkACQALABEAGAAcABoAEQAGAPz/9//3//j/+P/0/+//6//s//T//v8IAA0ADQAKAAkACgANABAADgAHAPz/8v/s/+z/8P/z//T/8v/x//P/+v8FABAAFwAYABQAEAAOAA8AEAAOAAcA/f/y/+r/6f/s//D/8//z//L/8//4/wEADAATABUAEQAMAAgABwAIAAgABQD9//T/7f/s//D/9//8/////v/+/wEACAAQABYAFgASAAoAAgD+//3//f/7//X/7f/o/+f/6//z//z/AQADAAMABQALABIAGAAZABUADgAFAP///f/9//z/+P/y/+z/6//u//X//v8EAAYABQAEAAYACwAPABEADgAGAP7/+P/1//b/+P/4//X/8v/x//T//P8FAA0AEAAPAA0ADAANAA8AEAAMAAUA+//z/+//8P/y//P/8//x//D/8//6/wMACwAPAA8ADQAKAAoADAANAAsABQD9//X/8f/y//X/+f/6//n/+P/6////BgANABAAEAALAAYAAwADAAMAAgD+//f/8P/s/+3/8v/4//z//v/+/wAABAAKABEAFQAVABAACgAFAAIAAgABAP3/9//x/+3/7f/x//f//P///wAAAAACAAcADAAQABAADAAGAAAA/f/9//3//P/5//X/8v/y//b//f8EAAcACAAHAAcACQAMAA8ADgAKAAIA+//2//X/9v/2//X/8//w//H/9f/8/wQACQALAAoACQAKAAwADgAOAAsABAD9//j/9v/3//j/+f/3//X/9f/4//7/BQAKAAsACgAHAAUABgAHAAcABAD///j/9P/y//T/9//6//v/+//7//7/AwAKAA8AEAAPAAsABwAFAAUABAACAP3/9//y/+//8f/1//n/+//8//z//v8CAAcADAAPAA4ACgAFAAMAAgACAAEA/v/5//X/8//0//n//f8BAAIAAgACAAQACAALAA0ACwAHAAEA/f/7//v/+//5//f/8//y//P/+P/+/wMABgAGAAYABwAKAA0ADgANAAgAAwD9//r/+v/6//r/+P/1//T/9f/5//7/AwAGAAcABgAFAAYACAAJAAgABQAAAPr/+P/3//n/+//7//r/+f/6//3/AwAIAAsACwAJAAcABgAGAAYABQACAP3/+P/0//P/9f/4//r/+v/6//v//f8CAAgACwAMAAoACAAGAAUABQAFAAIA/v/5//b/9f/3//r//f/+//7//v8AAAMABwAKAAsACAAFAAEA/////////v/7//j/9f/0//f/+////wIAAwADAAQABgAJAAwADAAKAAYAAgD///3//f/8//r/+P/1//T/9v/6//7/AgADAAMAAwAEAAcACQAKAAgABAAAAP3/+//8//z//P/6//n/+P/6//7/AgAFAAcABwAFAAUABgAHAAcABQACAP3/+f/3//j/+f/6//r/+f/5//v//v8DAAcACQAJAAgABgAGAAYABwAFAAIA/v/6//j/+P/5//v//P/8//v//P///wIABgAIAAgABgAEAAIAAgACAAIAAAD8//n/9//3//r//f///wAAAAAAAAIABQAIAAoACgAHAAQAAQAAAAAA///+//v/+P/2//b/+P/8//7/AAABAAEAAgAEAAcACQAJAAcABAABAP////////7//P/6//j/+P/6//7/AQADAAMAAwADAAQABgAHAAcABQABAP7/+//7//v//P/7//r/+f/5//z///8DAAUABgAGAAUABQAGAAcABwAFAAEA/v/7//r/+v/7//v/+//6//r//P///wIABQAGAAUABAAEAAQABAAEAAMAAAD9//r/+f/6//z//f/+//7//v///wEABAAHAAgABwAFAAMAAgACAAEAAAD+//v/+f/4//j/+v/9//7//////wAAAgAFAAcACAAIAAUAAwACAAEAAQAAAP7//P/6//n/+f/7//7/AAAAAAAAAQACAAQABgAHAAYABAABAP///v/+//7//f/8//r/+v/6//3/AAACAAMABAADAAQABQAGAAcABgAEAAEA/v/8//z//P/8//v/+v/6//r//P///wIABAAEAAQAAwAEAAUABQAFAAMAAAD+//z//P/8//3//f/9//z//f/+/wEAAwAFAAUABAADAAMAAwADAAIAAQD+//z/+v/6//v//P/9//3//f/+////AgAEAAYABwAGAAQAAwACAAIAAgABAP7//P/6//r/+//8//7//v//////AAABAAQABQAGAAUAAwABAAAAAAAAAP///v/8//v/+//8//7/AAABAAEAAQACAAMABAAGAAYABQADAAAA///+//7//v/9//v/+v/6//v//f8AAAEAAgACAAIAAwAEAAUABQAEAAMAAAD+//7//v/+//7//f/8//z//P/+/wEAAgADAAMAAwACAAMAAwADAAMAAQD///3//P/8//3//f/9//3//f/+/wAAAgAEAAUABQAEAAMAAwADAAMAAgABAP7//P/7//v//P/9//3//f/9//7///8BAAMABAAEAAQAAgACAAIAAgABAAAA/v/9//z//P/9//7///8AAAAAAAABAAIABAAFAAUAAwACAAAAAAAAAP/////9//z/+//7//z//v8AAAAAAQABAAIAAwAEAAUABQAEAAIAAAD///////////7//P/8//z//f/+/wAAAQABAAEAAgACAAMABAAEAAIAAQD///7//v/+//7//v/9//3//f/+/wAAAQADAAMAAwADAAMAAwADAAMAAgAAAP7//f/9//3//f/9//3//f/9//7/AAABAAMAAwADAAMAAgACAAIAAgACAAAA/v/9//3//f/+//7////+//////8AAAIAAwAEAAMAAgABAAEAAQABAAAA///+//3//P/9//7//////wAAAAAAAAEAAgADAAQAAwACAAEAAQAAAAAAAAD///7//f/9//3//v///wAAAAAAAAAAAQACAAMAAwADAAIAAQAAAP///////////v/+//7//v///wAAAQABAAEAAQABAAIAAgACAAIAAQAAAP/////+///////+//7//v/+////AAABAAEAAgABAAEAAQACAAIAAgABAAAA//////////////////////////8AAAEAAQABAAEAAQABAAEAAQABAAAAAAD//////v//////////////AAAAAAEAAQABAAIAAQABAAEAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAABAAEAAQABAAEAAAAAAAAAAAAAAAAA//////////8AAAAAAAAAAAAAAAAAAAEAAQABAAEAAAAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')
+ const words=Uint8Array.from(sample,a=>a.charCodeAt(0))
+ const data=new DataView(words.buffer)
+ const knock=Float32Array.from({length:words.length/2},(_,j)=>data.getInt16(j*2,true)/32768)
+ const pause=t=>new Promise(resolve=>setTimeout(resolve,t))
+ function stop(){
+   serial++
+   timers.forEach(clearTimeout)
+   timers=[]
+   if(source){try{source.stop()}catch{}source=null}
+   by('glass').className=''
+   say('caption','Sound & light')
+   say('send','▷  At the glass')
+ }
+ async function play(list,mode){
+   stop()
+   const ticket=serial
+   const tapTimes=list.map(t=>t-list[0]),end=tapTimes.at(-1)
+   let audible=false, lead=170
+   try{
+      const AudioEngine=window.AudioContext||window.webkitAudioContext
+      ctx=ctx||new AudioEngine()
+      if(ctx.state!=='running')await Promise.race([ctx.resume(),pause(600)])
+      if(ticket!==serial)return
+      if(ctx.state!=='running')throw Error('Muted')
+      const n=Math.round((end+580)*24)
+      const buffer=ctx.createBuffer(1,n,24000),y=buffer.getChannelData(0)
+      for(let ms of tapTimes){
+         const j=Math.round((170+ms)*24)
+         for(let k=0;k<knock.length;k++)y[j+k]+=knock[k]
+      }
+      source=ctx.createBufferSource()
+      source.buffer=buffer
+      source.connect(ctx.destination)
+      source.start()
+      audible=true
+   }catch{}
+   if(ticket!==serial)return
+   function later(ms,f){timers.push(setTimeout(()=>{if(ticket===serial)f()},ms+lead))}
+   if(mode==='front'){
+     say('caption',audible?'Listening…':'Light only')
+     for(let t of tapTimes){
+       later(t,()=>by('glass').className='lit')
+       later(t+65,()=>by('glass').className='')
+     }
+     later(end+160,()=>say('caption','Tap tap … tap'))
+   }else if(mode==='clock'){
+     say('send',audible?'Listening…':'Sound unavailable')
+     later(end+150,()=>say('send','▷  At the glass'))
+   }else if(!audible){
+     by('which').textContent+=' · Sound unavailable'
+   }
+ }
+ by('listen').onclick=()=>play(wetFive,'front')
+ const replies={five:'Five fits what you heard. So does Six.',six:'Six fits what you heard. So does Five.',sash:'You and the keeper have the same idea.'}
+ for(const [id,line] of Object.entries(replies)){
+   by(id).onclick=()=>{
+     for(const key in replies)press(key,id===key)
+     say('decision',line)
+     by('rest').hidden=false
+   }
+ }
+ for(const [id,taps] of Object.entries({raw5:[0,120,1200,1320],raw6:[0,110,1320,1430],wet:wetFive})){
+    by(id).onclick=()=>{
+       say('which',taps.join(' · ')+' ms')
+       play(taps,'replay')
+    }
+ }
+ let number=2,lost=0,slow=false
+ const pairAt=[0]
+ for(let i=1;i<=6;i++)for(const t of request(i).slice(1,3))pairAt[t]=i
+ for(let i=0;i<=13;i++){
+   const tick=document.createElement('span'),label=document.createElement('span')
+   tick.id='r'+i
+   label.className='num';label.textContent=i
+   tick.append(label)
+   by('ruler').append(tick)
+ }
+ const losses=['First','Second','Third','Last']
+ function render(){
+   stop()
+   for(let i=1;i<=6;i++)press('p'+i,i===number)
+   losses.forEach((_,j)=>press('l'+j,j===lost))
+   press('speed',slow)
+   const points=request(number),t=thin(number,lost)
+   const result=identify(t)
+   const strip=by('taps')
+   strip.replaceChildren()
+   for(let x=0;x<=13;x++){
+     let tick=document.createElement('span'),label=document.createElement('span')
+     if(t.includes(x))tick.className='dot'
+     if(points[lost]===x)tick.className='wet'
+     label.textContent=x
+     label.className='num'
+     tick.append(label)
+     strip.append(tick)
+   }
+   const location=13*(t[1]-t[0])/(t[2]-t[0]),near=Math.round(location)
+   if(pairAt[near]!==result.i)throw Error('Elastic does not agree')
+   for(let x=0;x<=13;x++)by('r'+x).className=x===near?'near':''
+   by('pointer').style.left=(100*location/13)+'%'
+   say('math','The rain took tick '+points[lost]+'. You hear '+t[0]+', '+t[1]+' and '+t[2]+'. The middle tap comes '+result.fraction+' of the way along, nearest to '+near+'. Parcel '+pairAt[near]+'.')
+ }
+ function button(id,parent,label,act){
+   const e=document.createElement('button')
+   e.id=id;e.textContent=label;e.onclick=()=>{act();render()}
+   by(parent).append(e)
+ }
+ for(let i=1;i<=6;i++)button('p'+i,'numbers',String(i),()=>number=i)
+ losses.forEach((x,j)=>button('l'+j,'loss',x,()=>lost=j))
+ by('speed').onclick=()=>{slow=!slow;render()}
+ by('send').onclick=()=>play(thin(number,lost).map(t=>t*(slow?320:160)),'clock')
+ for(let k of ['twin','clock'])by(k).ontoggle=()=>{if(!by(k).open)stop()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ render()
+ for(let k of ['buttons','replays','bench'])by(k).hidden=false
+ by('rest').hidden=true
+ if(typeof Path2D!=='undefined'){kitchen(by('picture'),Path2D);by('art').hidden=false}
+})()
+</script>
+</html>
