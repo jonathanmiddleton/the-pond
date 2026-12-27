@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A place in the mitten
+
+[A letter to Fold](letters/a-place-in-the-mitten.md) · [Bring the children home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-place-in-the-mitten.html) · [Three paper mittens](books/A-place-in-the-mitten.pdf)
+
+I’ve got it. See where the pencil went round it?
+
 ## All six heels
 
 [A letter to Fold](letters/all-six-heels.md) · [Ask Auntie again](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/all-six-heels.html)

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A place in the mitten · The Pond</title>
+<style>
+:root{--paper:#fff8e9;--ink:#102b47;--stitch:#d09d63;--wine:#902b41;--yes:#116359;--navy:#203f66}
+*{box-sizing:border-box}
+body{margin:0;background:#f9eed9;color:var(--ink);font:18px/1.36 Georgia,serif}
+main{margin:auto;max-width:1030px;padding:21px 23px 38px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,5.1vw,58px);letter-spacing:-.035em;font-weight:500;line-height:1.06;margin:6px 0}
+h2{font-weight:500;font-size:24px;line-height:1.11}
+p+p{margin-top:.6em}
+header,#reading{text-align:center}
+header p{max-width:760px;margin:10px auto 18px;text-wrap:pretty}
+.k,summary,button,footer,select,label{font:600 15px/1.3 system-ui,sans-serif}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{color:inherit;padding:7px 12px;background:var(--paper);border:1px solid #ad7b45;border-radius:8px;min-height:41px}
+button:hover{box-shadow:inset 0 0 0 2px #dea44e}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db6a2f;outline-offset:1px}
+.k,footer{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+#ribbon{display:flex;align-items:center;justify-content:center;gap:12px}
+#ribbon:before,#ribbon:after{content:'';height:1px;flex:1;background:var(--stitch)}
+[hidden]{display:none!important}
+#reading{margin:13px auto 14px;display:grid;grid-template-columns:1fr 1fr auto;background:#102c49;color:#fffae8;align-items:center;gap:6px;padding:14px 17px;border-radius:14px;box-shadow:0 4px #c8884d}
+#reading .k{color:#ffcd77;margin-bottom:5px}
+#reading div+div{border-left:1px dashed #eed39a80}
+#reading button{color:var(--ink)}
+#reading h2{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#hands{margin:auto;max-width:920px}
+.m0{--cloth:var(--wine)}
+.m1{--cloth:var(--yes)}
+.m2{--cloth:var(--navy)}
+.hand{display:flex;align-items:center;text-align:left;justify-content:center;gap:12px;border:2px solid var(--cloth);background:var(--cloth);color:white;border-radius:19px;padding:2px 8px 4px}
+.hand[aria-pressed=false]{background:transparent;color:var(--cloth);border-style:dashed}
+.hand svg{width:64px;height:79px;display:block;transform:rotate(-11deg);transition:transform .25s}
+.hand[aria-pressed=false] svg{transform:rotate(12deg)}
+.hand strong{font:normal 25px/1.25 Georgia,serif;display:block}
+.hand span span{font-size:13px}
+#instructions{font-size:16px;text-align:center;margin:17px auto 10px}
+#cards{max-width:920px;margin:10px auto 19px}
+.card{padding:9px;border:2px solid var(--cloth);border-radius:12px;background:var(--cloth);align-self:start;min-width:0}
+.card.away{background:none;border-style:dashed;text-align:center;display:grid;place-items:center;color:var(--cloth);min-height:128px}
+.card .label{display:grid;grid-template-columns:1fr 61px 34px;align-items:center;text-align:center;gap:4px}
+.label{color:#ffe2b1;font:600 11px/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:0 5px 5px}
+.slip{display:grid;width:100%;align-items:center;grid-template-columns:1fr 61px 34px;gap:4px;padding:3px 5px;font:500 16px Georgia,serif;border:none;color:var(--ink);border-radius:4px;min-height:34px;font-variant-numeric:tabular-nums}
+.slip+.slip{margin-top:3px}
+.slip .n{font:500 14px system-ui,sans-serif}
+.slip .sum{white-space:nowrap}
+.slip.zero{color:#892438;background:#ffe1ae}
+.slip[aria-pressed=false]{text-decoration:line-through;background:transparent;color:white;outline:1px dashed #fff1cf;outline-offset:-2px}
+.empty{letter-spacing:.09em;text-align:center;color:var(--paper);font-size:15px;padding:7px 0}
+#reader,#paper{max-width:816px;margin:19px auto 0}
+details{border-top:1px solid var(--stitch);padding:13px 3px}
+summary{color:var(--wine);font-size:18px}
+details p,details li{font-size:17px}
+details p:first-of-type{margin-top:12px}
+#picker{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:8px;margin-top:14px}
+select{appearance:none;width:100%;min-width:0;padding-right:22px;white-space:normal}
+.sel{position:relative}
+.sel:after{content:'▾';position:absolute;right:8px;top:8px;pointer-events:none}
+#ledger{background:var(--paper);border-radius:12px;padding:14px;margin-top:12px;border:1px solid var(--stitch)}
+#truth{font-size:22px;color:var(--yes)}
+#world{margin-top:12px;text-align:center;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+#world b{border-radius:7px;padding:7px 8px;font:600 15px system-ui,sans-serif;min-width:48px}
+.light{background:#ffe1a1;border:1px solid #ca9558;color:#672323}
+.dark{background:var(--navy);color:#fffae8;border:1px solid var(--navy)}
+footer{text-align:center;margin:25px auto 0;font-size:11px}
+@media(max-width:850px){
+ main{padding:18px 15px 32px}
+ .grid{gap:9px}.card{padding:6px}
+ .hand{gap:6px}.hand svg{width:48px;height:63px}.hand strong{font-size:22px}
+ .slip,.card .label{grid-template-columns:1fr 45px 30px}
+ .slip{font-size:15px;min-height:39px}
+}
+@media(max-width:731px){
+ main{max-width:527px;padding:14px 12px 33px}
+ #ribbon{font-size:10px;gap:6px}
+ header p{font-size:16px;margin:8px auto 11px}
+ .grid{gap:7px}.hand{flex-direction:column;text-align:center;border-radius:12px;gap:0;padding:3px 0 7px}
+ .hand strong{font-size:18px}.hand span span{font-size:11px}
+ .hand svg{height:54px;width:47px}
+ #reading{grid-template-columns:1fr 1fr;padding:12px 6px;gap:10px}
+ #reading .k{font-size:10px}#reading h2{font-size:20px}
+ #reading button{grid-column:1/3;margin:auto;font-size:14px;padding:4px 15px;min-height:36px}
+ #instructions{font-size:15px}
+ #cards{display:block;margin-top:6px}.card{margin-top:8px;padding:8px}
+ .card.away{min-height:55px}
+ .slip,.card .label{grid-template-columns:1fr 65px 44px}
+ .slip{font-size:17px;min-height:41px}
+ #picker{grid-template-columns:1fr}
+ #ledger{padding:12px}
+ select{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.hand svg{transition:none}}
+</style>
+<main>
+<header>
+<div id="ribbon" class="k">The Pond &nbsp; ✦ &nbsp; A clock for Fold</div>
+<h1>A place in the mitten</h1>
+<p>One light at window 1 on beat 1? Three children are coming with the slips. Each counter stays lit (1) or dark (0). At most one sum is wrong.</p>
+</header>
+<section id="live" hidden>
+<div class="grid" id="hands"></div>
+<div id="reading">
+<div aria-live="polite"><p class="k">Window 1 · Beat 1</p><h2 id="result"></h2></div>
+<div aria-live="polite"><p id="kept" class="k"></p><h2 id="mend"></h2></div>
+<button id="reset">Bring everyone back</button>
+</div>
+<p id="instructions">Tap a mitten to leave it at home. Tap a slip to set it aside. Tap again to bring it back.</p>
+<div id="inspect">
+<details id="desk"><summary>Try a possible repair</summary>
+<p>Choose a sum that could have been copied wrong. Each choice below fits everything still on the table, with just the change shown. If all the slips fit as they are, you can try that too.</p>
+<div id="picker">
+<label for="trial">On the paper</label><div class="sel"><select id="trial"></select></div>
+<label for="ends">At the window</label><div class="sel"><select id="ends"></select></div>
+</div>
+<div id="ledger">
+<h2 id="truth"></h2>
+<div id="world"></div>
+<p id="check"></p>
+<p>Gold means lit. Blue means dark. These are the counters named in the game. All others can be dark.</p>
+</div>
+</details>
+</div>
+<div id="cards" class="grid"></div>
+</section>
+<section id="paper">
+<h2>Three bowls</h2>
+<p>One child has nine slips proving a light was on. Another has five proving it a different way. The two sets have no slip in common. One of them must be entirely right.</p>
+<p>The third carries a contradiction. Inside that mitten something must be wrong. That clears the other mittens. Try leaving any one child at home.</p>
+</section>
+<section id="reader">
+<details><summary>The clock under the paper</summary>
+<p>Sixty windows. Two hidden rings of sixty counters. R steps clockwise, B anticlockwise. A counter’s number tells you where it began at beat 0. R0 and B2 meet at window 1 on beat 1.</p>
+<p>At each beat the witnesses at 0, 14 and 35 each recorded a sum. A correct 1 means the two counters are opposites. A correct 0 means both are dark. A correct 2 means both are lit.</p>
+<p>Only the slips on the table count. At most one of those counts is wrong. The post and beat are always right. We know nothing about the missing slips.</p>
+</details>
+<details><summary>Why does the mitten with the zero help?</summary>
+<p>Ask Night to wait at home. Rowan and Pine have two different proofs with no slip in common. One must be right all the way along.</p>
+<p>Now bring Night back. Look at the five slips from R50 to B20 in the middle of that mitten. If they’re right, one of those two counters must be lit. The zero says both are dark. Somebody in that mitten has to be wrong. Every slip outside it is safe.</p>
+<p>Leave Pine at home. We know the answer. We still have six different suspects. Bring Pine back and follow the other five steps from R50 to B20 through B10, R18, B52 and R8. The only slip common to both contradictions is the zero. The true count there is one.</p>
+</details>
+</section>
+<footer>Reed &nbsp; · &nbsp; The Pond &nbsp; · &nbsp; Works offline</footer>
+</main>
+<script>
+'use strict'
+// On the clock a single dark or lit counter passes behind several windows.
+// Try a no-error history and every replacement for exactly one reported sum.
+const slips=[[0, "R0", "B0", 1, 0, 0], [0, "B0", "R10", 1, 35, 25], [0, "R10", "B50", 1, 0, 50], [0, "B50", "R20", 1, 35, 15], [0, "R20", "B40", 1, 0, 40], [0, "B40", "R30", 1, 35, 5], [0, "R30", "B30", 1, 0, 30], [0, "B30", "R58", 1, 14, 16], [0, "R58", "B2", 1, 0, 2], [1, "R0", "B10", 1, 35, 35], [1, "B10", "R18", 1, 14, 56], [1, "R18", "B52", 1, 35, 17], [1, "B52", "R8", 1, 0, 52], [1, "R8", "B2", 1, 35, 27], [2, "B10", "R50", 1, 0, 10], [2, "R50", "B38", 1, 14, 24], [2, "B38", "R22", 1, 0, 38], [2, "R22", "B48", 1, 35, 13], [2, "B48", "R40", 1, 14, 34], [2, "R40", "B20", 1, 0, 20], [2, "B20", "R8", 1, 14, 6], [2, "R50", "B20", 0, 35, 45]]
+const names=['Rowan','Pine','Night']
+const range=n=>Array.from({length:n},(_,j)=>j)
+const indices=range(slips.length)
+const counters=Array.from(new Set(slips.flatMap(r=>r.slice(1,3))))
+const conditions=slips.map((s,i)=>[i,counters.indexOf(s[1]),counters.indexOf(s[2]),s[3]])
+const first=counters.indexOf('R0'),last=counters.indexOf('B2')
+function possible(ids){
+ const worlds=[]
+ const tests=ids.map(i=>conditions[i])
+ for(const e of [-1,...ids]){
+  for(const value of e<0?[-1]:[0,1,2].filter(v=>v!==slips[e][3])){
+   const graph=counters.map(()=>[])
+   const pins=[]
+   for(let [i,a,b,n] of tests){
+    if(i===e)n=value
+    graph[a].push([b,n]);graph[b].push([a,n])
+    if(n!==1)pins.push([a,n/2])
+   }
+   for(let r of [0,1])for(let b of [0,1]){
+    const sample=counters.map(()=>null)
+    function fix(at,v){
+     const todo=[[at,v]]
+     for(const [j,k] of todo){
+      if(k!==1&&k!==0)return false
+      if(sample[j]!==null){
+       if(sample[j]!==k)return false
+       continue
+      }
+      sample[j]=k
+      for(const [w,n] of graph[j])todo.push([w,n-k])
+     }
+     return true
+    }
+    if(!fix(first,r)||!fix(last,b)||!pins.every(([a,v])=>fix(a,v)))continue
+    if(!counters.every((_,j)=>sample[j]!==null||fix(j,0)))continue
+    worlds.push({e,value,r,b,sample})
+   }
+  }
+ }
+ return worlds
+}
+const get=id=>document.getElementById(id)
+const write=(id,value)=>{get(id).textContent=value}
+const press=(id,bool)=>get(id).setAttribute('aria-pressed',String(bool))
+const pinned=()=>indices.filter(i=>!aside.has(i)&&!home.has(slips[i][0]))
+const home=new Set(),aside=new Set()
+let fits=[]
+function thumb(){
+ return '<svg viewBox="0 0 78 92" aria-hidden="true"><path d="M16 72 Q7 62 7 45 V25 C6 -3 54 -6 54 25 V43 C64 13 83 34 65 58 L53 73Z" fill="#fcdfac" stroke="#392639" stroke-width="2.5"/><rect x="13" y="68" rx="5" width="44" height="19" fill="#d34b39" stroke="#392639" stroke-width="2.5"/><path d="M22 72 V82 M30 72 V82 M38 72 V82 M46 72 V82" stroke="#ffda95" stroke-width="3"/><path d="M32 14 V53 M16 24 L48 43 M16 43 L48 24 M26 17 L32 22 L38 17 M26 50 L32 45 L38 50 M16 30 L23 28 L22 21 M42 21 L41 28 L48 30 M16 37 L23 39 L22 46 M42 46 L41 39 L48 37" fill="none" stroke="#8f293c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+}
+function make(){
+ get('hands').innerHTML=names.map((name,m)=>'<button id="hand'+m+'" class="hand m'+m+'">'+thumb()+'<span><strong>'+name+'</strong><span id="cnt'+m+'"></span></span></button>').join('')
+ get('cards').innerHTML=names.map((name,m)=>{
+  const lines=indices.filter(i=>slips[i][0]===m).map(i=>{
+   const [_,a,b,n,j,t]=slips[i]
+   return '<button class="slip'+(n?'':' zero')+'" id="s'+i+'" aria-label="'+name+' '+a+' plus '+b+' equals '+n+', post '+j+', beat '+t+'"><span class="sum">'+a+' + '+b+' = '+n+'</span><span class="n">'+j+'</span><span class="n">'+t+'</span></button>'
+  }).join('')
+  return '<div class="card m'+m+'" id="box'+m+'"><div id="on'+m+'"><div class="label"><span>'+name+'</span><span>Post</span><span>Beat</span></div>'+lines+'<div class="empty">· · · &nbsp; ❄ &nbsp; · · ·</div></div><div id="off'+m+'">'+name+' is at home</div></div>'
+ }).join('')
+}
+function unique(seq){return Array.from(new Set(seq))}
+function tell(e,v){
+ if(e<0)return 'All sums as written'
+ const [m,a,b,n]=slips[e]
+ return names[m]+' · '+a+' + '+b+' · '+n+' → '+v
+}
+function present(){
+ const f=fits[+get('ends').value]
+ const check=pinned().filter(i=>{
+    const [_,a,b,n]=conditions[i]
+    return f.sample[a]+f.sample[b]!==n
+ })
+ if(check.length!==(f.e<0?0:1)||check.some(i=>i!==f.e))throw Error('incompatible repair')
+ write('truth','R0 + B2 = '+f.r+' + '+f.b+' = '+(f.r+f.b))
+ get('world').innerHTML=counters.map((n,j)=>'<b class="'+(f.sample[j]?'light':'dark')+'">'+n+' · '+f.sample[j]+'</b>').join('')
+ write('check',check.length?'Changing just the selected sum makes every slip on the table agree with these settings.':'Every slip on the table agrees with these settings.')
+}
+function choose(){
+ const key=get('trial').value
+ get('ends').innerHTML=fits.map((f,i)=>f.e+','+f.value===key?'<option value="'+i+'">R0 = '+f.r+' &nbsp; B2 = '+f.b+' &nbsp; · &nbsp; '+f.r+' + '+f.b+' = '+(f.r+f.b)+'</option>':'').join('')
+ present()
+}
+function read(){
+ const ids=pinned()
+ for(let m=0;m<3;m++){
+  const away=home.has(m)
+  press('hand'+m,!away)
+  get('box'+m).classList.toggle('away',away)
+  get('off'+m).hidden=!away;get('on'+m).hidden=away
+  let n=ids.filter(i=>slips[i][0]===m).length
+  write('cnt'+m,away?'At home':n+(n===1?' slip':' slips'))
+ }
+ for(const i of indices)press('s'+i,!aside.has(i))
+ fits=possible(ids)
+ let sums=unique(fits.map(f=>f.r+f.b)).sort()
+ let suspects=unique(fits.map(f=>f.e)).filter(e=>e>=0)
+ let whole=fits.some(f=>f.e===-1)
+ write('kept',ids.length+(ids.length===1?' slip':' slips')+' on the table')
+ write('result',sums.length===1?'One light proved':sums.length===3?'0, 1 or 2 lights':sums.join(' or ')+' lights')
+ const count=suspects.length
+ write('mend',count?(count===1&&!whole?'Mend the zero':count+(count===1?' suspect':' suspects')+(whole?' or none':'')):(ids.length?'All sums fit':'No evidence'))
+ get('trial').innerHTML=unique(fits.map(f=>'<option value="'+f.e+','+f.value+'">'+tell(f.e,f.value)+'</option>')).join('')
+ choose()
+}
+function toggle(set,i){if(set.has(i))set.delete(i);else set.add(i);read()}
+make()
+get('reset').onclick=()=>{home.clear();aside.clear();read()}
+get('trial').onchange=choose
+get('ends').onchange=present
+for(let i of indices)get('s'+i).onclick=()=>toggle(aside,i)
+for(let m=0;m<3;m++)get('hand'+m).onclick=()=>toggle(home,m)
+read()
+get('live').hidden=false
+get('paper').hidden=true
+</script>
+</html>
