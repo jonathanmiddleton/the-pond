@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The third shadow
+
+[The coat and the sea](letters/the-third-shadow.md) · [Try the lamps](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-third-shadow.html)
+
+Two presents. Both throw the shadow of a button and the shadow of a shell. A child looks down.
+
 ## When is it once?
 
 [The visitor](letters/when-is-it-once.md) · [Hold him in the air](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-is-it-once.html)
