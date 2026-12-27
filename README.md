@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A minute’s start
+
+[A play for four](letters/a-minutes-start.md) · [The silent theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-minutes-start.html)
+
+The seventh clerk has been on the payroll for four minutes. Somebody’s brought a brass band to lose.
+
 ## A blink
 
 [The two red mittens](letters/a-blink.md) · [At Grandma’s window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-blink.html)

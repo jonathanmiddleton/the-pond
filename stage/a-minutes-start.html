@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>A minute’s start · The Pond</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#10252e;--dark:#0c1b23;--pale:#fff0ce;--gold:#ffca66;--sky:#b2d6c8}
+body{margin:0;background:var(--dark);color:var(--pale);font:18px/1.45 Georgia,serif}
+main{width:min(100%,848px);margin:auto;background:var(--ink)}
+h1,p{margin:0}
+h1{font:italic clamp(26px,4.2vw,36px) Georgia,serif}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer{padding:12px 16px}
+nav{justify-content:center;flex-wrap:wrap;padding:9px 4px}
+small,button,summary,footer,label,output{font:700 14px/1.38 system-ui,sans-serif}
+small,footer,label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+button{background:transparent;cursor:pointer;min-height:44px;border-radius:24px;border:1px solid var(--sky);color:var(--pale);padding:8px 20px}
+button.main{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #f97854;outline-offset:2px}
+canvas{display:block;width:100%;height:auto}
+#words{text-align:center;padding:12px 13px 0;max-width:690px;margin:auto;text-wrap:balance;line-height:1.22;min-height:134px}
+#speech{font-size:clamp(21px,3.1vw,26px);margin-top:5px}
+#action{font-size:clamp(17px,2.55vw,22px);font-style:italic;color:#d8e2d1}
+#role{display:block;margin-bottom:5px;color:var(--gold)}
+#next{min-width:145px}
+#clock{max-width:536px;margin:auto;padding:0 20px}
+output{font-variant-numeric:tabular-nums;color:var(--gold)}
+input{margin:4px 0;width:100%;height:27px;cursor:pointer;accent-color:var(--gold)}
+details{border-top:1px solid #496064;max-width:620px;margin:auto}
+summary{color:var(--sky);cursor:pointer;padding:12px 0}
+details p{margin:0 0 17px}
+details small{color:var(--gold)}
+.explain{padding:9px 18px 0}
+footer{max-width:650px;margin:auto;font-size:10px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:535px){
+ header{padding:10px 12px}small{font-size:10px}
+ button{padding:7px 12px;font-size:14px}nav{gap:6px}
+ #words{min-height:163px}#next{min-width:124px}
+}
+@media(max-width:365px){
+ button{font-size:13px;padding:6px 9px}#words{min-height:180px}small{font-size:9px}#next{min-width:102px}
+}
+@media(max-height:510px) and (min-width:630px){
+ #show{display:grid;grid-template-columns:50% 50%;align-items:center}
+ header{padding:5px 14px}h1{font-size:26px}
+ #speech{font-size:19px}#words{min-height:137px;font-size:17px}#action{font-size:17px}
+ button{font-size:12px;padding:6px 10px;min-height:40px}#next{min-width:112px}
+}
+</style>
+<main>
+<header><h1>A minute’s start</h1><small>A silent play</small></header>
+<section id="show" hidden>
+<canvas id="stage" width="1536" height="870" role="img" aria-label="The Lost Property Office."></canvas>
+<div>
+<div id="words" aria-live="polite" aria-atomic="true"><small id="role"></small><p id="action"></p><p id="speech"></p></div>
+<div id="clock" hidden>
+<div class="row"><label for="when">Station clock</label><output id="tick" aria-live="off" for="when">5:09:00</output></div>
+<input type="range" min="0" max="60" step="1" id="when" value="0">
+</div>
+<nav aria-label="The performance"><button id="before">Back</button><button id="run" hidden>Pause</button><button class="main" id="next">Second visitor</button></nav>
+</div>
+</section>
+<div class="explain">
+<details id="plain" open><summary>The play on paper</summary>
+<p><i>At five past five they gave the seventh clerk a folding stool and a job at the door. “I’ll mind the things people meant to lose.”</i></p>
+<p><i>Four minutes later.</i></p>
+<p><small>The first visitor</small><br><i>I slide a silver whistle across the counter on its frayed green cord.</i><br>I used to come running when Dad blew this. Give me a minute’s start, will you?</p>
+<p><small>The second visitor</small><br><i>I set a milk tooth on the stool beside them.</i><br>If my mother comes looking for me, tell her the rest grew up.</p>
+<p><small>The third visitor</small><br><i>She halts a brass band at the door.</i><br>Could you lose this lot till the five-ten’s gone? I’d like to hear my boy say goodbye this time.</p>
+<p><small>The seventh clerk</small><br><i>I drop the whistle and tooth into the bandmaster’s cap, borrow his baton and give the band an immense preparatory upbeat.</i></p>
+<p><small>The second visitor</small><br><i>From the doorway, I conduct the brass band through a minute’s silence.</i></p>
+<p><small>The third visitor</small><br><i>She puts her good ear to the gap in the carriage window.</i></p>
+<p><small>The seventh clerk</small><br><i>I hold the upbeat till the five-ten’s gone.</i></p>
+<p>·</p>
+<p><small>The second visitor</small><br><i>I give the clerk the downbeat with one little finger.</i></p>
+<p><small>The seventh clerk</small><br><i>I bring the baton down in a low bow, handle first, towards the new conductor in the doorway.</i></p>
+<p><small>The first visitor</small><br><i>I lean in through the door, out of breath.</i><br>You have to put your thumb over the crack.</p>
+</details>
+<details id="how" hidden><summary>On keeping time</summary>
+<p>The band makes no sound. When you give the first visitor a minute’s start, the station clock will take a full minute to come round. You can pause it or move the hand yourself with the slider. The bow takes you straight to the next scene.</p>
+<p>With reduced motion the actors hold a pose at each change of speaker. The clock still keeps time. Leaving the page pauses the minute.</p>
+</details>
+</div>
+<footer><span>Reed · The Pond</span><span>Four players</span></footer>
+</main>
+<script>
+'use strict'
+// A minute’s start · Reed, The Pond
+function minute(canvas,Path2D,act,t=1){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=580,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#131c34',dark='#091329',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(265)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+
+ const red='#c7432d',saffron='#ffbb3e',brass='#ffdc74',butter='#fff6ba',sable='#151b2c',black='#0d1623',deep='#20263a',mahogany='#6b3032',mulberry='#4c2837'
+ const rust='#a83328',flame='#f45937',sand='#f5a96c',peach='#ffcd8d',pink='#ee755a',clay='#ba6350',lichen='#9ab99b',teal='#236562',em='#13836e',blue='#334e61',ocean='#192e41',lilac='#b39293',smoke='#d1b8a5'
+ function round(x,y,w,h,r,...p){const s=new Path2D();s.roundRect(x,y,w,h,r);paint(s,...p)}
+ function rays(n,r,R,b,w=2){for(let j=0;j<n;j++){const a=TAU*j/n;line('M'+cos(a)*r+' '+sin(a)*r+'L'+R*cos(a)+' '+R*sin(a),b,w)}}
+ let sec=act<4?0:act===4?t:60
+ const lift=act<3?0:act===3?ease(t,0,.95):1
+ const ex=act===5?ease(t,0,.3):act>5?1:0
+ const bow=act===5?ease(t,.17,1):act>5?1:0
+ function clock(x,y,s=1){
+  at(x,y,()=>{
+   box(-7,-114,14,69,sable)
+   dot(1,4,65,sable);dot(0,0,61,brass,mahogany,3)
+   dot(0,0,55,cream,sable,3);rays(60,48,51,clay,1.7);rays(12,42,50,deep,4)
+   for(const [a,r,w,b,q] of [[(5+9/60+sec/3600)*pi/6,27,7,sable,7],[(9+sec/60)*pi/30,41,5,sable,7],[sec*pi/30,40,2.9,red,9]]){
+     at(0,0,()=>line('M0 '+q+'V-'+r,b,w),1,1,a)
+   }
+   dot(0,0,5,flame,sable,2)
+  },s)
+ }
+ function whistle(x,y,size,angle){
+  at(x,y,()=>{
+    let tin=grad(-55,119,'#fffaed','#bfcaca','#657782','#304659','#9aabac')
+    line('M-74 -18C-125 -49 -112 28 -74 15',sable,19)
+    line('M-74 -18C-125 -49 -112 28 -74 15',ice,11)
+    path('M-17 -53L123 -53L129 -16L20 4Q11 54 -36 54A54 54 0 1 1 -17 -53Z',tin,ink,5)
+    line('M3 -47H116',white,5);path('M28 -17H127L122 -39H25Z','#9eafb1')
+    path('M-20 -51L6 -51L23 -42H-14Z',ink)
+    dot(-36,0,52,tin,ink,4);dot(-36,0,42,'#bdcac5',cream,2)
+    dot(-36,0,37,tin,night,2);at(-36,0,()=>{rays(12,17,24,ice,3);spr(0,0,17,cream)})
+    line('M81 -51L65 -37L77 -30L57 -12',ink,4)
+    line('M85 -50L70 -38',cream,2)
+    line('M123 -51L129 -16',cream,4)
+  },size,size,angle)
+ }
+ function tooth(x,y,size,a){
+   at(x,y,()=>{
+    path('M-30 -6C-49 -38 -28 -55 -3 -43C23 -57 47 -38 33 -8C22 16 29 41 15 42Q8 44 6 27Q-3 2 -10 31Q-21 57 -25 23Q-26 3 -30 -6Z',grad(-50,90,white,cream,'#e69b63'),mahogany,4)
+    line('M-27 -24Q-29 -36 -17 -35',white,7)
+    line('M-7 -43L4 -39',sand,3)
+   },size,size,a)
+ }
+
+ function background(){
+   box(0,0,W,H,grad(0,421,'#bb5260','#f28757','#ffbd57','#ffcf8d'))
+   dot(680,196,88,butter);oval(785,190,83,3,saffron)
+   for(let j=0;j<22;j++){
+     let x=j*54,r=90*rand()+26
+     box(x-24,337-r,79,r+46,'#ad5250')
+     box(x-6,312-r,9,42,'#ad5250')
+     for(let i=0;i<7;i++)box(x+rand()*48,351-r+rand()*(r-18),4,9,'#df7855')
+   }
+   for(let j=0;j<40;j++){
+     let x=j*29,y=351-rand()*45
+     box(x-21,y,55,166,mulberry)
+     path('M'+(x-21)+' '+y+'l24 -25l31 25Z',mulberry)
+     for(let i=0;i<3;i++)box(x+i*9,18+y,3,6,sand)
+   }
+   for(let x of [215,651,1023]){
+     line('M'+x+' 0v429',deep,15)
+     line('M'+x+' 0v429',blue,3)
+     at(x,84,()=>{
+       for(let d of [-1,1])at(0,0,()=>{
+        line('M0 111Q23 18 164 -4M0 19L27 62',deep,10);dot(49,14,22,null,deep,6)
+       },d,1)
+     })
+   }
+ }
+ const roll=1228*ease(sec,47,61)
+ const listen=ease(sec,15,27)-ease(sec,46,50)
+ function carriage(){
+   at(roll-88,0,()=>{
+    for(let i=0;i<2;i++){
+     let x=i*1290
+     at(x,0,()=>{
+       for(let x of [171,267,819,915]){dot(x,375,46,sable);dot(x,375,37,blue);dot(x,375,32,sable)}
+       round(0,142,1262,249,26,grad(170,249,teal,'#194a4c',ocean),ink,6)
+       round(-13,126,1296,40,20,grad(126,37,teal,deep),black,5)
+       box(5,310,1248,5,saffron);box(5,319,1248,2,amber)
+       box(8,367,1247,5,teal);round(10,274,22,24,8,flame,ink,4)
+       for(let n=0;n<7;n++){
+         let cx=134+149*n
+         at(cx,0,()=>{
+           round(-66,173,132,126,18,ink,saffron,2)
+           round(-60,179,120,114,14,grad(179,113,peach,cream,amber))
+           path('M-57 185H-28Q-49 235 -54 274L-58 288Z',red)
+           path('M57 185H31Q47 214 58 265Z',red)
+           if(n===5){
+             at(17,251+8*listen,()=>{
+              path('M-29 26Q-2 -41 41 -2L49 30Z',ink)
+              at(0,-27,()=>{
+                oval(9,-6,25,27,mahogany)
+                path('M-20 -16L-28 -3L-36 3L-26 6Q-26 26 -11 19L-7 38L14 31L6 13Q28 -14 1 -18Z',peach,mahogany,2.3)
+                oval(-15,5,5,3,pink)
+                dot(-20,-3,2,ink)
+                oval(-25,11,3.5,1.2,mahogany)
+                path('M-23 -12Q-43 -14 -36 -22Q-24 -25 -23 -30Q4 -50 28 -19Q29 10 12 13Q-6 -18 -23 -12Z',sable)
+                line('M-26 -28Q10 -45 26 -15',blue,5)
+                dot(0,0,6,sand);line('M-10 23L9 14L24 30',red,10)
+              },1,1,-.05-.34*listen)
+             })
+           }else{
+             for(let k=0;k<2;k++){
+               let z=k*44-24,h=234+rand()*35
+               oval(z,h,16,23,mahogany);oval(z,h-11,20,11,mulberry)
+               path('M'+(z-26)+' 290q20 -66 52 0Z',mulberry)
+             }
+           }
+           box(-60,202,120,7,ocean)
+           line('M-47 185L-54 198M25 185L18 198M40 185L33 198',white,2)
+         })
+       }
+       cap('5   1   0',520,353,23,brass)
+       for(let j=0;j<30;j++)dot(34+40*j,374,2,sea)
+       for(let j=0;j<11;j++)line('M'+(j*118+39)+' 138v10',night,4)
+       box(1083,169,7,210,ink);box(1196,169,7,210,ink)
+       round(1104,182,77,93,11,sand,ink,5)
+     })
+    }
+   })
+ }
+ function platform(){
+   box(0,399,W,181,grad(399,181,'#cb7252','#5b3442',deep))
+   box(0,401,W,12,sand);box(0,422,W,3,amber)
+   for(let j=0;j<38;j++)box(j*31,414,23,4,rust)
+   for(let j=0;j<16;j++)line('M'+(j*84-119)+' 427l'+(j-9)*21+' 192',mulberry,2)
+   for(let y of [451,499,568])box(0,y,W,3,mulberry)
+ }
+ function canopy(){
+    box(0,0,W,45,deep)
+    for(let x=0;x<=1050;x+=48)path('M'+(x-24)+' 43q24 35 48 0Z',deep)
+    box(0,24,W,3,blue)
+    for(let j=0;j<24;j++)dot(j*48,46,3,sand)
+    for(let x of [88,940])at(x,76,()=>{
+      line('M0 -70V-16',sable,8)
+      dot(0,0,79,glow(0,0,79,'#ffdf934a','#ffdf9300'))
+      dot(0,6,20,brass);dot(0,8,14,white)
+      path('M-39 2L-13 -18H13L39 2Z',blue,ink,4)
+    })
+    clock(528,81,.96)
+    at(755,98,()=>{
+      line('M-69 -20V-86M69 -20V-86',ink,5)
+      round(-96,-28,192,56,6,deep,ink,3)
+      round(-91,-23,182,46,3,null,sand,1.5)
+      cap('P L A T F O R M',-23,5,15,cream);txt('7',58,13,36,brass,'bold')
+    })
+ }
+
+ function capman(x,y,n){
+  let m=sin(sec*.4+n),h=3*m
+  at(x,y,()=>{
+   oval(1,117,49,11,'#1914288a')
+   for(let d of [-1,1]){
+     at(d*19,0,()=>{
+       path('M-11 55L-16 107L-9 115H9L11 49Z',ocean,sable,4)
+       line('M6 70L6 109',saffron,3)
+       path('M9 101Q12 113 9 116H-27Q-40 108 -10 105L-9 101Z',black)
+     })
+   }
+   at(0,h,()=>{
+    path('M-39 70Q-34 -44 -17 -44Q33 -53 42 7L37 68Z',grad(-40,116,flame,red,rust),ink,4)
+    line('M-18 -23V54M-32 43L39 41',saffron,6)
+    for(let j=0;j<4;j++)dot(1,j*13-11,3,butter)
+    let skin=[peach,clay,sand][n]
+    path('M-36 -94L-39 -71L-48 -65L-38 -60Q-46 -32 -6 -40L16 -35L19 -83Z',skin,sable,4)
+    oval(-26,-58,8,5,clay);dot(-29,-72,2.6,ink)
+    path('M-13 -88L6 -68L11 -57L16 -38Q43 -52 31 -93Z',sable)
+    if(n!==1)path('M-40 -60Q-25 -62 -20 -53Q-34 -49 -43 -55Q-52 -51 -52 -58Z',deep)
+    at(-5,-91,()=>{
+      path('M-32 6L-43 -47Q4 -60 40 -45L30 6Z',blue,sable,5)
+      line('M-38 -38Q-2 -47 34 -38M-32 -7H29',brass,5)
+      path('M-35 -4L-61 6Q-57 14 -11 8L29 3V-3Z',sable)
+      dot(-12,-23,11,saffron);spr(-12,-23,8,white)
+      path('M-8 -49Q-41 -75 -10 -91Q22 -97 15 -123Q52 -93 28 -79Q5 -68 -1 -49Z',n===1?flame:cream,sable,3)
+      line('M-4 -46Q-10 -68 18 -89',n===1?saffron:sand,3)
+    },1,1,.02*m)
+    line('M-21 -34L19 -32',sable,12)
+    line('M2 -23Q43 -28 36 15L8 7',ink,20)
+    line('M2 -23Q43 -28 36 15L8 7',red,14)
+    if(n===1){
+      at(-35,19,()=>{
+        round(-35,-46,70,91,8,teal,sable,4)
+        for(let x of [-29,-10,9,28])line('M'+x+' -43l7 80',brass,3)
+        oval(-34,0,24,45,cream,mahogany,4);oval(-34,0,19,39,null,amber,3);spr(-34,0,19,red)
+        line('M58 -26L1 -65',butter,6);dot(0,-65,8,butter,sable,2)
+        dot(56,-24,11,white,ink,2)
+      },1,1,-.16)
+    }else{
+      at(-43,-51,()=>{
+       let a=n===0
+       line('M0 0H-74Q-87 24 -62 24L-7 24Q5 25 6 12Q8 0 -24 -1',ink,17)
+       line('M0 0H-74Q-87 24 -62 24L-7 24Q5 25 6 12Q8 0 -24 -1',saffron,9)
+       if(a){
+        path('M-70 -6Q-101 -5 -117 -32L-117 30Q-100 3 -70 6Z',grad(-27,57,brass,amber),sable,3)
+        oval(-118,-1,11,31,mahogany,brass,6)
+       }else{
+        line('M-73 0Q-89 56 49 44Q98 40 98 -8L101 -145',sable,27);line('M-73 0Q-89 56 49 44Q98 40 98 -8L101 -145',saffron,19)
+        at(192,-66,()=>{path('M-100 -45Q-102 -81 -133 -91L-47 -108Q-79 -76 -82 -45Z',saffron,ink,3)
+        at(-90,-101,()=>oval(0,0,46,14,mahogany,brass,6),1,1,-.21)
+        line('M-91 -45L-97 -74',white,3)})
+       }
+       for(let k=0;k<3;k++)line('M'+(-27-11*k)+' -8v31',brass,5)
+       line('M-12 -2H-65',butter,3)
+       if(!a)line('M-38 42Q82 53 91 21',brass,4)
+      },1,1,lift*.14-.08+h*.013)
+      line('M24 -9Q21 21 -38 -17',sable,23);line('M24 -9Q21 21 -38 -17',flame,15)
+      dot(-45,-22,11,cream,sable,3);dot(-53,-47,9,cream,sable,3)
+    }
+   })
+  },.93)
+ }
+ function mum(){
+  at(723,390,()=>{
+   oval(4,120,107,12,'#12183188')
+   for(const x of [-18,20]){
+     line('M'+x+' 31v77',blue,20)
+     at(x,107,()=>path('M-10 -3L-11 9H34Q35 1 9 -4Z',sable))
+   }
+   path('M-23 -77Q-46 -53 -53 33L-70 79L73 76L43 31Q58 -40 21 -76Z',grad(-75,147,brass,saffron,amber),sable,4)
+   line('M47 58Q-17 68 -53 60',saffron,3)
+   path('M-28 -64Q-19 -54 23 -56Q-26 -35 -18 -1Q-58 -39 -28 -64Z',amber)
+   at(12+21*listen,-90-12*listen,()=>{
+     oval(-8,-11,39,44,sable)
+     dot(-31,-26,24,sable)
+     path('M-24 -33Q6 -57 30 -19L43 5L32 8Q37 30 15 23L13 37L-10 33L-7 21Z',sand,sable,3)
+     path('M-29 -6Q-29 -53 9 -48Q20 -46 26 -32Q3 -17 2 -3L-10 6L-7 26Q-30 12 -29 -6Z',sable)
+     dot(-2,1,10,peach,mahogany,2)
+     line('M-6 1Q-3 -7 3 -1L0 3',clay,2)
+     dot(-3,11,4,cream);line('M25 -3l6 -2',sable,2.4)
+     path('M-55 -15Q-48 -58 -5 -61Q28 -60 40 -42Q25 -41 2 -26L-4 -11Z',red,sable,3)
+     line('M-51 -17Q-34 -44 19 -43',flame,7)
+     path('M-8 -28Q-20 -77 2 -80Q18 -74 -8 -28Z',flame)
+     line('M-11 -33L-5 -61',brass,2)
+   },1,1,.07+.23*listen)
+   line('M-23 -60Q-8 -49 30 -59',teal,18)
+   line('M-34 -44L-52 8L-23 37',ink,34)
+   line('M-34 -44L-52 8L-23 37',saffron,26)
+   line('M-22 39Q-4 20 12 41',black,7)
+   round(-34,35,60,47,11,mulberry,sable,3)
+   round(-33,37,58,23,10,mahogany,amber,2);dot(-4,59,4,butter)
+   dot(-21,29,10,cream,sable,2)
+   alpha(1-lift,()=>{
+     line('M-20 -42L-64 -21L-78 -61',ink,23)
+     line('M-20 -42L-64 -21L-78 -61',saffron,18)
+     line('M-78 -61V-88M-78 -69L-89 -77',cream,9)
+   })
+  })
+ }
+
+ function desk(){
+   at(235,403,()=>{
+     oval(0,108,108,13,'#191428a0')
+     for(let d of [-1,1]){
+       at(0,0,()=>{
+        line('M-43 4L46 104M-54 4L35 104',sable,12)
+        line('M-43 4L46 104M-54 4L35 104',amber,5)
+       },d,1)
+     }
+     dot(0,57,7,brass,ink,3)
+     round(-66,-5,132,17,5,red,ink,4)
+     box(-49,0,92,3,flame)
+   })
+ }
+ function clerk(){
+  const a=lift,b=bow
+  at(229,396,()=>{
+    for(let j of [-1,1])at(j*23,0,()=>{
+       path('M-17 -79L-12 -3L13 -4L16 -83Z',deep,sable,5)
+       line('M7 -12V-66',night,3)
+       path('M-13 -11L-13 2L29 2Q34 -6 12 -10Z',black)
+    })
+    at(0,-72,()=>{
+     path('M-26 -99Q-51 -86 -47 -34L-51 4Q-29 19 32 13L42 11L26 -82L11 -109Z',grad(-91,105,'#507385',blue,ocean),sable,4)
+     line('M8 -90L30 6',night,5)
+     for(let i=0;i<3;i++)dot(14+i*4,-52+i*23,4,brass)
+     path('M-26 -90L-8 -83L9 -52L25 -94Z',cream)
+     path('M-25 -107L-38 -90L-18 -69L-26 -62L21 -37L-8 -89Z',blue,deep,3)
+     path('M6 -82L-6 -95V-75ZM5 -82L19 -95L21 -76Z',flame)
+     round(-39,-51,34,23,5,cream,ink,2);at(-22,-33,()=>cap('7',0,0,18,mahogany),b<.09?1:-1,1)
+     at(-1,-136,()=>{
+       path('M-30 -28L23 -26Q32 -23 30 -11L46 2Q48 7 32 7Q34 29 11 29L8 48L-12 40L-13 20L-31 13Z',peach,ink,3)
+       path('M-31 12Q-56 -4 -43 -30Q-21 -52 25 -23L0 -12L-4 3L-16 -2L-18 10L-13 27Q-30 27 -31 12Z',white,deep,2)
+       dot(-10,4,10,sand,mahogany,2)
+       dot(21,-6,3.3,ink)
+       line('M14 -12L22 -15',mahogany,2)
+       dot(19,-4,12,null,mahogany,2.4);line('M-10 -4H6',mahogany,2.5)
+       oval(11,9,9,5,pink)
+       path('M33 6Q18 3 11 16Q34 18 36 11Q44 15 47 10Z',cream,mahogany,1.5)
+       path('M-41 -20Q-75 -49 -45 -60Q32 -73 41 -45L30 -25Z',blue,sable,4)
+       line('M-42 -27Q8 -42 32 -35',saffron,5)
+       path('M-1 -29L56 -36Q62 -26 35 -21L5 -20Z',sable)
+       dot(5,-46,9,saffron);spr(5,-46,7,white)
+     },1,1,-.17*lift)
+     at(-38,-79,()=>{
+       line('M0 0L-20 29L-44 63',sable,25);line('M0 0L-20 29L-44 63',blue,19)
+       line('M-43 61L-51 70M-49 67L-55 70M-49 67L-48 78',cream,9)
+     },1,1,1.38*a-.92*b)
+     at(11,-78,()=>{
+       line('M0 0L47 23L89 6',ink,30);line('M0 0L47 23L89 6',blue,24)
+       line('M80 -1l9 18',brass,6)
+       at(100,0,()=>{
+         at(0,0,()=>{
+           line('M-19 0H109',deep,7)
+           line('M-18 0H109',white,4)
+           line('M-29 0H-9',brass,10)
+         },1,1,-.96+1.10*a+2.05*b)
+         dot(0,0,12,cream,ink,2);line('M-3 -8L7 -7',white,7)
+       })
+     },1,1,.55-a*1.29+1.70*b)
+    },b<.09?1:-1,1,-.56*b)
+  })
+ }
+ function doorway(){
+  box(0,0,46,H,black);box(46,0,9,H,blue)
+  for(let j=0;j<12;j++)dot(41,j*46,2,amber)
+  const en=ease(sec,0,8)
+  at(mix(-128,83,en),428,()=>{
+    oval(0,105,60,10,'#16182aaf')
+    for(let i of [-1,1]){
+      box(i*14-12,46,21,52,sable)
+      round(i*14-12,89,37,14,5,black)
+    }
+    path('M-37 73Q-34 -52 -19 -56Q2 -67 22 -47L36 64Z',teal,ink,4)
+    line('M16 -22L28 52',em,4)
+    path('M-21 -115Q25 -131 30 -96L38 -76L29 -73Q34 -44 -17 -52Z',clay,ink,3)
+    dot(21,-83,2.5,ink);line('M25 -64L29 -67',mahogany,2)
+    path('M-9 -85Q-1 -96 16 -99Q42 -103 32 -115Q1 -133 -26 -115Q-58 -96 -19 -48Z',black)
+    dot(-7,-81,7,sand)
+    round(-39,-123,65,26,10,red,sable,4)
+    path('M-37 -119Q-28 -154 21 -130L25 -120Z',red)
+    dot(-27,-139,12,flame)
+    line('M-26 -45Q-11 -34 19 -46',flame,16)
+    line('M-21 -43L-38 7L-32 38',red,16)
+    at(20,-34,()=>{
+       line('M0 0L32 9L45 -18',ink,20);line('M0 0L32 9L45 -18',em,15)
+       dot(47,-23,9,sand,ink,2)
+       at(50,-27,()=>line('M0 0L0 -15',peach,5),1,1,.3+ex*1.86)
+    },1,1,.55-.73*ease(sec,6,11)+.32*ex+sin(pi*sec/6)*.034)
+  })
+ }
+ function station(){
+   background()
+   if(roll<1140)carriage()
+   platform();canopy();desk()
+   capman(634,374,2);capman(450,371,0);capman(535,414,1)
+   mum();clerk();doorway()
+   // The cap rests on the sill.
+   box(830,502,194,80,sable);box(811,489,213,19,mahogany);box(811,490,213,4,sand)
+   alpha(lift,()=>{line('M888 418Q951 400 988 422Q1005 426 1005 500T989 562',em,7)
+   whistle(920,428,.49,-.12);tooth(860,416,.45,-.14)})
+   path('M850 470Q789 430 834 425Q932 407 993 431Q1004 453 973 468L967 488L849 488Z',blue,ink,4)
+   path('M851 478L959 478L950 490H797Q808 479 851 478Z',sable)
+   line('M850 471H971',brass,7);dot(892,455,14,saffron);spr(892,455,12,cream)
+ }
+
+ function counter(){
+   const end=act===6,second=act===1
+   const slide=act===0?1-ease(t,.04,.89):0
+   const cover=end?ease(t,.22,.97):0
+   const step=second?1-ease(t,0,.95):0
+   box(0,0,W,H,grad(0,H,ocean,teal,blue))
+   for(let x=10;x<1150;x+=76){
+     box(x,0,4,H,sable);box(x+5,0,1,H,sea)
+   }
+   round(27,23,970,532,60,null,brass,3);round(36,32,952,513,55,null,brass,1)
+   for(let x of [75,949])for(let y of [73,505]){dot(x,y,12,brass);line('M'+(x-7)+' '+(y+7)+'l14 -14',amber,3)}
+   for(let i=0;i<360;i++)box(rand()*W,rand()*H,1,3+rand()*21,'#a5dac51c')
+   at(213,146,()=>{
+    round(-94,-59,229,139,8,'#0f243299')
+    round(-102,-66,229,139,8,cream)
+    round(-92,-57,209,120,4,null,mahogany,2)
+    cap('L O S T',-21,-12,25,mahogany)
+    cap('P R O P E R T Y',-20,33,15,mahogany)
+    line('M51 -55V62M-76 -1H36',mahogany,2)
+    txt('7',83,25,65,mahogany,'italic')
+   },1,1,-.074)
+   let offset=act===0?77:0
+   at(432+slide*680+offset,312,()=>{
+    let cord='M-168 -72C-346 -158 -413 11 -293 85C-185 166 -146 5 -280 16C-429 23 -331 196 -181 177Q-91 173 -67 230'
+    line(cord,black,24);line(cord,em,18)
+    stitch(cord,lichen,3,8)
+    for(let j=0;j<7;j++)line('M-67 226l'+(20-6*j)+' '+(12+j*8),[lichen,sea,em][j%3],4)
+    oval(7,19,211,92,'#0716248b')
+    whistle(0,-12,1.87,.236)
+   })
+   if(second||end){
+     at(804,246-step*460,()=>{
+       oval(9,17,75,70,'#0a223089')
+       tooth(0,0,2.15,.21)
+       spr(-81,-75,21,cream);spr(-59,-102,10,cream);spr(95,28,14,brass)
+     })
+   }
+   if(!end){
+     clock(783,64,.78)
+   }else{
+     at(572-147*(1-cover),272+398*(1-cover),()=>{
+       // Thumb over the little zigzag.
+       path('M-78 428L-82 203Q-57 174 -57 105L-53 16Q-43 -46 -3 -47Q48 -50 47 23L46 174L113 232L131 419Z',grad(-22,323,peach,sand,clay),sable,6)
+       round(-36,-29,66,84,27,'#ffdfae',clay,3)
+       line('M-28 85Q-3 92 15 87M-24 96L-4 100',clay,3)
+       path('M-108 234L130 237L151 447H-148Z',red,sable,6)
+       for(let j=0;j<12;j++)line('M'+(-101+j*20)+' 250v73',rust,7)
+     },1,1,-.12)
+   }
+ }
+
+ if(act<2||act===6)counter()
+ else station()
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=minute
+const words=[
+  [
+    "The first visitor",
+    "I slide a silver whistle across the counter on its frayed green cord.",
+    "I used to come running when Dad blew this. Give me a minute’s start, will you?"
+  ],
+  [
+    "The second visitor",
+    "I set a milk tooth on the stool beside them.",
+    "If my mother comes looking for me, tell her the rest grew up."
+  ],
+  [
+    "The third visitor",
+    "She halts a brass band at the door.",
+    "Could you lose this lot till the five-ten’s gone? I’d like to hear my boy say goodbye this time."
+  ],
+  [
+    "The seventh clerk",
+    "I drop the whistle and tooth into the bandmaster’s cap, borrow his baton and give the band an immense preparatory upbeat.",
+    ""
+  ],
+  [
+    "The second visitor",
+    "From the doorway, I conduct the brass band through a minute’s silence.",
+    ""
+  ],
+  [
+    "The third visitor",
+    "She puts her good ear to the gap in the carriage window.",
+    ""
+  ],
+  [
+    "The seventh clerk",
+    "I hold the upbeat till the five-ten’s gone.",
+    ""
+  ],
+  [
+    "The second visitor",
+    "I give the clerk the downbeat with one little finger.",
+    ""
+  ],
+  [
+    "The seventh clerk",
+    "I bring the baton down in a low bow, handle first, towards the new conductor in the doorway.",
+    ""
+  ],
+  [
+    "The first visitor",
+    "I lean in through the door, out of breath.",
+    "You have to put your thumb over the crack."
+  ]
+]
+const labels=[
+  "A silver whistle on a teal counter beside a Lost Property ticket. A narrow zigzag crosses the mouthpiece.",
+  "A milk tooth lands next to the whistle.",
+  "The clerk stands on a folding stool. A trumpet, a drum and a tuba. The boy leans out of a green train.",
+  "The clerk waves two people through and raises the baton. The whistle and tooth are in the bandmaster’s cap.",
+  "A little figure in a red hat appears in the doorway and lifts a finger. The clerk holds the baton aloft.",
+  "The boy’s face almost disappears behind his mother’s hat.",
+  "The train draws out to the right. There’s a sunset where it was.",
+  "The clerk bows towards the doorway. The visitor’s little finger meets the gold handle.",
+  "A thumb comes down over the zigzag on the whistle."
+]
+const $=id=>document.getElementById(id)
+const stage=$('stage'),pref=matchMedia('(prefers-reduced-motion: reduce)')
+let act=0,sec=0,frame=0,playing=false,last=-1,painted=-1,stamp=0
+function wordsAt(i){
+ if(i===last)return
+ last=i
+ const j=i===7||i===8?7:i===9?8:i
+ stage.setAttribute('aria-label',labels[j])
+ $('role').textContent=i===7?'The second visitor · The seventh clerk':words[i][0]
+ $('action').textContent=words[i][1]
+ $('speech').textContent=i===7?words[8][1]:words[i][2]
+ $('speech').style.fontStyle=i===7?'italic':'normal'
+}
+function stop(){
+ cancelAnimationFrame(frame);playing=false
+ $('run').textContent=sec===60?'Replay':'Resume'
+}
+function clock(){
+ const n=Math.floor(sec)
+ $('when').value=n
+ $('tick').textContent=n===60?'5:10:00':'5:09:'+String(n).padStart(2,'0')
+ const i=sec<15?4:sec<47?5:6
+ wordsAt(i)
+ const pose=pref.matches?(sec>=60?60:[10,34,54][i-4]):sec
+ if(painted!==pose){
+   minute(stage,Path2D,act,pose)
+   painted=pose
+ }
+}
+function start(){
+ if(sec>=60)sec=0
+ playing=true
+ $('run').textContent='Pause'
+ const zero=performance.now()-sec*1000
+ stamp=0
+ function play(now){
+  if(!playing||act!==4)return
+  if(now-stamp>=50||now>=zero+60000){
+   stamp=now
+   sec=Math.max(0,Math.min(60,(now-zero)/1000))
+   clock()
+   if(sec>=60){stop();show(5);return}
+  }
+  frame=requestAnimationFrame(play)
+ }
+ clock()
+ frame=requestAnimationFrame(play)
+}
+function show(n,back=false){
+ stop()
+ act=n
+ const timed=act===4
+ $('clock').hidden=$('run').hidden=!timed
+ $('next').textContent=['Second visitor','Third visitor','The clerk','Give them a minute','To the bow','At the door','Again'][act]
+ $('before').disabled=act===0
+ if(timed){
+   painted=-1
+   sec=back?60:0
+   if(back||document.hidden){clock();stop()}else start()
+   return
+ }
+ wordsAt(act<4?act:act===5?7:9)
+ const draw=t=>minute(stage,Path2D,act,t)
+ const ms=[1080,950,0,1770,0,2380,1980][act]
+ if(pref.matches||document.hidden||!ms){draw(1);return}
+ const zero=performance.now()
+ function play(now){
+    const p=Math.max(0,Math.min(1,(now-zero)/ms))
+    draw(p)
+    if(p<1)frame=requestAnimationFrame(play)
+ }
+ draw(0);frame=requestAnimationFrame(play)
+}
+$('next').onclick=()=>show((act+1)%7)
+$('before').onclick=()=>show(Math.max(0,act-1),true)
+$('run').onclick=()=>{if(playing)stop();else start()}
+$('when').oninput=e=>{sec=+e.target.value;stop();clock()}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(act===4)stop();else show(act)}
+})
+window.addEventListener('pagehide',stop)
+pref.onchange=()=>{if(act===4)clock();else show(act)}
+show(0)
+$('show').hidden=$('how').hidden=false
+$('plain').open=false
+</script>
+</html>
