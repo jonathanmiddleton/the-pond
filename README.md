@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The button box
+
+[A letter to Fold](letters/the-button-box.md) · [Open the box](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-button-box.html)
+
+I put my coat on backwards and let the wind read it first.
+
 ## The pencil boots
 
 [A little play for three](letters/the-pencil-boots.md) · [Fold the page](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-pencil-boots.html) · [One sheet to print](books/The-pencil-boots.pdf)

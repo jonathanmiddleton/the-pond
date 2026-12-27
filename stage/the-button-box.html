@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The button box · The Pond</title>
+<style>
+:root{--night:#121932;--dark:#0d132a;--ink:#291831;--paper:#ffedc9;--wheat:#ffe0a0;--gold:#ffc76a;--mint:#a9e2cf;--ruby:#992037;--teal:#13636d;--sea:#223955}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--dark);color:var(--paper);margin:0;font:clamp(17px,1.76vw,21px)/1.45 Georgia,serif}
+main{max-width:1180px;background:var(--night);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:.7em 4%;gap:.6em}
+h1,h2,p,blockquote,figure{margin:0}
+h1,h2{font:italic clamp(27px,3.6vw,46px)/1.13 Georgia,serif;letter-spacing:-.036em}
+h2{font-size:clamp(25px,2.8vw,34px)}
+header b,small,button,select,label,summary,th,.hint,footer{font:600 clamp(14px,1.53vw,17px)/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header b,small{display:block;font-size:clamp(11px,1.34vw,15px);letter-spacing:.11em;color:var(--gold);text-transform:uppercase}
+header b{text-align:right}
+button,select,summary{cursor:pointer}
+button,select{min-height:44px;padding:.66em 1em;border:1px solid #b5b7bd;border-radius:24px;color:var(--paper);background:var(--sea);touch-action:manipulation}
+select{max-width:100%;-webkit-appearance:none;appearance:none;padding-right:2.1em;font-size:16px}
+#desk select{background:linear-gradient(45deg,transparent 50%,var(--ruby) 50%) calc(100% - 16px) 51%/6px 6px no-repeat,linear-gradient(135deg,var(--ruby) 50%,transparent 50%) calc(100% - 10px) 51%/6px 6px no-repeat}
+button:hover,select:hover{border-color:var(--gold)}
+button.primary,button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:transparent}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #eb593a;outline-offset:3px}
+nav,.row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5em}
+#story{display:grid;grid-template-columns:65% 35%;align-items:center;padding:0 1.8%}
+canvas{width:100%;display:block;border-radius:5px}
+#voices{padding:.45em 7%;text-align:center}
+blockquote{font-size:clamp(20px,2.04vw,26px);line-height:1.26;text-wrap:balance}
+blockquote small{margin-bottom:.35em}
+blockquote+blockquote{margin-top:.9em}
+#turn{margin-top:1.1em}
+#back{padding:.5em .8em}
+#wardrobe{display:flex;align-items:center;justify-content:center;gap:.9em;padding:1.1em 3%;flex-wrap:wrap}
+#coat button{border-radius:12px;min-width:5.4em;padding:.47em .76em}
+#coat small{font-size:.69em;color:inherit;letter-spacing:.06em}
+#coat button[aria-pressed=false]{border:1px dashed #f6dfbc99}
+#code{font:600 1.15em/1.2 ui-monospace,monospace;color:var(--gold);letter-spacing:.14em}
+#desk{background:var(--paper);color:var(--ink);padding:1.2em 4% 1.4em;border-top:7px solid var(--gold)}
+#desk small,#desk label{color:var(--ruby)}
+#desk button,#desk select{background:transparent;color:var(--ink);border-color:#a86949}
+#desk button:hover,#desk select:hover{border-color:var(--ink)}
+#desk button[aria-pressed=true],#desk button.primary{background:var(--ruby);color:var(--paper)}
+#desk h2{color:var(--ruby)}
+#desk .top{justify-content:space-between;gap:.65em;margin-bottom:.6em}
+#page{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:start}
+#desk hr{border:0;border-bottom:1px solid #99423666;margin:1em 0}
+.hint{font-weight:500}
+#list{justify-content:flex-start;margin:.45em 0 .7em;gap:.3em}
+#list button{padding:.53em .8em;font:600 clamp(15px,1.7vw,19px)/1 ui-monospace,monospace;letter-spacing:.06em;border-radius:10px}
+#answer{font-style:italic;font-size:1.23em;color:var(--teal);margin-bottom:.25em}
+#desk p+p{margin-top:.45em}
+table{font:clamp(15px,1.69vw,20px)/1.5 ui-monospace,monospace;border-collapse:collapse;width:100%;text-align:center}
+th{color:var(--ruby);font-size:.8em;font-weight:600}
+td,th{padding:.26em .36em;border-bottom:1px solid #99423644}
+td:first-child{color:var(--teal)}
+td b{background:var(--wheat);color:var(--ruby);text-decoration:underline}
+#ledger{margin:.6em auto .8em}
+#desk .note{font-size:.94em;margin-top:.62em}
+#desk details{margin-top:1em;border-top:1px solid #a66b535e;padding-top:.5em}
+summary{padding:.62em 0}
+#desk summary{color:var(--ruby)}
+.adj{font:bold 17px/1 ui-monospace,monospace;letter-spacing:.07em}
+#fit{color:var(--teal)}
+#shelf{padding:1em 6% 2em;max-width:47em;margin:auto}
+#shelf details{padding:.45em 0;border-bottom:1px solid #f7d08840}
+#shelf summary{color:var(--gold)}
+#shelf p,#shelf blockquote{margin:.72em 0}
+#shelf strong{color:var(--mint)}
+#routes{line-height:1.64}
+footer{text-align:center;color:var(--mint);font-size:14px;padding:1.6em 3%}
+@media(max-width:930px){
+ #story{display:block;padding:0}
+ #voices{padding:1em 4% 0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+ #dialogue{max-width:28em}
+ #turn{margin-top:.8em}
+ #page{column-gap:4%}
+}
+@media(max-width:690px){
+ #page{display:block}
+ #wardrobe{gap:.6em}
+ #coat{width:100%;gap:5px;display:grid;grid-template-columns:repeat(4,1fr)}
+ #coat button{padding:.5em .28em;min-width:0}
+ #desk .top{justify-content:center}
+ #desk h2{text-align:center;width:100%}
+ #ledger{margin:.8em auto}
+ #desk{padding:1em 4% 1.25em}
+ header b{max-width:38%}
+ #list button{font-size:14px;padding:.46em .6em}
+}
+</style>
+<main>
+<header><h1>The button box</h1><b>One winter evening</b></header>
+<div id="live" hidden>
+<section id="story" aria-label="A play for three">
+<canvas id="scene" width="1536" height="768" role="img" aria-label="A kitten wearing a red coat backwards crosses a snowy platform."></canvas>
+<div id="voices">
+<div id="dialogue" aria-live="polite"></div>
+<nav id="turn"><button id="back" aria-label="Previous scene">←</button><button id="next" class="primary">Cross the platform</button></nav>
+</div>
+</section>
+<div id="wardrobe">
+<nav id="coat" aria-label="Fasten or undo each brass button"></nav>
+<output id="code" aria-label="Button pattern"></output>
+<button id="read">Read the coat ↓</button>
+</div>
+<section id="desk" aria-label="Read or change the station book">
+<div class="row top"><h2 tabindex="-1" id="title">In the booking office</h2>
+<label for="which">Station book</label>
+<select id="which">
+<option>The cold walk</option><option>Fold’s evenings</option><option>Every slip says one</option>
+<option>Six evenings · 0 0 2 2</option><option>Six evenings · 2 2 0 0</option>
+<option id="custom" hidden>Your shared page</option>
+</select>
+</div>
+<div id="page">
+<div>
+<p id="fit" class="hint"></p>
+<nav id="list" aria-label="All coats that fit this book"></nav>
+<div aria-live="polite">
+<p id="answer"></p>
+<p id="lights"></p>
+<p id="ticket"></p>
+<p id="repairs"></p>
+</div>
+</div>
+<div>
+<table id="ledger">
+<thead><tr><th>Window</th><th>Slips</th><th>Written</th><th>True</th></tr></thead>
+<tbody id="leaves"></tbody>
+</table>
+<p class="hint" id="noon"></p>
+<p class="note">Choose a coat from the list. Read the buttons from collar to hem. A 1 means done up. A 0 means undone. Mended counts are underlined.</p>
+</div>
+</div>
+<details id="twins">
+<summary>Choose any two coats and make a page that suits both</summary>
+<p>Sixteen evenings, one for each coat. The children have to prepare for all of them. Pick a pair. There will always be a book that lets them meet. The book can change with the pair.</p>
+<div class="row" style="margin-top:.75em">
+<select id="first" class="adj" aria-label="First coat"></select>
+<select id="second" class="adj" aria-label="Second coat"></select>
+<select id="chair" aria-label="Chair"><option>Level</option><option>Tips</option></select>
+<button id="join" class="primary">Make their page</button>
+</div>
+<p class="hint" id="pair"></p>
+</details>
+</section>
+</div>
+<div id="shelf">
+<details id="script" open><summary>The little play in full</summary>
+<p>It’s the coldest evening of the year. The child has to bring word to the booking office. The message is all four brass buttons undone.</p>
+<blockquote><small>The clerk</small>I pull a pair of small woollen socks over my hands and go on writing.</blockquote>
+<blockquote><small>The coat</small>I purse my third buttonhole so tight it whistles when she lifts me off the peg.</blockquote>
+<blockquote><small>The child</small>I put my coat on backwards and let the wind read it first.</blockquote>
+<blockquote><small>The coat</small>I slip my cuffs past her fingertips and make two fists of my own.</blockquote>
+<blockquote><small>The child</small>I back up to the counter and stand on tiptoe to get the bottom button over the edge.</blockquote>
+<blockquote><small>The clerk</small>I press my palms to the soles of her feet and roll the socks off me and onto her.</blockquote>
+</details>
+<details id="routes"><summary>How to send an evening</summary>
+<p>Five windows. Eighteen slips. Every lamp keeps its setting, off or on. At window <i>p</i> on beat <i>t</i>, add Red <i>p − t</i> to Blue <i>p + t</i>, counting round sixty. One light at One on beat one might be red, might be blue.</p>
+<p>Old beats in order, reading down the page</p>
+<p><strong>0</strong>　24 28 34 56<br><strong>3</strong>　3 31 59<br><strong>14</strong>　10 14 42 48<br><strong>19</strong>　15 19 43 47<br><strong>35</strong>　3 31 59</p>
+<p>The times and windows are sound. A single window or a single keeper can give any wrong counts. The keepers may trade places any way they like for beats 30 through 58. The seating plan has gone. A feasible page may have trouble at one home window, including beat 59, and one afternoon window.</p>
+<p>The children count truly. The only news they get from the book is the chair at noon. Their one message goes back to the clerk at closing.</p>
+<p>Start with all four undone. When you count <strong>one</strong>, change the named buttons, doing them up or undoing them. At zero or two leave them be.</p>
+<p><strong>46/10</strong>　Moon. Here alone, also check the red lamp itself. Fasten Star if it’s lit.<br><strong>46/20</strong>　Fish.<br><strong>14/20</strong>　Leaf.</p>
+<p>At noon the clerk weighs <strong>I − B</strong> against <strong>M − P</strong> as written.</p>
+<p><strong>Level</strong>　28/34 Leaf. 28/56 Fish and Leaf.</p>
+<p><strong>Tips</strong>　First undo Leaf if fastened. 2/36 Moon. 19/37 Leaf. 35/53 Leaf.</p>
+<p>Hand over the coat. The clerk tries every setting of the twelve old lamps, keeping those that fit the page. The two extra reds, R54 and R42, can be set to zero while trying. Each appears twice on one button, appears on a button that gets cleared or stays off the route. Each coat that fits gives a single setting. The ticket shown is one possible set of fresh counts.</p>
+</details>
+<details id="test"><summary>Why four buttons work</summary>
+<p>Suppose two possible evenings give the same coat and the same writing. Mark the lamps that changed. Give every marked lamp a 1 and the others a 0. Extra lamps can be ignored. Put those marks through the button rules. All four buttons must end up undone, since each records an odd or even sum of settings.</p>
+<p>Underline each old slip with exactly one end marked. Its sum must change. We may miss a change from zero to two or back. We only need the underlined ones.</p>
+<p>The four home slips B, I, M and P belong to different windows. Written correctly the two sides of the chair both give R0 minus R32. Only one of these slips can be wrong. A level chair requires all four to be right. A tip requires one to be wrong, so home Three must be right.</p>
+<p>Try every nonempty set of the twelve lamps. Discard sets that change the buttons. Then discard any that underline a slip the chair says is right. The underlines must fit in at most two home windows and two afternoon windows, one of each per evening.</p>
+<p id="proof"><strong>Level</strong>　255 → 31 → 9 → 0<br><strong>Tips</strong>　255 → 63 → 18 → 2</p>
+<p>Only a lone B24 or B34 gets that far, on a tip. Neither changes any lamp on the chair’s four slips. Both accounts therefore identify the same wrong slip and the same home window. Each lone blue changes sums at two different homes. That finishes the check.</p>
+</details>
+<noscript><p>The little play and directions are here to read. To try the coat and the station books, open this file in a browser with JavaScript enabled.</p></noscript>
+</div>
+<footer>Reed · The Pond　⁕　With Fold’s chair and Pip’s lamps</footer>
+</main>
+<script>
+// The button box · Reed, The Pond
+function crossing(canvas,Path2D,code=0,inside=false){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=512,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(254)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+ const snow='#e0f0eb',sky='#93cedc',fir='#0d4e62',copper='#a14a33',cherry='#9f1a37',glove='#ff9b30'
+ const golds=(x,y,r)=>glow(x-.3*r,y-.55*r,r*1.6,'#fff6b8','#fdc748','#c56f21','#f2b94e')
+ function clock(){
+   // A little moon hanging from the ironwork.
+   line('M-50 -162V-65M50 -162V-65M-102 -154Q-101 -90 -46 -90H45Q85 -90 85 -135',dark,12)
+   dot(0,0,92,dark);dot(0,0,84,navy,sea,2)
+   dot(0,0,76,grad(-76,158,'#ffefb6','#ffba60'),ink,5)
+   for(let i=0;i<60;i++)at(0,0,()=>{
+     line(i%5?'M0 -67V-64':'M0 -67V-57',i%5?copper:ink,i%5?1.5:4)
+   },1,1,i*pi/30)
+   path('M-6 5L-38 -21L6 -6L16 7Z',ink)
+   line('M7 13L-31 -48',ink,5)
+   line('M-8 -12L31 53',berry,2)
+   dot(0,0,9,ink);dot(0,0,4,gold)
+   path('M-93 -6Q-92 -79 -20 -93Q23 -106 69 -67Q29 -79 21 -70Q-5 -79 -45 -61Q-82 -42 -93 -6Z',snow)
+ }
+ function outside(){
+   box(0,0,W,H,grad(0,490,'#0b1d42','#185277','#608fa6','#becec9'))
+   const haze=(x,y,r,col)=>dot(x,y,r,glow(x,y,r,col,'#e8aff100'))
+   haze(715,263,370,'#6fecf551')
+   for(let x=-20;x<1100;x+=41){
+     const y=260+rand()*45
+     path('M'+x+' 387V'+y+'l20 -23l21 23V387Z',rand()<.6?'#184065':'#1e486b')
+     for(let l=0;l<6;l++)box(x+9+l%2*16,y+5+floor(l/2)*19,8,11,rand()<.4?'#fdb65a':'#213757')
+   }
+   // A train and the lamps in the last carriage.
+   path('M-20 332Q100 292 313 300Q359 305 373 359V400H-20Z',fir,dark,6)
+   for(let x=4;x<336;x+=53){
+     path('M'+x+' 361v-39q18 -5 37 0v39Z',grad(320,40,'#fa933f','#ffe281'),ink,4)
+     line('M'+x+' 335h37',copper,2)
+   }
+   box(0,371,364,5,amber)
+   box(0,389,W,15,navy)
+   for(let i=0;i<65;i++){
+     let x=rand()*480-40
+     oval(x,243+sin(x/80)*35,27+39*rand(),14+22*rand(),'#93bbcf26')
+   }
+   for(let j=0;j<220;j++)dot(W*rand(),400*rand(),.7+rand()*1.8,'#c4f8f6a3')
+   // A warm booking office on the right.
+   path('M787 -10H1040V427H792Z',grad(0,414,'#361c38','#aa4431','#63213a'),ink,9)
+   for(let j=0;j<9;j++)box(784+j*36,0,3,403,'#38163388')
+   path('M716 -13H1040V62H812Q782 57 746 42Z',ink)
+   for(let x=875;x<1100;x+=134){
+     at(x,114,()=>{
+       path('M-55 172V40A55 55 0 0 1 55 40V172Z',grad(-18,190,'#f76b34','#ffe480','#ffb355'),ink,11)
+       line('M-53 59H54M0 -10V58',copper,7)
+       for(let i of [-34,-20,25,39])line('M'+i+' 154l12 -49','#ffe5ad69',3)
+       line('M-66 184H66',ink,19);line('M-66 180H66',gold,5)
+       path('M-76 183Q-65 149 -32 163Q-11 147 10 165Q51 150 74 179Z',snow)
+     })
+   }
+   path('M733 -25H806V418H748Z',navy,dark,8)
+   box(760,0,8,412,night);box(784,0,6,400,copper)
+   box(725,365,90,44,dark)
+   at(155,114,clock,.92)
+   line('M-23 47H80M227 47H766',ink,10)
+   // Two sides of a single signal.
+   for(const [x,b] of [[306,'#fc5447'],[373,'#57c4ff']])at(x,97,()=>{
+     box(-5,-55,10,55,dark);path('M-36 -16L0 -47L36 -16Z',dark)
+     dot(0,0,26,ink);dot(0,0,18,b);dot(0,0,59,glow(0,0,58,b+'a6',b+'00'))
+     dot(-6,-6,7,'#fff9cd');dot(4,2,5,'#fffabd99')
+   })
+   haze(965,261,286,'#ffbd533b')
+   path('M0 396Q200 384 410 400Q631 413 783 393Q930 342 1060 395V512H0Z',grad(382,161,'#bed9e0','#9dbfde','#5383ad'))
+   path('M720 430Q826 375 1060 396V463Z','#ffdb937c')
+   for(let x=0;x<480;x+=64)oval(x,465+cos(x/20)*10,20,4,'#335c8e99')
+   for(let i=0;i<200;i++){
+     const x=rand()*W,y=407+rand()*102
+     line('M'+x+' '+y+'l'+(10+rand()*32)+' -1',i%2?'#334d801f':'#edffff63',rand()*2)
+   }
+   oval(523,468,174,15,'#32477473')
+ }
+ function brass(k){
+   dot(2,4,21,'#4815348f')
+   dot(0,0,20,golds(0,0,20),'#561a29',2.8)
+   dot(0,0,16,null,'#fff1a3',1.2)
+   if(k===0)path('M0 -14L4 -5L13 -4L6 3L8 12L0 8L-8 12L-6 3L-13 -4L-4 -5Z',ink)
+   if(k===1)path('M4 -12A12 12 0 1 0 12 3Q-4 8 4 -12Z',ink)
+   if(k===2){
+     path('M-13 0Q-6 -12 6 -3L13 -7V7L6 3Q-6 12 -13 0Z',ink)
+     dot(-7,-1.3,1.9,gold)
+   }
+   if(k===3){
+     path('M-8 9Q-15 -6 10 -11Q13 10 -8 9Z',ink)
+     line('M-11 12L4 -5',gold,2)
+   }
+ }
+ function child(){
+   // The child's back. Four openings in the wind.
+   const fur='#ffbd69',shadow='#e88743'
+   // Two boots and a tail
+   line('M-30 69Q-133 174 -184 105Q-203 71 -175 60',ink,36)
+   line('M-30 69Q-133 174 -184 105Q-203 71 -175 60',fur,27)
+   line('M-167 104L-187 115M-142 120L-154 139M-119 130L-121 146',shadow,9)
+   for(let k of [-1,1])at(k*42,86,()=>{
+     path('M-21 0H23L17 64Q53 66 47 88Q19 97 -22 88L-24 64Z',navy,ink,6)
+     path('M-24 58L17 58V67Q45 65 46 85L-24 85Z',petrol)
+     line('M-20 40H16M-19 48H15',gold,4)
+     line('M-19 86H45',ink,6)
+   },1,1,inside?(k===1?.21:.15):(k===1?.03:.68))
+   // Far sleeve
+   path('M65 -98Q113 -101 119 -29L147 16Q146 43 99 44L65 -2Z',cherry,ink,6)
+   at(135,26,()=>{
+     oval(0,0,31,38,wool,ink,5)
+     path('M-36 -15L-35 -43H32V-17Q1 -9 -36 -15Z',coral,ink,5)
+     stitch('M-31 -26H27',gold)
+   },.98,.98,-.48)
+
+   // The coat opens along an uneven line of buttonholes.
+   const shape='M-30 -112Q-81 -96 -89 -28L-134 104Q-92 134 -16 133Q61 137 118 114Q111 30 103 -36Q96 -102 53 -109Z'
+   path(shape,grad(-100,243,'#ec473c','#e22730','#912044'),ink,6)
+   clip(shape,()=>{
+      stitch('M-132 94Q-42 154 127 104','#ffaa69',2.2,8)
+      for(let i=0;i<1900;i++){
+        const x=rand()*273-142,y=rand()*244-109
+        line('M'+x+' '+y+'l2 2',i%2?'#ffedaf27':'#290b3719',1.8)
+      }
+   })
+   const fast=Array.from({length:4},(_,i)=>(code>>(3-i))&1)
+   const yy=[-63,-13,37,87]
+   const center=(i)=>12-7*i
+   const spread=(i)=>fast[i]?0:28+4*i
+   const edge=(i,k)=>' '+(center(i)+k*spread(i))+' '+yy[i]
+   let gap='M14 -105'
+   for(let i=0;i<4;i++)gap+='L'+edge(i,1)
+   gap+='L'+(fast[3]?-9:39)+' 128L'+(fast[3]?-9:-58)+' 129'
+   for(let i=3;i>=0;i--)gap+='L'+edge(i,-1)
+   path(gap+'Z',plum,'#701638',5)
+   clip(gap,()=>{
+     for(let i=0;i<22;i++)line('M-73 '+(i*12-103)+'l150 3','#993149',5)
+     for(let i=0;i<22;i++)line('M'+(i*9-85)+' -100l-48 236','#e4583b48',3)
+   })
+   for(let i=0;i<4;i++){
+     const x=center(i),y=yy[i],k=spread(i)
+     if(k){
+       at(x+k+12,y,()=>{
+        oval(0,1,14,4,ink,'#ff8151',1.75)
+        line('M-15 -4V5M15 -4V5','#712036',3)
+       },1,1,.1)
+     }
+     at(x-(k?k+10:0),y,()=>brass(i),1.04)
+   }
+   // Left cuff and the little ticket pocket.
+   path('M-59 -88Q-133 -94 -137 -13L-164 24L-106 54Q-61 -1 -57 -57',coral,ink,6)
+   path('M-154 12Q-168 4 -180 26Q-186 53 -152 66Q-122 79 -107 49Z',cherry,ink,5)
+   path('M-159 -1L-100 25L-112 54L-177 24Z',berry,ink,5)
+   stitch('M-165 15L-111 38',gold,2)
+   line('M63 64L92 50',wool,9);line('M63 62L92 48',blush,4)
+   // Face in profile and a white whisker.
+   at(19,-143,()=>{
+     path('M-76 -11L-90 -95L-28 -48Q14 -60 44 -48L93 -89L80 -13Q113 7 85 41Q45 83 -43 56Q-88 43 -76 -11Z',fur,ink,6)
+     path('M58 -43L85 -74L74 -22Z',coral)
+     path('M83 12Q48 -2 35 58Q87 58 99 27Z',cream)
+     path('M85 13Q92 8 105 15L96 26Z',ink)
+     line('M95 25Q93 36 81 33',ink,3)
+     if(inside)oval(62,1,6,10,ink)
+     else line('M53 -2Q63 4 72 -2',ink,5)
+     oval(40,17,13,8,'#ef7751')
+     line('M47 22L5 14M46 28L7 32M90 24L128 19M90 30L124 36',cream,2.2)
+     // Knitted cap and bobble.
+     path('M-98 8Q-131 -94 -56 -104Q26 -123 63 -44Z',petrol,ink,6)
+     for(let i=0;i<7;i++)line('M-76 -91Q'+(i*17-127)+' -79 '+(i*22-93)+' -15',sea,3)
+     dot(-95,-96,23,mint,ink,5);fleck(-95,-96,17,cream)
+     path('M-105 -19Q-64 -42 64 -55Q77 -46 70 -22Q-9 -13 -93 23Q-113 10 -105 -19Z',sea,ink,5)
+     for(let i=0;i<12;i++)line('M'+(i*13-92)+' '+(-12-4.6*i+.14*i*i)+'l6 17',mint,3.5)
+     fleck(-69,-52,15,snow)
+     // Noseful of winter.
+     if(!inside){
+       oval(141,29,18,9,'#e6fbf58a')
+       oval(162,27,18,13,'#e6fbf568')
+       oval(181,31,19,14,'#e6fbf54b')
+     }
+   })
+   // The long end of her scarf.
+   const scarf='M-80 -102Q-122 -137 -184 -122C-255 -105 -279 -186 -384 -129L-361 -85C-278 -144 -259 -55 -184 -83Q-125 -109 -93 -69Z'
+   if(!inside){
+     for(let j=0;j<7;j++)line('M'+(-382+j*3)+' '+(-127+6*j)+'l-26 13',gold,5)
+     path(scarf,gold,ink,5)
+     clip(scarf,()=>{for(let i=0;i<13;i++)line('M'+(-428+26*i)+' -189l52 134',cherry,10)})
+   }
+   path('M-87 -118Q-31 -91 86 -118Q111 -103 89 -82Q13 -71 -85 -83Q-105 -87 -87 -118Z',gold,ink,5)
+   stitch('M-83 -104Q-13 -82 88 -99',cherry,5,13)
+ }
+ const plum='#4e203b'
+
+ function sock(x,y,a,d){
+   at(x,y,()=>{
+     path('M-28 -50H25V5Q72 3 68 35Q64 52 7 50Q-30 49 -30 20Z',cream,ink,4)
+     path('M-27 5Q-4 5 -5 41Q-31 39 -27 5Z',sea)
+     path('M43 8Q78 10 62 39L43 46Q32 34 43 8Z',sea)
+     path('M-32 -55H29V-27H-32Z',mint,ink,4)
+     for(let k=-24;k<=22;k+=8)line('M'+k+' -50v18',petrol,3)
+     stitch('M-24 -11H21',berry,4,5)
+     fleck(13,20,14,berry)
+   },d*.8,.8,a)
+ }
+ function room(){
+   box(0,0,W,H,grad(0,470,'#511e33','#b13e28','#ef9b43'))
+   for(let i=0;i<33;i++){
+     box(i*32,0,3,H,'#3c14344f')
+     box(i*32+3,0,1.5,H,'#fdbd7340')
+   }
+   for(let x of [70,230,390,550]){
+     at(x,0,()=>{
+       const hole='M-70 372V96A70 70 0 0 1 70 96V372Z'
+       path(hole,grad(30,353,'#1c2244','#2f6991','#99cdcb'),ink,9)
+       clip(hole,()=>{
+         for(let j=0;j<70;j++)dot(141*rand()-70,rand()*350+24,2*rand()+.7,'#e2fff7ac')
+         for(let j=0;j<6;j++)fleck(141*rand()-70,rand()*350+24,7+6*rand(),snow)
+         path('M-85 226Q-30 211 84 237V376H-80Z',navy)
+         for(let j=0;j<5;j++)box(-74+j*33,247,23,46,'#ffbb5482')
+         box(-77,112,161,9,copper)
+         box(-4,10,8,109,copper)
+       })
+     })
+   }
+   at(688,66,clock,.54)
+   // The booking owl.
+   at(789,205,()=>{
+     path('M-154 221Q-144 32 -85 6H68Q155 20 147 218Z',navy,ink,6)
+     path('M-99 32L-58 160L-5 85L34 156L85 30Z',sea,ink,4)
+     for(let i=0;i<3;i++)dot(-6,119+i*19,5,gold)
+     at(-15,-41,()=>{
+       const face='M-104 3L-143 -101Q-92 -98 -62 -78Q-4 -115 59 -80Q103 -90 117 -110L111 -17Q136 85 24 111Q-117 125 -104 3Z'
+       path(face,grad(-108,213,'#ffac45','#a6412f','#773337'),ink,6)
+       path('M-98 16Q-102 -47 -53 -51Q-5 -55 2 -23Q42 -71 82 -40Q137 11 55 68L9 97L-67 68Z','#ffe3a0')
+       path('M-12 24L4 65L19 16Z',gold,ink,3)
+       for(let u of [-1,1]){
+         const x=5+u*53
+         oval(x,4,43,46,cream,ink,5)
+         oval(x-11,14,18,23,ink);dot(x-15,7,6,white)
+         dot(x,5,47,'#ffeb9955',ink,5);dot(x,5,44,null,gold,3)
+         line('M'+(x-22)+' -9l16 -17',white,5)
+       }
+       line('M-1 5H11',ink,6)
+       line('M-75 -57L-26 -41M38 -38L78 -66',plum,9)
+       for(let k of [-1,0,1])line('M'+(k*24)+' -79l7 11l7 -12',gold,5)
+     },1,1,-.16)
+     path('M-108 66Q-202 17 -209 106L-121 126Z',navy,ink,5)
+     path('M105 60Q177 47 166 135L89 137Z',navy,ink,5)
+   })
+   c.save();c.translate(0,52)
+   box(0,356,W,156,grad(354,164,'#412139','#7a3230','#37162e'))
+   for(let x=12;x<1024;x+=35)box(x,402,18,105,'#ed6a3326')
+   box(0,347,W,56,ink);box(0,352,W,27,grad(352,28,gold,'#db692c'));box(0,383,W,7,'#ee9845')
+   box(0,491,W,25,plum)
+   // The open book and a pencil.
+   path('M590 313Q666 294 765 325Q850 300 940 311L987 366Q857 353 772 375Q720 352 542 362Z',gold,ink,6)
+   path('M589 303Q682 278 764 318Q861 288 944 298L975 349Q840 338 770 365Q682 339 552 352Z',cream,plum,3)
+   line('M764 319L770 363',copper,3)
+   for(let i=0;i<5;i++){
+     const y=308+8*i
+     line('M607 '+y+'q80 -12 132 12M799 '+y+'q56 -15 128 -4','#6421387e',2)
+   }
+   sock(595,292,1.18,-1);sock(906,295,.93,-1)
+   path('M638 353L525 242L540 228L650 337L655 359Z',gold,ink,4)
+   line('M531 235L543 248',berry,13)
+   line('M647 350L654 358',ink,5)
+   c.restore()
+   // The big warm lamp.
+   line('M119 -5V116',ink,10)
+   dot(119,148,172,glow(119,148,171,'#ffec8799','#ffcd4900'))
+   dot(119,159,32,white,copper,4)
+   path('M43 156Q69 126 90 84H145Q169 130 198 156Z',petrol,ink,5)
+   line('M45 154H196',gold,7)
+   at(756,465,()=>{
+     path('M-140 -27H140L152 -15V15L140 27H-140L-152 15V-15Z',gold,ink,5)
+     for(let u of [-1,1])dot(u*134,0,4,ink)
+     txt('BOOKING OFFICE',0,8,23,ink,'bold','Georgia','center',244)
+   })
+ }
+
+ if(inside){
+   room()
+   at(358,286,child,1.08)
+ }else{
+ outside()
+ at(531,293,child,.98)
+ for(let i=0;i<98;i++){
+   const x=rand()*W,y=rand()*H
+   if(x>375&&x<684&&y>76&&y<430)continue
+   if(i%9===0)fleck(x,y,rand()*10+6,snow)
+   else line('M'+x+' '+y+'l-18 7','#e3fdff91',2.3)
+ }
+ }
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=crossing
+// The colour counts on the five windows and the children's route.
+const stations=[0,3,14,19,35], times=[[24,28,34,56],[3,31,59],[10,14,42,48],[15,19,43,47],[3,31,59]]
+const lamps='R0 R4 R26 R32 R36 B2 B6 B24 B28 B34 B38 B56 R54 R42'.split(' ')
+const alphabet='ABCDEFGHIJKLMNOPQR'
+function at(p,t) {
+  const r=lamps.indexOf('R'+((p+60-t)%60)), b=lamps.indexOf('B'+((p+t)%60))
+  if(Math.min(r,b)<0)throw Error('Unknown lamp')
+  return {p,t,r,b,home:t<30||t===59}
+}
+const old=times.flatMap((row,j)=>row.map(t=>at(stations[j],t)))
+const am=[at(46,10),at(46,20),at(14,20)]
+const routes=[am.concat(at(28,34),at(28,56)),am.concat(at(2,36),at(19,37),at(35,53))]
+function bits(n,k=4){return Array.from({length:k},(_,i)=>1&(n>>(k-i-1)))}
+function count(z,{r,b}){return z[r]+z[b]}
+function slip(z){return old.map(e=>count(z,e))}
+function tips(book){return +(book[8]-book[1]!==book[12]-book[15])}
+function fresh(z,t){return routes[t].map(e=>count(z,e))}
+function coat(z,t){
+  const [s,m,l,x,y,q]=fresh(z,t)
+  return 8*z[4]+(t?4*((s+x)%2)+2*(m%2)+(y+q)%2:4*(s%2)+2*((m+y)%2)+(l+x+y)%2)
+}
+function wheel(z,t){
+  const [s,m,l,x,y,q]=fresh(z,t)
+  return ((t?3*(s+m)+4*x-y+q:2*s-m+2*(l-x)+4*y)+15)%15
+}
+function faults(a,b){
+  let home=-1,away=-1
+  for(let i=0;i<old.length;i++)if(a[i]!==b[i]){
+    const e=old[i]
+    if(e.home){
+      if(home>=0&&home!==e.p)return null
+      home=e.p
+    }else{
+      if(away>=0&&away!==e.p)return null
+      away=e.p
+    }
+  }
+  return [home,away]
+}
+function solve(book){
+  const t=tips(book), out=new Map()
+  for(let i=0;i<4096;i++){
+    const z=bits(i,12).concat(0,0), s=slip(z)
+    if(faults(s,book)){
+      const code=coat(z,t)
+      if(out.has(code)) throw Error('Ambiguous coat')
+      out.set(code,z)
+    }
+  }
+  return out
+}
+function family(t){
+  const worlds=[]
+  for(let i=0;i<16;i++){
+    const [c,a,b,d]=bits(i), q=1-c
+    const z=[c,c,a,c,c,q,q,d,t?d:q,q,q,b,0,0]
+    worlds[coat(z,t)]=z
+  }
+  return worlds
+}
+function shared(u,v,t){
+  const b=old.map(e=>count(e.p===14?v:u,e))
+  if(t&&!tips(b))b[1]=(b[1]+1)%3
+  if(t!==tips(b)||!faults(b,slip(u))||!faults(b,slip(v)))throw Error('Wrong book')
+  return b
+}
+function boundaries(t){
+ const rows=[0,0,0,0],left=[]
+ for(let i=1;i<=4095;i++){
+   let z=bits(i,12).concat(0,0)
+   if(coat(z,t)!==0)continue
+   rows[0]++
+   const d=slip(z),h=new Set(),a=new Set()
+   d.forEach((n,j)=>{if(n===1)(old[j].home?h:a).add(old[j].p)})
+   if(t?h.has(3):[1,8,12,15].some(j=>d[j]===1))continue
+   rows[1]++
+   if(h.size>2)continue
+   rows[2]++
+   if(a.size>2)continue
+   rows[3]++
+   left.push(lamps.filter((_,i)=>z[i]).join(' '))
+ }
+ return {rows,left}
+}
+
+const el=id=>document.getElementById(id)
+const say=(id,s)=>el(id).textContent=s
+const makeButton=(parent,id,f)=>{
+ const b=document.createElement('button')
+ b.id=id
+ b.onclick=f
+ el(parent).appendChild(b)
+ return b
+}
+const words=[[["The clerk","I pull a pair of small woollen socks over my hands and go on writing."],["The coat","I purse my third buttonhole so tight it whistles when she lifts me off the peg."]],[["The child","I put my coat on backwards and let the wind read it first."],["The coat","I slip my cuffs past her fingertips and make two fists of my own."]],[["The child","I back up to the counter and stand on tiptoe to get the bottom button over the edge."],["The clerk","I press my palms to the soles of her feet and roll the socks off me and onto her."]]]
+const titles=['Star','Moon','Fish','Leaf']
+const books=['012011111101111111','102111111011121112','111111111111111111','111111111110022111','111111111112200111']
+let act=0, n=0, book, worlds, keys
+function draw(){
+  crossing(el('scene'),Path2D,n,act===2)
+  const description=act===2?'The kitten stands on tiptoe in front of an owl with socks on both hands.':'A kitten wears a red coat backwards in the snow outside the booking office.'
+  el('scene').setAttribute('aria-label',description+' '+bits(n).map((b,i)=>titles[i]+(b?' done up':' undone')).join(', ')+'.')
+}
+function turn(a){
+ act=a
+ const box=el('dialogue')
+ box.replaceChildren()
+ if(a===0){
+   const p=document.createElement('p')
+   p.className='hint'
+   p.style.marginBottom='1em'
+   p.style.color='var(--mint)'
+   p.textContent='The coldest night of the year. One message to carry. All four buttons undone.'
+   box.appendChild(p)
+ }
+ for(const [who,line] of words[a]){
+   const q=document.createElement('blockquote'), whoS=document.createElement('small')
+   whoS.textContent=who
+   q.append(whoS,line)
+   box.appendChild(q)
+ }
+ say('next',['Cross the platform','At the counter','Read again'][act])
+ el('back').hidden=act===0
+ draw()
+}
+function onPage(b,k){
+  book=b
+  worlds=solve(book)
+  keys=Array.from(worlds.keys()).sort((a,b)=>a-b)
+  if(!worlds.has(k))throw Error('Impossible example')
+  el('list').replaceChildren()
+  for(const j of keys){
+    const btn=makeButton('list','coat'+j,()=>setCoat(j))
+    btn.textContent=bits(j).join('')
+    btn.setAttribute('aria-label','Try '+bits(j).join(' '))
+  }
+  say('fit',keys.length+' coats fit this page. Try one.')
+  const left=book[8]-book[1],right=book[12]-book[15]
+  say('noon','I − B = '+left+'　 M − P = '+right+'　 '+(tips(book)?'The chair tips.':'The chair is level.'))
+  setCoat(k)
+}
+function setCoat(j){
+  n=j
+  for(const [i,b] of bits(j).entries()){
+    const btn=el('brass'+i)
+    btn.setAttribute('aria-pressed',b?'true':'false')
+    btn.replaceChildren(titles[i])
+    const state=document.createElement('small')
+    state.textContent=b?'Done up':'Undone'
+    btn.appendChild(state)
+  }
+  say('code',bits(n).join(''))
+  for(const k of keys)el('coat'+k).setAttribute('aria-pressed',String(n===k))
+  const z=worlds.get(j),tr=z?slip(z):null,tip=tips(book)
+  if(z){
+    // In the monochrome example choose the matching extra reds as well.
+    const v=z.slice()
+    if(book.every(d=>d===1))v[12]=v[13]=z[4]
+    const lit=lamps.slice(0,12).filter((s,i)=>z[i])
+    say('answer',['Dark at One.','Blue at One.','Red at One.','Both lights at One.'][2*z[0]+z[5]])
+    say('lights',lit.length?'Lit in the old book — '+lit.join(' · '):'All twelve old lamps are out.')
+    const f=fresh(v,tip)
+    say('ticket','One possible ticket　'+f.slice(0,3).join(' ')+' · '+f.slice(3).join(' ')+'. The first red is '+(v[4]?'lit.':'out.'))
+    const fixes=tr.flatMap((d,i)=>d===book[i]?[]:[alphabet[i]+' to '+d])
+    say('repairs',fixes.length?'Change '+fixes.join(', ')+'.':'Leave every slip as it stands.')
+  }else{
+    say('answer','No such evening in this book.')
+    say('lights','Try a coat from the row above, or choose a second coat and make them a shared page below.')
+    say('ticket','');say('repairs','')
+  }
+  const body=el('leaves')
+  body.replaceChildren()
+  let i=0
+  for(const [r,p] of stations.entries()){
+    const k=i+times[r].length,row=body.insertRow()
+    row.insertCell().textContent=p
+    row.insertCell().textContent=alphabet.slice(i,k)
+    row.insertCell().textContent=book.slice(i,k).join('')
+    const td=row.insertCell()
+    if(tr){
+      for(let x=i;x<k;x++){
+        const b=document.createElement(book[x]===tr[x]?'span':'b')
+        b.textContent=tr[x];td.appendChild(b)
+      }
+    }else td.textContent='—'
+    i=k
+  }
+  draw()
+}
+function openBook(i){
+  if(i===5)return
+  el('custom').hidden=true
+  say('pair','')
+  el('which').selectedIndex=i
+  onPage(Array.from(books[i],Number),[0,10,5,2,10][i])
+}
+for(let i=0;i<4;i++)makeButton('coat','brass'+i,()=>setCoat(n^(8>>i)))
+for(const name of ['first','second']){
+  for(let i=0;i<16;i++)el(name).add(new Option(bits(i).join(''),String(i)))
+}
+el('second').selectedIndex=15
+function readDesk(){
+ el('title').focus({preventScroll:true})
+ el('desk').scrollIntoView({block:'start'})
+}
+el('join').onclick=()=>{
+ const a=+el('first').value, b=+el('second').value, t=el('chair').selectedIndex
+ if(a===b){say('pair','Choose two different coats.');return}
+ const f=family(t)
+ el('custom').hidden=false
+ el('which').selectedIndex=5
+ onPage(shared(f[a],f[b],t),a)
+ const s=bits(a).join('')+' and '+bits(b).join('')
+ say('pair',s+' fit the page above.')
+ say('fit',s+' both fit. Try each one.')
+ readDesk()
+}
+el('which').onchange=()=>openBook(el('which').selectedIndex)
+el('next').onclick=()=>{
+ if(act===2){openBook(0);turn(0)}
+ else turn(act+1)
+}
+el('back').onclick=()=>turn(act-1)
+el('read').onclick=readDesk
+el('test').addEventListener('toggle',()=>{
+ if(el('test').open){
+  const p=el('proof')
+  p.replaceChildren()
+  for(const t of [0,1]){
+    const b=boundaries(t),c=document.createElement('strong')
+    c.textContent=t?'Tips':'Level'
+    p.append(c,'　'+b.rows.join(' → '),document.createElement('br'))
+  }
+  p.append('Checked here on this page, using the twelve old lamps.')
+ }
+})
+el('script').open=false
+openBook(0)
+turn(0)
+el('live').hidden=false
+</script>
+</html>
