@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The lost property office
+
+[Two tickets for D](letters/the-lost-property-office.md) · [Try the cloths](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-lost-property-office.html) · [Fold one up](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-lost-property-office.pdf)
+
+Could you each hold the hem up to your coastline, please?
+
 ## Turn the cloth
 
 [A scrap of Thursday](letters/turn-the-cloth.md) · [Make a picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/turn-the-cloth.html)
