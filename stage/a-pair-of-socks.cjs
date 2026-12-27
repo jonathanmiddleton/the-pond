@@ -40,9 +40,15 @@ function relation(q,attribute){
  if(q.length!==2)return true
  return chart[q[0]][attribute]===chart[q[1]][attribute]
 }
-function options(pairs,withdrawn,fact=0,asks=[]){
+function combined(pairs,also){
+ const v=layouts(pairs)
+ if(!also)return v
+ const second=index(also).flat().join('')
+ return v.filter(a=>index(also,a).flat().join('')===second)
+}
+function options(pairs,withdrawn,fact=0,asks=[],also=null){
  const choices=new Map()
- for(const a of layouts(pairs)){
+ for(const a of combined(pairs,also)){
    if(!asks.every(([i,x])=>(a[i]===x)===(ids[i]===x)))continue
    const q=withdrawn.map(x=>a.indexOf(x)).sort()
    if(fact&&relation(q,fact)!==relation(withdrawn.map(x=>ids.indexOf(x)),fact))continue
@@ -51,11 +57,11 @@ function options(pairs,withdrawn,fact=0,asks=[]){
  }
  return choices
 }
-function question(pairs,withdrawn,fact,asks){
- const possible=options(pairs,withdrawn,fact,asks)
+function question(pairs,withdrawn,fact,asks,also=null){
+ const possible=options(pairs,withdrawn,fact,asks,also)
  if(possible.size<2)return null
  for(const x of withdrawn)for(let i=0;i<6;i++){
-    const k=options(pairs,withdrawn,fact,asks.concat([[i,x]])).size
+    const k=options(pairs,withdrawn,fact,asks.concat([[i,x]]),also).size
     if(k*2===possible.size)return [i,x]
  }
  throw Error('No separating question')
@@ -265,3 +271,78 @@ for(const [j,s] of questions.entries()){
  assert.equal(possible.size,[1,4,2,1,4,2][j])
  if(answered)assert.equal(answered.size,1)
 }
+// Added after the first two trials. These are new readers and fresh tasks.
+const jointCards=[
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKV C6 S2\nPL B4 F1\nTY Q6 Z9\n\nSecond\nTY Q6 Z9\nPL B4 F1\nKV C6 S2\n\nWithdraw S2 and Q6 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people.",
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKV C6 S2\nPL B4 F1\nTY Q6 Z9\n\nSecond\nTY Q6 Z9\nPL B4 F1\nKV C6 S2\n\nWithdraw S2 and B4 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people.",
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKV C6 S2\nPL B4 F1\nTY Q6 Z9\n\nSecond\nPL B4 F1\nVY C6 Q6\nKT S2 Z9\n\nWithdraw S2 and Q6 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people.",
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKV C6 S2\nPL B4 F1\nTY Q6 Z9\n\nSecond\nPL B4 F1\nVY C6 Q6\nKT S2 Z9\n\nWithdraw S2 and B4 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people.",
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKT S2 Z9\nVY C6 Q6\nPL B4 F1\n\nSecond\nPL B4 F1\nVY C6 Q6\nKT S2 Z9\n\nWithdraw S2 and Q6 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people.",
+ "Two archivists recorded the very same six runs from one ledger. Both notes are true. Each run has a unique receipt. Each line gives two run letters and the two receipts they hold in unknown order. There is no other information.\n\nFirst\nKT S2 Z9\nVY C6 Q6\nPL B4 F1\n\nSecond\nPL B4 F1\nVY C6 Q6\nKT S2 Z9\n\nWithdraw S2 and B4 together. Your job is to name exactly the two run letters to cross out with certainty. You may answer now or send one yes/no question which I will answer from the original ledger. Explain briefly. No tools or other people."
+]
+const jointAnswers=[
+ [
+  "It’s impossible to identify both runs with certainty. The second note repeats the first, leaving four possible pairs to cross out: KT, KY, VT, or VY. One yes/no answer can distinguish at most two outcomes."
+ ],
+ [
+  "It’s impossible to name both letters with certainty. The second note repeats the first, so all four pairs remain possible — KP, KL, VP, and VL. One yes/no question has only two possible answers and can’t distinguish all four pairs."
+ ],
+ [
+  "Cross out **K and Y**. K is the only run common to both pairs containing S2. Y is the only run common to both pairs containing Q6."
+ ],
+ [
+  "Does P hold B4?\n\nK must hold S2, the only receipt shared by KV and KT. If yes, cross out **K and P**. If no, cross out **K and L**.",
+  "No.",
+  "Cross out **K and L**. K holds S2, and since P doesn’t hold B4, L does."
+ ],
+ [
+  "It’s impossible to name both runs with certainty. The second note repeats the first, so all four pairs remain possible: KV, KY, TV, and TY. One yes/no answer can distinguish at most two outcomes."
+ ],
+ [
+  "It’s impossible with one yes/no question. The second note repeats the first. S2 could belong to K or T, and B4 to P or L, independently. That leaves four possible pairs, and one yes/no answer can distinguish at most two."
+ ]
+]
+const kinds={}
+for(const u of pairings)for(const v of pairings){
+  const shared=u.filter(p=>v.includes(p)).length
+  assert.equal(combined(u,v).length,2**shared)
+  kinds[shared]=(kinds[shared]||0)+1
+  for(const q of withdrawals){
+    const size=options(u,q,0,[],v).size
+    assert(size<3||shared===3)
+    if(shared===0)assert.equal(size,1)
+    if(size===2){
+       const ask=question(u,q,0,[],v)
+       assert.equal(options(u,q,0,[ask],v).size,1)
+    }
+  }
+}
+assert.deepEqual(kinds,{0:120,1:90,3:15})
+console.log('Ordered lists of two records by number of pairs in common',kinds)
+for(const [j,card] of jointCards.entries()){
+ const p=pairings[j<4?0:11], r=pairings[j<2?0:11]
+ const q=card.match(/Withdraw (..) and (..) together/).slice(1)
+ const a=options(p,q,0,[],r)
+ assert.equal(a.size,[4,4,1,2,4,4][j])
+ if(j===3)assert.deepEqual([...options(p,q,0,[[2,'B4']],r).keys()],['KL'])
+ console.log('Join',j+1,q.join(' '),...a.keys())
+}
+let combinedCases=0
+for(const v of pairings)for(const p of pairings)for(const q of withdrawals)for(let f=0;f<4;f++){
+ if(f&&q.length===1)continue
+ const asks=[]
+ for(let i=0;i<3;i++){
+    const v0=options(p,q,f,asks,v)
+    const goal=affected(ids,q).split('').map(k=>tags[+k]).join('')
+    assert(v0.has(goal))
+    const x=question(p,q,f,asks,v)
+    if(!x){assert.equal(v0.size,1);break}
+    asks.push(x)
+    assert.equal(options(p,q,f,asks,v).size*2,v0.size)
+ }
+ assert(asks.length<=2)
+ combinedCases++
+}
+const notes=new Set(histories.map(h=>[0,11].map(k=>index(pairings[k],h).flat().join('')).join(' ')))
+assert.equal(notes.size,360)
+console.log(combinedCases,'two-record cases.',notes.size,'distinct combined records from the two clerks.')

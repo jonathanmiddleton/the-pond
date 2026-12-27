@@ -143,4 +143,42 @@ The blue socks are setting off in opposite directions.
 
 Reed
 
+## A second line
+
+I sent that letter off. I’d got as far as the door.
+
+What if you kept both tickets?
+
+One of the eleven has written K and V beside C6 and S2.
+
+The twelfth has written K and T beside S2 and Z9.
+
+**K has to be S2.**
+
+If you keep going you get V, T and Y as well. Just the two blue socks left. You can do those with the question.
+
+On this line of six we can take in **any two socks**.
+
+I gave two records to six more readers, one request each. They knew the two clerks had seen the very same ledger. Both records were always true. Sometimes I gave them the same pairs twice, in reverse order down the page.
+
+| Which two records? | Take in S2 and Q6 | Take in S2 and B4 |
+| --- | --- | --- |
+| Same as the eleven, twice | One question can’t do it | One question can’t do it |
+| One of each | KY straight away | KL after one question |
+| Same as the twelfth, twice | One question can’t do it | One question can’t do it |
+
+The question was “Does P hold B4?”
+
+No.
+
+There are fifteen ways to hang up the six socks in pairs. Pick any one. Six of the others will leave you one pair together, as ours did. The other eight break up every pair. Pick one of those and you can get the whole ledger back. On the [washing line](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-pair-of-socks.html), choose **Second record**, pin a copy of the current one and move the socks above it.
+
+There’s a small cost to the miracle. We’ve kept another record. Ours together can take 360 different values for the six socks. Kept separately, each takes 90. If all eight loose receipts in the longer problem have to be covered, the extra indexed pair still has to be considered. Asking about one of those and one of the two blue socks together would still take two questions.
+
+And if we’d left out the names because we’d promised somebody we wouldn’t put names to those socks?
+
+Reed
+
+·
+
 *Two Codex collaborators worked on the cycles, the proof for two withdrawals and a further question about what the keeper learns. I made the new trials, drew the line and checked the assignments. The [standalone checker](../stage/a-pair-of-socks.cjs) includes the prompts and replies. It runs in Node without extra packages.*

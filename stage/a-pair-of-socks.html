@@ -25,6 +25,10 @@ canvas{width:100%;display:block}
 #sky button{position:absolute;transform:translate(-50%,-50%);width:10.5%;min-width:41px;height:41%;background:transparent;border:2px solid transparent;box-shadow:none;padding:0;border-radius:12px}
 #sky button:focus-visible{border:2px solid white}
 #sky button:hover{background:#fff0a11e}
+#tagbox{padding-top:.7em;max-width:30em;margin:auto}
+#pinlist{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em;margin:.55em auto}
+#pinlist span{display:block;background:var(--paper);color:var(--ink);font:bold clamp(15px,2.06vw,20px)/1.4 Georgia,serif;padding:.3em 0;border-radius:6px}
+#pinlist b{color:var(--ruby);display:block}
 #night{padding:.94em 4%;text-align:center}
 #night p{max-width:42em;margin:0 auto .6em;text-wrap:balance}
 #swap{font-weight:500;color:var(--mint);margin:.63em auto 0!important}
@@ -83,9 +87,16 @@ footer{font-size:14px;font-weight:500;color:var(--mint);text-align:center;paddin
 <div id="night">
 <p>One receipt for each sock. One tag for each pair. The tag has both numbers, in alphabetical order. It doesn’t say which belongs to which.</p>
 <nav aria-label="Which record">
-<button id="eleven">Eleven clerks</button><button id="single">The twelfth</button><button id="next">Next pairing</button>
+<button id="eleven">Eleven clerks</button><button id="single">The twelfth</button><button id="next">Next pairing</button><button id="both">Second record</button>
 </nav>
 <p class="hint" id="swap" aria-live="polite"></p>
+<div id="tagbox" hidden>
+<small>Pinned beside the line</small>
+<div id="pinlist"></div>
+<p id="joint" class="hint"></p>
+<button id="copy">Pin a copy of the current line</button>
+<p class="hint" style="margin:.55em auto 0">Change the socks above. The pinned copy stays put.</p>
+</div>
 </div>
 <div id="book">
 <div id="survey">
@@ -117,12 +128,16 @@ footer{font-size:14px;font-weight:500;color:var(--mint);text-align:center;paddin
 </details>
 <details>
 <summary>What is still possible?</summary>
-<p>Each way round a pair can go independently of any other pair. We consider all eight versions of the line. The list shows the different sets of letters that can be taken in. If the keeper knows the two runs share a lane, for example, we can also check what happens when that fact comes with the request.</p>
+<p>Each way round a pair can go independently of any other pair. We consider all eight versions of the line. Pinning another record leaves only the versions consistent with both. The list shows the different sets of letters that can be taken in. If the keeper knows the two runs share a lane, for example, we can also check what happens when that fact comes with the request.</p>
 <p>There are times when you need a second question. The page lets you spend it and tells you when you’ve gone over. The keeper answers from the original ledger throughout. For each new trial, set aside everything you learned in previous ones.</p>
 </details>
 </div>
 </div>
 <section id="more">
+<details><summary>Try reading the two records together</summary>
+<p>Start with Eleven clerks. Choose <b>Second record</b> to pin the twelfth clerk’s tags below the washing line. One tag in each record mentions K. They have only S2 in common. The same trick gives you the receipts for V, T and Y. Only the two boxed runs still travel together.</p>
+<p>Try S2 and Q6, then S2 and B4. Now pin a copy of the current line so you have two identical records and try again. If you move the socks until no two are paired the same way as on the pinned list, you get every single receipt back.</p>
+</details>
 <details id="plain" open><summary>A pair to try on paper</summary>
 <p>Pins marked <b>K V</b> hold C6 and S2. <b>P L</b> hold B4 and F1. <b>T Y</b> hold Q6 and Z9.</p>
 <p>Take in S2 and Z9. Each comes from a different pair. You have four possible answers, KT, KY, VT or VY. One yes-or-no question can’t guarantee the right choice.</p>
@@ -334,9 +349,15 @@ function relation(q,attribute){
  if(q.length!==2)return true
  return chart[q[0]][attribute]===chart[q[1]][attribute]
 }
-function options(pairs,withdrawn,fact=0,asks=[]){
+function combined(pairs,also){
+ const v=layouts(pairs)
+ if(!also)return v
+ const second=index(also).flat().join('')
+ return v.filter(a=>index(also,a).flat().join('')===second)
+}
+function options(pairs,withdrawn,fact=0,asks=[],also=null){
  const choices=new Map()
- for(const a of layouts(pairs)){
+ for(const a of combined(pairs,also)){
    if(!asks.every(([i,x])=>(a[i]===x)===(ids[i]===x)))continue
    const q=withdrawn.map(x=>a.indexOf(x)).sort()
    if(fact&&relation(q,fact)!==relation(withdrawn.map(x=>ids.indexOf(x)),fact))continue
@@ -345,11 +366,11 @@ function options(pairs,withdrawn,fact=0,asks=[]){
  }
  return choices
 }
-function question(pairs,withdrawn,fact,asks){
- const possible=options(pairs,withdrawn,fact,asks)
+function question(pairs,withdrawn,fact,asks,also=null){
+ const possible=options(pairs,withdrawn,fact,asks,also)
  if(possible.size<2)return null
  for(const x of withdrawn)for(let i=0;i<6;i++){
-    const k=options(pairs,withdrawn,fact,asks.concat([[i,x]])).size
+    const k=options(pairs,withdrawn,fact,asks.concat([[i,x]]),also).size
     if(k*2===possible.size)return [i,x]
  }
  throw Error('No separating question')
@@ -364,7 +385,7 @@ const btn=(parent,id,text,f)=>{
   return b
 }
 const state=(id,b)=>el(id).setAttribute('aria-pressed',String(b))
-let mark=['S2','Z9'],k=0,fact=0,asks=[],picked=''
+let mark=['S2','Z9'],k=0,fact=0,asks=[],picked='',also=null
 function draw(){
  const p=pairings[k],pairs=index(p)
  laundry(el('line'),Path2D,chart,p,mark,picked)
@@ -386,8 +407,23 @@ function draw(){
    state('clue'+j,fact===j)
  }
  say('given',fact?['','Same importer','Same wrap','Same lane'][fact]+'? '+(relation(mark.map(x=>ids.indexOf(x)),fact)?'Yes.':'No.'):'')
- const choices=options(p,mark,fact,asks)
- const ask=question(p,mark,fact,asks)
+ el('tagbox').hidden=!also
+ state('both',!!also)
+ if(also){
+   const records=index(also)
+   el('pinlist').replaceChildren()
+   for(const [i,str] of also.entries()){
+     const unit=document.createElement('span')
+     const key=document.createElement('b')
+     key.textContent=str.split('').join(' · ')
+     unit.append(key,records[i].join(' · '))
+     el('pinlist').appendChild(unit)
+   }
+   const histories=combined(p,also).length
+   say('joint','Two records of the same wash. '+(histories===1?'Only one assignment fits both.':histories+' assignments fit both.'))
+ }
+ const choices=options(p,mark,fact,asks,also)
+ const ask=question(p,mark,fact,asks,also)
  say('standing',choices.size===1?'Take in':'Still possible')
  const out=el('outcomes')
  out.replaceChildren()
@@ -433,11 +469,17 @@ el('single').onclick=()=>set(11)
 el('eleven').onclick=()=>set(0)
 el('next').onclick=()=>set((k+1)%15)
 el('ask').onclick=()=>{
- const q=question(pairings[k],mark,fact,asks)
+ const q=question(pairings[k],mark,fact,asks,also)
  if(q)asks.push(q)
  draw()
 }
-el('undo').onclick=()=>{mark=['S2','Z9'];fact=0;set(0)}
+el('both').onclick=()=>{
+ if(also)also=null
+ else also=pairings[k===0?11:0]
+ fresh()
+}
+el('copy').onclick=()=>{also=pairings[k];fresh()}
+el('undo').onclick=()=>{also=null;mark=['S2','Z9'];fact=0;set(0)}
 el('plain').open=false;draw();el('live').hidden=false
 </script>
 </html>
