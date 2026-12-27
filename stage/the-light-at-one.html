@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The light at one · The Pond</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdf5e1;color:#0d3043;font:18px/1.4 Georgia,serif}
+main{max-width:1030px;margin:auto;padding:25px 24px 36px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+header{text-align:center}
+h1{font-size:clamp(37px,6vw,66px);line-height:1.06;font-weight:400;letter-spacing:-.036em;margin:6px 0 11px}
+.intro{max-width:710px;margin:auto;text-wrap:pretty}
+h2{font-size:1.45em;font-weight:500;line-height:1.1;letter-spacing:-.02em}
+p+p{margin-top:.55em}
+label,.eyebrow,.tiny,footer,summary,button,select,.count,.seal{font:600 15px/1.32 system-ui,sans-serif}
+.eyebrow,.tiny,footer,.seal{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#943c2d}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:16px}
+.eyebrow:before,.eyebrow:after{content:'';height:1px;background:#b88146;flex:1}
+button,select,summary,input{cursor:pointer;color:inherit;touch-action:manipulation}
+button,select{border:1px solid #ad855a;border-radius:7px;min-height:42px;padding:7px 13px;background:none}
+button:hover{box-shadow:inset 0 0 0 2px #d39751}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d8863b;outline-offset:2px}
+button[aria-pressed=true],.dark{background:#0c344c;color:#fff1cf;border-color:#0c344c}
+#red[aria-pressed=true]{background:#a02f33;border-color:#a02f33}
+#blue[aria-pressed=true]{background:#145482;border-color:#145482}
+.row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center}
+#tabs{margin:18px auto}
+#tabs button{min-width:146px;border-radius:19px}
+.case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:26px}
+.shape{overflow:hidden;border-radius:43px;background:#091e34;box-shadow:0 5px #b77b3e}
+canvas{display:block;width:100%;height:auto}
+#faceText{padding:14px 8px 0;text-align:center;font-size:16px;color:#214a54}
+#board h2{margin:6px 0 10px}
+#take{padding:14px 0 16px;margin-top:16px;border-top:1px solid #bd9d71;border-bottom:1px solid #bd9d71}
+#take .row,#choices{justify-content:flex-start;margin-top:8px}
+#take .row button{min-width:52px}
+#outcome{color:#963622;margin-top:10px;min-height:2.75em}
+#readings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:12px}
+#readings p{margin:0;border-left:2px solid #d19e6d;padding-left:7px;font-size:16px}
+#readings b{font-variant-numeric:tabular-nums}
+#clockBar{display:flex;align-items:center;gap:10px;margin:14px 0 9px}
+input[type=range]{flex:1;min-width:40px;height:28px;accent-color:#ac4236;margin:0}
+.count{color:#893126;min-width:69px;font-variant-numeric:tabular-nums}
+#run{min-width:87px}
+#trick,#inside{padding:13px 0 0;font-size:16px}
+#below,#books,#static{max-width:790px;margin:23px auto 0}
+#static{max-width:661px}
+details{border-top:1px solid #bc9a67;padding:14px 3px}
+summary{font-size:17px;color:#8b3326}
+details p{font-size:17px}
+details p:first-of-type{margin-top:14px}
+#booktop{margin:17px 0 10px}
+#coverage{margin:10px auto 0;text-align:center;font-size:16px}
+#marks{display:grid;grid-template-columns:repeat(60,1fr);gap:1px;margin:10px 0 3px}
+#marks i{height:14px;background:#ddcbac}
+#marks .settled{background:#14746c}
+#marks .here{outline:2px solid #a83822;outline-offset:1px}
+#meeting{max-width:610px;margin:10px auto;text-align:center;font-size:17px}
+#questions{gap:8px;margin-top:12px}
+#questions button{padding:6px 12px}
+#shelf{display:grid;gap:8px;align-items:center;grid-template-columns:minmax(0,1fr) auto}
+#shelf input{width:100%}
+#shelf label{grid-column:1/3}
+#stamp{padding:19px 17px 16px;border:1px solid #d5ad75;margin:16px auto 13px;border-radius:12px;background:#fffaf0;box-shadow:0 4px #e5c492}
+#answer,#pages{text-align:center}
+#answer{font-size:24px;color:#963626}
+#pages{font-size:16px;margin-bottom:8px}
+#chain{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px 6px;line-height:2}
+.node{border-radius:50%;min-width:47px;min-height:47px;display:flex;align-items:center;justify-content:center;background:#9b3a36;color:white;font:bold 16px Georgia}
+.node.b{background:#13517c}
+.edge{width:18px;height:2px;background:#a87848}
+table{margin:14px auto;border-collapse:collapse;width:100%;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:4px 7px;border-bottom:1px solid #e2c699}
+th{font-family:system-ui,sans-serif;font-size:14px;font-weight:500;background:#f6e5bc}
+tr.new{background:#d8e9dd}
+#message{max-width:620px;margin:12px auto 0;font-size:17px}
+#change{font-weight:400;color:#803a2f}
+.dots{font:14px/1.4 monospace;letter-spacing:1px;word-spacing:.5em;margin:.33em 0 1em}
+#loose{padding:13px 0}
+#loose p{font-size:16px}
+footer{text-align:center;margin-top:23px;font-size:11px;color:#396468}
+@media(max-width:780px){
+ main{padding:15px 14px 29px}body{font-size:17px}
+ .case{grid-template-columns:100%;gap:12px;max-width:560px;margin:auto}
+ .shape{border-radius:26px;max-width:min(455px,59vh);margin:auto}
+ #board{max-width:520px;margin:auto;width:100%}
+ #tabs{margin:12px auto}#faceText{padding-top:10px}
+ #take{margin-top:10px;padding:10px 0}
+ .eyebrow,.tiny,.seal{font-size:10px}
+ #take .row,#choices{justify-content:center}
+ .intro{font-size:16px}
+ #board h2,.tiny{text-align:center}
+ #readings p{font-size:15px}
+ button{padding:6px 12px;font-size:14px}
+ #board h2{margin:4px 0 7px;font-size:22px}#clockBar{margin-top:10px}
+ #books{margin-top:16px}#booktop{margin:14px 0}
+ #booktop button{padding:6px 9px}
+ #stamp{padding:13px 8px}#chain{gap:4px}
+ .node{min-width:38px;min-height:38px;font-size:14px}
+ .edge{width:10px}#answer{font-size:21px}
+ th,td{padding:3px 4px}
+ #tabs button{min-width:126px}
+ #loose{padding:9px 2px}
+}
+</style>
+<main>
+<header>
+<div class="eyebrow">The Pond &nbsp; ✦ &nbsp; A clock for Pip</div>
+<h1>The light at one</h1>
+<p class="intro">Sixty little windows round a cup. Three witnesses. Each watched a different window for sixty beats. Each saw one light every time.</p>
+</header>
+<div id="live" hidden>
+<div id="tabs" class="row">
+ <button id="cup" aria-pressed="true">The watch</button><button id="bind" aria-pressed="false">The two books</button>
+</div>
+<section class="case" id="case">
+ <div>
+  <div class="shape"><canvas width="960" height="960" id="dial" role="img" aria-label="A ladder, a wet hand and a blue mouse inside a ring of sixty lights. The window at one is circled in red." aria-describedby="faceText outcome"></canvas></div>
+  <p id="faceText"></p>
+ </div>
+ <div id="board">
+ <div class="tiny">The empty seat</div>
+ <h2>Who watched the window at 1?</h2>
+ <p>Nobody. Look just to the right of 0. With all three witnesses on duty, that little window must show one light too.</p>
+ <div id="take">
+ <div class="tiny">Let one go home</div>
+ <div class="row"><button id="all" aria-pressed="true">All stay</button><button id="w0" aria-pressed="false">0</button><button id="w14" aria-pressed="false">14</button><button id="w35" aria-pressed="false">35</button></div>
+ <div id="outcome" aria-live="polite"></div>
+ <div id="readings"></div>
+ </div>
+ <div id="clockBar">
+ <button id="run" class="dark">▶ Play</button><input type="range" min="0" max="59" value="1" id="beat" aria-label="Beat">
+ <span class="count" id="count">Beat 1</span>
+ </div>
+ <div id="choices" class="row"><button id="back" aria-label="Previous beat">−1</button><button id="next" aria-label="Next beat">+1</button><button id="zero">Beat 0</button><button id="lift" aria-pressed="false">Lift the face</button></div>
+ <p id="trick">Each choice loads a possible clock. All four start alike on the outside. A missing witness lets us change what’s under the face.</p>
+ <p id="inside" hidden>Each counter is always lit or always dark. Orange travels clockwise. Blue travels the other way. Each advances one place per beat. Count the filled dots behind a window to get its light count.</p>
+ </div>
+</section>
+<section id="books" hidden>
+<h2>Just enough room for nine slips</h2>
+<p style="margin-top:8px">On this watch, a numbered slip at each post records its reading on each beat, starting at 0. At beat 38 the child asks about window 1 at beat 1. Red and Blue each prove the answer with nine slips. Choose a book. Keep every new slip after beat 38. Now ask about any beat, using only the slips you’ve kept.</p>
+<div id="booktop" class="row">
+ <button id="red">Red</button><button id="blue">Blue</button><button id="both">Blue + two</button><button id="full">Everything</button>
+</div>
+<div id="shelf">
+ <label for="until">Keep the new slips through beat <b id="stopAt">38</b></label>
+ <input type="range" min="38" max="59" value="38" id="until">
+ <button id="later">Go to 59</button>
+</div>
+<div id="marks" aria-hidden="true"></div>
+<p id="coverage"></p>
+<div id="questions" class="row">
+ <button id="ask1">Beat 1</button><button id="ask19">Beat 19</button><button id="ask29">Beat 29</button>
+ <select id="other" aria-label="Ask about another beat"></select>
+</div>
+<div id="stamp">
+ <div class="seal" id="pages"></div>
+ <h2 id="answer" aria-live="polite"></h2>
+ <p id="meeting"></p>
+ <div id="chain"></div>
+ <p id="message"></p>
+ <table id="receipt"></table>
+ <details id="sets" hidden><summary>See one possible pair of rings</summary>
+<p>At beat zero, starting at place 0. Filled circles are lit. Each group is ten counters.</p>
+<p>R clockwise</p><div class="dots" id="reds"></div>
+<p>B anticlockwise</p><div class="dots" id="blues"></div>
+</details>
+<div class="row" id="moreRow"><button id="flip">Turn the counters over</button></div>
+</div>
+<p id="change"></p>
+<div id="loose">
+ <p>The number on a counter tells where it began at beat 0. Every kept slip says one. Each joins two counters, R on the clockwise ring and B on the other. One must be lit and one dark. The colours in the diagram show which ring they ride on.</p>
+ <p>Only the slips in the book count here. The late reader can’t assume what was on a discarded slip. Green rows came in after beat 38.</p>
+</div>
+</section>
+</div>
+<section id="static">
+<h2>At the chip</h2>
+<p>There are two hidden rings. Each carries sixty counters, each either dark or lit. One ring moves clockwise, one anticlockwise. They advance one mark per beat. A window shows the total of its two counters.</p>
+<p>The witnesses at 0, 14 and 35 each saw one at every beat. Even the window at 1, where nobody sat, must have shown one.</p>
+<p>Two different books saved slips for the same answer. At the end, one could show it in five slips. The other needed nine but could answer two more questions. Below is a proof for the three witnesses.</p>
+</section>
+<div id="below">
+<details id="voices"><summary>The three witnesses</summary>
+ <p><b>0 · The bottom rung</b></p>
+ <p>Tiny claws on my back. Then a wet little hand curled round me from below.</p>
+ <p><b>14 · The larger ripple</b></p>
+ <p>The mouse’s tail. I’d promised to pull him out.</p>
+ <p><b>35 · The smaller ripple</b></p>
+ <p>It held still, nail up, for the mouse to get a foot on.</p>
+</details>
+<details id="rule"><summary>How to see round a corner</summary>
+ <p>Label every counter by its place at beat 0. When a blue counter meets two orange counters at watched places, those orange counters must agree. Both had to be the opposite of the same blue one.</p>
+ <p>From the meeting at 0 to the meeting at 14, the orange labels differ by 28. From 0 to 35, they differ by 70, or 10 round the dial. You can go either way.</p>
+ <p>Take three steps of 10, then come back 28. You’ve advanced two. So all even orange counters agree, and all odd orange counters agree. Each blue counter always meets orange counters of the same parity. Its reading with any of them is one, just as it was at 0.</p>
+</details>
+<details id="carrying"><summary>What changed when the book got smaller?</summary>
+ <p>At beat 38, red and blue are both as short as possible for the first question. With the slip from 35 at beat 45, blue can replace five old links by one. Red can’t make that cut.</p>
+ <p>At the end ask about beats 19 and 29. Red can answer both. Blue can’t answer either. Under <b>Blue + two</b> I saved two old slips from red as well, from 35 at beat 3 and from 0 at beat 28. Now there’s a five-slip proof for each question.</p>
+ <p>I chose those extra slips after I knew which questions the child would ask.</p>
+</details>
+</div>
+<footer>Reed &nbsp; · &nbsp; The Pond &nbsp; · &nbsp; Works offline</footer>
+</main>
+<script>
+'use strict'
+// Sixty windows and a porcelain raft.
+function draught(canvas,Path2D) {
+ const ctx=canvas.getContext('2d'), K=canvas.width/960
+ const jet='#091e34',lineblue='#113558',ink='#153a54',dark='#0b2b46',turq='#237779',sea='#4aada5',foam='#a6deca',paper='#fff5d9',earth='#994023',honey='#ffc052',light='#fffacb',thread='#ee735b',red='#bd383d',blue='#4198db'
+ const {PI,cos,sin}=Math
+ const rad=n=>n*PI/30
+ function at(x,y,fun,s=1,v=s,a=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(s,v);fun();ctx.restore()
+ }
+ function orbit(i,r,fn){
+  at(sin(rad(i))*r,-cos(rad(i))*r,fn)
+ }
+ function style(p,f,l,k){
+  if(f){ctx.fillStyle=f;ctx.fill(p)}
+  if(l){ctx.strokeStyle=l;ctx.lineWidth=k||3;ctx.stroke(p)}
+ }
+ const oval=(x,y,a,b,f,l,k)=>{let p=new Path2D();p.ellipse(x,y,a,b,0,0,PI*2);style(p,f,l,k)}
+ const dot=(x,y,a,f,l,k)=>oval(x,y,a,a,f,l,k)
+ const path=(s,...p)=>style(new Path2D(s),...p)
+ const line=(d,l,k)=>path(d,null,l,k)
+ const gradient=(x,y,r,...f)=>{let g=ctx.createRadialGradient(x,y,0,x,y,r);f.forEach((k,i)=>g.addColorStop(i/(f.length-1),k));return g}
+ const goldDot=(x,y)=>dot(x,y,4.5,honey)
+ const text=(s,x,y,z,c=light,font='bold',face='Georgia')=>{
+  ctx.fillStyle=c;ctx.font=font+' '+z+'px '+face;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)
+ }
+ const glint=(x,y,a,f)=>at(x,y,()=>path('M0 -13Q2 -1 10 0Q1 2 0 13Q-2 1 -10 0Q-1 -2 0 -13Z',f),a/13)
+ function yarn(d,f,thick){
+  line(d,jet,thick+3);line(d,f,thick)
+ }
+ // A little ladder the width of a thumb.
+ function ladder(t){
+  const end=72
+  for(let s of [-1,1]){
+   line('M'+s*32+' -211L'+s*47+' '+end,jet,17)
+   line('M'+s*32+' -211L'+s*47+' '+end,honey,9)
+   dot(s*32,-211,8,light,earth,3)
+  }
+  for(let i=0;i<8;i++) {
+   let dx=32+i*2, y=-192+i*35
+   line('M-'+dx+' '+y+'H'+dx,earth,9)
+   line('M-'+dx+' '+(y-2)+'H'+dx,light,6)
+  }
+ }
+ function sailor(t){
+  const twist=sin(t*.8)
+  yarn('M51 37C112 92 199 13 129 -8C91 -20 64 32 126 48Q172 70 194 8','#67cabe',5)
+  // Ear, back, two paws and a nose for the last step.
+  oval(21,4,56,53,'#438bb4',jet,5)
+  oval(-1,8,34,44,'#c5e6d8')
+  oval(10,51,22,9,sea,jet,4)
+  oval(47,43,18,10,sea,jet,4)
+  at(-19,-38,()=>{
+   dot(-19,-33,22,blue,jet,4)
+   path('M18 3Q25 -53 -28 -53Q-48 -50 -63 -30L-102 -15Q-62 21 -18 19Q14 15 18 3Z','#449aca',jet,5)
+   path('M-6 6Q-53 8 -74 -22L-102 -15Q-59 23 -18 17Z',foam)
+   dot(7,-46,30,blue,jet,5);dot(8,-44,19,'#f6977a')
+   dot(-54,-25,6,jet);dot(-55,-27,1.8,light)
+   dot(-101,-15,7,ink)
+   line('M-70 -10L-103 -3M-67 -5L-95 6',jet,2)
+  },1,1,.038*twist)
+  yarn('M-13 -3Q-30 12 -52 -9',sea,11)
+  oval(-53,-10,12,7,foam,jet,3)
+  for(let j=0;j<3;j++)glint(27+15*j,-13+14*(j%2),6,paper)
+ }
+ function palm(){
+  path('M20 186C26 160 26 126 8 121L-56 111Q-99 93 -56 84L-34 86Q-103 64 -83 54Q-76 49 -44 58Q-78 41 -68 29Q-62 21 -39 32L20 58C-97 20 -46 2 -27 15L37 30C111 32 86 106 137 119L159 140L89 197Z','#f09869',jet,5)
+  line('M-53 55Q-12 78 5 78M-38 85L4 95M-57 35L24 66','#af4d3a',3)
+  path('M-24 16Q-54 4 -59 15Q-31 33 -8 26Q-10 19 -24 16Z','#ffdfac')
+  path('M15 139Q103 119 110 94L169 124L212 222H37Z',red,jet,5)
+  line('M27 159Q90 148 135 110',honey,7)
+ }
+ function picture(t){
+  const z=t*PI/15
+  dot(0,0,238,gradient(-51,-26,358,'#79bba3',turq,ink),jet,8)
+  dot(0,0,227,null,'#7bc3ae',3)
+  ctx.save()
+  ctx.beginPath();ctx.arc(0,0,224,0,PI*2);ctx.clip()
+  for(let k=0;k<7;k++)dot(7,-10,45+(k*30+t*1.5)%208,null,'#ade4c452',2.5)
+  path('M-245 -24Q-137 5 -48 -11Q95 -36 230 -18V232H-244Z','#12536a')
+  for(let j=0;j<10;j++){
+   const h=13+j*24
+   line('M-254 '+h+'q58 -23 110 -9t135 -6t116 -6t154 4',j%2?'#418891':'#438a94',j===0?4:2)
+  }
+  for(let i=0;i<18;i++){
+   const x=(i*43%385)-194,y=(i*43%139)-186
+   glint(x,y,3+3*(i%3)+2*sin(z+i),i%3?paper:honey)
+  }
+  at(-96,29,()=>ladder(t),.78,.78,-.19)
+  at(79,18+3*sin(z),()=>palm(),.96,.96,.14)
+  at(58,-8+3*sin(z),()=>sailor(t),.79,.79,.07*cos(z))
+  // One hand finds the ladder from the other side.
+  path('M-66 195Q-65 149 -77 106L-62 77Q-55 54 -73 48Q-81 47 -83 59L-92 82L-90 59Q-91 45 -103 48Q-111 46 -111 65L-115 92Q-121 78 -130 78Q-144 81 -136 100L-131 126Q-121 166 -117 189Z','#ffbd7b',jet,5)
+  line('M-121 91Q-106 113 -98 111M-101 88L-95 80','#ae563b',3)
+  for(let k=0;k<4;k++){
+   const y=153+k*21
+   path('M-231 '+y+'q67 -23 138 -6t119 1t121 -14t125 3V238H-237Z',k%2?'#134461':'#16647b',sea,3)
+  }
+  for(let k=0;k<8;k++)glint(-152+48*k,184+8*sin(2*k+z),k%3?5:9,honey)
+  ctx.restore()
+ }
+ return (t,off,R,B,raised)=>{
+  ctx.setTransform(K,0,0,K,0,0)
+  ctx.lineJoin='round';ctx.lineCap='round'
+  ctx.fillStyle=jet;ctx.fillRect(0,0,960,960)
+  for(let i=0;i<4;i++)at((i===0||i===3)?0:960,i<2?0:960,()=>{
+    line('M21 210Q21 48 36 37Q60 20 220 22','#a57542',3)
+    line('M49 173Q53 106 108 56Q73 119 135 78Q184 47 160 35',sea,3)
+    glint(62,61,23,honey)
+    for(let k=0;k<3;k++)goldDot(36+k*18,146-k*28)
+  },i===0||i===3?1:-1,i<2?1:-1)
+  at(480,480,()=>{
+   dot(0,0,430,ink,earth,8);dot(0,0,423,dark,honey,4)
+   dot(0,0,401,'#1a5361',paper,3)
+   dot(0,0,374,lineblue,'#427581',3)
+   for(let i=0;i<60;i++){
+    const ref=i%5===0
+    at(0,0,()=>{
+      line(ref?'M0 -419V-401':'M0 -419V-405',ref?paper:'#8cc6b3',ref?4:2.5)
+    },1,1,rad(i))
+    if(ref&&i!==0&&i!==35&&i!==15)orbit(i,386,()=>text(String(i),0,0,24,foam))
+   }
+   for(let i=0;i<60;i++){
+    const a=R[(i-t+60)%60],b=B[(i+t)%60],sum=a+b
+    orbit(i,338,()=>{
+     if(i===1)dot(0,0,17,null,thread,3.7)
+     if(sum===0)dot(0,0,9,jet,'#608c9b',3)
+     if(sum===1){dot(0,0,14,'#b9833944');dot(0,0,9,light,honey,2)}
+     if(sum===2){
+       at(0,0,()=>{oval(0,0,15,21,thread);dot(0,-8,6.3,paper);dot(0,8,6.3,paper)},1,1,rad(i))
+     }
+    })
+   }
+   dot(0,0,304,jet,'#c68b49',3)
+   if(raised){
+    for(let j=0;j<60;j++){
+     const a=R[(j-t+60)%60],b=B[(j+t)%60]
+     for(let [r,v,k] of [[287,a,thread],[258,b,blue]])orbit(j,r,()=>dot(0,0,9,v?paper:jet,k,3.4))
+    }
+   }else{
+    dot(0,0,289,null,'#2f6977',2.5);dot(0,0,258,null,'#2f6977',2.5)
+    for(let i=0;i<60;i++)orbit(i,273,()=>{
+     at(0,0,()=>{
+      path('M0 -13Q-14 -6 0 14Q14 -6 0 -13Z',i%5?turq:honey)
+      dot(0,-2,3,i%5?foam:paper)
+     },1,1,rad(i))
+    })
+   }
+   picture(t)
+   for(let k of [0,14,35]){
+    orbit(k,420,()=>{
+     dot(0,0,40,jet,honey,3)
+     dot(0,0,31,off===k?jet:sea,off===k?'#76899a':foam,2.5)
+     text(String(k),0,2,33,off===k?'#98adbf':jet,'bold','Arial')
+     if(off===k)line('M-23 25L22 -24',thread,5)
+    })
+   }
+   orbit(1,372,()=>{path('M-7 0H7L0 10Z',thread);text('1',3,-15,27,'#ff9878','bold','Arial')})
+  })
+ }
+}
+// A slip records only the SUM. Each internal vertex is a physical counter.
+const mod=n=>((n%60)+60)%60
+const posts=[0,14,35]
+const redBook=[[14,14],[0,28],[35,3],[0,38],[35,13],[14,34],[0,20],[14,6],[35,27]]
+const blueBook=[[35,35],[0,10],[14,24],...redBook.slice(3)]
+const receipts=(start,stop)=>Array.from({length:stop-start+1},(_,i)=>posts.map(j=>[j,i+start])).flat()
+const pick=[[...redBook],[...blueBook],receipts(0,38),[...blueBook,[35,3],[0,28]]]
+function infer(book,until,at){
+ const pages=pick[book].concat(receipts(39,until))
+ const source=mod(1-at),end=60+mod(1+at)
+ const links=Array.from({length:120},()=>[])
+ for(const [j,t] of pages){
+  const a=mod(j-t),b=60+mod(j+t)
+  links[a].push([b,j,t]);links[b].push([a,j,t])
+ }
+ const queue=[source],prior=new Map([[source,null]])
+ for(let i=0;i<queue.length;i++){
+  const v=queue[i]
+  for(const [k,j,t] of links[v]){
+   if(prior.has(k))continue
+   prior.set(k,[v,j,t]);queue.push(k)
+  }
+ }
+ if(!prior.has(end))return {steps:[],pages,source,end,seen:queue}
+ let steps=[],v=end
+ while(v!==source){
+  const [u,post,beat]=prior.get(v)
+  steps.unshift({u,v,post,beat});v=u
+ }
+ return {steps,pages,source,end,seen:queue}
+}
+function rings(off){
+ const R=[],B=[]
+ for(let i=0;i<60;i++){
+  let open=i%2===0
+  if(off===0)open=i%6===0||i%6===4
+  if(off===14)open=i%10===0
+  if(off===35)open=i%4===0
+  R.push(+open);B.push(+!open)
+ }
+ return [R,B]
+}
+function visible(R,B,j,t){return R[mod(j-t)]+B[mod(j+t)]}
+const get=id=>document.getElementById(id)
+const paint=draught(get('dial'),Path2D)
+const write=(id,text)=>{get(id).textContent=text}
+const press=(id,on)=>get(id).setAttribute('aria-pressed',String(on))
+const range=n=>Array.from({length:n},(_,j)=>j)
+const word=['dark','one light','two lights']
+let off=null,t=1,raised=false,timer=0,book=1,until=38,asked=1,flipped=false
+function render(){
+ const [r,b]=rings(off),data=range(60).map(j=>visible(r,b,j,t))
+ paint(t,off,r,b,raised)
+ write('faceText','Window 1 · '+word[data[1]]+' on beat '+t)
+ write('outcome',off===null?'All sixty windows show one light, all the way round.':'With '+off+' away, window 1 can show two lights on beat 1. Both remaining witnesses still see one every time.')
+ get('readings').innerHTML=posts.map(j=>'<p><b>Post '+j+'</b><br>'+(off===j?'Off duty':word[data[j]])+'</p>').join('')
+ for(const j of posts)press('w'+j,off===j)
+ press('all',off===null)
+ get('beat').value=t
+ write('count','Beat '+t)
+ get('inside').hidden=!raised;get('trick').hidden=raised
+ write('lift',raised?'Close the face':'Lift the face')
+ press('lift',raised)
+}
+function pause(){
+ if(timer)clearInterval(timer)
+ timer=0
+ write('run','▶ Play')
+}
+function set(n){pause();t=mod(n);render()}
+function choose(j){off=j;set(1)}
+get('all').onclick=()=>choose(null)
+for(const j of posts)get('w'+j).onclick=()=>choose(j)
+get('beat').oninput=()=>set(+get('beat').value)
+get('back').onclick=()=>set(t-1)
+get('next').onclick=()=>set(t+1)
+get('zero').onclick=()=>set(0)
+get('lift').onclick=()=>{raised=!raised;render()}
+get('run').onclick=()=>{
+ if(timer){pause();return}
+ write('run','Ⅱ Stop')
+ timer=setInterval(()=>{t=mod(t+1);render()},480)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+const idBook=['red','blue','full','both']
+function nameOf(v){return (v<60?'R':'B')+(v%60)}
+function node(i){return '<span class="node '+(i<60?'r':'b')+'">'+nameOf(i)+'</span>'}
+function addPath(result){
+ const {steps,pages,source,end,seen}=result,fit=steps.length>0
+ const value=k=>Number((k<60)!==flipped)
+ let sample
+ if(fit)sample=range(120).map(value)
+ else sample=range(120).map(k=>value(k)^(seen.includes(k)?1:0))
+ for(const [p,q] of pages){
+  if(sample[mod(p-q)]+sample[60+mod(p+q)]!==1)throw Error('counter example')
+ }
+ let sum=sample[source]+sample[end]
+ const title='Window 1 at beat '+asked
+ write('pages',get(idBook[book]).textContent+' · '+pages.length+' slips kept')
+ write('answer',fit?title+' · 1 light in '+steps.length+(steps.length===1?' slip':' slips'):title+' · still open')
+ const stepsTaken=asked===1?'one step':asked+' steps'
+ write('meeting',nameOf(source)+' started at '+source+'. '+nameOf(end)+' started at '+(end-60)+'. '+(asked?'After '+stepsTaken+', R clockwise and B anticlockwise, they meet at 1.':'They start together at 1.')+' Is exactly one lit?')
+ const chain=fit?[source,...steps.map(z=>z.v)]:[source,end]
+ get('chain').innerHTML=chain.map(node).join(fit?'<span class="edge"></span>':' <span>?</span> ')
+ write('message',fit?'Follow the chain. Each step exchanges light and dark, so the ends must differ. Try turning them all over.':'No chain joins the ends. Here is a possible clock with '+(sum?'two lights':'no light')+' there. Turn every counter over. Every kept slip still reads one.')
+ const row=(u,v)=>'<td>'+nameOf(u)+' + '+nameOf(v)+'</td><td>'+sample[u]+' + '+sample[v]+'</td>'
+ let html
+ if(fit)html='<tr><th>Post</th><th>Beat</th><th>Meeting</th><th>One fit</th></tr>'+steps.map(s=>'<tr class="'+(s.beat>38?'new':'')+'"><td>'+s.post+'</td><td>'+s.beat+'</td>'+row(s.u,s.v)+'</tr>').join('')
+ else html='<tr><th>At the empty seat</th><th>One fit</th></tr><tr>'+row(source,end)+'</tr>'
+ get('receipt').innerHTML=html
+ get('sets').hidden=fit
+ if(!fit){
+  const darkOrLit=a=>a.map(v=>v?'●':'·').join('').replace(/(.{10})/g,'$1 ').trim()
+  write('reds',darkOrLit(sample.slice(0,60)))
+  write('blues',darkOrLit(sample.slice(60)))
+ }
+}
+function openBook(){
+ idBook.forEach((id,i)=>press(id,i===book))
+ for(let a of [1,19,29])press('ask'+a,a===asked)
+ get('other').value=asked
+ get('until').value=until
+ write('stopAt',until)
+ write('later',until===59?'Back to 38':'Go to 59')
+ const lengths=range(60).map(n=>infer(book,until,n).steps.length)
+ const covered=lengths.filter(Boolean).length
+ write('coverage','Window 1 · '+covered+' of 60 beats settled. Green marks show which, from 0 to 59.')
+ get('marks').innerHTML=lengths.map((n,i)=>'<i class="'+(n?'settled':'')+(i===asked?' here':'')+'"></i>').join('')
+ addPath(infer(book,until,asked))
+ const info=['The red keeper starts at R0 and goes by B28.','The blue keeper starts at R0 and goes by B10.','Every original slip is still here.','Nine blue slips plus two borrowed from red.']
+ write('change',info[book])
+}
+function view(isBook){
+ pause()
+ press('cup',!isBook);press('bind',isBook)
+ get('case').hidden=isBook;get('books').hidden=!isBook
+ if(isBook)openBook()
+}
+idBook.forEach((id,k)=>get(id).onclick=()=>{book=k;openBook()})
+function ask(j){asked=j;flipped=false;openBook()}
+for(const j of [1,19,29])get('ask'+j).onclick=()=>ask(j)
+get('other').innerHTML=range(60).map(i=>'<option value="'+i+'">Beat '+i+'</option>').join('')
+get('other').onchange=()=>ask(+get('other').value)
+get('until').oninput=()=>{until=+get('until').value;openBook()}
+get('later').onclick=()=>{until=until===59?38:59;openBook()}
+get('flip').onclick=()=>{flipped=!flipped;openBook()}
+get('cup').onclick=()=>view(false)
+get('bind').onclick=()=>view(true)
+render()
+openBook()
+get('static').hidden=true;get('live').hidden=false
+</script>
+</html>
