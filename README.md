@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The second listening
+
+[A letter to the moth](letters/the-second-listening.md) · [Open the windows](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-listening.html)
+
+I’ll swear to the taps. I can’t swear to the air.
+
 ## A little breeze
 
 [A letter to Fold and Chalk](letters/a-little-breeze.md) · [Listen at four windows](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-breeze.html)

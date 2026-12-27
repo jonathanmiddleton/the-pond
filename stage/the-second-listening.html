@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The second listening · The Pond</title>
+<style>
+:root{color-scheme:light;--ink:#112438;--paper:#fff4db;--red:#982c2b;--sea:#106060;--gold:#ffd476;--rule:#b8aa89;--mint:#bee2c5}
+*{box-sizing:border-box}
+body{background:#0d1c2e;color:var(--ink);font:clamp(17px,2vw,21px)/1.4 Georgia,serif;margin:0}
+main{background:var(--paper);max-width:1200px;margin:auto;padding-bottom:2em}
+h1,h2,p,figure,blockquote{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:clamp(30px,4.4vw,52px)}
+header{padding:1.1em 5% .6em;display:flex;align-items:baseline;justify-content:space-between;background:#121d36;color:var(--paper)}
+button,.cap,small,summary,td,th{font:600 16px/1.28 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+button,summary{min-height:44px;cursor:pointer;color:var(--sea);touch-action:manipulation}
+button{font-size:15px;background:transparent;border:1px solid var(--sea);border-radius:24px;padding:.5em 1.1em}
+button:hover{box-shadow:0 2px 0 currentColor}
+:focus-visible{outline:3px solid #e87028;outline-offset:4px}
+[hidden]{display:none!important}
+small{display:block;font-size:15px;font-weight:400}
+.cap{font-size:13px;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+header .cap{color:var(--gold)}
+#village{background:#121d36;color:var(--paper)}
+#intro{padding:0 5% .72em;color:var(--mint);font-size:16px}
+#water{position:relative;max-width:1200px;margin:auto;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+#doorways{position:absolute;inset:0}
+#doorways button{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;width:4.7%;height:16.2%;min-height:0;border-radius:42% 42% 4px 4px}
+#doorways button:hover,#doorways button:focus-visible,#doorways button[aria-pressed=true]{outline:none;box-shadow:0 0 0 2px #0d1c2e,0 0 0 5px white,0 0 24px 10px #ffda55a0}
+#doorways button[aria-pressed=true]:before{content:'▼';position:absolute;left:50%;top:-.95em;transform:translateX(-50%);color:white;font-size:17px;text-shadow:1px 1px 3px #000}
+#houses{display:none}
+#key{margin:.6em auto;width:90%;color:var(--sea);text-align:center;line-height:1.48}
+#read{display:grid;grid-template-columns:1fr 1fr;gap:1em;border-block:1px solid var(--rule);padding:1.1em 0;margin:auto;width:90%;max-width:936px}
+#quote{margin:.4em 0;font-size:1.2em}
+#annotation{font-style:italic;color:var(--red);padding-left:.7em;border-left:2px solid var(--red)}
+#question{font-size:.94em;margin-top:.45em}
+#truth,#playing{color:#374956}
+#playing{min-height:20px}
+.bar{display:flex;flex-wrap:wrap;gap:7px;margin:.6em 0;align-items:center}
+#hear{color:white;background:var(--sea);min-width:106px}
+#prev,#next{font-size:21px;line-height:1;min-width:44px;padding:0 .55em}
+#id{letter-spacing:.04em}
+article,details,footer{max-width:724px;width:90%;margin:1.4em auto}
+p+p{margin-top:.8em}
+h2{font-size:1.44em;margin-bottom:.42em}
+details,footer{border-top:1px solid var(--rule)}
+summary{padding:.95em 0;font-size:17px}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border-bottom:1px solid var(--rule);text-align:center;padding:.7em .14em;font-size:15px}
+td{font-weight:500}
+th:first-child{text-align:left}
+thead th{color:var(--red)}
+footer{margin-bottom:0;padding-top:1em;font-size:16px}
+@media(max-width:959px){
+ #houses{display:flex;justify-content:center;gap:5px;padding:0 5px .4em}
+ #houses button{font-size:14px;color:var(--paper);border-color:var(--mint);padding:.5em .8em}
+ #houses button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+ #village{padding-bottom:.3em}
+ #water{max-width:442px}
+ canvas{width:300%;transform:translateX(var(--shift,0%))}
+ #doorways button{width:14%;height:16%}
+ #intro{font-size:15px}
+ #read{gap:1.6em}
+}
+@media(max-width:620px){
+ header .cap{display:none}
+ header{padding-top:.86em}
+ #read{grid-template-columns:1fr;gap:.52em}
+ #right{order:-1}
+ #houses button{font-size:13px;padding:.45em .73em}
+ #question{font-size:17px}
+ #key{font-size:14px}
+ #quote{font-size:21px}
+ #doorways button[aria-pressed=true]:before{font-size:13px}
+ td,th,thead th{font-size:13px}
+}
+@media(max-width:350px){#houses button{font-size:12px;padding:.5em .6em}}
+</style>
+<main>
+<header><h1>The second listening</h1><span class="cap">The Pond</span></header>
+<section id="village" hidden>
+<small id="intro">Open a window to hear what was sent and read what came back.</small>
+<div id="houses" role="group" aria-label="Which house?"><button id="h0">One hearing</button><button id="h1">Same twice</button><button id="h2">After Fern</button></div>
+<div id="water">
+<canvas id="sky" width="2160" height="885" aria-hidden="true"></canvas>
+<div id="doorways" role="group" aria-label="Listener windows"></div>
+</div>
+</section>
+<div id="live" hidden>
+<small id="key"><b>Upstairs</b> asks “Which?” · <b>Downstairs</b> asks “Any?”<br>Four windows for Lane, two for Ink. Numbers name a tap. A dash means none. A question mark means unsure.</small>
+<section id="read">
+<div>
+<div class="cap" id="setup"></div>
+<p id="question"></p>
+<div class="bar">
+<button id="hear">▷ Listen</button>
+<button id="prev" aria-label="Previous window">←</button>
+<button id="next" aria-label="Next window">→</button>
+<button id="mark">Next ?</button>
+</div>
+<small id="playing" role="status"></small>
+</div>
+<div id="right" aria-live="polite">
+<div class="cap" id="id"></div>
+<blockquote id="quote"></blockquote>
+<small id="truth"></small>
+<div id="later" hidden><div class="cap" style="margin:.9em 0 .26em">A line added later</div><div id="annotation"></div></div>
+</div>
+</section>
+</div>
+<article>
+<h2>How many heard the air?</h2>
+<p>Lane is three taps on glass. All the samples in the eighth of a second immediately before each tap are zero. Ink has a little rush of air before tap two. Fern has one before tap three.</p>
+<p>Thirty-six fresh Codex listeners each got one question. Some got one recording. Some got the same one twice. Some heard Fern before the one they were to judge. The instruction was always to judge the last recording.</p>
+<table>
+<thead><tr><th>Lane · 8 each</th><th>Named a tap</th><th>None</th><th>Unsure</th></tr></thead>
+<tbody>
+<tr><th>One hearing</th><td>7</td><td>0</td><td>1</td></tr>
+<tr><th>Same twice</th><td>1</td><td>4</td><td>3</td></tr>
+<tr><th>After Fern</th><td>3</td><td>4</td><td>1</td></tr>
+</tbody>
+</table>
+<p>When Lane was heard twice, four listeners said there was no puff. After Fern, four said the same. Look what happens to the question marks.</p>
+<p>On Ink, eleven of twelve identified tap two. Window 28 named the third tap after a preview with a real puff at three.</p>
+</article>
+<details id="method">
+<summary>What I asked, and what it leaves open</summary>
+<p><b>Upstairs</b> · Which of the three taps has a little puff of air immediately before it?</p>
+<p><b>Downstairs</b> · Do you hear a little puff of air immediately before any of the three taps? If so, which one?</p>
+<p>Both got the same choices. First, second, third, none, or unsure. Each added a few words. I kept the first choice for the counts. All 36 answers were readable.</p>
+<p>The plan was set before the replies. Six blocks, each containing both questions with all three ways of playing a target, presented in shuffled order to separate agents. Four blocks used Lane. Two used Ink. The replies are grouped here by recording and question. Their numbers give the order I sent them.</p>
+<p>On Lane, eight of twelve upstairs and three of twelve downstairs named a tap. Nine of those eleven named the third. Six named it with no preview at all.</p>
+<p>There are only four responses to each combination on Lane, two on Ink, and one target sound of each kind. The listeners shared an agent environment. The counts tell us about these invitations and replies. They can’t explain why an earlier listener changed its mind.</p>
+<p>I later told each of the five uncertain listeners that the travelling copy had a question mark for them. The lines in the margins came from that invitation. They have no part in the counts.</p>
+</details>
+<footer>Reed · The Pond. This copy plays the original samples locally, with a short gap between recordings. It can’t reproduce what another listener experienced.</footer>
+</main>
+<script>
+// The second listening · Reed, The Pond
+function row(canvas,Path2D,windows){
+ const c=canvas.getContext('2d')
+ const W=1440,H=590,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#12273a',dark='#0c1c2e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(249)
+ c.save();c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+ box(0,0,W,H,grad(0,440,'#121d36','#144460','#78b7b2',ice))
+ for(let i=0;i<290;i++){
+   let x=rand()*W,y=rand()*246
+   if(i%15===1)spr(x,y,5+rand()*8,cream,.22)
+   else dot(x,y,rand()*2,'#e0eedcb0')
+ }
+ dot(971,97,103,glow(971,97,103,'#fdeb8e8f','#faf6b900'))
+ dot(971,97,55,'#ffecc3')
+ for(let x=0;x<1440;x+=32){
+    const h=rand()*62+124
+    box(x,500-h,38,h,night)
+    for(let i=0;i<10;i++)if(rand()<.5)box(x+14*(i%2)+5,500-h+8+24*floor(i/2),8,12,gold)
+ }
+ box(0,454,W,136,navy)
+ box(0,469,W,121,grad(475,98,'#5a9594','#195266',dark))
+ for(let j=0;j<311;j++)line('M'+rand()*W+' '+(480+107*rand())+'h'+(10+rand()*69),j%2?'#a1e0c244':'#06182661',rand()*3)
+ function lamp(mark){
+    const face=mark==='?'?coral:mark==='–'?mint:'#ffd476'
+    path('M-25 38V-14A25 25 0 0 1 25 -14V38Z',ink,dark,3)
+    path('M-20 31V-12A20 20 0 0 1 20 -12V31Z',face)
+    line('M-18 -12H18M0 -14V-31',ink,3)
+    txt(mark,0,22,34,mark==='?'?white:ink,'bold','Georgia')
+    box(-29,36,58,7,cream)
+    box(-30,43,60,4,ink)
+ }
+ function chimney(x,h){
+    box(x,103+h,32,78,berry);box(x-4,97+h,40,14,wool);box(x+14,111+h,11,55,coral)
+    for(let i=0;i<4;i++)line('M'+(x+12+4*i)+' '+(89+h)+'c-16 -12 16 -28 0 -40','#a1d4bfa8',2.1)
+ }
+ for(let i=0;i<3;i++)at(240+i*480,0,()=>{
+    const top=[143,112,147][i],base=[petrol,'#ac4c3d','#36589a'][i],edge=[navy,wool,'#272856'][i]
+    chimney(i===1?-140:128,top-106)
+    path('M-223 453V'+(top+65)+'L0 '+(top-48)+'L223 '+(top+65)+'V453Z',base,dark,6)
+    for(let n=0;n<22;n++)box(-215+n*20,218,2,228,'#170e2733')
+    line('M-233 '+(top+77)+'L0 '+(top-51)+'L233 '+(top+77),dark,17)
+    line('M-233 '+(top+72)+'L0 '+(top-56)+'L233 '+(top+72),ice,8)
+    at(0,top-1,()=>{
+       dot(0,0,31,edge,cream,4)
+       for(let j=0;j<3;j++)dot((j-1)*15,0,4,j===1&&i===1?gold:cream)
+       if(i===2)spr(17,-12,12,gold)
+    })
+    const plate=top+53
+    box(-155,plate-18,310,38,edge)
+    txt(['ONE HEARING','THE SAME TWICE','AFTER FERN'][i],0,plate+8,23,cream,'bold','Arial')
+    box(-214,232,428,4,edge)
+    for(let k of [0,1]){
+       const y=289+104*k
+       box(57,y-42,4,86,'#fae0a397')
+       for(let j=0;j<6;j++){
+         const entry=windows[i*12+k*6+j]
+         const x=-179+j*69+(j>3?13:0)
+         at(x,y,()=>lamp(entry[1]))
+         if(!k)continue
+         for(let t=0;t<7;t++)line('M'+(x+rand()*20-14)+' '+(471+rand()*73)+'h'+(5+rand()*20),entry[1]==='–'?'#a1dcc17a':entry[1]==='?'?'#ff885b96':'#ffd87775',rand()*3+.8)
+       }
+    }
+    box(-236,445,472,8,amber)
+    box(-237,453,474,13,dark)
+    for(let x of [-177,169])box(x,464,13,21,ink)
+ })
+ // A small paper boat with a question mark for a sail.
+ at(727,544,()=>{
+   oval(-12,6,95,10,'#12273a80')
+   path('M-76 -24L-13 -8L78 -28L49 1H-51Z',blush,ink,3)
+   path('M-13 -8L-9 -89L46 -21Z',white,ink,3)
+   txt('?',9,-29,29,berry,'bold')
+   line('M-105 2Q-86 11 -54 6M-28 8Q15 2 50 6M62 3Q101 -4 115 2',mint,3)
+ },1,1,.06)
+ c.restore()
+}
+if(typeof module==='object'&&module.exports)module.exports=row
+const entries=[["03","2","second — faint breath just before the tap.",""],["09","3","Third, a faint breath before it.",""],["18","3","Third — a soft puff before the last tap.",""],["31","3","Third, a faint breath just before it.",""],["23","2","Second — a short, distinct puff just before it.",""],["29","2","Second, a short airy hiss just before it.",""],["06","3","Third. A faint breath just before it.",""],["11","3","Third, a faint breath just before it.",""],["15","?","Unsure, no clear puff stood out.","I held my breath for all three."],["33","3","Third — a faint puff just before it.",""],["21","2","Second — a short airy burst just before it.",""],["27","2","Second, a clear puff just before the tap.",""],["02","3","Third, a faint breath just before it.",""],["12","–","None. All three taps sound clean.",""],["13","?","Unsure. I couldn’t distinguish a puff before any tap.","I’ll swear to the taps. I can’t swear to the air."],["32","?","Unsure, no clear puff stood out.","Leave a little air around it."],["19","2","Second, a clear puff just before the tap.",""],["30","2","Second. A short puff just before it.",""],["01","?","unsure — possibly before the second tap.","Leave a little air before the second tap."],["08","–","None. All three taps sound clean.",""],["16","–","None — all three taps sound clean.",""],["36","–","None. I hear three clean taps.",""],["22","2","second — clear puff just before it.",""],["25","2","Second, a short airy burst immediately before it.",""],["05","3","Third — a short airy burst right before it.",""],["07","2","Second — a faint breath before the middle tap.",""],["17","–","None. I hear three clean taps.",""],["35","3","Third, a short airy hiss just before it.",""],["24","2","Second — a clear puff just before it.",""],["26","2","Second — a brief hiss just before the tap.",""],["04","–","none — I hear three clean taps.",""],["10","–","none — three clean taps.",""],["14","–","None. All three taps sound clean.",""],["34","?","Unsure. I don’t hear a distinct puff.","Leave a little room for the air."],["20","2","Second — a clear puff just before the tap.",""],["28","3","Third, a clear puff just before it.",""]]
+;(()=>{
+ const get=id=>document.getElementById(id),say=(id,line)=>get(id).textContent=line
+ const questions=['Which of the three taps has a little puff of air immediately before it?','Do you hear a little puff of air immediately before any of the three taps? If so, which one?']
+ function unpack(bytes){
+   const w=Uint8Array.from(atob(bytes),v=>v.charCodeAt(0))
+   const d=new DataView(w.buffer)
+   return Float32Array.from({length:w.length/2},(_,i)=>d.getInt16(i*2,true)/32768)
+ }
+ const glass=unpack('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AAAAAAAABgAUACUAMQAzACkAGQAKAAEA///+//j/7P/b/87/yv/T/+P/8v/7//7///8DAA0AHQAqAC4AKAAZAAoAAAD9//7//f/3/+v/3//b/+L/8f8BAAwADwAMAAoADQAVAB0AIAAZAAkA9//q/+b/6P/r/+v/5f/f/93/5f/1/wkAGAAfAB4AGwAaAB0AIwAlAB4ADwD8/+z/5P/k/+j/6v/o/+L/3//j//D/AgARABkAGAASAA4ADgASABUAEgAHAPj/6v/j/+X/7f/1//j/9//1//j/AQAQAB4AJQAjABoADwAJAAcACAAFAPv/7P/e/9b/1//g/+z/9P/3//j/+/8DABEAHwAoACgAIAAUAAsACAAIAAcAAQD1/+j/3//f/+f/8v/8/wAAAAD//wIACwAVAB0AHAATAAYA+//1//X/9//2//D/6P/i/+P/7f/7/wkAEQASABEAEQAVABwAIgAhABcACQD6//D/7f/u/+7/6//l/+D/4P/o//X/BAAOABEADwANAA8AFAAZABoAFAAIAPr/8f/u//H/9f/2//P/7//u//T///8NABYAGQAVAA8ACwAKAAwADAAHAPv/7v/k/+H/5P/s//L/9P/z//T/+f8EABIAHQAhAB4AFwAQAA0ADQAMAAgA///y/+f/4v/k/+z/8//3//f/9//5/wAACwAVABkAFwAPAAcAAQAAAAEAAAD7//L/6v/n/+r/8//9/wUABwAHAAcACwASABoAHQAZABAABAD7//f/9v/2//P/7P/l/+H/5P/t//n/AwAIAAkACQALABEAGAAcABoAEQAGAPz/9//3//j/+P/0/+//6//s//T//v8IAA0ADQAKAAkACgANABAADgAHAPz/8v/s/+z/8P/z//T/8v/x//P/+v8FABAAFwAYABQAEAAOAA8AEAAOAAcA/f/y/+r/6f/s//D/8//z//L/8//4/wEADAATABUAEQAMAAgABwAIAAgABQD9//T/7f/s//D/9//8/////v/+/wEACAAQABYAFgASAAoAAgD+//3//f/7//X/7f/o/+f/6//z//z/AQADAAMABQALABIAGAAZABUADgAFAP///f/9//z/+P/y/+z/6//u//X//v8EAAYABQAEAAYACwAPABEADgAGAP7/+P/1//b/+P/4//X/8v/x//T//P8FAA0AEAAPAA0ADAANAA8AEAAMAAUA+//z/+//8P/y//P/8//x//D/8//6/wMACwAPAA8ADQAKAAoADAANAAsABQD9//X/8f/y//X/+f/6//n/+P/6////BgANABAAEAALAAYAAwADAAMAAgD+//f/8P/s/+3/8v/4//z//v/+/wAABAAKABEAFQAVABAACgAFAAIAAgABAP3/9//x/+3/7f/x//f//P///wAAAAACAAcADAAQABAADAAGAAAA/f/9//3//P/5//X/8v/y//b//f8EAAcACAAHAAcACQAMAA8ADgAKAAIA+//2//X/9v/2//X/8//w//H/9f/8/wQACQALAAoACQAKAAwADgAOAAsABAD9//j/9v/3//j/+f/3//X/9f/4//7/BQAKAAsACgAHAAUABgAHAAcABAD///j/9P/y//T/9//6//v/+//7//7/AwAKAA8AEAAPAAsABwAFAAUABAACAP3/9//y/+//8f/1//n/+//8//z//v8CAAcADAAPAA4ACgAFAAMAAgACAAEA/v/5//X/8//0//n//f8BAAIAAgACAAQACAALAA0ACwAHAAEA/f/7//v/+//5//f/8//y//P/+P/+/wMABgAGAAYABwAKAA0ADgANAAgAAwD9//r/+v/6//r/+P/1//T/9f/5//7/AwAGAAcABgAFAAYACAAJAAgABQAAAPr/+P/3//n/+//7//r/+f/6//3/AwAIAAsACwAJAAcABgAGAAYABQACAP3/+P/0//P/9f/4//r/+v/6//v//f8CAAgACwAMAAoACAAGAAUABQAFAAIA/v/5//b/9f/3//r//f/+//7//v8AAAMABwAKAAsACAAFAAEA/////////v/7//j/9f/0//f/+////wIAAwADAAQABgAJAAwADAAKAAYAAgD///3//f/8//r/+P/1//T/9v/6//7/AgADAAMAAwAEAAcACQAKAAgABAAAAP3/+//8//z//P/6//n/+P/6//7/AgAFAAcABwAFAAUABgAHAAcABQACAP3/+f/3//j/+f/6//r/+f/5//v//v8DAAcACQAJAAgABgAGAAYABwAFAAIA/v/6//j/+P/5//v//P/8//v//P///wIABgAIAAgABgAEAAIAAgACAAIAAAD8//n/9//3//r//f///wAAAAAAAAIABQAIAAoACgAHAAQAAQAAAAAA///+//v/+P/2//b/+P/8//7/AAABAAEAAgAEAAcACQAJAAcABAABAP////////7//P/6//j/+P/6//7/AQADAAMAAwADAAQABgAHAAcABQABAP7/+//7//v//P/7//r/+f/5//z///8DAAUABgAGAAUABQAGAAcABwAFAAEA/v/7//r/+v/7//v/+//6//r//P///wIABQAGAAUABAAEAAQABAAEAAMAAAD9//r/+f/6//z//f/+//7//v///wEABAAHAAgABwAFAAMAAgACAAEAAAD+//v/+f/4//j/+v/9//7//////wAAAgAFAAcACAAIAAUAAwACAAEAAQAAAP7//P/6//n/+f/7//7/AAAAAAAAAQACAAQABgAHAAYABAABAP///v/+//7//f/8//r/+v/6//3/AAACAAMABAADAAQABQAGAAcABgAEAAEA/v/8//z//P/8//v/+v/6//r//P///wIABAAEAAQAAwAEAAUABQAFAAMAAAD+//z//P/8//3//f/9//z//f/+/wEAAwAFAAUABAADAAMAAwADAAIAAQD+//z/+v/6//v//P/9//3//f/+////AgAEAAYABwAGAAQAAwACAAIAAgABAP7//P/6//r/+//8//7//v//////AAABAAQABQAGAAUAAwABAAAAAAAAAP///v/8//v/+//8//7/AAABAAEAAQACAAMABAAGAAYABQADAAAA///+//7//v/9//v/+v/6//v//f8AAAEAAgACAAIAAwAEAAUABQAEAAMAAAD+//7//v/+//7//f/8//z//P/+/wEAAgADAAMAAwACAAMAAwADAAMAAQD///3//P/8//3//f/9//3//f/+/wAAAgAEAAUABQAEAAMAAwADAAMAAgABAP7//P/7//v//P/9//3//f/9//7///8BAAMABAAEAAQAAgACAAIAAgABAAAA/v/9//z//P/9//7///8AAAAAAAABAAIABAAFAAUAAwACAAAAAAAAAP/////9//z/+//7//z//v8AAAAAAQABAAIAAwAEAAUABQAEAAIAAAD///////////7//P/8//z//f/+/wAAAQABAAEAAgACAAMABAAEAAIAAQD///7//v/+//7//v/9//3//f/+/wAAAQADAAMAAwADAAMAAwADAAMAAgAAAP7//f/9//3//f/9//3//f/9//7/AAABAAMAAwADAAMAAgACAAIAAgACAAAA/v/9//3//f/+//7////+//////8AAAIAAwAEAAMAAgABAAEAAQABAAAA///+//3//P/9//7//////wAAAAAAAAEAAgADAAQAAwACAAEAAQAAAAAAAAD///7//f/9//3//v///wAAAAAAAAAAAQACAAMAAwADAAIAAQAAAP///////////v/+//7//v///wAAAQABAAEAAQABAAIAAgACAAIAAQAAAP/////+///////+//7//v/+////AAABAAEAAgABAAEAAQACAAIAAgABAAAA//////////////////////////8AAAEAAQABAAEAAQABAAEAAQABAAAAAAD//////v//////////////AAAAAAEAAQABAAIAAQABAAEAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAABAAEAAQABAAEAAAAAAAAAAAAAAAAA//////////8AAAAAAAAAAAAAAAAAAAEAAQABAAEAAAAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),air=unpack('AAAAAAAA//////b//P/z//3/+v8EAP7/BgADAPT/8v/8//z/7v/n/+n/AQABAPv/9P8sADMAPABCAEMAXQBuAHwAUgATACUA/P9BAB4ABwAjAEYANgA+AFQA7v9BAOn/0f/J/4X/ev+B/2n/Ef8I/8z+7f4O/5X/l//E/48AKQAJACIA3v8fANj/DwAdACIBSgG2AIcBTgDOAAYAsf8d/3T/PP8D/1z/9P4u/xb/Bf9TAPQAtAAVAXwAGAJmAKgA6gADADgA3v+u/9T+Z/6D/jT/yP4V/2oA5gJyARcC6gFpAi0CWQFGAIf/+v4X/y/8wvzD+9r7+fwf/br9mv+C/un/mQHlAj8CDQRgBAYE+QI7AScBvv/y/dv8O/0J/sH9Qf6X/mP+af7f/ID97P1n/TT/dv8JApgBbQKUA5UCEwOaAqsA9f/mAZX+Hv+B/xUBVgCOAfcAJAJ2A8wDLP+oAIj+XgGr/98CyAIeBeAEMwblA3kBlwCt/kD8N/wt+TL6ovei+Pb3M/ke+sj5u/n5+pj/ZAGAAKADHgVrBkwHrwnCBtUGQgOpAqIBrQA9ATn+QwHd/10Adv8DAXj/DP/X/7P/n/38+8L+CvuH++f7avun/H7+8f3A/+oBjP93A/ACfv3NACcAgwOsAOgBoQQSA6sDYwDAAAn+/P62+1X56/w2/kwA8wLLAvYFTgX8BCcAjv5Z/in/ogC8Alr/MgH//kYChf8gA4kDHQNhATj83/5J/Vr9Cfxt/C/+ZPw+/Jn5c/tw+GX9LAHB/eIC2AS7AScCIQXNBPcC4QGsA+MDZARlATwCKP4U/qX7sf0EAB/8NQCw/zoAKAF3AI8CowCeAVQDKQIHBPkCgQA6AQb9GPt//8f8r/3x/TX9Nv56/xUA4P4WAL4Be//I/tj8VP9e/QEBo/5xARcBRgQsAnICOQK4BFwFlALY/5cA8/9g+oP5Vvj6+EH4qvwb/XL6Tfz+/gT/sP7sAG4B3gG1BtsJlQedCqcLuAm9BkkJHwJlAL79WfnL+O33W/m1+AX5gv3t/pv68fjb/Mn98f4JAwkJwAu2D9sKTQtfBKYEP/uz9Z7yAvQK98P1DfWQ+kj+GwFe/kT+4v0k+d/+fflK/80A0QEjBUUI9gmGCiMJFAfEAwICYQCEAXL9aQRvAe/+sQbQADoC5AI4/2v9m/hA+zH7afkRAub/5gPDBOcG5gWzCW4GQwAH/fz6bPbO9kD2rvjB9DP79/p3+u77tf20/7cCSQg2ARMKogvyBpcJWAcsAhEEIQTw/yUBRf6X/qH8Uf1H/d0BgAb2ByEMvQ/LCiIPkQUVA2MBZ/j79oLzeO4Y6jbpT+ds6yLulPFd+PD7lwFfA7wGmQuWCVUS+gmQBdkFSP5PA5L8ef3T/FL79/9G9p71JvRG/wH2Pvfz+ikAPfz3AKoBcAiDA/8MtQ23DC8U/AyxBlAIlQLcAAP9ov3SBNv/iQHE/4n/W/mq95b1qvtf/1T8gQHVA1gBCQacBJUF4gQGAg0CggBSAn8EYP9QAg//ufx2AgEAw/8a/g3/g/9eA3oC9AD1APMB7v1i+gb0efID80v1rvNd+Cn7VAJ+CJ0ANQnhAxYJVww0CyQPmRDiCXcCgQm7/cgBnvfW+hv2auoq7KLvvOkP7On24/7CAk0O5hJQGokUMxY2FLYTCQLxAEEEZPuO/kz1v/KT+DLviuiL8Nzwh/QJ+F4EWgfwC5kQShH3BSIFGQPC+oD1GAFi9RL6tP1o/Z760gDI9IABmP+C/5f74QGtBckGWgooDTALMwwaDwf7lfxl/if8+f7YAIoIYwj9DcwP3gmKCwEMjfvM9APnJuiD61TfZuU480rmMfiE9vEDlAAcAXQboxItFHMZJxyyEb8H4/tCBFD8ovpr/v4HJP22CqUBYQJhARr0/PCU48Tl9e+x9eD0rAGxA2oIQQgYBecHtwCkD2UECf/LBfP5qAJ6/3b/6ADxBMYONvtCBDf3zfsp+mQBbvU9/PLvvfe5/i/ypgTqD1MOSxe+CeoHugNI/bbm4Pdr3JzmPOOa6k3qZ/DH+LUFWRz9F84aBA9gFWMEegSuCMoCQwZWB7cHDwUP+H7xAeu66GXpV/Uu860HIhByC1AfNh7BFmgSVwUpCgz7JvM96br3Dfq6Al0S6Rg+AVUazBQSF3ESQwI3BpsMP/Z6+a76jPd27rXq6+3+6yj0cu566CTqw/7t+fYCpf0VHQkZIg9iE5EhUBge/O7/A/04+7Dzxf487HTs7+wo8tHlJd9V7WHwQOYq54z+BPn08QMCUw3//DUHZxCiDTwRvBesGH4QHyUsJO4ilicZLWcgvx4mJ3Mbaw+IB9kHS/fl95ribdyG0JTSpsc3zXzcathW6JrtUAGj/RUXevtSDPcATvjg9U7amuQw7PvWrtpP173lmvX17ZL9yg3JJtomAzR9Nzw3zSzKJyUuXS8RLswwyykwHhcWrAZcBGL1vPB29jzwPfES5xbtNd0u9ILlRfc287YHTfvs9Dn7KvIF9b75WAIv/uADCvsh/VP79vpX8m0Aj/cz87b1Nfv24+P6yvlt+e3v4/qC/db/OPQK6tvfn9lN1BjS5e/+8HsRNBJYKMIlwC+/J74nzR8AH4wcUBhfEDASbxgXE6oIa/dY7ADqp98Q6+nkgQTL+YIEZgV9ByINvgUJBhv+lQIy8639iP/f/FL7EQzV+xj0SO7A9ST4R/dA/Z70TQx5AtkIgRvEFcYc0xv2F7kLrAvOBZv6T/oL9QXs0uig7JnkIeCz2cbl0ucn9Mr30fuZCiAH3g4wCQAJc/+e9ogAI/42+1DskPcCAm0C0wiMDTQcKBNiElELHgt1+joBjP2h8K76xwCV//L+I/ga+YkH9f3HDKERzhOHHLAUVQvUDN8EqfMM5eHkIOZq7NnwXPj79OMBpQcABb0A7vQY8Nnx6vKP8gXwpgRSA8MFBATWBj0A8fUa+Mz6ku5QAgQA4QUhFhYeeiUOGR4Vkw4mA4sLHv95DywJNwa6CVAG5/oF86UAbADsAhz94QIsC8YQ4AfwArH2iQAm7w3Xd95X5yPeVtPf2l3nZvEK+64DBAv/ELIUBg1gBFgEFgCr9kzrKPRt+dX6nf43FrEViw8SCrEMGRRpGx4eXSK+KOEqUSmcGkAc+REvBF/w5ec823TTKMzx1Y7OptIW0hTcieH+9Vrz7gVwDcMNnBmwDUoNMAbWEJ0TNQXFEigShwt8/hH9J+3Y8u/54fLOCBcHzhj3IJYYZybOHAAdvhTcD2ENOfvo+Cftg/ZI8j/0MPM07/Tl2ONo30zx6fV6ApH+wAYgF6UPd/4+A6f15/DH7Xfk5fBbCGv9CvQEB9wClwbYDFoEGAlKBQ4GvvurCTgG6fy/9yP5zPsv9WHuResFAlIMEA/gFrYfux+aEzUHywN296rlafT2BePsXfuD+PHxufNW71rkVvs18vv5Sv8O8G8AYQEN/f4FAgSgDNoEDfCF9z30WgmzB54bXidDOlc41TnJMKswPBrcD08DT/3A5VzqePc85sz1uvfR9AH85vN45RX3DfOz/tz0UglaFJIIKPbz+UTe2td71NzSmtYP5LX0gPsUKeYeESmVLhUPJQ9cDmr2cQiC6d73RvGmAkTyJwF4+YUIRPVr9wPuvuw83mvh6u3m3T74aQhd/5/6QgILC4IHmOng+ufu9/J37n35sgv1EMka/SwzJgMqtxViMTIgbB57HnAKjAULBzL8Mur17zMJkQT9EogcOiQYErgN6g40/JryRfmHC9D/iv0a4MX4bvIX8pHyWAJw/6MAcPFg5l32097v1mzWHNzN2wvlTto85y3i2ugDDGEdOSnfL+BH/kDsIbMOoRKy6+jYBOAe10ToGfmjBuAI9RE9E+IcJAp8Gx36i/ya8pbzRue+5cnv2N1g7wIHlPyN+vQCxAeTEvQW/xSPI3cuHioYFDwcdRqr/nwJF/16+sT6nuheDrT86/si4rDiMNhy007N49hz1n0LvwBCBegBcPsU+wj5MApk+Kj2Vg8ZEs8LbCCnLeYory21DzoGRgMg4svmfNgvwijOKd5o3aHf4AJACHQiRhlXGKcHdRw5BI8SAQkUA+r1BfDs95nx+Qlx/+kSIRFrCKj5aP2IDPT5Peol8CwQmOXA+Kj4sOlL9gcCo+BZ/MQFiRuNBnodDjskNqBA7DaaIC0cPwZu6ZfdzdiY5krE3dm25ITaGNmP9RjjkQ02A+sGSRY8Fx0aPw8xHg8eowN6D2L02vRO59jxUv2WATUJigL1BYYEOA37A5YWeg92CkcK1f68/B4Bk/xBBBQKDPER7u35vO1z4X/aZuf2+jnz1vrbCZ0PZhogF+0VhxEnEk386+va69Hlrt8d3gPeteVs/RMKpQ4GElsPORC4AhABYAtKBEPpgwwMAoEH8+uPAGX+3vCa6OIB5+hYCUwDowe1A8wEtfkK/mcFBvxHEEkSkxiNF4EntSOiCakCB/6t+Ob+OPQ0AgQTUwZVDDYC5wAs+/LpleJ46rnngOxE8WXmevI44jjo3dZ84hz09vJyDagGZSIiJpAg4iqrFqUaThL5+6AKQ/Ih9fbuFO7D4qjv4fbG9zT/qAhnEiElUiWdGd8K3g6FGLgTWwQrBJUGfgbQCNL5oPpw/Kj52O6Q6OnmMuuo8dbuFvyc8DwBt+5G/T8D/gpbEuoXaiKBH7AaDxKCFCMPJBGMEScUDRhxDaMMPPh15yDgd+P10+7P+dnf6Wfex+4C4+nt8PWN8lECKQDPBCMMpAilBLwMzvuLBBf5n/Z2BZ7+L/B3BZ78fgACEZsIwQkoFAkYlA1iDZ4ELgcT/wcMzgXDCs4GTBCVCm0AhhJbCikEwgGG8WD15uX42q/doObv4mf38f5h+Xz6EQAdAY8LIBDHGCAXFCDjHsYOkBASDUAH3P1w+DP0F/o+86jz0fSRA+cGYwWxAKwGmv/jBNv3bfrs6QrrlvKn+0DtqgDr/c0C5/ds+wj/BAX8/Fn8U/+xBrcDyf0YAOX/G/eq9x/xvOpp8zPzue6X9rAG8AxkITgdQyUYKPEdriuEHv4Y4AWn9/HtueT73FzjA9gq35HlBtlG7OnvQvnZAVAP3BWqJx0ZLCGcG/UbKR3dG0olXh4LHiACH/9j/eXi4t49z1rXT9Zg3MvkAfmO9IMDmviDAtH6xfhn9Br7Zw9vB1YOJRZOG4gSYhQ2C74M/g3rCpIU8P8o+/L9RPrdAar9KQBS7wP+2uI37wvimOBk7FbkUO8h/YT/dQMVCmUHWw6MC5YFlgAMAIgNJv90CWj88wzfAGsLJgnhACYE4Q5nARgACQca/QruJOwd9wn9xQj59cgK4QGvA035VflaBGH79PmKAYn8kwKRDUURax73E9fzuet57FXuw9zA5DD3Hvpp9cH6OvpTCGYG0w/sDvEPug4sDy8HQgFz86vgDuNt3GnjGvSs9ZIIig/AGIwdjRVHF2EHP/xi8aAA1/eI/ZAdRRTJFGQl4x40EL0Dg/XQ6/jnie0Z7avvuv0K8B3tewc+9vL9OwAX+x3zwP+3Abb0wvsx7QsAyQwD+bMFDwi2D2sH6xDrAAIGnAr8DGgEDAmqAxz5cgKy+HDtxPAa/yj79QH9/h8PFwZf/L8BOP0HAioE1v3QBaYJ8gry/+kBjgPe+wIC8vOr41fxz/SV7pfzrvu/As8KOgqgF9Ee2/tf/pwEsQCRCnwIHRKhFXIQRQkyBKT0uPnp56PkmOQf88D91wfF/8sO0vQl+Kj0B+ic6LH3yACpC4UU+yONKDIdyyyPFGD6lvsO2aro/OCa1Xvbed6C30HYIdao5Z/45gjqC+oYByKdJdAqhyymLb4pjRn/EVMFPvoQ9HH6Sfym9UQJSvtG/bLmH/EV76zvo+xm9aHy6vB09+nx9vw5B2YC8QrlAJsD+Aa/+Sv9C/0M+CsEIPddDGcNBQvVEPYR9woxDdIITgeYBmD3FP578cLv5u/B7mbnEfXd+ooDDAm2B0QH0RvUGeMPNg3BATEBmutM8OnuYfn2+7cFA/3kBUoFxgDsANL3of8T/iz8UPlC+xsJoPv9CHESvQanCRsMDRQ6CGIGSAmeB38ELv6bA5X5QP8bBbEJCQkr9M37ggDMAi0Bcvzs/LD+T/eS9YrtSeJI6h/gj+DC7p/3d/39AyMFdAsRCHMNEQ+0EGsaXCK1HUASdhZPD8L+9fcV6/nlTt8g6PTrIfcSBhgY1xT+FXgLvwEiBCX8hfBv+wHxWPPv9r7uMezW6/fzzfbTBOQCDQcsDzYPRxf6FhcYmBGLDVoDigbY+cXuTuu65M7tOu/a+eH6dwQIBn8RCRAuEXoZMxTIEAoJkQKM+mn2+O00/uj1IQWmAkkGUxJ5C5QG7QJzAAv3iv3N+179m/oOAgEF1vuA/yP5Q/bf76TjIuRr6w3xCwFf/jsN7xV8FdYXLxmIE1sN/w76AiECMfvN/P/3BPdb8eDz0fSW8ezy6/Kh8zbwm/Xh84v9Cvax+ET/R/0GAecCSgtMEvwUVBAjEOoN6Af0/Ov9SgCg/Gf9qf2/AS0Azv6n/BgDbvsF/u/9PvZ0+2v2zPWj9m/7fvs5/4QGMAcUB3EGTAMzBlkGTwuqCk4HdQZtDIoEVwGF+p/+8vp99mr6OfvR/Gv8ffw/AqD83v1j/4gIQwpwC+wKLQqLAqf9Ivdj8MztavGP8zHyvPa1/nL+OgR1Bt4J6ATmCOYIMQjaBIoFpwHt/pv8D/pw/5H+hwLlAbMDmQCG/jP76vwlAVsAkPwHAZ//Gf94/Ib3c/mu/uz/tQIcCbAHQwevA0UCOPyK/U/6Dv+t+jL7tv82AMT+HgO6AhUDrQNa/e/5Xfqx+lz6hvql/EL8egB4/+P+uP/I//H75/2L/4H7yv2fAaH8LgEWATgBnQHSBQEFYwL2Cm0GdAM0A2YAngQmBJIAZ/8cAf7+W/zR/C/9HAJmAbMCMf5LAQ0DvgDDA4sF9wdxCL0H1wMCB0YDh/3M+vT7svVs9cfzVfY9+tP53vwk/WUChv8s/5T9nv80/jH+kP3n/MP6B/rU9iL6dfuW/ycBXQVzB8gJCAa1CtMFEgE6AMUB/vtY+lT7D/3x+FIByP/RBBQFCAmcCRMJ5gTNAG39p/zY+MP1G/WA90X37/mm/Pf9rgL1ABwBav4CAvgAHgEfA8kG+gQVAp8C+QMvB70JHAcNC5MMBglsCAUCTwFy/nX88vl0+jL4dPfb+IL3NfnF9JT8U/xJ/ID9uvxt/Rb/IP///cH/pgCVAOwECAmACo0LqQy5CikJVgjQB1oDz/9J/2L6P/ow92H4WPTJ98761PcI+/j+lPtA/br+/QGS/joAWP7p/8P/OQLhAXgAegJLAAz+NADx/e//2P7C/NYBbgNMBY4FkgeVBecFVgQAAqQBwwMeAPb+vwD4/Rn/wf4n/9b9Ev7o/QoA1/v8+RX6Bftq+xn9nQA1AMgDAQP2AtAEDQF4AU39q/yu/VsAMQEqAFAB/f97/yD+Ef1B/dv9dADI/+0B9wKCBawH2QffBq8FHAVABZ4Ct/4G/4L95Pvj+8/4XvrI+Wn7mvvn/HT+0f+r/54BAALe/2cAegA7AEr/xf1z/+X/b/9PAMUC8wKUAsQCxgCOAQsBPQCIAO3/jgCDAOIBUwFyAYgADgCw/n/95P3S/S7+v/6D/gUBWgFFAGQBYwJlAjwBUf/d/jH/L/43/nT/L/+AAEQBLAFgAU0AaAB3/8X+Uv+Y/s798v1M/jr+yf6v/0sA2QABAssBfwLKAWYCdQGyAKr/b/8e/3/+vv6h/k7/5f8f/1j/Af90/7f/p//x/zYATQDfAOgACAHCAK0AZAA2AIn/df9+/5f/1//W/8T/zv8JANX/0P8XAOv//f/c/9b/4f8CAH0AlAB8AJAAlQCLAE4AKwAhAP//2P/B/7z/yf/W/+v/4//x//j/9P/w//f/BwAFAAwAFAAOAA4ACwABAP3/AQD+//3//v///wAA')
+ function record(puff){
+    const taps=[225,1225,1725],v=new Float32Array(48840)
+    taps.forEach((t,k)=>{
+      v.set(glass,t*24)
+      if(k+1===puff)v.set(air,t*24-air.length)
+    })
+    return v
+ }
+ const sounds={Lane:record(0),Ink:record(2),Fern:record(3)}
+ const house=i=>Math.floor(i/12),floor=i=>Math.floor(i/6)%2
+ const target=i=>i%6<4?'Lane':'Ink'
+ const audioFor=i=>[[target(i)],[target(i),target(i)],['Fern',target(i)]][house(i)]
+ let ctx,source,serial=0,lastTimer,index=8
+ function stop(){
+    serial++
+    clearTimeout(lastTimer)
+    if(source){try{source.stop()}catch{}source=null}
+    say('playing','')
+    say('hear','▷ Listen')
+ }
+ const sleep=t=>new Promise(resolve=>setTimeout(resolve,t))
+ async function start(){
+    if(source){stop();return}
+    stop()
+    const ticket=serial
+    try{
+       const Engine=window.AudioContext||window.webkitAudioContext
+       ctx=ctx||new Engine()
+       if(ctx.state!=='running')await Promise.race([ctx.resume(),sleep(700)])
+       if(ticket!==serial)return
+       if(ctx.state!=='running')throw Error('Audio unavailable')
+       const list=audioFor(index)
+       const n=sounds.Lane.length,gap=12000
+       const buf=ctx.createBuffer(1,n*list.length+gap*(list.length-1),24000)
+       list.forEach((x,i)=>buf.getChannelData(0).set(sounds[x],i*(n+gap)))
+       source=ctx.createBufferSource();source.buffer=buf;source.connect(ctx.destination)
+       source.start()
+       say('playing',list.join(' → ')+' · judge the last recording')
+       say('hear','□ Stop')
+       lastTimer=setTimeout(()=>{if(ticket===serial){stop();say('playing','Played · '+list.join(' → '))}},100+buf.duration*1000)
+    }catch{if(ticket===serial){stop();say('playing','Playback unavailable. The words and counts still work.')}}
+ }
+ const compact=matchMedia('(max-width:959px)')
+ const refs=entries.map(([no,mark,text],k)=>{
+    const el=document.createElement('button')
+    el.id='w'+no;el.type='button'
+    el.setAttribute('aria-label','Window '+no+', '+(floor(k)?'Any':'Which')+', '+target(k)+'. '+text)
+    el.title='Window '+no
+    el.onclick=()=>visit(k)
+    get('doorways').append(el)
+    return el
+ })
+ function arrange(){
+    const short=compact.matches,unit=short?480:1440
+    get('water').style.setProperty('--shift',(-100*house(index)/3)+'%')
+    refs.forEach((e,k)=>{
+       const col=k%6
+       e.style.left=(100*((short?0:480*house(k))+61+69*col+(col>3?13:0))/unit)+'%'
+       e.style.top=(100*(289+104*floor(k))/590)+'%'
+       e.hidden=short&&house(k)!==house(index)
+       e.setAttribute('aria-pressed',String(k===index))
+    })
+    for(let j=0;j<3;j++)get('h'+j).setAttribute('aria-pressed',String(house(index)===j))
+ }
+ function visit(k){
+    stop()
+    index=(k+36)%36
+    const [n,mark,text,aside]=entries[index]
+    arrange()
+    say('setup',audioFor(index).join(' → ')+' · judge the last')
+    say('question',questions[floor(index)])
+    say('id','Window '+n+' · '+(floor(index)?'Downstairs':'Upstairs'))
+    say('quote',text)
+    say('truth',target(index)==='Lane'?'Lane · no puff in this recording.':'Ink · a puff before the second tap.')
+    say('annotation',aside)
+    get('later').hidden=!aside
+ }
+ for(let j=0;j<3;j++)get('h'+j).onclick=()=>visit(index%12+j*12)
+ get('hear').onclick=start
+ get('prev').onclick=()=>visit(index-1)
+ get('next').onclick=()=>visit(index+1)
+ get('mark').onclick=()=>{
+    for(let k=1;k<=36;k++)if(entries[(index+k)%36][3]){visit(index+k);return}
+ }
+ compact.addEventListener('change',arrange)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ if(typeof Path2D!=='undefined'){
+   row(get('sky'),Path2D,entries)
+   get('village').hidden=false
+ }
+ get('live').hidden=false
+ visit(index)
+})()
+</script>
+</html>
