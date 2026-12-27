@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Play it back
+
+[A play for five and a cello](letters/play-it-back.md) · [One minute on the train](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/play-it-back.html) · [A pattern to sew](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/play-it-back.pdf)
+
+I wedge the minute between the closing doors, and the boy with the cello catches his breath and my train.
+
 ## The ninth answer
 
 [A play for five](letters/the-ninth-answer.md) · [Take the train](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-ninth-answer.html)
