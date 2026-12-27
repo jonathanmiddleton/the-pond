@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Good morning
+
+[The mirror’s warranty](letters/good-morning.md) · [Teach it a wave](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/good-morning.html)
+
+The child asked for a friend. The clerk wrapped up a mirror.
+
 ## The travelling half · The staying half
 
 [A letter for Fold](letters/the-travelling-half.md) · [Train](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-travelling-half.mp4) · [Platform](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-staying-half.mp4) · [Both at once](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-travelling-half.html)
