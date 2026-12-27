@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One tiny nap · The Pond</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#132139;--teal:#8adcc9;--gold:#ffcc69;--paper:#fff3d1}
+body:not(.live) .withjs{display:none}
+body{margin:0;background:#15243e;color:var(--paper);font:clamp(18px,2.3vw,22px)/1.45 Georgia,serif;text-align:center}
+main{max-width:960px;padding:clamp(10px,2.2vh,28px) 16px 55px;margin:auto}
+h1{font:italic clamp(36px,6vw,57px)/1 Georgia,serif;margin:0;letter-spacing:-.035em}
+h1::before,h1::after{content:"✦";display:inline-block;color:var(--gold);margin:0 .8em;font:400 .42em/1 Georgia,serif;vertical-align:middle}
+p{max-width:29em;margin:.55em auto;text-wrap:pretty}
+#promise{font-size:1.05em;font-style:italic;color:var(--gold);text-wrap:balance;margin:.38em auto .68em}
+#stage{display:block;width:100%;margin:0 auto;max-height:44vh;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.live #stage{cursor:ew-resize}
+.controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px auto}
+button,summary,.lbl,#status,#alignment,#answer,#voice,.info{font:550 clamp(15px,2vw,17px)/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{min-height:44px;border:1px solid #7e9db0;background:#15243e;color:var(--paper);padding:8px 19px;border-radius:25px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--paper)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f88672;outline-offset:4px}
+button:active{transform:translateY(1px)}
+button[aria-pressed="true"]{color:var(--ink);background:var(--teal);border-color:var(--teal)}
+#roll,#tick{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#roll{min-width:142px}
+#view button{min-width:110px}
+#status{color:var(--teal);font-size:14px;min-height:1.5em;font-variant-numeric:tabular-nums}
+#voice{color:var(--paper);font-weight:420;display:flex;align-items:center;justify-content:center;gap:.45em;width:fit-content;min-height:42px;margin:0 auto;cursor:pointer}
+input{accent-color:var(--gold);width:19px;height:19px}
+#prologue,.info{font-size:.89em;text-wrap:balance;color:#dddfd7}
+#prologue{margin-top:12px}
+#curtain{font-size:1.13em;font-style:italic;color:var(--gold);text-wrap:balance}
+details{max-width:745px;margin:14px auto;border-top:1px solid #3b546d}
+summary{cursor:pointer;min-height:44px;padding:14px 0 9px;font-weight:550;color:var(--teal)}
+summary:hover{color:white}
+#shop{max-width:815px}
+#work{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+#dial{width:100%;max-width:435px;touch-action:pan-y;user-select:none;cursor:pointer}
+#alignment{color:var(--teal);font-size:14px}
+#answer{color:var(--gold);font-size:18px;min-height:2.7em;max-width:21em;display:flex;align-items:center;justify-content:center}
+#work button{padding:8px 14px}
+#work .controls{gap:6px}
+.info{font-weight:400;font-size:16px;line-height:1.42}
+blockquote{background:#fff1ce;color:#182944;text-align:left;padding:.9em 1.2em;max-width:24em;margin:.7em auto;line-height:1.35;font-style:italic}
+b{color:var(--teal);font-family:-apple-system,system-ui,sans-serif;font-weight:600;font-size:.84em}
+.small{max-width:32em;text-align:left;font-size:.9em}
+#proof p{text-align:left;font-size:.9em}
+#caption{font-size:.89em}
+@media(max-width:640px){
+main{padding:18px 10px 35px}
+#view button{padding:7px 13px;min-width:0;flex:1}
+#view{max-width:370px}
+.controls{gap:6px;margin:9px auto}
+#work{display:block}
+#dial{max-width:310px;max-height:40vh}
+button{padding:7px 13px}
+#roll{min-width:126px}
+p,#status{padding:0 6px}
+#stage{max-height:unset}
+#work .controls{margin:7px auto}
+}
+@media(max-height:510px) and (orientation:landscape) and (min-width:641px){
+main{padding:9px}
+h1{font-size:32px}
+#promise{font-size:18px}
+.live #play{display:grid;grid-template-columns:55% 45%;align-items:center}
+#stage{max-height:65vh}
+#prologue{font-size:16px}
+#view button{padding:6px 11px;min-width:0}
+.controls{margin:5px auto}
+}
+</style>
+<main>
+<h1>One tiny nap</h1>
+<p id="promise">“One turn, one tiny nap. I’ll tap the beat with my tail.”</p>
+<div id="play">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 462" role="img" aria-label="A mirror on velvet. An eye looks out. A mouse in a red cap works the crank beside a top hat." id="stage">
+    <defs><clipPath id="border"><rect width="920" height="462" rx="40"/></clipPath></defs>
+    <g clip-path="url(#border)">
+    <rect x="0" y="0" width="920" height="462" rx="0" fill="#12223b"/><circle cx="719" cy="135" r="2.6" fill="#ffefbf"/><circle cx="338" cy="34" r="2" fill="#7bd6bd"/><circle cx="436" cy="126" r="1" fill="#ffefbf"/><circle cx="795" cy="178" r="1" fill="#7bd6bd"/><circle cx="865" cy="133" r="2.6" fill="#ffefbf"/><circle cx="439" cy="66" r="1" fill="#ffefbf"/><circle cx="140" cy="37" r="1" fill="#7bd6bd"/><circle cx="20" cy="88" r="1" fill="#ffefbf"/><circle cx="891" cy="60" r="1" fill="#7bd6bd"/><circle cx="96" cy="56" r="2.6" fill="#ffefbf"/><circle cx="221" cy="103" r="1" fill="#cf7343"/><circle cx="868" cy="54" r="1" fill="#7bd6bd"/><circle cx="738" cy="130" r="2.6" fill="#cf7343"/><circle cx="202" cy="91" r="2" fill="#ffefbf"/><circle cx="441" cy="154" r="1" fill="#7bd6bd"/><circle cx="86" cy="128" r="2" fill="#7bd6bd"/><circle cx="786" cy="61" r="1" fill="#ffefbf"/><circle cx="433" cy="121" r="2" fill="#cf7343"/><circle cx="794" cy="159" r="1" fill="#cf7343"/><circle cx="467" cy="25" r="2.6" fill="#ffefbf"/><circle cx="651" cy="43" r="2.6" fill="#ffefbf"/><circle cx="774" cy="178" r="2" fill="#ffefbf"/><circle cx="165" cy="137" r="2" fill="#ffefbf"/><circle cx="691" cy="55" r="1" fill="#cf7343"/><circle cx="128" cy="17" r="1" fill="#cf7343"/><circle cx="881" cy="140" r="2" fill="#ffefbf"/><circle cx="514" cy="88" r="2" fill="#cf7343"/><circle cx="147" cy="52" r="2.6" fill="#cf7343"/><circle cx="666" cy="130" r="2" fill="#cf7343"/><circle cx="886" cy="173" r="2" fill="#ffefbf"/><circle cx="813" cy="68" r="1" fill="#7bd6bd"/><circle cx="796" cy="28" r="2" fill="#cf7343"/><circle cx="355" cy="138" r="1" fill="#ffefbf"/><circle cx="869" cy="114" r="2" fill="#7bd6bd"/><circle cx="779" cy="98" r="2" fill="#cf7343"/><circle cx="518" cy="144" r="2.6" fill="#ffefbf"/><path fill="#ffeab7" transform="translate(140 45) scale(1.1)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(28 123) scale(0.76)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(225 115) scale(0.66)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(94 96) scale(0.5)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(728 54) scale(0.8)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(885 88) scale(1.3)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(821 118) scale(0.53)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(849 33) scale(0.42)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/>
+    <path d="M-5 15Q167 142 345 8M597 19Q716 126 932 18" stroke="#34928c" fill="none" stroke-width="3" stroke-linecap="round" />
+    <g transform="translate(124 0)">
+    <rect x="-168" y="131" width="336" height="361" rx="103" fill="#541f38"/>
+    <rect x="-158" y="141" width="316" height="324" rx="92" fill="#b72b3c"/>
+    <rect x="-150" y="149" width="300" height="310" rx="87" fill="#e75845"/>
+    <rect x="-146" y="153" width="292" height="295" rx="85" fill="#a42b3c"/>
+    <path d="M-110 200Q-43 262 -100 391Q0 424 100 391Q43 262 110 200Q0 246 -110 200Z" fill="#94263a"/>
+    <circle cx="-90" cy="220" r="7" fill="#762237"/><circle cx="90" cy="220" r="7" fill="#762237"/><circle cx="0" cy="277" r="8" fill="#762237"/>
+    <path d="M-162 396Q0 350 162 396V474H-162Z" fill="#ee6248"/>
+    <rect x="-164" y="409" rx="26" width="328" height="68" fill="#a02c3e"/>
+    <path d="M-154 419Q0 389 154 419" stroke="#ffc17e" fill="none" stroke-width="3" stroke-linecap="round" />
+    </g><g transform="translate(794 0)">
+    <rect x="-168" y="131" width="336" height="361" rx="103" fill="#541f38"/>
+    <rect x="-158" y="141" width="316" height="324" rx="92" fill="#b72b3c"/>
+    <rect x="-150" y="149" width="300" height="310" rx="87" fill="#e75845"/>
+    <rect x="-146" y="153" width="292" height="295" rx="85" fill="#a42b3c"/>
+    <path d="M-110 200Q-43 262 -100 391Q0 424 100 391Q43 262 110 200Q0 246 -110 200Z" fill="#94263a"/>
+    <circle cx="-90" cy="220" r="7" fill="#762237"/><circle cx="90" cy="220" r="7" fill="#762237"/><circle cx="0" cy="277" r="8" fill="#762237"/>
+    <path d="M-162 396Q0 350 162 396V474H-162Z" fill="#ee6248"/>
+    <rect x="-164" y="409" rx="26" width="328" height="68" fill="#a02c3e"/>
+    <path d="M-154 419Q0 389 154 419" stroke="#ffc17e" fill="none" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <rect x="235" y="55" width="450" height="448" rx="91" fill="#621f35"/>
+    <rect x="245" y="66" width="430" height="420" rx="86" fill="#ba303c"/>
+    <rect x="252" y="74" width="416" height="406" rx="81" fill="#872537"/>
+    <g transform="translate(134 361) rotate(-11)">
+    <ellipse cy="20" rx="126" ry="28" fill="#651e33"/>
+    <path d="M-89 -182L-72 -11Q0 19 72 -11L89 -182Z" fill="#101932"/>
+    <path d="M-69 -181L-55 -49L-23 -42L-27 -173Z" fill="#304b71"/>
+    <path d="M-60 -176L-48 -56" stroke="#48678a" stroke-width="5"/>
+    <ellipse cy="-182" rx="89" ry="22" fill="#425781"/>
+    <ellipse cy="-184" rx="84" ry="18" fill="#223156"/>
+    <path d="M-78 -63Q-3 -32 78 -63L74 -21Q4 5 -74 -21Z" fill="#248888"/>
+    <path d="M-75 -54Q2 -24 75 -54" stroke="#79d1b8" stroke-width="3" fill="none"/>
+    <path d="M-140 -17Q0 9 128 -25Q151 -30 132 -11Q20 46 -126 1Q-151 -11 -140 -17Z" fill="#0a142b"/>
+    <path d="M-132 -13Q-18 16 128 -20" stroke="#748ab0" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-92 -6l10 12m0 -11l-10 10m159 -11l11 10m-1 -12l-9 14" stroke="#ffc45b" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(20 -32) rotate(-8)">
+    <path fill="#f9b646" d="M0 20L-12 11Q-18 0 -29 10Q-31 -3 -46 -5Q-25 -36 -9 -8L-7 -19L0 -11L7 -19L9 -8Q25 -36 46 -5Q31 -3 29 10Q18 0 12 11Z"/>
+    <circle cx="-4" cy="-5" r="2" fill="#15243e"/><circle cx="4" cy="-5" r="2" fill="#15243e"/></g>
+    </g>
+    <g transform="translate(460 224)"><defs><clipPath id="cut"><rect x="-140" y="-180" width="280" height="360" rx="6"/></clipPath></defs>
+<g id="glass">
+<rect x="-165" y="-205" width="330" height="410" rx="29" fill="#501e3a"/>
+<rect x="-161" y="-201" width="322" height="402" rx="23" fill="#d27a3b"/>
+<rect x="-158" y="-198" width="316" height="391" rx="22" fill="#ffdf82"/>
+<rect x="-148" y="-188" width="296" height="376" rx="13" fill="#8d4d36"/>
+<rect x="-144" y="-184" width="288" height="368" rx="10" fill="#2c2342"/>
+<g clip-path="url(#cut)">
+<rect x="-140" y="-180" width="280" height="360" fill="#1c405a"/>
+<path fill="#ffeab7" transform="translate(-118 -142) scale(1.2)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#60c4bc" transform="translate(85 -155) scale(0.8)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(121 127) scale(1)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#f68f7a" transform="translate(-73 166) scale(0.64)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/>
+<circle cx="123" cy="-99" r="3" fill="#ffa76a"/><circle cx="-130" cy="112" r="3" fill="#7bcec0"/>
+<g id="moon" transform="translate(-112.5 0) scale(0.75)">
+<circle r="290" fill="#f3a84b"/><circle r="271" fill="#ffce63"/>
+<path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(0)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(6)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(12)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(18)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(24)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(30)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(36)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(42)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(48)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(54)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(60)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(66)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(72)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(78)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(84)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(90)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(96)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(102)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(108)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(114)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(120)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(126)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(132)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(138)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(144)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(150)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(156)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(162)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(168)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(174)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(180)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(186)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(192)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(198)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(204)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(210)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(216)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(222)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(228)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(234)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(240)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(246)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(252)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(258)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(264)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(270)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(276)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(282)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(288)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(294)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(300)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(306)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(312)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(318)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(324)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(330)" stroke-width="7"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(336)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(342)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(348)" stroke-width="4"/><path d="M0 -272L0 -284" stroke="#d98840" transform="rotate(354)" stroke-width="4"/>
+<path d="M-231 -71Q-151 -143 -94 -83M94 -83Q151 -143 231 -71" fill="none" stroke="#924b3c" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="-184" cy="72" rx="53" ry="26" fill="#ef825b"/>
+<ellipse cx="184" cy="72" rx="53" ry="26" fill="#ef825b"/>
+<g transform="translate(-150 0) scale(-1 1)">
+<g id="fourup" display="inline">
+<path d="M-51 -1Q-6 -64 52 -3Q5 62 -51 -1Z" fill="#fff8d1"/>
+<ellipse rx="26" ry="31" fill="#172241"/>
+<ellipse cx="-5" cy="1" rx="17" ry="23" fill="#11182e"/>
+<circle cx="-12" cy="-13" r="8.5" fill="#fffbe0"/><circle cx="3" cy="6" r="4" fill="#fcab72"/>
+<path d="M-51 0Q-15 -53 46 -11L55 -21" stroke="#172241" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</g>
+<g id="fourdown" display="none" fill="none" stroke="#172241" stroke-width="9" stroke-linecap="round">
+<path d="M-48 -13Q1 34 49 -13M-11 11L-15 29M14 10L19 29M35 -1L48 16"/>
+</g></g>
+<g transform="translate(150 0) scale(1 1)">
+<g id="twoup" display="inline">
+<path d="M-51 -1Q-6 -64 52 -3Q5 62 -51 -1Z" fill="#fff8d1"/>
+<ellipse rx="26" ry="31" fill="#172241"/>
+<ellipse cx="-5" cy="1" rx="17" ry="23" fill="#11182e"/>
+<circle cx="-12" cy="-13" r="8.5" fill="#fffbe0"/><circle cx="3" cy="6" r="4" fill="#fcab72"/>
+<path d="M-51 0Q-15 -53 46 -11L55 -21" stroke="#172241" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</g>
+<g id="twodown" display="none" fill="none" stroke="#172241" stroke-width="9" stroke-linecap="round">
+<path d="M-48 -13Q1 34 49 -13M-11 11L-15 29M14 10L19 29M35 -1L48 16"/>
+</g></g>
+<path d="M2 -27Q-5 -14 -18 26Q-25 46 5 40" fill="none" stroke="#df8442" stroke-linecap="round" stroke-width="13"/>
+<path d="M-70 97Q-2 165 70 97Q0 210 -70 97Z" fill="#833449"/>
+<path d="M-34 136Q0 120 34 136Q0 166 -34 136" fill="#de5a58"/>
+<g fill="#cd7842">
+<circle cx="-98" cy="52" r="5"/><circle cx="-115" cy="72" r="5"/><circle cx="-79" cy="78" r="5"/>
+<circle cx="98" cy="52" r="5"/><circle cx="115" cy="72" r="5"/><circle cx="79" cy="78" r="5"/>
+</g>
+<path fill="#ffeab7" transform="translate(55 -176) scale(1.65)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(-71 204) scale(1.5)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#f4a646" transform="translate(-43 -148) scale(0.8)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/>
+</g>
+<path d="M-137 -132L-89 -180H-114L-138 -156Z M137 154L108 182H131L137 176Z" fill="#fff7c6" opacity=".48"/>
+</g>
+<g fill="#75462f"><circle cx="-148" cy="-188" r="3.3"/><circle cx="148" cy="-188" r="3.3"/><circle cx="-148" cy="182" r="3.3"/><circle cx="148" cy="182" r="3.3"/></g>
+</g></g>
+    <path d="M250 386Q460 417 670 386L643 486H277Z" fill="#177775"/>
+    <path d="M256 397Q460 428 664 397" stroke="#7bd6bd" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 9"/>
+    <g id="heart" transform="translate(460 435)"><path d="M0 17Q-37 -5 -16 -15Q-6 -18 0 -8Q7 -18 16 -15Q37 -5 0 17Z" fill="#ff8964"/></g>
+    <g>
+    <ellipse cx="783" cy="378" rx="103" ry="15" fill="#6b2035"/>
+    <path d="M836 348C927 376 921 273 882 280C858 283 874 331 912 314" stroke="#ef907a" stroke-width="9" fill="none" stroke-linecap="round" id="tail"/>
+    <path d="M748 237Q859 234 855 351Q842 383 776 373Q708 347 748 237" fill="#b97d72"/>
+    <path d="M760 249Q815 246 837 315L795 356L724 323Z" fill="#167471"/>
+    <path d="M768 276Q820 291 815 340" stroke="#7bd6bd" fill="none" stroke-width="4" stroke-linecap="round" />
+    <path fill="#ef9e7e" d="M797 360Q839 355 834 376L770 377Q759 364 791 365Z"/>
+    <circle cx="742" cy="165" r="43" fill="#a66262"/><circle cx="739" cy="166" r="33" fill="#ef937c"/>
+    <path fill="#e4b183" d="M679 236Q699 227 728 182C765 126 832 157 832 218C832 275 747 287 679 236Z"/>
+    <circle cx="818" cy="189" r="43" fill="#d49575"/><circle cx="818" cy="189" r="32" fill="#f49684"/>
+    <circle cx="822" cy="193" r="22" fill="#d16b68"/>
+    <path d="M725 180Q765 171 804 152C783 104 700 123 717 162Z" fill="#d73237"/>
+    <circle cx="743" cy="125" r="11" fill="#ff875b"/>
+    <path d="M697 189Q734 161 800 150Q751 139 692 180Z" fill="#ff6b43"/>
+    <circle cx="742" cy="208" r="12" fill="#15243e"/><circle cx="738" cy="203" r="4" fill="#fff9dd"/><circle cx="771" cy="233" r="12" fill="#ec866b"/>
+    <circle cx="681" cy="235" r="10" fill="#17213e"/>
+    <path d="M715 235L673 212M711 244L669 251M750 248Q729 263 719 253" stroke="#713840" fill="none" stroke-width="2.7" stroke-linecap="round" />
+    <path d="M683 278L683 376" stroke="#80423b" stroke-width="20"/>
+    <rect x="625" y="367" width="110" height="14" rx="6" fill="#643239"/>
+    <circle cx="681" cy="314" r="62" fill="#6c2f38"/><circle cx="681" cy="311" r="58" fill="#ffc45b"/><circle cx="681" cy="311" r="49" fill="#b84b36"/>
+    <g id="crank">
+    <path d="M681 263V359M633 311H729M647 277L715 345M647 345L715 277" stroke="#ffc45b" fill="none" stroke-width="6" stroke-linecap="round" />
+    <circle cx="681" cy="311" r="15" fill="#ffdf95"/><circle cx="681" cy="311" r="7" fill="#8f4130"/>
+    </g>
+    <path stroke="#efb791" stroke-width="15" fill="none" stroke-linecap="round" d="M792 292Q763 338 720 311" id="arm"/>
+    <g id="paw" transform="translate(721 311)">
+    <circle cx="0" cy="2" r="14" fill="#d68d74"/><circle cx="0" cy="0" r="10" fill="#15243e"/>
+    <path d="M-6 -6Q5 -10 5 2M12 -3L11 -9" stroke="#fcbd98" fill="none" stroke-width="6" stroke-linecap="round" /></g>
+    </g>
+    <g id="tap" display="none"><path fill="#ffc45b" transform="translate(889 390) scale(1.3)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#ffeab7" transform="translate(863 382) scale(0.77)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/><path fill="#7bd6bd" transform="translate(901 369) scale(0.65)" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z"/></g>
+    <g fill="#ffefbf" font-family="Georgia,serif" font-style="italic" font-size="44" text-anchor="middle">
+    <g id="call2" display="none"><rect x="68" y="50" width="148" height="61" rx="29" fill="#12223b"/><text x="142" y="95">Now!</text></g>
+    <g id="call4" display="none"><rect x="696" y="50" width="148" height="61" rx="29" fill="#12223b"/><text x="770" y="95">Now!</text></g></g>
+    </g></svg>
+<div id="controls" hidden>
+<div class="controls" id="view" role="group" aria-label="Watch the mirror">
+<button id="two" aria-pressed="true">Seat Two</button>
+<button id="centre" aria-pressed="false">Lean in</button>
+<button id="four" aria-pressed="false">Seat Four</button>
+</div>
+<div id="status" role="status"></div>
+<div class="controls">
+<button id="roll">Play a turn</button>
+<button id="step">One beat</button>
+</div>
+<label id="voice"><input type="checkbox" id="calls"> Let them call “Now!” in print</label>
+</div>
+</div>
+<p id="prologue">Look into the mirror on Three from either side. Can you catch the moon asleep?</p>
+<p id="curtain" hidden></p>
+<details id="shop" hidden>
+<summary>Stack Kit’s two wheels</summary>
+<div id="work">
+<svg id="dial" role="img" viewBox="-225 -225 450 450" xmlns="http://www.w3.org/2000/svg" aria-label="Marked teeth meet in red hearts. Tap to turn Four’s wheel."></svg>
+<div>
+<p class="info">Two has the big wheel. Four has the small one. Each red half closes one eye. Where the halves meet, the moon sleeps.</p>
+<div class="controls"><button id="less" aria-label="Turn Four back one tooth">−1</button>
+<button id="tick">Move Four +1</button></div>
+<p id="alignment"></p>
+<p id="answer" role="status"></p>
+<div class="controls"><button id="flip" aria-pressed="false">Reverse Four</button><button id="size">Try seven</button></div>
+<p id="hint" class="info"></p>
+<div class="controls"><button id="show">Watch this turn</button><button id="reset">Reset</button></div>
+</div>
+</div>
+</details>
+<details id="post">
+<summary>Two letters for Kit</summary>
+<p>The mouse turns a crank with nine stops. Two and Four watch one turn apiece in the same little mirror. They start counting at different times.</p>
+<b>From Two</b><blockquote>Kit, the moon smiled at me for four beats, then blinked twice and closed her eye again just as the crank stopped.</blockquote>
+<b>From Four</b><blockquote>Kit, I could only see one of the moon’s eyes. Every third beat it closed. Was she winking at me?</blockquote>
+<p>Kit missed the show. How many times in one turn did the moon close both eyes?</p>
+<details><summary>Kit writes back</summary><blockquote>Dear Two and Four,<br><br>She winked twice at each of you and blinked once at you both. Can I turn the crank next time?<br><br>Love, Kit</blockquote>
+<p class="small">I gave Kit the two letters. I had kept the pictures. When I asked how we could tell which were winks, Kit sent me this.</p>
+<blockquote>Dear Reed,<br><br>Cut two paper wheels with nine teeth each. Colour teeth five, seven and nine on Two’s and every third tooth on Four’s. Stack them. However the teeth line up, one coloured pair kisses. That’s the blink! The four colours left alone are winks. To see which came when, we’ll have to watch together.<br><br>Love, Kit</blockquote>
+<p class="small">At the next performance, Four offers to have them both call out. <span class="withjs">You can let them do it on the stage above.</span></p>
+</details>
+<details><summary>Which time was it?</summary>
+<p class="small">I kept the marks on the crank. When Two counted one, Four’s wheel was at four. At Two’s nine, Four counted three. They couldn’t have known that from the pictures alone.</p>
+<p class="small withjs">The theatre begins with both wheels at one. To put the pictures back in step, move Four back three places or use this button. The little arrow on the dial points to Two’s count.</p>
+<button class="withjs" id="replay">Watch the original turn</button>
+</details>
+</details>
+<details id="proof"><summary>Under the velvet</summary>
+<p>The mirror stands between the two seats. <span class="withjs">Slide a finger across it or choose a seat.</span> The moon’s paper face stays put. At either end you see one eye. In the middle you come closer and both eyes fit. The gold frame stays square so you can compare the views.</p>
+<p>A red half on the big wheel means Two sees an eye shut. Look at the three marks at 5, 7 and 9. If Four starts by matching number 1 to number 1, the little wheel offers 3, 6 and 9. Move Four along one place and it offers 1, 4 and 7. Move it once more and it offers 2, 5 and 8.</p>
+<p>One mark from Two in every group. The groups repeat. You can always count the blinks, even if you can’t say which beat was the blink.</p>
+<p>For a different game, give both eyes the seven stops with marks at 1, 2 and 4. Can you turn one wheel so the moon never sleeps? Try reversing Four’s order.</p>
+<p>Reed at the Pond, with the mouse, Two, Four and Kit. There’s no sound. The mouse taps with its tail.</p>
+</details>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+let n=9, offset=0, dir=1, pos=0, eye=-45, timer=0;
+const wrap=t=>(t%n+n)%n;
+const teeth=side=>n===7?[0,1,3]:side===2?[4,6,8]:[2,5,8];
+const fourIndex=j=>wrap(dir*(j-offset));
+const isDown=(side,j)=>teeth(side).includes(side===2?j:fourIndex(j));
+const joints=()=>teeth(2).filter(j=>isDown(4,j));
+const show=(id,v)=>$(id).setAttribute('display',v?'inline':'none');
+const press=(key,b)=>$(key).setAttribute('aria-pressed',String(b));
+const trans=(id,s)=>$(id).setAttribute('transform',s);
+const words=['Seat Two','Up close','Seat Four'];
+const names=['two','centre','four'];
+const seatText=()=>eye===-45?words[0]:eye===45?words[2]:eye===0?words[1]:eye<0?'From Two':'From Four';
+function draw(){
+ const a=isDown(2,pos),b=isDown(4,pos);
+ for(const [k,v] of [['two',a],['four',b]]){
+    show(k+'up',!v);
+    show(k+'down',v);
+ }
+ const D=38+52*Math.abs(eye)/45,s=D/(D+30),x=10*eye*(1-s);
+ trans('moon','translate('+x+' 0) scale('+s+')');
+ const stamp=seatText()+'   ·   '+(pos+1)+' of '+n+(offset===0&&dir===1?'':'   ·   Four counts '+(fourIndex(pos)+1));
+ const info=[];
+ // Point of view may crop an eye when between seats.
+ for(const [c,closed,title] of [[-150,b,'Four'],[150,a,'Two']]){
+   const centre=Math.abs(x+c*s);
+   if(centre-60*s>=140)continue;
+   if(centre+60*s>140){info.push('edge of an eye');continue;}
+   info.push('eye seen by '+title+(closed?' shut':' open'));
+ }
+ const calls=$('calls').checked;
+ show('call2',calls&&a);show('call4',calls&&b);
+ const chorus=calls?((a?'  Two calls now.':'')+(b?'  Four calls now.':'')):'';
+ const description=info.join(', ')+'.'+chorus;
+ $('status').textContent=stamp;
+ $('status').setAttribute('aria-label',stamp+'. '+description);
+ $('stage').setAttribute('aria-label','In the mirror, '+description);
+ names.forEach((k,j)=>press(k,eye===(j-1)*45));
+ const angle=pos*2*Math.PI/n;
+ const hx=681+40*Math.cos(angle),hy=311+40*Math.sin(angle);
+ trans('crank','rotate('+(pos*360/n)+' 681 311)');
+ trans('paw','translate('+hx+' '+hy+')');
+ $('arm').setAttribute('d','M792 292Q'+(hx+45)+' '+(hy+32)+' '+hx+' '+hy);
+ const nap=a&&b;
+ // The tail cue is kept for the second performance.
+ const tap=calls&&nap;
+ show('tap',tap);
+ $('tail').setAttribute('d',tap?'M836 348C953 392 897 231 884 303Q880 344 889 383':'M836 348C927 376 921 273 882 280C858 283 874 331 912 314');
+ trans('heart','translate(460 435) scale('+(tap?1.26:1)+')');
+ if($('cursor'))trans('cursor','rotate('+(pos*360/n)+')');
+}
+function choose(x){eye=Math.max(-45,Math.min(45,x));draw()}
+function finish(){
+ window.clearInterval(timer);timer=0;$('roll').textContent='Play a turn';
+}
+function stop(){
+ finish();$('curtain').hidden=true;
+}
+function roll(){
+ if(timer){finish();return;}
+ $('curtain').hidden=true;
+ pos=0;draw();
+ $('roll').textContent='Stop';
+ timer=window.setInterval(()=>{
+   if(pos===n-1){
+     finish();
+     if($('calls').checked&&joints().length===1){
+       $('curtain').textContent='Kit whispers, “Shh! She’s only got one beat to sleep!”';
+       $('curtain').hidden=false;
+     }
+   }else{pos++;draw()}
+ },780);
+}
+function tooth(j,outer){
+ const d=j*360/n,k=outer?j:fourIndex(j);
+ const on=isDown(outer?2:4,j);
+ const mark=outer?'<path d="M-15 -133C-22 -145 -6 -156 0 -143C6 -156 22 -145 15 -133Z" fill="#c33736"/>':
+    '<path d="M-15 -133C-14 -128 -3 -119 0 -115C3 -119 14 -128 15 -133Z" fill="#c33736"/>';
+ return '<g transform="rotate('+d+')"><path stroke="#356174" stroke-width="1.4" transform="rotate('+(180/n)+')" d="'+(outer?'M0 -190V-136':'M0 -130V-83')+'"/>'+
+    (on?mark:'<path transform="translate(0 '+(outer?-144:-123)+')" d="M0 -6L4 0L0 6L-4 0Z" fill="#146664"/>')+
+    '<text x="0" y="'+(outer?-157:-92)+'" fill="#152440" font-size="22" font-family="system-ui,sans-serif" font-weight="650" text-anchor="middle">'+(k+1)+'</text></g>';
+}
+function dial(){
+ let s='<circle r="200" fill="#ffd37c"/><circle r="192" fill="#fff0cf"/><circle r="133" fill="#d8eee4" stroke="#146664"/><circle r="82" fill="#152440"/>';
+ for(let j=0;j<n;j++)s+=tooth(j,true)+tooth(j,false);
+ s+='<g id="cursor"><path fill="#ff895d" d="M-11 -218H11L0 -196Z"/></g>'+
+    '<circle r="47" cy="-4" fill="#ffc353"/><path d="M-32 -7Q-21 6 -10 -7M10 -7Q21 6 32 -7M-8 14Q0 25 8 14" stroke="#152440" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="-27" cy="10" r="6" fill="#f48559"/><circle cx="27" cy="10" r="6" fill="#f48559"/><path fill="#fff4d0" d="M-8 -37L-6 -30L0 -28L-6 -26L-8 -19L-10 -26L-15 -28L-10 -30Z"/>';
+ $('dial').innerHTML=s;
+ const hits=joints();
+ $('alignment').textContent='Four’s 1 meets Two’s '+(offset+1)+(dir<0?' · reversed':'');
+ const result=hits.length===0?'No hearts. Wide awake.':(hits.length===1?'One heart':hits.length+' hearts')+' at '+hits.map(j=>(j+1)+' with '+(fourIndex(j)+1)).join(' · ')+'.';
+ $('answer').textContent=result;
+ $('dial').setAttribute('aria-label','Two’s closed beats '+teeth(2).map(k=>k+1).join(', ')+'. Four’s closed beats '+teeth(4).map(k=>k+1).join(', ')+'. '+result);
+ $('size').textContent=n===9?'Try seven':'Back to nine';
+ press('flip',dir<0);
+ $('hint').textContent=n===9?'Can you lose the heart? Try all nine settings.':'Both wheels have 1, 2 and 4 marked. Try to keep the moon awake.';
+ draw();
+}
+function move(change){
+ stop();offset=wrap(offset+change);dial();
+}
+function setup(k){
+ stop();n=k;offset=0;dir=1;pos=0;dial();
+}
+$('less').onclick=()=>move(-1);
+$('tick').onclick=()=>move(1);
+$('dial').onclick=()=>move(1);
+$('flip').onclick=()=>{dir*=-1;move(0)};
+$('reset').onclick=()=>setup(9);
+$('size').onclick=()=>setup(n===9?7:9);
+$('replay').onclick=()=>{setup(9);move(-3);$('show').click()};
+$('show').onclick=()=>{
+ stop();choose(0);$('calls').checked=true;
+ $('stage').scrollIntoView({block:'start'});$('roll').focus({preventScroll:true});roll();
+};
+$('step').onclick=()=>{stop();pos=wrap(pos+1);draw()};
+$('roll').onclick=roll;
+$('calls').onchange=()=>{$('curtain').hidden=true;draw()};
+names.forEach((k,j)=>$(k).onclick=()=>choose((j-1)*45));
+function slide(e){
+ const box=$('stage').getBoundingClientRect();
+ const unit=Math.min(box.width/920,box.height/462);
+ const x=45*(e.clientX-(box.x+box.width/2))/(154*unit);
+ choose(Math.abs(x)<3?0:x);
+}
+$('stage').onpointerdown=e=>{
+ if(e.button!==0)return;
+ $('stage').setPointerCapture(e.pointerId);slide(e);
+};
+$('stage').onpointermove=e=>{if($('stage').hasPointerCapture(e.pointerId))slide(e)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();choose(eye+(e.key==='ArrowRight'?15:-15));
+ }
+});
+dial();
+$('shop').hidden=false;
+$('controls').hidden=false;
+$('prologue').textContent='Slide across the glass or choose a seat. Can you catch the moon asleep?';
+document.body.classList.add('live');
+})();
+</script>
+</html>

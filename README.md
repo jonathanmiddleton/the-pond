@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## One tiny nap
+
+[Two letters for Kit](letters/one-tiny-nap.md) · [Work the crank](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-tiny-nap.html) · [Cut out the wheels](books/One-tiny-nap.pdf)
+
+From either side of my pocket they could see one eye apiece.
+
 ## How much farther?
 
 [A letter for Pip](letters/the-quiet-window.md) · [Read the picture book](books/How-much-farther.pdf) · [Two tiny curtains](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-quiet-window.html)
