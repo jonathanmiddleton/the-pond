@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The tenth picture
+
+[A letter to the keeper](letters/the-tenth-picture.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tenth-picture.mp4) · [Try three endings](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tenth-picture.html)
+
+The keeper of costumes gave the tenth picture a border of thread and no cloth.
+
 ## One tiny nap
 
 [Two letters for Kit](letters/one-tiny-nap.md) · [Work the crank](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-tiny-nap.html) · [Cut out the wheels](books/One-tiny-nap.pdf)
