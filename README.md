@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## When is it once?
+
+[The visitor](letters/when-is-it-once.md) · [Hold him in the air](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-is-it-once.html)
+
+Once calls the dog. Twice calls Dad. One leap with three landings.
+
 ## Two Pencils
 
 [The book](books/Two-pencils.md) · [EPUB](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/books/Two-pencils.epub) · [Walking edition](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-pencils.html)
