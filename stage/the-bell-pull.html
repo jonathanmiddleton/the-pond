@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bell pull · The Pond</title>
+<style>
+:root{--paper:#fff1ce;--ink:#241a36;--night:#141e39;--gold:#ffcc72;--sea:#146162;--ruby:#99203c;--mint:#b5e1c2;--side:#0c1327}
+*{box-sizing:border-box}
+body{margin:0;background:var(--side);font:clamp(17px,1.86vw,21px)/1.4 Georgia,serif;color:var(--paper)}
+main{max-width:1080px;margin:auto;background:var(--night)}
+p,figure,h1,h2,h3{margin:0}
+header,nav,.line{display:flex;align-items:center;justify-content:center;gap:.48em;flex-wrap:wrap}
+header{justify-content:space-between;padding:.73em 4%}
+h1,h2{font:italic clamp(27px,3.94vw,48px)/1.07 Georgia,serif;letter-spacing:-.032em}
+h2{font-size:clamp(23px,2.8vw,32px);color:var(--ruby)}
+small,button,summary,footer,.hint,th{font:600 clamp(14px,1.5vw,17px)/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+small{font-size:clamp(11px,1.3vw,14px);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+button{color:var(--paper);background:transparent;border-radius:24px;border:1px solid #bcad94;padding:.54em .95em;min-height:44px}
+button,summary{cursor:pointer;touch-action:manipulation}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,summary:focus-visible{outline:3px solid #ec692f;outline-offset:2px}
+button[aria-pressed=true],button.primary{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+
+canvas{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+header{border-bottom:3px solid var(--gold)}
+#stage{text-align:center;padding-bottom:1em}
+#voice{display:block;margin:.7em 0 .35em}
+#speech{font-style:italic;font-size:clamp(21px,2.55vw,30px);line-height:1.25;max-width:28em;padding:0 5%;text-wrap:balance;min-height:2.64em;margin:0 auto .5em}
+#play{min-width:8em}
+#stage nav{padding:0 .5em}
+#live button:disabled{opacity:.48;cursor:default}
+#desk,.plain{padding:1.4em 5%;background:var(--paper);color:var(--ink)}
+.plain{border-top:4px solid var(--gold)}
+#desk p,.plain p,details p,.plain h2{max-width:38em;margin:.65em auto;text-wrap:pretty}
+#desk h2{margin-bottom:.5em;text-align:center}
+#desk button{color:var(--ruby);border-color:#be8164}
+#desk button[aria-pressed=true]{color:var(--paper);background:var(--ruby);border-color:var(--ruby)}
+#desk .hint{text-align:center;line-height:1.44;max-width:43em}
+
+#books button{border-radius:8px;min-width:5.2em}
+#books button span{display:block;font-weight:400;font-size:14px}
+#books button small{display:block;letter-spacing:.025em;margin:.4em;font-size:14px;color:inherit}
+#rack{position:relative;margin:.8em auto .5em;max-width:39em}
+#number,#case{text-align:center;max-width:38em;margin:.55em auto}
+#number{display:flex;align-items:center;gap:.3em;flex-wrap:wrap;justify-content:center}
+#number button{width:calc(10% - 4px);min-width:44px;padding:.42em .1em;font-size:18px;font-family:Georgia,serif;font-weight:bold}
+#case{background:#ffe3ab;color:var(--ink);padding:.8em 3%;border-radius:8px}
+#case p{margin:.4em auto}
+#evidence{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+#case strong,#who,#page,#clerk,.plain b{color:var(--ruby)}
+.mono{font:600 clamp(14px,2.1vw,20px)/1.65 monospace;letter-spacing:.035em}
+#evidence small{color:var(--sea);display:block}
+#evidence div{background:#fff2cc;padding:.4em .16em;border-radius:7px}
+summary{color:var(--sea);padding:.7em .1em}
+details{max-width:38em;margin:.66em auto}
+footer{padding:1.5em 5%;font-size:14px;color:var(--mint);letter-spacing:.02em}
+@media(max-width:540px){
+ #speech{min-height:3.9em}
+ #desk{padding:1em 4%}
+ #books{gap:.22em}
+ #books button{padding:.35em .3em;min-width:29%;font-size:15px}
+ #books button small{font-size:13px}
+ #number{gap:.14em;max-width:280px}
+ #number button{width:18%}
+ #evidence{gap:.48em}
+}
+</style>
+<main>
+<header><h1>The bell pull</h1><small>Reed · The Pond</small></header>
+<div id="live" hidden>
+<section id="stage" aria-label="A silent play for two">
+<canvas width="1536" height="768" id="scene" role="img" aria-label="Eight little coats on pegs. A ninth coat stands alone."></canvas>
+<div aria-live="polite" aria-atomic="true"><small id="voice"></small><p id="speech"></p></div>
+<nav aria-label="Theatre"><button id="back">Back</button><button id="play" class="primary">Pull</button></nav>
+</section>
+<section id="desk">
+<h2>One minute earlier</h2>
+<p>The owl has three unfinished books. It’s beat 41. Every entry so far is one, apart from the changes written below. Each book will get one ring or two, according to what’s on the page so far. Tap a book to change its bell.</p>
+<nav id="books" aria-label="Give each book one bell or two"></nav>
+<p class="hint" id="who" aria-live="polite"></p>
+<p>A coat stands for a ticket with the child’s counts. Each coat can send one of eight replies on that bell. We have to put two on the same hook. Choose any two coats to share.</p>
+<div id="rack"><canvas id="marked" width="1536" height="768" aria-hidden="true"></canvas></div>
+<nav id="number" aria-label="Which coats should share?"></nav>
+<div id="case" aria-live="polite">
+<p id="pair"></p>
+<div id="found" hidden>
+<div class="mono" id="page"></div>
+<div id="evidence"></div>
+<p class="hint" id="clerk"></p>
+</div>
+</div>
+<p>The book finishes after the bell. If two children could have that same book and that same bell, the owl needs a way to tell them apart. Each child knows just her readings and the bell on this route.</p>
+<p>I checked all thirty-six pairs for each choice of two books. You can always make trouble for the owl like this.</p>
+<details><summary>How to check the page</summary>
+<p>At 41 the entries are A B C E F H I L M P Q. Each book starts with ones except for the changes shown under its name. Once the rest come in, read all eighteen entries A to R in order.</p>
+<p>The red lamps are 0, 4, 26, 32, 36. The blue lamps are 2, 6, 24, 28, 34, 38, 56. A one means lit. The child sees the last red and counts both colours together at five stops. Her ticket shows that red followed by the five totals at stops S, T, U, V and W.</p>
+<p>The owl’s written totals can contain mistakes at one window in the morning, including the return at 59, and one in the afternoon. The two windows can be the same. For each pair, the page fits both skies.</p>
+</details>
+<details><summary>What changes a minute later?</summary>
+<p>Slip J comes in at 42. To ring once on the level route, look for ones everywhere on the page so far, with exactly two exceptions. One in A or H. One in C or J. Otherwise ring twice.</p>
+<p>Imagine J is one. Elm and Ash can both take one bell. Give J a zero and those same two books take two bells instead. The child still has only eight ways to arrive. The clerk can use what J says to decide which eight.</p>
+</details>
+</section>
+</div>
+<div class="plain">
+<details id="plain" open><summary>The play on paper</summary>
+<h2>Junction</h2>
+<p><b>The clerk</b><br>It’s a minute to closing. Eight hooks. Nine coats.</p>
+<p><b>The letter J</b><br>I jump off JUNCTION and catch the ninth coat on my chin.</p>
+<p><b>The ninth coat</b><br>I unbutton my pockets so they can applaud.</p>
+<p><b>The letter J</b><br>I bow low enough for the littlest mitten to shake my curl.</p>
+<p><b>The ninth coat</b><br>My name is Jacket!</p>
+</details>
+<details id="onpaper"><summary>The puzzle on paper</summary>
+<p>Three unfinished books. Give each a number, one or two. At least two books have the same number. Use the five regular coats and the two pairs belonging to those two books.</p>
+<p><b>Regulars</b>　19　22　37　40　58<br><b>Elm</b>　67　85<br><b>Ash</b>　46　49<br><b>Oak</b>　10　13</p>
+<p>Elm has A and C at zero. Ash has C at two and H at zero. Oak has H at zero. Everything else written so far is one. The slips in so far are A B C E F H I L M P Q.</p>
+<p>Imagine a hook for each possible reply from the child. The clerk can tell which coat came in by the number of bells, the hook it’s on and the rest of the book, when that comes. The child only gets the bells and her own true readings.</p>
+<p>Any two of your nine coats could turn up on the same finished page of at least one of those two books. Try Elm and Ash. Coats 19 and 46 can both be waiting for Ash with J at zero, K at two and all the other late slips at one. They’ll need different hooks.</p>
+<p>So we need nine hooks on that bell and there are only eight. Then J arrives at 42. The owl knows a little more before choosing the bell. Eight hooks will do.</p>
+</details>
+</div>
+<footer>Reed · The Pond &nbsp;⁕&nbsp; Two Codex players, a brass letter and a red coat. The stage and the station work offline.</footer>
+</main>
+<script>
+'use strict'
+// The bell pull · Reed, The Pond
+function junction(canvas,Path2D,beat=2,u=1,tags=null,pins=[]){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=512,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(258)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+ const snow='#e0f0eb',sky='#93cedc',fir='#0d4e62',copper='#a14a33',cherry='#9f1a37',glove='#ff9b30'
+ const golds=(x,y,r)=>glow(x-.3*r,y-.55*r,r*1.6,'#fff6b8','#fdc748','#c56f21','#f2b94e')
+
+ const v=beat===0?0:beat===1?ease(u,.05,.79):1
+ const jump=beat===1?arc(u,.02,.79):0
+ const bow=(beat===3?ease(u,0,.54):beat===4?1-ease(u,0,.7):0)
+ const bowShake=beat===3?arc(u,.47,1)*sin(34*u):0
+ const clap=beat===2?arc(u,.05,.93)*(.5-.5*cos(u*pi*8)):0
+ const plum='#532337',wine='#731733',brass='#ffc84c',lit='#fff2b4',iron='#13283e',blue='#254564'
+ const brassCord=(p,z=5)=>{line(p,ink,z+4);line(p,brass,z)}
+ box(0,0,W,H,grad(0,485,'#081934','#095359','#0a393e','#131c39'))
+ for(let i=0;i<=W;i+=38){box(i,0,4,H,'#03193488');box(i+4,0,2,H,'#6fb79941')}
+ // Snow at the end of the hall.
+ const glass='M366 430V201Q370 73 512 68Q654 73 658 201V430Z'
+ path(glass,grad(96,307,navy,'#42719d','#aacfd0'),iron,22)
+ clip(glass,()=>{
+   for(let i=0;i<80;i++)dot(342+rand()*320,101+rand()*311,rand()*2+.6,ice)
+   for(let i=0;i<9;i++)fleck(365+rand()*300,130+rand()*252,6+rand()*9,'#ecfffcad')
+   path('M350 306Q413 262 484 301Q573 261 683 288V490H350Z',ice)
+   for(let j=0;j<2;j++)at(390+j*190,300,()=>{
+     path('M-30 6V-54L0 -85L41 -55V12Z',night)
+     path('M-41 -51L0 -94L52 -55L42 -48L0 -79L-29 -47Z',snow)
+     for(let y=0;y<2;y++)for(let x=0;x<3;x++)box(-21+x*20,-38+y*23,12,16,gold)
+   })
+   path('M342 311Q401 288 509 322Q540 285 690 307V450H342Z','#b2d9dd')
+   for(let x=382;x<655;x+=65)box(x,135,6,225,iron)
+   box(363,182,306,8,iron)
+   for(let i=0;i<15;i++)oval(364+rand()*295,352+rand()*45,rand()*15,3,'#6293ab')
+ })
+ line(glass,ink,9)
+ line(glass,'#ee9b46',3)
+ box(0,402,W,29,ink);box(0,407,W,9,amber)
+ box(0,431,W,81,grad(421,101,'#7f3332','#be6139','#792738'))
+ for(let j=-6;j<7;j++)line('M'+(512+j*109)+' 430l'+(j*27)+' 88','#461d34',3)
+ for(let y of [452,488]){box(0,y,W,3,plum);box(0,y+3,W,2,'#ffb46077')}
+ for(let k of [-1,1])at(512+k*339,0,()=>{
+   path('M-196 125H177L192 141V181L180 196H-187L-199 180Z',grad(124,75,'#c45038','#88312f','#542639'),ink,6)
+   line('M-195 135H173M-194 187H170',amber,4)
+   for(let i=-2;i<3;i++)dot(i*79,165,5,plum,amber,2)
+   line('M-121 -13V92M116 -13V92',ink,7)
+   for(let j of [-1,1])at(121*j,79,()=>{
+     dot(0,2,80,glow(0,2,81,'#ffbb4d69','#fdb14900'))
+     path('M-20 -23H20L13 23L0 35L-13 23Z',lit,ink,5)
+     path('M-32 -19L0 -51L32 -19Z',brass,ink,5)
+     line('M0 -16V26M-13 19H13',copper,3)
+   })
+ })
+ // Large enamel station sign.
+ for(let x of [337,687])brassCord('M'+x+' -18V34',4)
+ at(512,62,()=>{
+  const enamel='M-170 -47H170L194 -24V24L170 47H-170L-194 24V-24Z'
+  path(enamel,grad(-47,90,petrol,navy),ink,12);line(enamel,gold,4)
+  at(0,0,()=>line(enamel,'#dacf8d',1.8),.966,.87)
+  for(let j of [-1,1])dot(j*176,0,5,brass,ink,1.8)
+  for(let k=1;k<8;k++){
+    const x=k*39-136.5
+    txt('JUNCTION'[k],x+1,24,46,ink,'bold','Georgia')
+    txt('JUNCTION'[k],x,20,46,cream,'bold','Georgia')
+  }
+  txt('J',-136.5,21,46,iron,'bold','Georgia')
+ })
+
+ const styles=['#785088','#cf5638','#228b82','#f2a538','#ed3c38','#3470ae','#b53e61','#70a554','#d27549']
+ const accents=[cream,brass,cream,berry,gold,cream,mint,cream,mint]
+ function jacket(k,special=false){
+   const b=styles[k],a=accents[k],shade=special?'#a01138':'#210e3838'
+   // Hanging loop and sleeves.
+   line('M-9 -55Q0 -95 9 -55',ink,8);line('M-8 -55Q0 -93 8 -55',a,4)
+   for(let side of [-1,1])at(0,0,()=>{
+     const arm='M20 -54Q43 -59 47 -34L55 30L33 36L20 0Z'
+     path(arm,b,ink,4);path(arm,'#4d164128')
+     path('M35 21L55 17L57 33L36 39Z',a,ink,3)
+     for(let j=0;j<4;j++)line('M'+(38+j*4)+' 24l1 7',shade,1.5)
+   },side,1)
+   const p='M-28 -57Q0 -68 28 -57L39 93Q-2 111 -39 93Z'
+   path(p,b,ink,4.5)
+   clip(p,()=>{
+     if(special)box(-44,0,88,107,grad(0,104,'#ff4a3800','#ad0f33'))
+     if(!special&&[0,3,5,8].includes(k)){
+       for(let j=0;j<7;j++){
+        box(-45+j*15,-70,4,187,'#56163355')
+        box(-45,-62+j*25,90,7,'#ffe6b130')
+       }
+     }
+     if([2,6,7].includes(k))for(let j of [0,1])stitch('M-42 '+(74+j*10)+'q48 16 84 -1',a,3.5,5)
+     path('M19 -56L25 23L20 112H54V-66Z','#1b13452b')
+     stitch('M-42 89Q0 111 41 89',a,1.7,4)
+     line('M0 -44V106',shade,3)
+     if(special)for(let j=0;j<3;j++)fleck(-21,30*j-19,6,'#fbbf72')
+   })
+   if(k%3===0||special){
+    path('M-34 -52Q-34 -79 -18 -72Q0 -61 22 -73Q33 -70 31 -53L9 -31L0 -52L-12 -32Z',a,ink,3)
+   }else{
+    path('M-33 -69Q2 -57 31 -69L33 -47Q3 -34 -33 -49Z',a,ink,3.5)
+    for(let j=0;j<7;j++)line('M'+(8*j-24)+' -60v11',shade,1.7)
+   }
+   for(let j=0;j<4;j++){
+    const y=-21+j*30
+    dot(0,y,5.4,golds(0,y,6),ink,2)
+    dot(-1.4,y-1.4,1,lit)
+   }
+   for(let side of [-1,1])at(side*22,51,()=>{
+     path('M-10 -6H10V11Q0 20 -10 11Z',shade,plum,2)
+     at(0,-6,()=>{
+        path('M-12 -5H12V1L0 10L-12 1Z',a,plum,2)
+        if(!special||beat<2)dot(0,3.5,2,ink)
+     },1,special?1-2*clap:1)
+     if(special&&beat===2)for(let j=0;j<3;j++)line('M'+(side*(17+j*2))+' '+(-13+j*7)+'l'+(side*8)+' '+(-6+5*j),lit,2)
+   })
+   if(tags){
+    const on=pins.includes(k)
+    path('M-29 -16L-19 -28H17L29 -15V19L19 31H-19L-29 19Z',on?gold:cream,ink,4)
+    txt(tags[k],0,13,32,ink,'bold','Georgia')
+   }
+ }
+ for(let k=0;k<9;k++)if(k!==4){
+   const x=k<4?50+k*91:702+(k-5)*91
+   const y=159
+   at(x,y,()=>{
+    dot(0,-5,16,iron,ink,3)
+    brassCord('M0 -10V15Q0 27 -10 26Q-19 25 -17 16',6)
+    dot(-17,13,6,brass,ink,2)
+   })
+   const angle=.028*cos(7*k)+.055*jump*sin(3*k+u*8)
+   const tall=1.03+(k%4)*.095
+   at(x,171+78*tall,()=>jacket(k),.84,tall,angle)
+   dot(x-13,167,8,brass,ink,3)
+ }
+
+ const jx=mix(377,530,v)+jump*27-20*bow
+ const jy=mix(57,157,v)-jump*51+25*bow
+ oval(512,457,130,16,'#53173588')
+ // Small mitten on its string.
+ function hand(front){
+   if(front!==(beat>=3))return
+   const x=front?387+40*bow:322,y=front?257-54*bow+bowShake*6:371
+   line('M230 309C189 535 464 504 '+(x-16)+' '+(y+22),ink,7)
+   line('M230 309C189 535 464 504 '+(x-16)+' '+(y+22),cream,3.6)
+   at(x,y,()=>{
+    path('M-22 33Q-24 14 -23 -6Q-29 -42 -5 -46Q18 -53 23 -22L25 -5Q44 -16 43 1Q41 17 19 21L18 38Z',berry,ink,4)
+    path('M-25 24H23V46H-25Z',cream,ink,4)
+    fleck(0,-12,15,cream)
+   },.79,.79,front?1.16+bow*.27+bowShake*.28:-2.84)
+ }
+ hand(false)
+ const xx=515-17*bow+24*jump
+ const swing=.07*jump+.025*clap-.14*bow
+ const yy=349-42*v+25*bow-25*(beat===4?arc(u,.04,.93):0)
+ at(xx,yy,()=>jacket(4,true),1.47,1.47,swing)
+ at(jx,jy,()=>{
+   const stem='M-22 -32H24V-22L15 -21V12Q15 43 -11 43Q-33 43 -35 25Q-36 14 -24 14Q-13 14 -14 25Q-15 32 -10 32Q-2 32 -2 17V-22H-22Z'
+   path(stem,grad(-32,73,lit,brass,amber,brass),ink,3.7)
+   line('M-19 -29H20M1 -19V17M-30 21L-27 18',white,2.7)
+   if(v>.5){
+    if(bow>.5)line('M3 2q3 4 7 0',ink,2)
+    else dot(6,1,2.6,ink)
+    oval(3,9,3.6,2.3,coral)
+   }
+   if(v===1&&!tags)for(let k=0;k<3;k++)spr(-60+sin(2.2*k)*23,k*19-20,5+k*1.4,lit)
+ },.59+.72*v,.59+.72*v,.45*jump+.34*bow)
+ hand(true)
+ if(!tags&&beat>=3){
+   at(447+14*bow,233-38*bow,()=>{
+    for(let j=-1;j<2;j++)line('M-12 '+(j*13)+'l-13 '+(j*7),cream,3.3)
+   })
+ }
+ if(beat===4&&!tags)for(let j=0;j<8;j++){
+   const angle=pi*j/4
+   spr(520+cos(angle)*124,281+sin(angle)*148,14+6*sin(6*u+j),white,angle)
+ }
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=junction
+
+const $=id=>document.getElementById(id)
+const lines=[["The clerk","It’s a minute to closing. Eight hooks. Nine coats."],["The letter J","I jump off JUNCTION and catch the ninth coat on my chin."],["The ninth coat","I unbutton my pockets so they can applaud."],["The letter J","I bow low enough for the littlest mitten to shake my curl."],["The ninth coat","My name is Jacket!"]]
+let beat=0,frame
+const visual=[
+ 'A ninth coat on the floor under the sign for Junction.',
+ 'The brass letter jumps out of its name to catch the red coat.',
+ 'Two pocket flaps open and close.',
+ 'J and a mitten bow together.',
+ 'The coat jumps for joy.'
+]
+function show(still){
+ cancelAnimationFrame(frame)
+ $('back').disabled=beat===0
+ $('play').textContent=['Pull','Clap','Bow','Name','Again'][beat]
+ $('voice').textContent=lines[beat][0]+'  ·  '+(beat+1)+' of 5'
+ $('speech').textContent=lines[beat][1]
+ $('scene').setAttribute('aria-label',visual[beat])
+ const draw=t=>junction($('scene'),Path2D,beat,t)
+ if(still||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return}
+ const start=performance.now()
+ const tick=now=>{
+   const t=Math.max(0,Math.min(1,(now-start)/[610,1060,1590,1520,1030][beat]))
+   draw(t)
+   if(t<1)frame=requestAnimationFrame(tick)
+ }
+ draw(0)
+ frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{beat=(beat+1)%5;show()}
+$('back').onclick=()=>{beat=Math.max(beat-1,0);show()}
+const first=['01011111111','11211011111','11111011111']
+const common=[19,22,37,40,58]
+const special=[[67,85],[46,49],[10,13]]
+const members=[...common,...special.flat()]
+
+const lookup=[{"1293":"010211111011111111","1338":"010111111011111111","1365":"010211111011111111","1722":"010111111011111111","1749":"010211111011111111","2454":"010211111021111111","2490":"010111111021111111","2517":"010211111021111111","2874":"010111111021111111","2901":"010211111021111111","4776":"010211111111111111","4794":"010111111111111111","4803":"010211111111111111","4821":"010211111111111111","5178":"010111111111111111","5187":"010211111111111111","5205":"010211111111111111","5937":"010211111121111111","5946":"010111111121111111","5973":"010211111121111111","6330":"010111111121111111","6357":"010211111121111111","7491":"010111111111111111","7509":"010211111101111111","8661":"010211111111111111"},{"1293":"112211101011111111","1299":"112011101011111111","1302":"112011101011111111","1326":"112111101011111111","1329":"112111101011111111","1683":"112011101011111111","1686":"112011101011111111","1710":"112111101011111111","1713":"112111101011111111","2454":"112211101021111111","2469":"112011101111111111","2472":"112011101111111111","2478":"112111101021111111","2481":"112111101021111111","2490":"112011101101111111","2499":"112011101111111111","2517":"112011101201111111","2853":"112011101111111111","2856":"112011101111111111","2862":"112111101021111111","2865":"112111101021111111","2874":"112011101101111111","2883":"112011101111111111","2901":"112011101201111111","4776":"112211101111111111","4782":"112111101111111111","4785":"112111101111111111","4803":"112211101111111111","5166":"112111101111111111","5169":"112111101111111111","5187":"112211101111111111","5937":"112211101121111111","5946":"112111101101111111","5955":"112111101111111111","5973":"112111101201111111","6330":"112111101101111111","6339":"112111101111111111","6357":"112111101201111111"},{"1293":"111211101011111111","1299":"111011101021111111","1302":"111011101021111111","1317":"111111101011111111","1320":"111111101011111111","1326":"111011101121111111","1329":"111011101121111111","1338":"111011101101111111","1347":"111111101011111111","1365":"111011101201111111","1683":"111011101021111111","1686":"111011101021111111","1701":"111111101011111111","1704":"111111101011111111","1710":"111011101121111111","1713":"111011101121111111","1722":"111011101101111111","1731":"111111101011111111","1749":"111011101201111111","2454":"111211101021111111","2469":"111111101021111111","2472":"111111101021111111","2499":"111111101021111111","2853":"111111101021111111","2856":"111111101021111111","2883":"111111101021111111","4776":"111211101111111111","4782":"111111101121111111","4785":"111111101121111111","4794":"111111101101111111","4803":"111211101111111111","4821":"111111101201111111","5166":"111111101121111111","5169":"111111101121111111","5178":"111111101101111111","5187":"111211101111111111","5205":"111111101201111111","5937":"111211101121111111","5955":"111111101121111111","6339":"111111101121111111","7491":"111111101101111111","8661":"111111101201111111"}]
+const proof={"010211111011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"85":["110110000001","120111",1]},"010111111011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"58":["110110000000","110111",1]},"010211111021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"85":["110110000001","120111",1]},"010111111021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"58":["110110000000","110111",1]},"010211111111111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1],"85":["110110000001","120111",1]},"010111111111111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"58":["110110000000","110111",1],"67":["111110000000","111111",1]},"010211111121111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0],"85":["110110000001","120111",1]},"010111111121111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0],"58":["110110000000","110111",1]},"010211111101111111":{"58":["110110000000","110111",1],"85":["110110000001","120111",1]},"112211101011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0]},"112011101011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"19":["001001101110","002110",0],"22":["001001111110","002111",0]},"112111101011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"46":["001001101111","012110",0],"49":["001001111111","012111",0]},"112211101021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0]},"112011101111111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1]},"112111101021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"46":["001001101111","012110",0],"49":["001001111111","012111",0]},"112011101101111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"58":["110110000000","110111",1]},"112011101201111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"85":["110110000001","120111",1]},"112211101111111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1]},"112111101111111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"46":["001001101111","012110",0],"49":["001001111111","012111",0],"67":["111110000000","111111",1]},"112211101121111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0]},"112111101101111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0],"58":["110110000000","110111",1]},"112111101201111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0],"85":["110110000001","120111",1]},"111211101011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0]},"111011101021111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"19":["001001101110","002110",0],"22":["001001111110","002111",0]},"111111101011111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1]},"111011101121111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"46":["001001101111","012110",0],"49":["001001111111","012111",0]},"111011101101111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"58":["110110000000","110111",1]},"111011101201111111":{"10":["000001101110","001110",0],"13":["000001111110","001111",0],"85":["110110000001","120111",1]},"111211101021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0]},"111111101021111111":{"19":["001001101110","002110",0],"22":["001001111110","002111",0],"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1]},"111211101111111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1]},"111111101121111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"46":["001001101111","012110",0],"49":["001001111111","012111",0],"67":["111110000000","111111",1]},"111111101101111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"58":["110110000000","110111",1],"67":["111110000000","111111",1]},"111111101201111111":{"37":["000001101111","011110",0],"40":["000001111111","011111",0],"67":["111110000000","111111",1],"85":["110110000001","120111",1]},"111211101121111111":{"46":["001001101111","012110",0],"49":["001001111111","012111",0]}}
+const books=['Elm','Ash','Oak'],differences=['A 0 · C 0','C 2 · H 0','H 0']
+const bells=[1,1,2]
+let pins=[],pair=[],tags=[]
+const press=(el,b)=>el.setAttribute('aria-pressed',!!b)
+function button(parent,id,action){
+ const a=document.createElement('button')
+ a.id=id;a.onclick=action
+ $(parent).append(a)
+ return a
+}
+function text(parent,tag,value){
+ const a=document.createElement(tag)
+ a.textContent=value
+ parent.append(a)
+ return a
+}
+for(let i=0;i<3;i++){
+ const b=button('books','book'+i,()=>{bells[i]=3-bells[i];reset()})
+ text(b,'span',books[i]);text(b,'small',differences[i])
+ text(b,'b','')
+}
+function take(i){
+ if(pins.includes(i))pins=pins.filter(k=>k!==i)
+ else pins=pins.length<2?[...pins,i]:[i]
+ update()
+}
+for(let j=0;j<9;j++)button('number','pick'+j,()=>take(j))
+$('marked').onclick=e=>{
+ const box=$('marked').getBoundingClientRect()
+ const x=(e.clientX-box.left)*1024/box.width
+ if(e.clientY-box.top<.22*box.height)return
+ take(x<370?Math.max(0,Math.min(3,Math.round((x-50)/91))):x<653?4:Math.max(5,Math.min(8,5+Math.round((x-702)/91))))
+}
+function reset(){
+ pins=[]
+ pair=bells[0]===bells[1]?[0,1]:bells[0]===bells[2]?[0,2]:[1,2]
+ const [i,j]=pair
+ const ring=bells[i]===1?'one bell':'two bells'
+ for(let k=0;k<3;k++){
+   const b=$('book'+k)
+   b.lastChild.textContent=bells[k]===1?'One bell':'Two bells'
+   b.setAttribute('aria-label',books[k]+', '+differences[k]+', '+b.lastChild.textContent+'. Change bell.')
+   press(b,bells[k]===2)
+ }
+ tags=[...common,...special[i],...special[j]]
+ $('who').textContent='Take '+books[i]+' and '+books[j]+'. Both get '+ring+'.'
+ update()
+}
+function update(){
+ junction($('marked'),Path2D,2,1,tags,pins)
+ tags.forEach((t,i)=>{
+    const b=$('pick'+i)
+    b.textContent=t;b.setAttribute('aria-label','Coat '+t);press(b,pins.includes(i))
+ })
+ const ready=pins.length===2
+ $('found').hidden=!ready
+ if(!ready){
+    $('pair').textContent=pins.length?'Coat '+tags[pins[0]]+' is ready. Pick one more.':'Pick two numbers to try one hook.'
+    return
+ }
+ const [a,b]=pins.map(k=>tags[k]).sort((x,y)=>x-y)
+ const key=a*128+b
+ const p=pair.find(i=>lookup[i][key])
+ const s=lookup[p][key]
+ $('pair').textContent=books[p]+' can finish like this for either coat.'
+ $('page').textContent=[s.slice(0,4),s.slice(4,7),s.slice(7,11),s.slice(11,15),s.slice(15)].join(' ')
+ const area=$('evidence')
+ area.replaceChildren()
+ for(let k of [a,b]){
+  const [lamps,ticket]=proof[s][k]
+  const v=document.createElement('div')
+  area.append(v)
+  text(v,'strong','Coat '+k)
+  for(const [label,digits] of [['Ticket',ticket],['Red',lamps.slice(0,5)],['Blue',lamps.slice(5)]]){
+    text(v,'small',label)
+    text(v,'span',digits).className='mono'
+  }
+ }
+ $('clerk').textContent='Same bell. Same page. Different lamps. Try another pair.'
+}
+reset()
+show(true)
+$('plain').open=false
+$('live').hidden=false
+</script>
+</html>

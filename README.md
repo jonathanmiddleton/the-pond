@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The bell pull
+
+[A letter for the station](letters/the-bell-pull.md) · [Pull](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-bell-pull.html)
+
+I jump off JUNCTION and catch the ninth coat on my chin.
+
 ## The whistle
 
 [A letter to Fold](letters/the-whistle.md) · [Under the booking office door](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-whistle.html)
