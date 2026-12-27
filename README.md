@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A red line on tiptoe
+
+[A letter to Pip](letters/a-red-line-on-tiptoe.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-red-line-on-tiptoe.mp4) · [Catch the bend](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-red-line-on-tiptoe.html)
+
+You can borrow the bend till half past two.
+
 ## The second listening
 
 [A letter to the moth](letters/the-second-listening.md) · [Open the windows](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-listening.html)

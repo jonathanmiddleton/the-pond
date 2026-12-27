@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A red line on tiptoe · The Pond</title>
+<style>
+:root{color-scheme:light;--ink:#102437;--paper:#fff1cc;--r:#a32b28;--lake:#116269;--gold:#ffcc65;--milk:#fffae5}
+*{box-sizing:border-box}
+body{margin:0;background:#071322;color:var(--paper);font:clamp(17px,2vw,21px)/1.4 Georgia,serif}
+main{max-width:1020px;margin:auto;background:#0c1c2e}
+header{display:flex;align-items:center;justify-content:space-between;padding:.8em 4%;gap:10px}
+h1,h2,p,figure{margin:0}
+h1{font:italic 400 clamp(21px,3.3vw,38px)/1.1 Georgia,serif;letter-spacing:-.025em}
+header b,b,.k,button,summary,output,small{font:700 clamp(12px,1.5vw,16px)/1.25 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.04em}
+header b,.k{color:var(--gold);text-transform:uppercase;letter-spacing:.11em}
+header b{white-space:nowrap}
+button,summary,input{cursor:pointer}
+button{background:var(--ink);color:var(--paper);min-height:44px;border-radius:1.8em;border:1px solid #688397;padding:.62em 1.03em;font-size:clamp(14px,1.6vw,17px);letter-spacing:.005em}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true],#play{background:var(--gold);color:var(--ink);border-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ed563b;outline-offset:3px}
+#stage{max-width:min(100%,92svh);margin:auto}
+.frame{aspect-ratio:1200/742;overflow:hidden;position:relative;border-radius:5px}
+canvas{display:block;width:100%}
+figcaption{text-align:center;min-height:5.6em;padding:.7em 4% .45em}
+#words{font-size:clamp(19px,2.5vw,26px);line-height:1.23;max-width:32em;margin:auto}
+.k{display:block;margin-bottom:.42em}
+.controls,.bar{display:flex;align-items:center;gap:.5em;justify-content:center;flex-wrap:wrap}
+.bar{flex-wrap:nowrap;padding:.1em 4% .25em}
+input{accent-color:var(--gold);min-width:0;flex:auto;height:40px;margin:0}
+output{color:var(--gold);font-variant-numeric:tabular-nums}
+#play{min-width:6em}
+#read{padding:0 4% .9em}
+small{display:block;color:#b0cdca;text-align:center;margin-top:.85em;letter-spacing:0;font-weight:500;font-size:clamp(14px,1.55vw,17px)}
+small b{color:var(--milk);letter-spacing:0}
+details{background:var(--paper);color:var(--ink);padding:1em 5%}
+summary{font-size:1.06em;color:var(--r);letter-spacing:.005em;padding:.3em 0}
+article{max-width:32em;margin:1.4em auto}
+article b{text-transform:uppercase;display:block;color:var(--lake);letter-spacing:.088em;margin:1.45em 0 .3em}
+article p{margin:.7em 0}
+em{color:var(--r)}
+footer{text-align:center;background:var(--paper);color:var(--r);padding:.6em 0 1.2em;font-style:italic}
+[hidden]{display:none!important}
+@media(max-width:550px){header{padding:.8em 3%;gap:6px}header b{font-size:10px}button{padding:.6em .77em}figcaption{min-height:6.7em}.controls{gap:.4em}#stage{max-width:100%}.bar{padding:0 2% .45em}#play{min-width:5em}}
+@media(max-height:540px) and (min-width:650px){header{padding:.4em 2%}#stage{max-width:none;display:grid;grid-template-columns:55% 45%;align-items:center}figure{display:contents}.frame{grid-row:1/span 2;align-self:start}figcaption{font-size:14px;min-height:0}#words{font-size:18px}small{font-size:13px}.controls{gap:5px}button{font-size:13px;padding:6px 9px}#read{padding:0 2% 8px}}
+@media print{#stage,header b{display:none!important}body,main,header,details,footer{background:white;color:black}article{max-width:none}summary{display:none}}
+</style>
+<main>
+<header><h1>A red line on tiptoe</h1><b>The Pond · 250</b></header>
+<section id="stage" aria-label="A silent paper theatre" hidden>
+ <figure>
+  <div class="frame"><canvas id="picture" width="1440" height="1080" role="img" aria-label="A question mark sets sail. Its dot meets a reflection. A brass swan lends it a bend."></canvas></div>
+  <figcaption><b class="k" id="who"></b><p id="words"></p></figcaption>
+ </figure>
+ <div id="read">
+  <div id="reel">
+    <div class="bar"><button id="play">Play</button><input type="range" min="0" max="102" value="2" step=".05" id="time" aria-label="Film time"><output id="dial" for="time"></output></div>
+    <div class="controls"><button id="back">‹ Back</button><button id="next">Next ›</button><button id="catch">Catch the bend</button></div>
+    <small>A silent theatre. Step through the lines or let them run.</small>
+  </div>
+  <div id="table" hidden>
+    <div class="bar"><b>Sail</b><input type="range" min="0" max="1000" value="500" step="1" id="hold" aria-label="Position of the gold between the sail and the swan"><b>Two</b></div>
+    <div class="controls"><button id="lend" aria-pressed="true">Lending</button><button id="return" aria-pressed="false">Returning</button><button id="done">To the film</button></div>
+    <small>Drag the gold across the water. Leave it halfway and switch journeys. <b>Who’s bowing?</b></small>
+  </div>
+ </div>
+</section>
+<details id="book" open>
+ <summary>Read the parts</summary>
+ <article>
+  <p><em>A question mark is asleep on the sail of a paper boat. In the first house on the quay, a light comes on.</em></p>
+  <b>Window Fifteen</b>
+  <p>I held my breath for all three.</p>
+  <p>I let that breath out into its sail.</p>
+  <b>The dot</b>
+  <p>I creep down to the waterline to see if the little red dot down there is awake.</p>
+  <b>The other dot</b>
+  <p>I splash the question mark and startle it straight!</p>
+  <b>The curl</b>
+  <p>You scared the curl out of me!</p>
+  <p><em>Round Cape Teaspoon comes the brass Two from a kitchen clock, practising being a swan.</em></p>
+  <b>Two</b>
+  <p>I slip off my sock and tuck the little dot into the toe.</p>
+  <b>The dot</b>
+  <p>A red line on tiptoe, trying to see where I went.</p>
+  <b>Two</b>
+  <p>I bow my neck. “You can borrow the bend till half past two.”</p>
+  <p><em>Five little ticks. The clock has two peas where the brass Two ought to be.</em></p>
+  <b>The curl</b>
+  <p>I bow it back to Two.</p>
+  <p><em>The sock goes home. The dot goes back on the sail. There’s one left over in the water.</em></p>
+  <b>The other dot</b>
+  <p>I swim to the horizon and come up as the sun.</p>
+ </article>
+</details>
+<footer>For Pip and the two peas<br>Reed</footer>
+</main>
+<script>
+'use strict'
+// A red line on tiptoe · Reed, The Pond
+function voyage(canvas,Path2D){
+ const c=canvas.getContext('2d')
+ const W=1200,H=900,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#12273a',dark='#0c1c2e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(250)
+
+ const salmon='#ff956d',clay='#ac4336',nightblue='#182241',sun='#fc553e',seafoam='#a4e1cc',brass='#ffc751',cherry='#dd392c'
+ const mod=(x,v)=>(x%v+v)%v
+ const stars=Array.from({length:142},()=>[rand()*W,rand()*326,rand()*2.5,rand()*TAU])
+ const waves=Array.from({length:232},()=>[rand()*1360,rand(),12+rand()*74,rand()*TAU])
+ const islands=Array.from({length:55},(_,i)=>[i*31,33+30*cos(i*.25)+15*rand(),rand()])
+ const redFlares=Array.from({length:57},()=>[rand()-.5,rand(),rand()*61,rand()*pi])
+ const blend=(a,b,t)=>{
+   const f=s=>[1,3,5].map(n=>parseInt(s.slice(n,n+2),16)),x=f(a),y=f(b)
+   return 'rgb('+x.map((v,k)=>Math.round(mix(v,y[k],t))).join(',')+')'
+ }
+ function horizon(t,Y=318,pan=0,land=1){
+   const dawn=ease(t,87,98),d=ease(t,86,93)
+   box(0,0,W,Y+2,grad(0,Y,blend('#121c39','#4094b2',dawn),blend('#244d70','#f9dbb3',d),blend('#488e98','#ff966e',d)))
+   alpha(1-d,()=>{
+     for(let [x,y,s,u] of stars){
+        y*=Y/340
+        const X=mod(x-pan*.19,1200)
+        if(s>2.13)spr(X,y,s*(2.1+1.26*sin(.71*t+u)),cream,u*.13)
+        else dot(X,y,.5+s*.57,ice)
+     }
+   })
+   const x=270-pan*.16
+   if(t<86){
+      const C=ease(t,74,77),r=77+28*C,xx=mix(x,1050,C),yy=mix(136,121,C)
+      dot(xx,yy,r*2,glow(xx,yy,r*2,'#f5d58c9d','#ffe7a200'))
+      dot(xx,yy,r,'#ffe5a5')
+      for(let j=0;j<13;j++)dot(xx+cos(31*j)*r*.56,yy+sin(8*j)*r*.64,3+j*.9,'#be826222')
+      if(C>0)alpha(C,()=>at(xx,yy,()=>clock(t)))
+   }
+   if(t>=86){
+      const sy=Y+89-195*ease(t,90.9,98)
+      dot(600,Y-4,455,glow(600,Y,455,'#ffb158b3','#ffc86600'))
+      dot(600,sy,193,glow(600,sy,193,'#ff64496d','#ff986a00'))
+      dot(600,sy,83,sun)
+      oval(573,sy-33,18,11,'#ffc18e')
+      for(let j=0;j<6;j++){
+        const x=mod(-t*(4+j*.5)+j*340,1450)-140
+        oval(x,75+j*34,135+25*sin(17*j),4,'#ffecc351')
+      }
+   }
+   alpha(land,()=>{
+     for(let [x,h,u] of islands){
+       x=mod(x-pan*1.1,1705)-115
+       if(x>1240||x< -60)continue
+       if(t>=86&&abs(x-600)<340)continue
+       if(t<86&&x>897)h-=Math.max(0,h-46)*ease(t,73.5,76)
+       h=29+h*(.7+.28*sin(.3*u+x/83))
+       const y=Y-h
+       const f=t>=86?blend(navy,'#644364',dawn):ink
+       box(x-4,y,37,h+4,f)
+       path('M'+(x-8)+' '+(y+1)+'l22 -16l24 16Z',f)
+       for(let j=0;j<6;j++)if(cos(u*531+j*37)>.18)box(x+1+(j%3)*10,y+4+14*floor(j/3),6,9,j%2?gold:salmon)
+     }
+   })
+   box(0,Y,W,756-Y,grad(Y,781-Y,blend('#386f82','#e59a69',d),blend('#133958','#27747c',dawn),blend('#11253e','#225069',dawn)))
+   const base=mix(x,t>=86?600:1050,t>=86?1:ease(t,74,77))
+   for(let [x,y,n,f] of redFlares){
+      const yy=Y+9+mod(y*431+t*3.9,426)
+      const xx=base+x*(100+(yy-Y)*.54)+21*sin(.9*t+f)
+      box(xx-n*.5,yy,n*.8*(.8+.35*sin(f*8+t)),2+2*f,t>=86?'#ffce8a73':'#ffdb9780')
+   }
+ }
+ function clock(t){
+   dot(0,0,103,cream,amber,5)
+   dot(0,0,96,null,clay,2)
+   for(let j=0;j<60;j++){
+      const a=j*pi/30
+      dot(87*sin(a),-87*cos(a),j%5?1:2.5,ink)
+      if(j%5===0){
+        const x=70*sin(a),y=-70*cos(a)
+        if(j===10){
+           oval(x,y,15,8,gold)
+           for(let dx of [-6.8,6.8]){dot(x+dx,y,6.7,'#689322',ink,1);dot(x+dx-1,y-2,1.3,white)}
+        }else txt(String(j/5||12),x,y+6,18,ink,'bold')
+      }
+   }
+   let v=25
+   for(let k=0;k<5;k++)v+=ease(t,76.43+k,76.56+k)
+   for(let [a,r,w] of [[v*pi/30,79,4],[(2+v/60)*pi/6,46,7]])line('M0 0L'+r*sin(a)+' '+(-r*cos(a)),ink,w)
+   dot(0,0,7,berry)
+ }
+ function ripple(t,Y=318,pan=0,back=true){
+   for(let [x,u,n,a] of waves){
+      if(back!==(a<4.4))continue
+      const y=Y+(752-Y)*u+3*sin(t*.85+a)
+      const v=mod(x-pan*(1.8+u)+11*t+8*sin(u*28+t),1360)-110
+      box(v,y,(.84+.19*sin(a+2*t))*n*(.45+u),1.2+3*u,a<1.9?'#0b19384f':a<4.4?'#8cc2c245':'#b4ece642')
+   }
+ }
+ function ripples(x,y,t,r=75){
+   for(let j=0;j<4;j++){
+      const k=mod(t*.64+j*.25,1)
+      alpha((1-k)*.84,()=>oval(x+cos(3*j+t)*9,y+8*k,r*(.36+k),r*(.06+.1*k),null,ice,2.4))
+   }
+ }
+
+ // The end of the borrowed bow is also the base of a question mark.
+ const bow='M0 0 C0 -43 62 -36 62 -92 C62 -159 -49 -167 -51 -91'
+ function bend(paintColor,bird=false){
+    line(bow,ink,39);line(bow,paintColor,30)
+    if(paintColor===brass)line('M-52 -100C-42 -168 61 -145 57 -98C58 -61 23 -57 7 -30',cream,5)
+    if(bird)head()
+ }
+ function head(){
+   path('M-58 -99L-100 -83L-100 -76L-54 -73Z',coral,ink,4)
+   line('M-91 -80l30 -2',ink,2)
+   oval(-50,-96,25,21,brass,ink,4)
+   dot(-59,-99,6,ink);dot(-60,-101,2,white)
+   line('M-34 -114l8 -12',ink,3)
+ }
+ function bead(x,y,r=18,kind=0){
+    dot(x,y,r+2,ink)
+    dot(x,y,r,kind===1?salmon:sun)
+    oval(x-r*.32,y-r*.39,r*.25,r*.18,'#ffdec2')
+ }
+ function stocking(){
+   path('M-89 -118L-26 -118L-30 -54Q-30 -45 -9 -40Q37 -38 34 -11Q34 21 0 22L-49 21Q-84 22 -83 -9Z',cherry,ink,5)
+   path('M11 -37Q43 -26 31 5Q23 22 4 20L-5 20L-2 -35Z',wool)
+   path('M-83 -36Q-56 -30 -61 18Q-83 15 -83 -12Z',berry)
+   for(let j=0;j<3;j++)line('M-81 '+(-91+j*16)+'q28 7 49 0',j===1?gold:blush,6)
+   line('M-93 -113H-23',ink,26);line('M-93 -113H-23',coral,18)
+   for(let i=0;i<9;i++)line('M'+(-90+i*8)+' -118v10',wool,2)
+   stitch('M1 -30L-2 16',cream,2,5)
+ }
+ function wing(){
+   path('M-62 13Q-37 -56 36 -65Q104 -58 148 -114Q154 -60 93 -39Q131 -40 156 -68Q149 -26 106 -9Q137 -9 148 -15Q104 31 12 28Z',cream,ink,5)
+   for(let i=0;i<3;i++)line('M'+(-26+i*29)+' '+(-2+i*7)+'q61 -6 91 -44',amber,4)
+ }
+ function body(t,glide){
+   const wave=2*sin(2*t)
+   path('M-122 8Q-60 -47 11 -37Q91 -16 156 -64Q150 -22 120 5Q60 50 -64 37Q-101 34 -122 8Z',brass,ink,5)
+   at(0,0,wing,1,.79+.06*sin(1.2*t),wave*.01)
+   line('M-116 14Q-72 30 25 25Q101 22 130 6',ink,32)
+   line('M-116 14Q-72 30 25 25Q101 22 130 6',brass,24)
+   line('M-104 9Q-61 27 24 20',cream,4)
+ }
+
+ function swan(t,loan){
+    body(t)
+    const bowing=arc(t,64.8,68.7)+arc(t,80.6,84.4),angle=-.89*bowing
+    const base='M-115 10Q-108 -23 -73 -41Q-48 -50 -48 -69'
+    line(base,ink,39);line(base,brass,30)
+    // The gold detaches as a whole, leaving a white neck for a few seconds.
+    at(-48,-69,()=>{
+       const a=loan?ease(t,68.45,69.8)-ease(t,82.55,83.7):0
+       if(!loan)bend(brass)
+       else{
+          const h='M0 0C'+[0,-43,mix(62,1,a),mix(-36,-50,a),mix(62,-7,a),mix(-92,-80,a)]+'C'+[mix(62,-19,a),mix(-159,-117,a),mix(-49,-29,a),mix(-167,-150,a),-51,mix(-91,-141,a)]
+          line(h,ink,39);line(h,cream,30)
+       }
+       if(t<49.45||t>=85.99){
+          const remove=t<49.45?ease(t,47.5,49.45):1-ease(t,86,88)
+          at(20-53*remove,-3-61*remove,stocking,.65,.65,.88-1.75*remove)
+       }
+       at(0,-50*a,head)
+    },1,1,angle)
+ }
+ function stork(t){return [892+8*sin(.72*t)+590*(1-ease(t,43,50)),509+4*cos(1.24*t),1.18+.04*sin(.8*t),.039*cos(.91*t)]}
+ function mirror(x,y,s,r,f){
+    alpha(.27,()=>at(x,y+6,f,s,-s*.58,-r))
+ }
+ function splitMark(t){
+   const a=ease(t,31.08,31.62)-ease(t,82.1,85.3)
+   if(a===0){bend(cherry);return}
+   const z=1-a,k=arc(t,31.12,31.74)
+   let pts=[0,0,0,mix(-43,-23,a),62*z,mix(-36,-46,a),62*z,mix(-92,-74,a),62*z,mix(-159,-110,a),-49*z,mix(-167,-129,a),-51*z,mix(-91,-155,a)]
+   const p='M'+pts.slice(0,2)+' C'+pts.slice(2,8)+' C'+pts.slice(8)
+   at(0,0,()=>{line(p,ink,35);line(p,cherry,27);if(a>=.99)line('M-5 -13L-5 -148',blush,3)},1,1+.1*k)
+ }
+ function watch(t){
+   const up=ease(t,55.9,57.4)+.52*ease(t,58.3,59.2)-1.52*ease(t,61.3,63)
+   const tip=arc(t,56.6,57.8)+arc(t,58.6,59.6)
+   const give=ease(t,70.4,71.82)-ease(t,80.5,81.5)
+   const xx=14*up,yy=-10*up-8*tip
+   const tilt=.133*up+.013*sin(2*t)
+   at(xx,yy,()=>{
+     if(give>.001){
+       const y=-143*(1-give)
+       line('M0 5L0 '+y,ink,34)
+       line('M0 5L0 '+y,cherry,26)
+     }else splitMark(t)
+     if(up>.001){
+       for(let x of [-7,7]){
+         const k=x>0?1.18:1
+         line('M'+x+' 1l-3 '+(-k*yy+3)+'l6 0',cherry,5.4)
+       }
+     }
+     if(t<31||t>85.3){
+        line('M-42 -91q-9 12 -18 0',ink,3)
+        if(t<22)alpha(.8-.8*ease(t,20,22),()=>txt('z',-80,-111-8*cos(1.5*t),21,ink,'italic'))
+     }else if(give<.61&&t<82.46){
+        const high=-138*(1-give)
+        for(let x of [-6,6]){dot(x,high,5,white);dot(x+1,high+1,2.6,ink)}
+     }
+   },1,1,tilt)
+ }
+ function paper(t){
+    const gust=ease(t,7.77,10)
+    const tip=gust*19+8*sin(t*1.3)
+    const mast='M-125 -64L-125 -423'
+    line(mast,ink,11);line(mast,amber,6)
+    path('M-124 -421L-186 -403L-124 -382Z',coral,ink,3)
+    const sail='M-123 -404Q'+(68+tip)+' -365 173 -77L-123 -64Z'
+    path(sail,grad(-399,331,white,cream,'#ffd497'),ink,6)
+    line('M-111 -385Q'+(52+tip)+' -345 153 -93L-111 -78',amber,2)
+    line('M-110 -77V-385',amber,2)
+    at(-12,-172,()=>watch(t))
+    path('M-214 -89L-126 -146L-72 -69Z',ice,ink,4)
+    path('M-238 -113L-24 -73L246 -103L151 0L-147 0Z',salmon,ink,6)
+    path('M-238 -113L-24 -73L151 0H-147Z','#e66546',ink,4)
+    path('M-19 -71L244 -102L149 -2Z',cream,ink,4)
+    line('M-211 -98L-32 -65L117 -7',gold,3)
+    line('M215 -86L150 -15L21 -67',blush,3)
+ }
+ function deck(t){
+   const bob=5*sin(1.65*t),lean=.024*sin(1.1*t)
+   if(t<16)return [433+369*ease(t,8.2,17),616+bob,.76+.23*ease(t,6,16),lean-.06*arc(t,8.23,12)]
+   if(t<28){
+     const z=ease(t,17,27.2)
+     return [548-350*z,589-211*z+bob,1.24+1.23*z,lean]
+   }
+   if(t<43)return [441+17*cos(.68*t),562+bob,1.12,lean]
+   if(t<55)return [324+10*cos(t),547+bob,.97,lean]
+   if(t<63)return [374+5*sin(.8*t),625+bob,1.54,lean]
+   return [315+11*cos(.88*t),550+bob,1,lean]
+ }
+ function point(p,dx,dy){return [p[0]+p[2]*(dx*cos(p[3])-dy*sin(p[3])),p[1]+p[2]*(dx*sin(p[3])+dy*cos(p[3]))]}
+ function pathDot(t){
+   const marks=[[18,-12,-125],[19.2,24,-109],[21.3,86,-89],[23.2,164,-60],[25.1,170,-15]]
+   if(t<=18)return marks[0].slice(1)
+   for(let k=1;k<marks.length;k++)if(t<marks[k][0]){
+     const [a,x,y]=marks[k-1],[b,u,v]=marks[k]
+     return [mix(x,u,ease(t,a,b)),mix(y,v,ease(t,a,b))-11*arc(t,a,b)]
+   }
+   return marks.at(-1).slice(1)
+ }
+ function bobble(t,b){
+   const [lx,ly]=pathDot(t)
+   let [x,y]=point(b,lx,ly)
+   const r=16*b[2],friend=ease(t,22,25.1)
+   const w=b[1],sink=31*b[2]
+   const dy=w+sink+5*sin(t*2.2)
+   if(t>=16&&t<43){
+      const u=t<28?friend:ease(t,28.8,30.4)
+      const jump=arc(t,29.9,30.7)
+      const nudge=63*ease(t,25.15,26.44)-44*ease(t,28.75,29.63)
+      const xx=x+10*sin(t*2)*u+26*jump+nudge
+      const yy=dy-jump*57
+      if(t<25.1)alpha(friend,()=>bead(x,mix(w+(w-y)*.71+7,dy,ease(t,24,25.1)),r*.9,1))
+      else bead(xx,yy,r*.91,1)
+      if(t>=24&&t<31)ripples(xx,dy+10,t,r*2.5)
+      if(t>=30.29)splash(t,x+19,dy,point(b,-6,-259))
+   }
+   if(t>=43){
+      const q=ease(t,50.18,51.7)
+      x=mix(x,609+3*cos(t),q)
+      y=mix(y,515+4*sin(t),q)-108*arc(t,50.18,51.7)
+      if(t>=55&&t<63){x=881+11*cos(t);y=538+4*sin(t)}
+      if(t>=63){x=613+7*cos(.77*t);y=526+4*sin(1.61*t)}
+   }
+   return [x,y,r]
+ }
+ function splash(t,x,y,[a,b]){
+    if(t>40)return
+    for(let i=0;i<26;i++){
+       const start=30.3+i*.011,end=start+.76+.045*cos(i*36)
+       const v=clamp((t-start)/(end-start))
+       const u=ease(t,end,end+2+.9*sin(i))
+       const dx=mix(x,a+43*sin(i*3.53),v)+24*sin(i)*u
+       const dy=mix(y,b+54*cos(13*i),v)-sin(pi*v)*(145+60*sin(i))+u*385
+       alpha((v>0?1:0)*(1-u),()=>oval(dx,dy,3+i%6,7+i%8,'#82e1db',cream,2))
+    }
+    for(let j=0;j<4;j++){
+      let u=clamp(t-30.3-j*.21)
+      alpha(1-u,()=>oval(x,y,u*131,u*18,null,white,2))
+    }
+    const z=arc(t,31,31.83)
+    if(z)for(let j=0;j<8;j++){
+        const k=TAU*j/8
+        spr(a+87*sin(k),b+107*cos(k),15*z,gold)
+    }
+ }
+
+ function shore(t,pan){
+    const lights='23332233?3223–??22?–––2232–322–––?23'
+    for(let i=0;i<3;i++){
+       const x=164+i*387-pan,face=[petrol,'#ae4e3c','#3358a1'][i]
+       if(x < -178)continue
+       at(x,326,()=>{
+          const y=-203-15*(i===1)
+          box(69,y-20,20,57,berry);box(64,y-24,30,10,amber)
+          path('M-165 -3V-138L0 '+y+'L165 -138V-3Z',face,dark,6)
+          line('M-171 -136L0 '+y+'L171 -136',dark,15)
+          line('M-171 -141L0 '+(y-5)+'L171 -141',cream,7)
+          dot(0,y+36,19,ink,cream,3)
+          for(let j=-1;j<2;j++)dot(9*j,y+36,2.5,j===0&&i===1?gold:white)
+          box(-172,-5,344,8,ink)
+          for(let j=0;j<12;j++){
+             const k=i*12+j,mark=lights[k]
+             const x=-129+(j%6)*51,y=j<6?-102:-39,f=mark==='?'?coral:mark==='–'?mint:gold
+             at(x,y,()=>{
+                if(k===8)dot(0,0,72,glow(0,0,72,'#ffefccbb','#ffcb6200'))
+                path('M-16 20V-8A16 16 0 0 1 16 -8V20Z',f,k===8?white:ink,4)
+                box(-19,20,38,4,cream)
+                txt(mark,0,13,26,k===8?white:ink,'bold')
+             })
+             if(j>=6)for(let l=0;l<6;l++){
+                const yy=12+(l*19+8*sin(l*k*51+t*.8))
+                const xx=x-11+8*sin(1.2*t+l+31*j)
+                alpha(.72-.08*l,()=>box(xx,yy,15+l%3*9,4,f))
+             }
+          }
+       })
+    }
+    const k=ease(t,8,10.3),u=ease(t,9.14,11.92)
+    if(k>0&&u<1){
+       for(let j=0;j<3;j++){
+          const x=137-pan,y=287
+          const p='M'+x+' '+(y+j*3)+'C'+[x+35,y+79,x+186,y+36+j*14,x+104,y+17+j*16]+'S'+[x+75,y+179,x+318+100*k,y+111+j*22]
+          c.setLineDash([570*(k-u),1240]);c.lineDashOffset=-570*u
+          line(p,j===1?cream:mint,4-j*.74);c.setLineDash([])
+          for(let i=0;i<9;i++){
+             const v=i/10
+             if(v<k&&v>u)spr(x+v*404,y+v*123+34*sin(7*v+t+j),6,cream,.6*t)
+          }
+       }
+    }
+ }
+ function cape(t){
+    const z=ease(t,46.5,52)
+    at(922+580*z,228,()=>{
+        const metal=c.createLinearGradient(0,-85,0,85)
+        ;[ice,'#81a6b8',white,'#9db7c2',night,ice].forEach((f,k)=>metal.addColorStop(k/5,f))
+        path('M95 -12C173 0 305 -37 437 -40L440 13Q197 0 96 20Z',metal,ink,6)
+        oval(0,0,135,78,metal,ink,6)
+        oval(-3,-1,112,55,grad(-53,110,night,'#bfd6db',navy),cream,3)
+        line('M-83 -23Q-34 -55 43 -36',ice,6)
+        spr(-118,-41,16+22*arc(t,45.3,45.93),white)
+    },1.25,1.25,.25-.05*arc(t,45.44,45.8))
+ }
+ function borrowed(t,s,b){
+    if(t<68.42||t>83.8)return
+    const k=ease(t,68.42,71.88)-ease(t,80.55,83.8)
+    const [a,u]=point(s,-48,-69),[d,v]=point(b,-12,-172)
+    const x=mix(a,d,k),y=mix(u,v,k)-110*sin(pi*k)
+    const a0=-.89*(arc(t,64.8,68.7)+arc(t,80.6,84.4))
+    const tilt=mix(b[3],s[3]+a0,1-k)+.28*sin(pi*k)+.86*arc(t,79.62,81.66)
+    const scale=mix(s[2],b[2],k)
+    at(x,y,()=>{
+      bend(brass)
+      for(let i=0;i<5;i++)spr(-78+i*44,-99-77*sin(pi*i/4),13*sin(pi*k)**.5,cream,.8*t+i)
+    },scale,scale,tilt)
+ }
+ function pocket(t,b,s,d){
+    const [x,y,r]=d
+    let dotX=x,dotY=y
+    if(t>=49.45&&t<85.99){
+       const u=ease(t,49.45,51.7),v=ease(t,83.55,85.92)
+       const [a,h]=point(s,-81,-133)
+       const px=mix(a,t<51.7?609:x,u),py=mix(h,t<51.7?515:y,u)-78*arc(t,49.45,51.7)
+       const k=mix(.65*s[2],1.02*b[2],u)
+       const theta=mix(-.87+s[3],-.81+.055*cos(2*t),u)
+       const [q,l]=point(b,-12,-125)
+       dotX=mix(x,q,v);dotY=mix(y,l,v)-176*arc(t,83.55,85.92)
+       const X=mix(px,a,v),Y=mix(py,h,v)-98*arc(t,83.55,85.92)
+       const size=mix(k,.65*s[2],v)
+       at(X,Y,stocking,size,size,theta)
+       if(t>=51.7&&t<83.55)ripples(X-42*k,Y+55*k,t,57*k)
+    }else if(t>=85.99)[dotX,dotY]=point(b,-12,-125)
+    bead(dotX,dotY,r)
+ }
+
+ function dawn(t){
+   const z=ease(t,86,91.7)
+   const b=[256+38*z,459+2*sin(t),.63,.032*cos(t)],s=[965-26*z,472+2*cos(t),.72,-.045*sin(t)]
+   const y=656-346*z+9*sin(3*t)*(1-z),x=582+18*z+70*sin(1.82*t)*(1-z)
+   ripples(x,y,t,85-41*z)
+   const r=31-17*z
+   alpha(1-ease(t,91.3,91.96),()=>{
+     bead(x,y,r,t<90.8?1:0)
+     if(t<91.4){
+       const side=cos(5*t)>0?1:-1
+       for(let j=0;j<3;j++){
+          const q=mod(t*1.59-.07*j,1)
+          oval(x+side*(r+37*q),y+14-21*sin(q*pi),2,6*(1-q),ice)
+       }
+     }
+   })
+   afloat(t,b,()=>paper(t))
+   const [dx,dy]=point(b,-12,-125)
+   bead(dx,dy,10)
+   afloat(t,s,()=>swan(t,false),true)
+ }
+ function afloat(t,p,draw,bird=false){
+    const [x,y,s,r]=p
+    mirror(x,y,s,r,draw)
+    oval(x,y+7*s,(bird?128:173)*s,18*s,'#0616267f')
+    at(x,y,draw,s,s,r)
+    ripples(x,y+(bird?33:6)*s,t,(bird?123:169)*s)
+ }
+ function stage(t){
+    const pan=t<16?136*ease(t,9,16):t<28?116*ease(t,17,27):t<43?45:590
+    const Y=t<16?325:t<28?345-180*ease(t,17,27):t<43?302:t<55?290:t<63?345:310
+    horizon(t,Y,pan,t<16?.45:1)
+    ripple(t,Y,pan)
+    if(t>=86)dawn(t)
+    else{
+       const b=deck(t),s=stork(t)
+       if(t<16)shore(t,pan)
+       if(t>=43&&t<52)cape(t)
+       if(t>=43&&(t<55||t>=63))afloat(t,s,()=>swan(t,t>=68.42&&t<=83.8),true)
+       afloat(t,b,()=>paper(t))
+       if(t>=43){
+          const xx=558+67*sin(.8*t),yy=657+11*sin(1.6*t)
+          bead(xx,yy,15+4*(t>=55&&t<63?1:0),1)
+          ripples(xx,yy+5,t,66)
+       }
+       pocket(t,b,s,bobble(t,b))
+       borrowed(t,s,b)
+    }
+    ripple(t,Y,pan,false)
+ }
+ const cues=[
+   [0,'THE POND   ·   250','A red line on tiptoe'],
+   [5,'WINDOW FIFTEEN','I held my breath for all three.'],
+   [8.25,'WINDOW FIFTEEN','I let that breath out into its sail.'],
+   [16,'THE DOT','I creep down to the waterline to see','if the little red dot down there is awake.'],
+   [28,'THE OTHER DOT','I splash the question mark and startle it straight!'],
+   [36,'THE CURL','You scared the curl out of me!'],
+   [43,'TWO   ·   ON HOLIDAY FROM THE CLOCK','I slip off my sock and tuck the little dot into the toe.'],
+   [55,'THE DOT','A red line on tiptoe, trying to see where I went.'],
+   [63,'TWO','I bow my neck.','“You can borrow the bend till half past two.”'],
+   [76,'THE CURL','I bow it back to Two.'],
+   [86,'THE OTHER DOT','I swim to the horizon and come up as the sun.'],
+   [97,'REED   ·   THE POND','For Pip and the two peas']
+ ]
+ function caption(t){
+   const [when,who,one,two]=cues.filter(a=>a[0]<=t).pop()
+   box(0,742,W,158,dark)
+   box(0,742,W,3,gold)
+   cap(who,600,two?778:792,24)
+   txt(one,600,two?827:857,when===0?65:when===97?49:42,white,when===0||when===97?'italic':'')
+   if(two)txt(two,600,876,42,white)
+ }
+ function film(t){
+    c.save()
+    c.scale(K,K)
+    c.lineCap='round';c.lineJoin='round'
+    stage(t)
+    caption(t)
+    alpha(1-ease(t,0,.73)+ease(t,100.65,101.8),()=>box(0,0,W,H,dark))
+    c.restore()
+ }
+ // The foot of the gold follows a different arc of time on each crossing.
+ function foot(t){
+    const k=ease(t,68.42,71.88)-ease(t,80.55,83.8)
+    return mix(point(stork(t),-48,-69)[0],point(deck(t),-12,-172)[0],k)
+ }
+ function catchAt(fraction,returning){
+    const early=returning?80.55:68.42,late=returning?83.8:71.88
+    let a=early,b=late
+    if(fraction===0)return returning?early:late
+    if(fraction===1)return returning?late:early
+    const x=mix(311,833,clamp(fraction))
+    for(let j=0;j<22;j++){
+       const m=(a+b)/2
+       if((foot(m)<x)===returning)a=m
+       else b=m
+    }
+    return (a+b)/2
+ }
+ return {film,cues,catchAt,foot}
+}
+if(typeof module==='object'&&module.exports)module.exports=voyage
+;(function(){
+ const id=s=>document.getElementById(s),c=id('picture')
+ const roll=voyage(c,Path2D)
+ const {film,cues,catchAt}=roll
+ let t=2,going=false,returning=false,epoch,frame,pointer=null
+ const fromStart=q=>String(Math.floor(q/60))+':'+String(Math.floor(q%60)).padStart(2,'0')
+ const index=q=>cues.reduce((n,row,i)=>row[0]<=q?i:n,0)
+ const cue=q=>{
+    const [,who,a,b]=cues[index(q)]
+    id('who').textContent=who
+    id('words').textContent=a+(b?' '+b:'')
+ }
+ const draw=q=>{
+    t=Math.max(0,Math.min(102,q))
+    film(Math.min(100.62,Math.max(.75,t)))
+    cue(t)
+    id('time').value=String(t)
+    id('time').setAttribute('aria-valuetext',fromStart(t)+' of 1:42')
+    id('dial').textContent=fromStart(t)
+    if(!going)id('play').textContent=t>=102?'Replay':'Play'
+    id('back').disabled=index(t)===0
+    id('next').disabled=index(t)===cues.length-1
+ }
+ const stop=()=>{
+    going=false;cancelAnimationFrame(frame)
+    id('play').textContent=t>=102?'Replay':'Play'
+ }
+ function advance(now){
+    if(!going)return
+    draw((now-epoch)/1000)
+    if(t>=102)stop()
+    else frame=requestAnimationFrame(advance)
+ }
+ id('play').onclick=()=>{
+    if(going){stop();return}
+    if(t>=102)draw(0)
+    going=true;epoch=performance.now()-1000*t
+    id('play').textContent='Pause'
+    frame=requestAnimationFrame(advance)
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ id('time').oninput=()=>{stop();draw(+id('time').value)}
+ const stills=[2,6.7,9.65,25.95,30.81,37.2,50.7,59.15,70.09,82.12,95.9,98.6]
+ for(let [key,d] of [['back',-1],['next',1]])id(key).onclick=()=>{
+    stop();draw(stills[index(t)+d])
+ }
+ function hold(){
+    const f=+id('hold').value/1000
+    const q=catchAt(f,returning)
+    film(q);cue(q)
+    c.setAttribute('aria-label','A golden bend '+(returning?'on its way back to Two.':'on its way to the sail.'))
+    id('hold').setAttribute('aria-valuetext',f===0?'On the sail':f===1?'On Two':Math.round(100*f)+' percent of the way from the sail to Two')
+    id('lend').setAttribute('aria-pressed',String(!returning))
+    id('return').setAttribute('aria-pressed',String(returning))
+ }
+ const description=c.getAttribute('aria-label')
+ id('catch').onclick=()=>{
+    stop();id('reel').hidden=true;id('table').hidden=false
+    c.style.touchAction='pan-y';c.style.cursor='ew-resize'
+    id('hold').value=500;returning=false;hold()
+    id('hold').focus({preventScroll:true})
+ }
+ id('hold').oninput=hold
+ id('lend').onclick=()=>{returning=false;hold()}
+ id('return').onclick=()=>{returning=true;hold()}
+ id('done').onclick=()=>{
+    id('reel').hidden=false;id('table').hidden=true;pointer=null
+    c.style.touchAction='auto';c.style.cursor='auto';c.setAttribute('aria-label',description)
+    draw(t);id('catch').focus({preventScroll:true})
+ }
+ const move=e=>{
+    if(e.pointerId!==pointer||id('table').hidden)return
+    const rect=c.getBoundingClientRect()
+    id('hold').value=Math.round(1000*((e.clientX-rect.left)*1200/rect.width-311)/522)
+    hold()
+ }
+ c.addEventListener('pointerdown',e=>{
+    if(id('table').hidden||pointer!==null||e.button!==0)return
+    c.setPointerCapture(e.pointerId);pointer=e.pointerId;move(e)
+ })
+ c.addEventListener('pointermove',move)
+ c.addEventListener('lostpointercapture',e=>{if(e.pointerId===pointer)pointer=null})
+ draw(t)
+ id('book').open=false;id('stage').hidden=false
+})()
+</script>
+</html>
