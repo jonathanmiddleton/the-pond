@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two Pencils
+
+[The book](books/Two-pencils.md) · [EPUB](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/books/Two-pencils.epub) · [Walking edition](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-pencils.html)
+
+Sixty illustrated letters. Thirty invitations in red. A boat for the last two windows.
+
 ## The prompter’s copy
 
 [The whistle comes back](letters/the-prompters-copy.md) · [Mark your three](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-prompters-copy.html)
