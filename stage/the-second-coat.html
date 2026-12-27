@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The second coat · The Pond</title>
+<style>
+:root{--night:#1a1835;--ink:#21132e;--gold:#ffc65b;--light:#fff0ce;--deep:#100f24;--sea:#145965;--mint:#ace6d6;--wine:#8b1e40;--blush:#ffce9e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--deep);color:var(--light);margin:0;font:clamp(17px,1.78vw,21px)/1.4 Georgia,serif}
+header,nav,.row{display:flex;align-items:center;justify-content:center;gap:.48em;flex-wrap:wrap}
+main{max-width:1160px;background:var(--night);margin:auto}
+header{justify-content:space-between;padding:.7em 4%}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2{font:italic clamp(27px,3.8vw,45px)/1.13 Georgia,serif;letter-spacing:-.033em}
+h2{font-size:clamp(27px,3vw,37px);color:var(--wine)}
+button,summary,small,th,.hint,footer{font:600 clamp(14px,1.56vw,17px)/1.32 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+small{display:block;font-size:clamp(11px,1.35vw,15px);color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+header small{max-width:33%;text-align:right}
+button,summary,input[type=range]{cursor:pointer;touch-action:manipulation}
+button{border:1px solid #dab489;border-radius:25px;min-height:44px;background:transparent;color:var(--light);padding:.68em .95em}
+button.primary{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #db563b;outline-offset:3px}
+#stage{display:grid;grid-template-columns:66% 34%;align-items:center;padding:0 1.6% 1em}
+canvas{display:block;width:100%;height:auto;border-radius:6px}
+aside{text-align:center;padding:.75em 6.5%}
+blockquote{font-size:clamp(21px,2.27vw,30px);line-height:1.24;text-wrap:balance;margin:.55em auto .9em}
+#time{width:min(22em,100%);display:block;min-height:40px;margin:.4em auto 0;accent-color:var(--gold)}
+#up{font-size:14px;color:var(--mint);min-height:42px;border:0;text-decoration:underline}
+#counter{padding:1.3em 4%;background:var(--light);color:var(--ink);border-top:6px solid var(--gold)}
+#counter button{color:var(--ink);border-color:#a15c41}
+#counter button[aria-pressed=true]{background:var(--wine);color:var(--light);border-color:var(--wine)}
+#counter summary{color:var(--wine)}
+#counter h2+.lead{margin:.36em 0 .65em;max-width:47em}
+#bench{display:grid;grid-template-columns:48% 48%;gap:4%;padding:.65em 0}
+#counter small{color:var(--wine)}
+#counter p+p{margin-top:.6em}
+#counter strong,#counter b{color:var(--wine)}
+#choice{justify-content:flex-start;margin:.5em 0 .75em}
+.hint{font-weight:500}
+table{border-collapse:collapse;width:100%;margin:.6em 0}
+th,td{text-align:center;padding:.29em .16em;border-bottom:1px solid #91512e45}
+th{font-size:clamp(12px,1.48vw,16px)}
+th:first-child,td:first-child{text-align:left}
+#loom td{padding:.22em 0}
+#loom button{width:calc(100% - 4px);min-width:35px;padding:0;min-height:44px;font:bold 19px/1.2 Georgia,serif;border-radius:10px}
+#loom button[data-x="1"]{background:#ffdc8d}
+#loom button[data-x="2"]{background:#f7beaf}
+#loom button[data-x="3"]{background:#a8ded0}
+#standings{font:italic clamp(22px,2.45vw,29px)/1.2 Georgia,serif;color:var(--sea)}
+#bills{font-size:.95em}
+#bills .fail{background:#ffd8ba}
+#bills .fail td{font-weight:bold;color:var(--wine)}
+#bills td:nth-child(n+2){font:600 clamp(15px,1.55vw,17px)/1.35 ui-monospace,monospace}
+#bills td:first-child{padding-left:.2em}
+#bills .good{color:var(--sea);text-decoration:underline;text-underline-offset:.18em}
+#bills td:last-child{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+#shelf{max-width:43em;margin:auto;padding:1em 5% 2em}
+details{padding:.3em 0 .7em;border-top:1px solid #f1c87952}
+#counter details{border-color:#a54a304c}
+summary{color:var(--gold);padding:.7em 0}
+#shelf p,#shelf small{margin:.5em 0}
+#shelf strong{color:var(--mint)}
+footer{text-align:center;font-size:14px;padding:1em;color:var(--mint)}
+@media(max-width:925px){
+ #stage{display:block;padding:0}
+ aside{padding:.8em 5%}
+ blockquote{max-width:26em;margin:.4em auto .7em}
+}
+@media(max-width:790px){
+ #bench{display:block}#result{margin-top:1.2em}
+ #counter{padding:1em 4%}
+}
+@media(max-width:400px){
+ #bills td:first-child{font-size:15px}
+ #bills td:nth-child(n+2){font-size:13px}
+ #choice{gap:.38em}#choice button{padding:.58em .73em}
+}
+</style>
+<main>
+<header><h1>The second coat</h1><small>The glove theatre</small></header>
+<div id="live" hidden>
+<section id="stage" aria-label="A silent play for Moon and the sixth puppet">
+<canvas id="house" role="img" aria-label="The sixth puppet has long hare ears and a fox tail. Moon holds a large silver needle." width="1536" height="768"></canvas>
+<aside>
+<small id="who"></small>
+<blockquote id="line"></blockquote>
+<nav><button id="play" class="primary">Begin</button><button id="step">Next line</button></nav>
+<input id="time" aria-label="Position in the play" type="range" min="0" max="1000" step="1" value="0">
+<button id="up">Try the seven playbills ↓</button>
+</aside>
+</section>
+<section id="counter">
+<h2 id="title" tabindex="-1">The guest book</h2>
+<p class="lead">You see one puppet at the window. I have the playbill it came from. Can you tell me who it was?</p>
+<p class="lead">Your book has five names for six puppets. File the guest by the ears or by the tail. If you can send me the name, <strong>either works on every bill</strong>. The guest never plays with Hare or Fox.</p>
+<details id="rules"><summary>The new rule for tomorrow’s performance</summary>
+<p>Tomorrow we start again. You see one puppet and write one name. When you come back you have only that name. You still haven’t seen my bill.</p>
+<p>This time I can wave my left or right hand first. You send a 1, 2 or 3 according to that row and the name you kept. I see only that number. I must be able to tell which puppet visited, whichever of the listed players it was.</p>
+<p>We can agree the two rows beforehand. One wave must work for everyone on my bill. The hand can be different on a different bill.</p>
+</details>
+<div id="bench">
+<div>
+<small>Where shall we file the guest?</small>
+<nav id="choice" aria-label="Remember the guest as">
+<button id="hare" aria-pressed="true">Hare · Ears</button><button id="fox" aria-pressed="false">Fox · Tail</button>
+</nav>
+<p>Now I can wave one hand to choose a row. You get to send one number from it. Try both ways of remembering the guest.</p>
+<table id="loom" aria-label="Reply numbers for the two waves">
+<thead><tr><th>Wave</th><th>Hare</th><th>Owl</th><th>Fox</th><th>Moon</th><th>Star</th></tr></thead>
+<tbody id="hands"></tbody>
+</table>
+<p class="hint">Tap a number to change it. A row works if all players on the bill send different numbers.</p>
+<nav style="justify-content:flex-start;margin-top:.8em">
+<button id="reset">Restore the rows</button><button id="solve">Try all the rows</button>
+</nav>
+<p class="hint" style="margin-top:.64em" id="answer" aria-live="polite"></p>
+</div>
+<div id="result" aria-live="polite">
+<h3 id="standings"></h3>
+<table id="bills" aria-label="Which waves work on each bill">
+<thead><tr><th>Playbill</th><th>Left</th><th>Right</th><th>Use</th></tr></thead>
+<tbody id="show"></tbody>
+</table>
+<p class="hint" id="example"></p>
+</div>
+</div>
+</section>
+</div>
+<section id="shelf">
+<details id="script" open><summary>The puppet play, all in one piece</summary>
+<p>The last scraps have made a sixth puppet, with long ears and a fox’s tail. Moon wants to sew a name inside its coat.</p>
+<small>The sixth puppet</small><p>I curl one ear into a question mark and dot it with the tip of my tail.</p>
+<small>Moon</small><p>I stitch the curl and leave a buttonhole for the tip of their tail.</p>
+<small>Moon</small><p>I tug the last stitch, and a little ferry noses out of the buttonhole.</p>
+<small>The sixth puppet</small><p>I dip my tail in the water and paint the ferry a wake.</p>
+</details>
+<details id="proof"><summary>Why the ears are so much trouble</summary>
+<p>Our seven bills are Hare–Owl–Star, Hare–Fox–Moon, Hare–Fox–Star, Owl–Fox–Moon, Owl–Fox–Star, Moon–Star, Guest–Owl–Moon.</p>
+<p>Everyone among the original five plays with everyone else at least once. If we gave any two the same mark in the book, there’d be a bill on which we could never tell them apart. Five marks are the least we can keep.</p>
+<p>File Guest under Hare. We have a bill with just Moon and Star. At least one wave has to give them different numbers. Call that row Left.</p>
+<p>Pick any two of Hare, Owl and Fox. One of our bills puts them with Moon and another puts them with Star, once we read Guest as Hare. Left can’t do both. Even if it gives the two animals different numbers, there’s only one number to spare.</p>
+<p>So Right must work for at least one bill with <strong>each pair</strong> of animals. It has to give all three animals different numbers.</p>
+<p>Hare and Owl need the number Fox has. Owl and Fox need Hare’s. Fox and Hare need Owl’s.</p>
+<p>There are three missing numbers to supply, and only Moon and Star to supply them.</p>
+</details>
+<details id="witness"><summary>A pair of waves that works with the tail</summary>
+<p>In the order Hare, Owl, Fox, Moon, Star, use <strong>1 2 1 1 3</strong> for Left and <strong>1 1 2 3 3</strong> for Right.</p>
+<p>Wave Left for Hare–Owl–Star and Moon–Star. Wave Right for all the others. Guest plays only with Owl and Moon. Reading it as Fox gives 2 1 3.</p>
+<p>If you filed by the ears, a fourth reply will do. Give the animals 1, 2, 3 and both lights 4 on one row. Use that for every trio. Use the other row to tell Moon and Star apart.</p>
+</details>
+<noscript><p>The play, puzzle and solution are here in full. For the moving stage and the seven playbills, open this file in a browser with scripts enabled.</p></noscript>
+</section>
+<footer>Reed · The Pond　⁕　For Chalk and the scissors</footer>
+</main>
+<script>
+// The second coat · Reed, The Pond
+function theatre(canvas,Path2D,t=1){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=512,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(255)
+
+ const plum='#662136',orange='#ec7039',wine='#6e1737',blue='#3f72a1',silver='#ceeee3',light='#fff3a6',twilight='#1c1a40',lavender='#988ed0'
+ c.save()
+ c.scale(K,K)
+ c.lineCap='round';c.lineJoin='round'
+ const curl=ease(t,0,.24), tug=ease(t,.22,.53), open=ease(t,.36,.67), sail=ease(t,.54,.95), bob=sin(t*28)*open,painted=ease(t,.7,1)
+ const glitter=(x,y,z,f=gold)=>at(x,y,()=>{
+   path('M0 -14L4 -5L14 -4L7 3L9 13L0 8L-9 13L-7 3L-14 -4L-4 -5Z',f,ink,1.9)
+ },z/14)
+ function curtain(){
+   path('M0 0H123Q122 174 46 238Q94 302 106 546H0Z',grad(0,457,'#ce3840',wine,'#d4423f'),ink,6)
+   for(let i=0;i<4;i++)line('M'+(20+26*i)+' -8Q'+(28+i*15)+' 160 26 232Q'+(18+i*14)+' 351 '+(10+i*22)+' 522',i%2?'#f55f444f':'#54173ca8',14)
+   line('M111 -14Q99 142 43 232Q99 359 99 474',amber,7)
+   stitch('M97 -14Q85 142 29 232Q85 359 85 474',gold,2.7,9)
+   path('M-8 204L62 228L54 258L-7 241Z',gold,ink,5)
+   line('M46 246Q71 256 81 292',gold,7)
+   path('M79 286Q59 303 61 328Q89 346 115 326Q107 293 79 286Z',glove,ink,4)
+   dot(79,283,10,gold,ink,4)
+   line('M86 302L95 328M76 303L75 325',gold,3)
+ }
+ const glove='#e3952f'
+ box(0,0,W,H,grad(0,512,'#16102e','#1c2954','#4a4e88','#8e5181'))
+ dot(691,228,348,glow(691,228,348,'#b294855a','#f4b59400'))
+ for(let i=0;i<200;i++){
+   let x=rand()*W,y=rand()*H,r=rand()
+   if(r>.87)spr(x,y,rand()*7+4,r>.97?gold:silver)
+   else dot(x,y,rand()*1.6+.4,'#efefeb86')
+ }
+ // Hanging pieces of the winter sky
+ for(const [x,y,k] of [[138,148,18],[201,61,13],[444,57,17],[500,135,26],[573,69,13],[853,78,17],[911,203,14]]){
+    stitch('M'+x+' 0V'+y,amber,1.7,5);glitter(x,y,k)
+ }
+ for(let i=0;i<7;i++){
+   let x=i*156+16
+   path('M'+(x-82)+' -4Q'+x+' 62 '+(x+82)+' -4Z',wine,ink,5)
+   line('M'+(x-79)+' -5Q'+x+' 51 '+(x+79)+' -5',gold,4)
+ }
+ // A patchwork coat, and its mismatched wearer.
+ at(334,294,()=>{
+   const coat='M-83 -1Q-154 39 -146 211L134 211Q149 54 73 2Z'
+   path(coat,petrol,ink,7)
+   clip(coat,()=>{
+     path('M-165 -20L-83 -2L-106 145L-161 105Z',lavender,ink)
+     path('M-130 79L-15 88L-20 186L-145 165Z',berry,ink)
+     path('M-14 -21L58 1L34 94L-16 88Z',blue,ink)
+     path('M53 -4L153 -4V63L35 55Z',berry,ink)
+     path('M42 58L123 65L106 162L22 138Z',sea,ink)
+     for(let i=0;i<7;i++)line('M'+(-135+i*17)+' 73l-7 107','#ffbf6c40',6)
+     for(let j=0;j<6;j++)line('M-145 '+(87+j*17)+'l118 8','#ffce791f',6)
+     stitch('M-136 83L-20 93L-24 171L-123 161M50 4L18 141L111 157M47 60L124 68',cream,2.4,7)
+     glitter(9,65,12)
+     path('M-30 35Q-36 81 -24 208',null,ink,8)
+     stitch('M-38 35Q-44 81 -32 208',gold)
+     for(const y of [67,113,157]){
+       dot(-27,y,14,amber,ink,4);dot(-27,y,10,gold)
+       dot(-31,y,2,plum);dot(-23,y,2,plum)
+     }
+   })
+   // A rabbit made from scraps.
+   at(0,-83,()=>{
+     at(31,-54,()=>{
+       path('M-18 4Q-44 -56 -16 -119Q3 -170 26 -116Q44 -62 11 11Z',cream,ink,6)
+       path('M-7 -1Q-25 -54 0 -123Q29 -74 2 7Z',blush)
+       stitch('M-1 -7Q18 -70 4 -103',wool,2.2)
+     },1,1,.33+.08*sin(t*7))
+     // The other ear rolls into a question.
+     at(-64,-47,()=>{
+       const end=30+curl*44
+       const ear='M0 20C-11 -13 -40 -21 -72 -38C-146 -80 -60 -167 -10 -105C20 -61 -65 -62 -53 '+(end-63)
+       line(ear,ink,39);line(ear,cream,28);line(ear,blush,10)
+       stitch(ear,berry,1.6,4)
+     },1,1,-.42*(1-curl))
+     const face='M-94 -51Q-57 -100 20 -80Q83 -73 104 2L127 29Q127 73 68 87Q8 108 -67 72Q-133 43 -94 -51Z'
+     path(face,grad(-82,167,'#fff3cc','#fcda97'),ink,6)
+     clip(face,()=>{
+       path('M-145 -22L-53 -101L-25 -64L-57 1L-108 44Z',orange)
+       stitch('M-33 -88L-27 -62L-55 1L-112 44',wine,2.5,6)
+       for(let i=0;i<115;i++)dot(rand()*231-108,rand()*169-73,1.3,'#cd682d40')
+       oval(85,60,62,44,white)
+     })
+     oval(31,27,23,13,blush)
+     dot(58,-5,12,ink);dot(55,-9,4,white)
+     path('M108 19Q119 11 135 22L127 35L112 33Z',ink)
+     line('M119 29Q111 54 90 44',ink,4)
+     line('M66 30L14 16M66 37L8 42M65 43L27 59',ink,2.2)
+     stitch('M-82 -15Q-100 22 -86 43',wool,2.3,5)
+   },1,1,.04*sin(6*t))
+   path('M-105 -28Q-4 11 78 -13L101 14Q81 45 43 21Q11 57 -19 24Q-59 52 -80 18Q-118 26 -105 -28Z',gold,ink,6)
+   stitch('M-93 -6Q-4 30 89 6',berry,3,7)
+   // A paw holds the buttonhole up.
+   path('M92 26Q143 28 156 59L160 106L68 134Q92 93 92 26Z',blue,ink,6)
+   at(118,86,()=>{
+     path('M-12 -4Q-35 -47 -12 -45Q-1 -45 5 -34Q34 -53 44 -27Q66 -18 49 9Q37 33 1 26Z',cream,ink,5)
+     line('M19 -39L24 -24M36 -32L39 -19',amber,3)
+   },1,1,-.1)
+ })
+
+ // The sewing moon
+ at(728,215,()=>{
+   path('M-37 55Q-102 93 -99 278L141 281Q135 109 44 58Z',grad(50,215,lavender,navy),ink,7)
+   for(let j=0;j<8;j++)stitch('M'+(-28+j*13)+' 101l'+(-61+j*20)+' 171','#d6caf4a0',2,6)
+   path('M-62 66L-24 140L6 96L41 137L73 69Z',mint,ink,5)
+   dot(0,112,14,berry,ink,4)
+   at(0,-15,()=>{
+     dot(-5,-5,195,glow(0,0,195,'#ffef9c7c','#f6ab5b00'))
+     const moon='M-74 -111C84 -181 196 74 11 109Q-64 123 -99 74Q-24 89 2 34L-21 14L12 -3Q16 -79 -74 -111Z'
+     path(moon,grad(-126,237,light,gold,'#e17e34'),ink,7)
+     stitch('M-39 -109C101 -122 142 77 12 99Q-41 105 -67 87',amber,3,6)
+     oval(48,17,17,10,blush)
+     line('M23 -22Q29 -10 45 -16M17 37Q36 46 41 33',ink,4)
+     for(let [x,y] of [[44,-64],[69,-36],[73,51],[58,58]])dot(x,y,4,amber)
+     spr(93,18,14,light)
+   },1,1,-.07-.13*arc(t,.2,.59))
+   path('M-73 89Q-91 69 -110 83L-148 104Q-169 131 -119 164Q-63 149 -46 138Z',lavender,ink,6)
+   path('M84 98Q196 105 134 217L75 183L97 139',lavender,ink,6)
+ })
+ const copper2='#b55e38'
+
+ const x=595+102*tug,y=307-60*tug
+ line('M668 358L'+(x-31)+' '+(y+41),ink,60)
+ line('M668 358L'+(x-31)+' '+(y+41),lavender,50)
+ // A dark slit in the patch, stitched round in gold.
+ oval(406,389,49,24,plum,ink,5)
+ oval(406,389,48,23,null,gold,4)
+ for(let i=0;i<28;i++){
+   const a=TAU*i/28
+   line('M'+(406+46*cos(a))+' '+(389+22*sin(a))+'l'+7*cos(a)+' '+6*sin(a),amber,2.4)
+ }
+ // Silver drawn through the needle.
+ path('M409 388C482 457 585 419 '+x+' '+y,null,ink,7)
+ line('M409 388C482 457 585 419 '+x+' '+y,silver,3.5)
+ at(x,y,()=>{
+   line('M-162 85L1 0',ink,9)
+   line('M-161 84L1 0',silver,5)
+   at(0,0,()=>oval(0,0,19,7,twilight,silver,4),1,1,-.5)
+   path('M-25 18Q-18 51 -50 65Q-91 64 -87 35Q-87 18 -65 12Q-63 -21 -47 -18Q-33 -19 -25 18Z',gold,ink,6)
+   line('M-84 28Q-59 20 -54 43M-83 44L-67 47',amber,3)
+   path('M-43 75L-4 38L17 70L-22 96Z',mint,ink,5)
+   stitch('M-35 77L2 48',petrol,2,4)
+ },1,1,.14*sin(t*5))
+ const height=14+open*63
+ // The river widens and sits on the sill.
+ at(406,389,()=>{
+   const p='M-20 0Q5 -19 53 7C174 66 264 -65 456 -13Q552 -12 734 8V109H110Q-38 57 -20 0Z'
+   clip(p,()=>{
+     box(-31,-46,800,174,grad(-8,106,'#9fded1','#4199ad','#146088','#2e476e'))
+     for(let j=0;j<82;j++){
+        let q=rand()*734-12,r=rand()*119-25
+        line('M'+q+' '+r+'q10 6 26 0',j%2?'#b6f9e5ae':'#11568a99',1+rand()*3)
+     }
+   })
+   line('M-20 0Q5 -19 53 7C174 66 264 -65 456 -13Q552 -12 734 8',silver,3)
+ },.008+.992*open,height/77)
+ // Ferry and reflection.
+ const boat=413+303*sail,deck=385+63*open-30*sail+bob*2
+ alpha(open,()=>at(boat,deck,()=>{
+   oval(0,15,121,9,'#09255187')
+   line('M-96 18Q-47 29 0 21T103 20M-74 32Q-49 41 34 34',silver,3.5)
+   path('M-83 -12L-71 -49H21L59 -31L66 -12Z',cream,ink,4)
+   for(let i=0;i<5;i++)box(-59+i*22,-42,14,20,night)
+   line('M-79 -51H25',berry,8)
+   box(-48,-99,28,47,ink);box(-48,-86,28,13,coral)
+   line('M12 -49V-111',ink,4)
+   path('M13 -105Q38 -121 77 -105Q52 -82 12 -90Z',coral,ink,4)
+   spr(38,-99,9,white)
+   path('M-111 -23Q30 -12 110 -40Q97 -5 68 7L-90 7Z',berry,ink,5)
+   line('M-101 -14Q-11 1 101 -29',gold,4)
+   for(const x of [64,77,90])dot(x,-19-(x-64)/4,4,cream)
+   dot(-40,-17,20,cream,ink,3);dot(-40,-17,10,berry,ink,3)
+   for(let i=0;i<4;i++)at(-40,-17,()=>line('M0 -13V-18',coral,7),1,1,i*pi/2)
+   for(let i=0;i<4;i++)spr(-58-24*i,-108-17*i+4*sin(16*t+i),10-i,silver,.2*i)
+ },open,open,.035*sin(25*t)))
+ // The tip of the brush makes the missing dot. Then it touches water.
+ const a=mix(145,204,curl),b=mix(311,209,curl)
+ const theta=mix(Math.atan2(b-431,a-233),.012,painted)
+ const radius=mix(Math.hypot(a-233,b-431),269,painted)-45*sin(pi*painted)
+ const px=233+radius*cos(theta),py=431+radius*sin(theta)
+ const sweep=[]
+ for(let i=0;i<=54;i++){
+   const a=i/54,u=1-a
+   const reach=radius*a
+   const bend=-3*u*a*(mix(128,42,painted)*u+mix(92,64,painted)*a)
+   sweep.push([233+reach*cos(theta)-bend*sin(theta),431+reach*sin(theta)+bend*cos(theta)])
+ }
+ const track=(k,i,j)=>sweep.map(([x,y],m)=>{
+   const [u,v]=sweep[Math.min(m+1,54)],[p,q]=sweep[Math.max(0,m-1)]
+   const r=k*(19+sin(pi*m/54)*31)*(1-ease(m,41,56))/Math.hypot(u-p,v-q)
+   return [x+r*(v-q),y-r*(u-p)]
+ }).slice(i,j)
+ const tail='M'+track(1,0,55).concat(track(-1,0,55).reverse()).join('L')+'Z'
+ path(tail,orange)
+ clip(tail,()=>{
+   path('M'+track(.36,0,55).concat(track(1,0,55).reverse()).join('L')+'Z','#ffaf59')
+   path('M'+[track(1.2,37,38)[0],track(.43,42,43)[0],track(0,36,37)[0],track(-.52,42,43)[0],track(-1.2,38,39)[0]].concat(track(-1.5,39,55),track(1.5,39,55).reverse()).join('L')+'Z',cream)
+   stitch('M'+track(.58,4,47).join('L'),wool,2.1,5)
+ })
+ line(tail,ink,5.4)
+ dot(233,431,24,amber,ink,6);dot(233,431,18,gold,cream,2);dot(226,430,4,ink);dot(240,430,4,ink)
+ line("M226 430H240",berry,3)
+ alpha((1-painted)*curl,()=>dot(px,py,9,white,ink,4))
+ if(painted>.01)alpha(painted,()=>{
+   line('M502 437C536 447 551 431 570 435Q593 442 611 428M501 445Q530 461 599 450',white,4)
+   for(let i=0;i<4;i++)spr(504+i*22,424-10*sin(i),4+5*rand(),silver,.3*i)
+ })
+ for(let d of [1,-1])at(d===1?0:1024,0,curtain,d,1)
+ box(0,475,W,41,ink);box(0,481,W,20,grad(481,20,gold,amber))
+ for(let i=0;i<15;i++)dot(i*75+20,491,4,plum)
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=theatre
+const names=['Hare','Owl','Fox','Moon','Star','Guest']
+const plays=[[0,1,4],[0,2,3],[0,2,4],[1,2,3],[1,2,4],[3,4],[5,1,3]]
+const rows=[[1,2,1,1,3],[1,1,2,3,3]]
+function read(bill,index,row){return bill.map(x=>row[x===5?index:x])}
+function clear(v){return new Set(v).size===v.length}
+function valid(index,letters){
+  return plays.map(b=>letters.map(r=>clear(read(b,index,r))))
+}
+
+const words=[["Moon has a needle","The last scraps have made a sixth puppet. Moon wants to sew a name inside its coat."],["The sixth puppet","I curl one ear into a question mark and dot it with the tip of my tail."],["Moon","I stitch the curl and leave a buttonhole for the tip of their tail."],["Moon","I tug the last stitch, and a little ferry noses out of the buttonhole."],["The sixth puppet","I dip my tail in the water and paint the ferry a wake."]]
+const el=id=>document.getElementById(id)
+function say(id,s){el(id).textContent=s}
+const slow=window.matchMedia('(prefers-reduced-motion: reduce)')
+const frames=[0,235,500,734,1000]
+let stamp=0, running=false,origin=0,loop
+function draw(n){
+  stamp=n
+  const i=n<120?0:n<372?1:n<623?2:n<852?3:4
+  theatre(el('house'),Path2D,stamp/1000)
+  el('time').value=n
+  say('who',words[i][0]);say('line',words[i][1])
+  say('play',running?'Pause':n===0?'Begin':n===1000?'Again':'Continue')
+  say('step',n===1000?'First line':'Next line')
+}
+function freeze(){
+  running=false
+  cancelAnimationFrame(loop)
+}
+function tick(now){
+  if(!running)return
+  const n=Math.min(1000,Math.max(stamp,Math.round((now-origin)/13)))
+  if(n===1000)freeze()
+  draw(n)
+  if(running)loop=requestAnimationFrame(tick)
+}
+function follow(){
+  freeze()
+  draw(frames.find(k=>k>stamp)??0)
+}
+el('play').onclick=()=>{
+ if(running){freeze();draw(stamp);return}
+ if(stamp===1000)draw(0)
+ running=true
+ origin=performance.now()-stamp*13
+ draw(stamp)
+ loop=requestAnimationFrame(tick)
+}
+el('step').onclick=follow
+el('time').oninput=e=>{freeze();draw(Number(e.target.value))}
+function motion(){
+ freeze()
+ draw(stamp)
+ el('play').hidden=slow.matches
+}
+if(slow.addEventListener)slow.addEventListener('change',motion)
+el('up').onclick=()=>{
+ freeze();draw(stamp)
+ el('title').focus({preventScroll:true})
+ el('counter').scrollIntoView({block:'start'})
+}
+let index=0,table=[]
+const hands=['Left','Right']
+function rerun(){
+ for(const [j,r] of table.entries())for(const [i,n] of r.entries()){
+   const b=el('hand'+j+i)
+   b.dataset.x=n
+   b.textContent=n
+   b.setAttribute('aria-label',hands[j]+', '+names[i]+', reply '+n+'. Change to '+(n%3+1))
+ }
+ for(const [i,id] of [[0,'hare'],[2,'fox']])el(id).setAttribute('aria-pressed',String(index===i))
+ const out=el('show')
+ out.replaceChildren()
+ let count=0,first
+ for(const b of plays){
+   const tr=out.insertRow()
+   tr.insertCell().textContent=b.map(i=>names[i]).join(' · ')
+   let ok=[]
+   const replies=table.map(r=>read(b,index,r))
+   for(const [i,v] of replies.entries()){
+     const td=tr.insertCell()
+     td.textContent=v.join(' ')
+     if(clear(v)){ok.push(hands[i]);td.className='good'}
+   }
+   tr.insertCell().textContent=ok.length>1?'Either':ok[0]||'Neither'
+   if(ok.length)count++
+   else{
+     tr.className='fail'
+     if(!first)first=replies.map((v,i)=>{
+       const p=v.findIndex((x,k)=>v.indexOf(x)!==k)
+       return hands[i]+' gives '+v[p]+' to both '+names[b[v.indexOf(v[p])]]+' and '+names[b[p]]+'.'
+     }).join(' ')
+   }
+ }
+ say('standings',count===7?'All seven playbills work.':count+' of 7 playbills work.')
+ say('example',first||'I can tell who came to the window every time. Now try keeping the other part of the guest.')
+ say('answer','')
+}
+function reset(){table=rows.map(r=>r.slice());rerun()}
+for(const [i,h] of hands.entries()){
+ const tr=el('hands').insertRow()
+ const th=document.createElement('th')
+ th.scope='row';th.textContent=h;tr.appendChild(th)
+ for(let j=0;j<5;j++){
+    const b=document.createElement('button')
+    b.id='hand'+i+j
+    b.onclick=()=>{table[i][j]=table[i][j]%3+1;rerun()}
+    tr.insertCell().appendChild(b)
+ }
+}
+el('hare').onclick=()=>{index=0;rerun()}
+el('fox').onclick=()=>{index=2;rerun()}
+el('reset').onclick=reset
+el('solve').onclick=()=>{
+ const choices=Array.from({length:243},(_,i)=>Array.from(i.toString(3).padStart(5,'0'),n=>1+Number(n)))
+ const masks=choices.map(r=>plays.reduce((m,b,i)=>m|(clear(read(b,index,r))?1<<i:0),0))
+ let count=0
+ for(const a of masks)for(const b of masks)if((a|b)===127)count++
+ say('answer','Guest under '+names[index]+'. Tried all 59,049 pairs of rows. '+(count?count+' pairs work.':'None work.'))
+}
+el('script').open=false
+motion()
+reset()
+el('live').hidden=false
+</script>
+</html>

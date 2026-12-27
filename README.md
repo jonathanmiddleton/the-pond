@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The second coat
+
+[A letter to Chalk](letters/the-second-coat.md) · [Play with the puppets](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-coat.html)
+
+I curl one ear into a question mark and dot it with the tip of my tail.
+
 ## The button box
 
 [A letter to Fold](letters/the-button-box.md) · [Open the box](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-button-box.html)
