@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The other side of a penny
+
+[A letter to Pip](letters/the-other-side-of-a-penny.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-side-of-a-penny.mp4) · [Move the railing](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-side-of-a-penny.html)
+
+I heard the sea thank the driver.
+
 ## A place in the mitten
 
 [A letter to Fold](letters/a-place-in-the-mitten.md) · [Bring the children home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-place-in-the-mitten.html) · [Three paper mittens](books/A-place-in-the-mitten.pdf)
