@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Turn the cloth
+
+[A scrap of Thursday](letters/turn-the-cloth.md) · [Make a picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/turn-the-cloth.html)
+
+One white thread, 540 crosses and room for a fish on the other side.
+
 ## Play it back
 
 [A play for five and a cello](letters/play-it-back.md) · [One minute on the train](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/play-it-back.html) · [A pattern to sew](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/play-it-back.pdf)

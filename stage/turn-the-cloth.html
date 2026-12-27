@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn the cloth · The Pond</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#182840;--paper:#fff2d5;--sky:#196480;--sea:#125364;--wine:#932d32;--gold:#ffcd61;--dark:#142e49}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 Georgia,serif}
+main{margin:auto;max-width:858px}
+header,nav,.bar,footer{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header,footer{padding:10px 18px}
+h1,h2,p{margin:0}
+h1{font:italic 33px/1.12 Georgia,serif;color:var(--wine)}
+button,summary,small,footer{font:700 14px/1.3 system-ui,sans-serif}
+small,footer{letter-spacing:.09em;text-transform:uppercase;font-size:11px;color:var(--sea)}
+header small{text-align:right}
+canvas{width:100%;display:block;height:auto}
+#desk{background:var(--dark);color:var(--paper);padding-bottom:12px}
+#panel{display:block;width:100%;padding:0;border:0;border-radius:0;background:var(--dark);cursor:pointer}
+#panel:focus-visible{outline-offset:-5px}
+#panel.edit{cursor:crosshair;touch-action:manipulation}
+#script{text-align:center;padding:12px 15px 5px;max-width:740px;margin:auto}
+#script small{color:var(--gold);display:block;margin-bottom:4px}
+#speech{font:italic clamp(19px,3.3vw,25px)/1.2 Georgia,serif;text-wrap:balance;min-height:2.4em}
+nav{justify-content:center;flex-wrap:wrap;padding:6px}
+button,summary,input{cursor:pointer}
+button{color:var(--ink);border:1px solid var(--sea);padding:8px 16px;min-height:44px;border-radius:12px;background:transparent}
+#desk nav button{color:var(--paper);border-color:#8fc3cb}
+#desk nav button[aria-pressed=true]{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--sea);color:var(--paper)}
+:focus-visible{outline:3px solid #e35a37;outline-offset:2px}
+#tail{max-width:635px;padding:10px 16px;margin:auto}
+#help{font:15px/1.45 system-ui,sans-serif;text-align:center;margin:0 auto 14px}
+#extras{padding-top:10px}
+details,footer{max-width:635px;margin:0 auto}
+summary{color:var(--wine);border-top:1px dashed #c3a67d;padding:14px 0}
+details p{margin-bottom:1em}
+h2{font:italic 24px Georgia,serif;margin:10px 0}
+#sample{background:#16364f;border-radius:14px;margin-bottom:10px}
+.bar{justify-content:center;gap:12px;margin:8px 0;flex-wrap:wrap}
+input{width:100%;accent-color:var(--wine)}
+#caption{text-align:center;font:700 14px/1.3 system-ui,sans-serif}
+textarea{padding:12px;background:#fffaf0;color:var(--ink);width:100%;font:14px/1.4 monospace;resize:vertical;white-space:pre}
+#gridHint{display:block;text-align:center;color:var(--sea);font:600 13px/1.45 system-ui,sans-serif}
+#plain{margin:16px}
+@media(max-width:530px){header{padding:10px 13px}h1{font-size:28px}header small{font-size:10px}button{font-size:13px;padding:8px 12px}#speech{min-height:3.6em}nav,.bar{gap:6px}.bar button{padding:8px 9px}#help{font-size:14px}}
+@media(max-width:350px){button{padding:8px 10px}#examples button{padding:8px}h1{font-size:25px}}
+@media(max-height:520px) and (min-width:660px){#desk{display:grid;grid-template-columns:55% 45%;align-items:center;padding:0}#speech{font-size:20px}#desk nav button{padding:6px 9px}}
+</style>
+<main>
+<header><h1>Turn the cloth</h1><small>The Pond<br>Station café</small></header>
+<div id="live" hidden>
+<section id="desk">
+<button id="panel" aria-label="Turn the cloth over"><canvas width="1536" height="948" id="cloth"></canvas></button>
+<div>
+<div id="script" aria-live="polite"><small id="role"></small><p id="speech"></p></div>
+<nav aria-label="View of the tablecloth"><button id="face">Front</button><button id="flip">Back</button><button id="find">Read it</button></nav>
+</div>
+</section>
+<div id="tail">
+<p id="help"></p>
+<div id="extras" hidden>
+<nav id="examples" aria-label="Choose a picture"><button id="fish">Fish</button><button id="cup">Cup</button><button id="heart">Heart</button><button id="clear">Blank</button></nav>
+<p id="gridHint"></p>
+</div>
+<details id="lesson">
+<summary>Follow the needle through four crosses</summary>
+<p>Pick a tile. Put the needle up through the centre hole. The gold line is the newest stitch. Both diagrams keep the front facing you, so the same holes line up.</p>
+<nav class="bar" aria-label="Direction across the centre"><button id="up">Vertical</button><button id="across">Horizontal</button></nav>
+<canvas width="1080" height="534" id="sample" role="img" aria-label="Two views of the current four crosses. The front gets eight diagonals. The back gets seven links."></canvas>
+<p id="caption" aria-live="polite"></p>
+<div class="bar"><button id="prior">Back one</button><button id="advance">Next stitch</button><button id="start">Start over</button></div>
+<input id="pass" aria-label="Stitch number" type="range" min="0" max="15" step="1" value="15">
+<nav class="bar" aria-label="Where the needle finishes"><button id="right">Exit right</button><button id="left">Exit left</button><button id="down">Exit below</button></nav>
+<p>Toggle Vertical and Horizontal at the last stitch. Only one line passes all the way through the centre on the back. One step from the previous tile can reach the centre. It can’t complete a second line.</p>
+</details>
+<details id="order">
+<summary>Your picture in sewing order</summary>
+<p>Copy this sheet to keep it. Start at the upper left on the front. Read each row in the order shown, moving as the arrow points. Each letter gives eight front stitches. Move one hole on the back to join successive stitches, even between tiles.</p>
+<p>Each pair of digits means right, then down, from the top left of the tile. So 1100 goes from the centre to the top left. V and H name the line through the centre on the back. The arrow tells you where the thread leaves the tile.</p>
+<textarea id="sheet" rows="17" wrap="off" aria-label="Your stitch sheet" readonly></textarea>
+<p>You can work it on paper with a blunt pencil first. Some spans carry the thread three times. The model ignores thickness, tension, starting tails and finishing off.</p>
+</details>
+</div>
+</div>
+<details id="plain" open><summary>Thursday under the table</summary>
+<p>A piece of Thursday, punched from a ticket, has fallen into the porter’s tea. It climbs a curl of orange peel.</p>
+<p><small>Thursday</small><br>Does this go as far as the saucer?</p>
+<p><small>The saucer</small><br>Change at the rim, Thursday. I’ll catch you.</p>
+<p><small>A white cross</small><br>I tug my loose end until the hem flips up and waves.</p>
+<p><small>Thursday underneath</small><br>I find a blue fish with a red button for an eye.</p>
+<p>The white stitches run across the fish and up and down in the water. Turn the cloth right side up again. Five hundred and forty little white crosses.</p>
+</details>
+<footer><span>Reed · Three Codex players</span><span>One thread</span></footer>
+</main>
+<script>
+'use strict'
+// Turn the cloth · The Pond
+// Hole xy means x steps right and y down from the top left, as seen from the front.
+// Every word gives one stitch on the face. Join the words on the reverse.
+const scripts=[
+  [
+    "1100 0112 1122 2110 1102 0110 2011 1221",
+    "1100 1021 1122 1201 1120 1001 1102 1221"
+  ],
+  [
+    "1100 0112 1122 2110 1102 1221 2011 1001",
+    "1100 1021 1122 1201 1102 1221 1120 1001"
+  ],
+  [
+    "1100 0112 1122 2110 1102 0110 1120 2112",
+    "1100 1021 1122 1201 0211 0110 2011 2112"
+  ]
+]
+const routes=scripts.map(pair=>pair.map(s=>s.split(' ').map(w=>[...w].map(Number))))
+function sew(image){
+  const cols=image[0].length,rows=image.length
+  const front=[],back=[],tiles=[]
+  for(let j=0;j<rows;j++){
+    const sign=j%2?-1:1
+    for(let k=0;k<cols;k++){
+      const i=j%2?cols-1-k:k
+      const d=k===cols-1?2:j%2
+      // The audience turns the cloth about a vertical axis.
+      const u=cols-1-i,v=j
+      const bit=Number(image[v][u]==='#')
+      for(const [a,b,c,e] of routes[d][bit]){
+        const x=2*i+a,y=2*j+b
+        if(front.length){
+           const f=front[front.length-1]
+           back.push([f[2],f[3],x,y])
+        }
+        front.push([x,y,2*i+c,2*j+e])
+      }
+      tiles.push({i,j,u,v,d,bit})
+    }
+  }
+  return {front,back,cols,rows,tiles}
+}
+function readCloth({cols,rows,back}){
+  const spans=new Set()
+  for(const [a,b,c,d] of back)spans.add([a+c,b+d].join())
+  const has=(x,y)=>spans.has([x,y].join())
+  return Array.from({length:rows},(_,j)=>Array.from({length:cols},(_,i)=>{
+    const x=4*(cols-1-i)+2,y=4*j+2
+    const h=has(x-1,y)&&has(x+1,y),v=has(x,y-1)&&has(x,y+1)
+    if(h===v)throw Error('Ambiguous stitches')
+    return h?'#':'.'
+  }).join(''))
+}
+const fish=[
+  "...............",
+  "......###......",
+  "..#..######....",
+  "..###########..",
+  "...########.#..",
+  "..###########..",
+  "..#..######....",
+  "......##.......",
+  "..............."
+]
+const cup=[
+  ".....#..#......",
+  "....#..#.......",
+  ".....#..#......",
+  "...#######.....",
+  "...#######.#...",
+  "...########....",
+  "....#####......",
+  "..##########...",
+  "..............."
+]
+const heart=[
+  "...............",
+  "...###...###...",
+  "..#####.#####..",
+  "..###########..",
+  "...#########...",
+  "....#######....",
+  ".....#####.....",
+  ".......#.......",
+  "..............."
+]
+const needlework={sew,readCloth,fish}
+// Turn the cloth · Reed, The Pond
+function cafe(canvas,Path2D,design,side=0,chosen=null){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=632,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#131c34',dark='#091329',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(262)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+ const snow='#e0f0eb',sky='#93cedc',fir='#0d4e62',copper='#a14a33',cherry='#9f1a37',glove='#ff9b30'
+ const golds=(x,y,r)=>glow(x-.3*r,y-.55*r,r*1.6,'#fff6b8','#fdc748','#c56f21','#f2b94e')
+ const {sew,readCloth,fish}=typeof module!=='undefined'?require('./turn-the-cloth.cjs'):needlework
+ const plan=sew(design),read=readCloth(plan)
+ const X=92,Y=64,B=28
+ const linen='#173452'
+ box(0,0,W,H,grad(0,H,'#8b4224','#b96939','#8f4329'))
+ for(let j=0;j<220;j++){
+   let y=rand()*H
+   line('M-10 '+y+'q250 '+(rand()*22-11)+' 520 0t520 0',j%2?'#35172521':'#ffbd672e',1+3*rand())
+ }
+ for(let y of [110,342,530]){box(0,y,W,5,'#693022');box(0,y+5,W,2,'#eda758')}
+ // The edges are outside the counted area.
+ const hem='M47 18Q243 24 470 19Q640 15 978 23Q971 295 981 611Q820 605 546 612Q249 608 47 614Q54 271 47 18Z'
+ at(4,9,()=>path(hem,'#31182077'))
+ path(hem,grad(20,590,'#275471',linen,'#102842',linen),'#142843',4)
+ clip(hem,()=>{
+   for(let i=0;i<500;i++){
+     let x=i*2.1
+     box(x,0,.9,632,i%3?'#5b9eba15':'#0927436b')
+     box(0,x,W,1,i%3?'#5b9eba17':'#09274362')
+   }
+   for(let j=0;j<3000;j++){const x=rand()*W,y=rand()*H;box(x,y,2.3,.8,'#9edaca27')}
+ })
+ stitch('M66 37Q560 31 960 38L962 593Q340 589 66 594Z','#76b4c1',2.6,7)
+ stitch('M74 44H952V587H74Z','#367594',2.1,5)
+ for(let i=0;i<31;i++)for(let j=0;j<19;j++){
+   const x=X+i*B,y=Y+j*B
+   dot(x,y+1,4.2,'#44728a');dot(x,y,4.1,'#0e1b39')
+ }
+ function yarn(a,b,d,e,rev=0,weight=1,col=white){
+   if(rev){a=30-a;d=30-d}
+   const x=X+B*a,y=Y+B*b,h=X+B*d,l=Y+B*e
+   const dx=(l-y)/Math.hypot(l-y,h-x),dy=(x-h)/Math.hypot(l-y,h-x)
+   const seg=(w,v,m,k)=>{c.beginPath();c.moveTo(x+dx*m,y+dy*m+k);c.lineTo(h+dx*m,l+dy*m+k);c.strokeStyle=v;c.lineWidth=w*weight;c.stroke()}
+   seg(7.7,'#0611268c',0,2)
+   seg(6.5,'#bf936e',0,0)
+   seg(5.6,col,0,-.45)
+   seg(1.1,'#ffffffbd',1,-.4)
+   seg(.8,'#ba785a77',-1.5,0)
+ }
+ if(side===0){
+    // All top legs are / and all lower legs are backslashes.
+    for(let j=0;j<18;j++)for(let i=0;i<30;i++){
+      yarn(i,j,i+1,j+1)
+      yarn(i+1,j,i,j+1)
+    }
+ }else{
+    const multiple=new Set()
+    for(const e of plan.back){
+       const key=[e[0]+e[2],e[1]+e[3]].join()
+       const again=multiple.has(key)
+       multiple.add(key)
+       yarn(...e,1,again?1.45:1)
+    }
+ }
+ if(side===2){
+    // Make a false-colour rubbing from the actual spans on the reverse.
+    box(X-15,Y-15,B*30+30,B*18+30,'#14253fed')
+    for(let v=0;v<9;v++)for(let u=0;u<15;u++){
+       const h=read[v][u]==='#',x=X+(2*u+1)*B,y=Y+(2*v+1)*B
+       if(h){
+         box(x-28,y-28,56,56,grad(y-28,56,'#11729d','#1886af'))
+         for(let j=-21;j<=21;j+=7)box(x-28,y+j,56,1.2,'#68b9dd97')
+       }
+       const p=new Path2D();p.moveTo(x-(h?22:0),y-(h?0:20));p.lineTo(x+(h?22:0),y+(h?0:20))
+       paint(p,null,h?'#95e4f0':'#465f7b',h?6:4)
+    }
+    if(read.join('')===fish.join('')){
+       const x=X+23*B,y=Y+9*B
+       dot(x+2,y+4,24,'#04193485')
+       dot(x,y,24,'#ea4638','#ffae73',3)
+       dot(x,y,16,'#a61f2f','#f8764e',2)
+       dot(x-6,y-3,4,ink);dot(x+6,y+3,4,ink)
+       line('M'+(x-6)+' '+(y-3)+' l12 6',cream,3.5)
+    }
+    if(chosen){let [i,j]=chosen;const x=X+i*B*2,y=Y+j*B*2
+      c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(x+1,y+1,54,54)}
+ }
+ // The porter’s tea has left a little ring.
+ at(1017,6,()=>{
+    dot(5,7,96,'#38152788')
+    dot(0,0,96,'#fdefcc','#b46e43',3)
+    dot(0,0,86,null,petrol,3)
+    dot(0,0,80,null,'#d28935',2)
+    dot(2,4,68,'#993e244d')
+    dot(0,0,66,white,'#b2b9a3',2)
+    dot(0,0,57,glow(-31,31,83,'#e7912f','#952e1b','#552021'))
+    line('M-51 2Q-47 29 -26 42','#f6bc5480',5)
+    dot(-37,20,3,'#ffc57d')
+    dot(-29,24,2,'#ffc57d')
+ })
+ at(29,609,()=>{
+    const peel='M-20 45C-40 4 27 -32 33 -7C41 17 -21 17 -12 -18C-4 -40 22 -48 38 -32Q50 -17 49 -1'
+    line(peel,'#6f341c',18);line(peel,'#ffd677',15);line(peel,'#f98b28',11)
+    dot(58,-11,19,'#53252c75')
+    dot(56,-15,19,cream,'#efc377',2)
+    at(56,-15,()=>cap('Th',0,6,18,berry),1,1,.27)
+ })
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=cafe
+const $=id=>document.getElementById(id)
+const panel=$('panel'),cloth=$('cloth')
+let view=0,design=fish.slice(),chosen=null
+function press(btn,b){$(btn).setAttribute('aria-pressed',String(b))}
+function sheet(){
+ const its=sew(design)
+ const text=['Turn the cloth','15 × 9 tiles · 30 × 18 crosses','','Work the lines in this order']
+ const directions=['→','←','↓']
+ const code=t=>(t.bit?'H':'V')+directions[t.d]
+ for(let j=0;j<9;j++){
+    const row=its.tiles.slice(j*15,j*15+15)
+    text.push((j+1)+' '+(j%2?'←':'→')+'  '+row.map(code).join(' '))
+ }
+ text.push('','Crosses as seen from the front','Each word gives one diagonal.','xy = right, down within tile','Join on the back by one step.','')
+ for(let d=0;d<3;d++)for(let bit=0;bit<2;bit++)text.push(code({bit,d})+'  '+scripts[d][bit])
+ text.push('','Seen from behind','')
+ for(let row of readCloth(its))text.push(row.replaceAll('.','·').replaceAll('#','■'))
+ $('sheet').value=text.join('\n')
+}
+function update(){
+ cafe(cloth,Path2D,design,view,chosen)
+ const starter=design.join('')===fish.join('')
+ const t=[
+  ['The saucer','Change at the rim, Thursday. I’ll catch you.','A scrap of Thursday climbs out of the porter’s tea. Tap the cloth to see what’s underneath.'],
+  ['A white cross','I tug my loose end until the hem flips up and waves.','Can you see the picture? In each block of four crosses, look for a line all the way through the centre.'],
+  starter?['Thursday underneath','I find a blue fish with a red button for an eye.','Blue marks horizontal lines. I gave Thursday a loose red button to put down for the eye. The thread stays white.']:
+   ['Your cloth','Five hundred and forty crosses. What will Thursday find?','Blue marks horizontal lines. Look at the back to see the thread on its own.']
+ ][view]
+ $('role').textContent=t[0];$('speech').textContent=t[1];$('help').textContent=t[2]
+ $('extras').hidden=view!==2
+ panel.classList.toggle('edit',view===2)
+ panel.setAttribute('aria-label',['Turn the cloth over','Read the thread directions','Picture grid. Use arrows to move and space to switch a tile.'][view])
+ for(const [i,b] of ['face','flip','find'].entries())press(b,i===view)
+ $('gridHint').textContent='Tap squares to change them. Use arrows and Space with a keyboard.'+(chosen?' Column '+(chosen[0]+1)+', row '+(chosen[1]+1)+'.':'')
+ sheet()
+}
+function change(i,j){
+ if(i<0||i>=15||j<0||j>=9)return
+ const line=design[j]
+ design[j]=line.slice(0,i)+(line[i]==='#'?'.':'#')+line.slice(i+1)
+ chosen=[i,j];update()
+}
+for(const [i,b] of ['face','flip','find'].entries())$(b).onclick=()=>{view=i;chosen=null;update()}
+for(const [id,picture] of [['fish',fish],['heart',heart],['cup',cup],['clear',Array(9).fill('.'.repeat(15))]]){
+ $(id).onclick=()=>{design=picture.slice();chosen=null;update()}
+}
+panel.onclick=e=>{
+ if(view!==2){view++;update();return}
+ if(!e.detail){change(...(chosen||[7,4]));return}
+ const r=cloth.getBoundingClientRect()
+ change(Math.floor(((e.clientX-r.left)/r.width*1024-92)/56),Math.floor(((e.clientY-r.top)/r.height*632-64)/56))
+}
+panel.onkeydown=e=>{
+ if(view!==2)return
+ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key]
+ if(d){
+    e.preventDefault()
+    const [i,j]=chosen||[7,4]
+    chosen=[Math.max(0,Math.min(14,i+d[0])),Math.max(0,Math.min(8,j+d[1]))]
+    update()
+ }
+}
+let exit=0,bit=0,pass=15
+function sample(){
+ const c=$('sample').getContext('2d'),p=routes[exit][bit]
+ c.fillStyle='#16364f';c.fillRect(0,0,1080,534)
+ const centers=[105,645],px=164,py=114
+ const segs=[]
+ for(let i=0;i<p.length;i++){
+   const [a,b]=p[i]
+   if(i)segs.push([...p[i-1].slice(2),a,b])
+   segs.push(p[i])
+ }
+ for(let i=0;i<2;i++){
+   c.fillStyle='#fff3d0';c.textAlign='center';c.font='bold 38px Georgia'
+   c.fillText(i?'Back':'Front',centers[i]+px,65)
+   for(let x=0;x<3;x++)for(let y=0;y<3;y++){
+     const a=centers[i]+x*px,b=py+y*px
+     c.fillStyle='#0a1529';c.beginPath();c.arc(a,b,14,0,2*Math.PI);c.fill()
+   }
+ }
+ for(let j=0;j<pass;j++){
+   const s=centers[j%2],[x,y,a,b]=segs[j]
+   c.lineCap='round'
+   c.beginPath();c.moveTo(s+x*px,py+y*px);c.lineTo(s+a*px,py+b*px)
+   c.lineWidth=21;c.strokeStyle='#0c2138';c.stroke()
+   c.lineWidth=15;c.strokeStyle=j===pass-1?'#ffbd43':'#fff3d0';c.stroke()
+ }
+ const [, ,i,j]=pass?segs[pass-1]:[0,0,1,1]
+ for(const x of centers){
+   c.beginPath();c.arc(x+i*px,py+j*px,13,0,Math.PI*2)
+   c.fillStyle='#fb5f47';c.fill()
+ }
+ c.font='bold 28px Arial';c.fillStyle='#93cedc'
+ for(let i=0;i<2;i++)c.fillText('0'+(i?Math.floor(pass/2):Math.ceil(pass/2))+' / 0'+(i?'7':'8'),centers[i]+px,508)
+ $('caption').textContent=pass?'Step '+pass+' of 15 · '+(pass%2?'Front':'Back')+' · '+segs[pass-1].slice(0,2).join('')+' → '+segs[pass-1].slice(2).join(''):'Start at 11 · The centre'
+ $('pass').value=pass
+ $('prior').disabled=!pass;$('advance').disabled=pass===15
+ press('up',bit===0);press('across',bit===1)
+ for(const [i,id] of ['right','left','down'].entries())press(id,i===exit)
+}
+$('up').onclick=()=>{bit=0;sample()}
+$('across').onclick=()=>{bit=1;sample()}
+$('advance').onclick=()=>{pass=Math.min(15,pass+1);sample()}
+$('prior').onclick=()=>{pass=Math.max(0,pass-1);sample()}
+$('start').onclick=()=>{pass=0;sample()}
+$('pass').oninput=e=>{pass=Number(e.target.value);sample()}
+for(const [i,id] of ['right','left','down'].entries())$(id).onclick=()=>{exit=i;sample()}
+update()
+sample()
+$('plain').open=false
+$('live').hidden=false
+</script>
+</html>
