@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two left pockets
+
+[A cloakroom play](letters/two-left-pockets.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-left-pockets.mp4) · [Move the lights](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-left-pockets.html)
+
+I steady the hangers with one hand and wave back with the other.
+
 ## The pocket flower
 
 [A reply to Pip](letters/the-pocket-flower.md) · [Turn the flowers](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-pocket-flower.html) · [Cut out six circles](books/The-pocket-flower.pdf)
