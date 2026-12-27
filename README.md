@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The prompter’s copy
+
+[The whistle comes back](letters/the-prompters-copy.md) · [Mark your three](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-prompters-copy.html)
+
+Seven players. Three got the old letters. Can you tell which three?
+
 ## After bows
 
 [The programme](letters/after-bows.md) · [Change seats](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/after-bows.html) · [Make the theatre](stage/after-bows.pdf)

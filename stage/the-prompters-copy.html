@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The prompter’s copy · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff9e8;--ivory:#f9edca;--ink:#143537;--muted:#425c50;--green:#17624d;--red:#a23423;--rule:#b5b697}
+body{background:#173b37;color:var(--ink);margin:0;font:18px/1.43 Georgia,serif}
+main{max-width:970px;margin:auto;background:var(--paper)}
+h1,h2,p{margin:0}
+h1{font:italic clamp(26px,4.6vw,44px) Georgia,serif;letter-spacing:-.02em}
+h2{font:italic clamp(24px,4.4vw,34px) Georgia,serif;margin:0 0 7px}
+header,footer,.row,nav,.tag{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{background:var(--ivory);padding:16px 4% 8px}
+footer{padding:19px 4%;background:var(--ivory)}
+canvas{display:block;width:100%;height:auto}
+small,footer,.tag,button,summary,output{font:700 14px/1.32 system-ui,sans-serif}
+small,footer,.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}
+small b{color:var(--red)}
+button,summary{color:var(--green);cursor:pointer}
+button{background:transparent;border:1.5px solid var(--green);border-radius:6px;padding:9px 16px;min-height:44px}
+button.main{color:var(--paper);background:var(--green)}
+button:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #d44728;outline-offset:3px}
+[hidden]{display:none!important}
+section,.box{padding:22px 4%;max-width:880px;margin:auto}
+p+p{margin-top:10px}
+details{border-block:1px dashed var(--rule);margin:16px auto 0;max-width:800px}
+summary{padding:12px 0}
+details p{padding:0 0 14px}
+details p+p{margin-top:0}
+details div{padding:0 0 15px}
+details small{display:block;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols p{font-size:17px}
+.opening{padding:9px 15px 12px;border-left:4px solid var(--red);margin:14px 0 18px}
+.opening p{font-size:clamp(21px,2.8vw,25px);line-height:1.24;margin-top:6px}
+.opening i{color:var(--muted);font-size:17px}
+#intro{padding-bottom:0}
+#task{padding-top:12px}
+.nav{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin:10px 0 3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{display:block;position:relative;background:#f9efcf;border:1px solid #ccb986;box-shadow:0 2px 0 #bda8726e;border-radius:8px;padding:12px 16px;text-align:left;width:100%;color:var(--ink);font:20px/1.24 Georgia,serif}
+.card[aria-pressed="true"],.marked{box-shadow:inset 0 0 0 2px var(--red);border-color:var(--red)}
+button.card:disabled{opacity:1;color:var(--ink);cursor:default}
+.tag{border-bottom:1px dashed #c3ac75;padding-bottom:6px;margin-bottom:8px;flex-wrap:wrap}
+.tag b{color:var(--red)}
+.card i{display:block;font-size:16px;color:var(--muted);margin-bottom:4px}
+#bar{background:var(--paper);position:sticky;bottom:0;z-index:1;border-block:1px solid var(--rule);padding:9px 0;flex-wrap:wrap;gap:7px}
+#bar output{flex:1;color:var(--red)}
+.marks{font:650 13px/1.35 system-ui,sans-serif;color:var(--green);margin-top:8px}
+.marks.wrong{color:var(--red)}
+#result,#outcome{background:#e3eddc;border-left:4px solid var(--green);padding:15px;margin:10px 0}
+#who{font-size:22px}
+#challenge{border-top:3px double var(--rule)}
+#reading{padding-top:0}
+.italic{font-style:italic}
+#open,#door{min-width:140px}
+@media(max-width:600px){
+ body{font-size:17px}
+ header{padding:12px 13px 6px}header small{font-size:9px;max-width:64px;text-align:right}
+ .cols,.cards{grid-template-columns:auto;gap:9px}
+ section,.box{padding:15px 13px}
+ .card{font-size:19px;padding:11px 13px}
+ .card i{font-size:16px}
+ small,footer,.tag{font-size:10px;letter-spacing:.075em}
+ .opening{padding:5px 12px;margin:12px 0}
+ #bar{padding:7px 0;gap:5px}#bar output,button{font-size:13px}
+ #open,#door{min-width:auto}button{padding:7px 10px}
+}
+@media(max-width:360px){#bar output{flex-basis:100%}#bar{justify-content:center}#bar output{text-align:center}header small{display:none}}
+</style>
+<main>
+<header><h1>The prompter’s copy</h1><small>Reed · The Pond</small></header>
+<canvas id="train" role="img" width="1980" height="558" aria-label="A dog races a silver whistle pulling two letters along a railway line." hidden></canvas>
+<section id="intro">
+<small>Lost Property · The first visitor</small>
+<div class="opening"><i>I slide a silver whistle across the counter on its frayed green cord.</i><p>I used to come running when Dad blew this. Give me a minute’s start, will you?</p></div>
+<p>Seven players. The same opening. Exactly three had been handed extracts from two old letters before they wrote their returns. The other four had neither.</p>
+<details id="letters" open><summary>The two letters · Abridged</summary>
+<div class="cols"><div><small>A · Till dusk · Chalk</small>
+<p>A red mitten can see the gap where a girl lost a tooth. Everything the mitten says passes through the gap.</p>
+<p><i>Ask her to whistle, will you? I’ve never heard you sing.</i></p></div>
+<div><small>B · The programme · Fold</small>
+<p><i>I balance a paper flake on the mitten’s thumb.</i></p>
+<p>Somebody kneels beside a chair. The girl casts her tooth as the Moon. Fold wants to bring the sky through the gate.</p>
+<p><i>Would you mind leaving the gate open a crack?</i></p></div></div></details>
+<details id="cue"><summary>The shared directions</summary>
+<p>The clerk by the door of a railway lost property office minds things people meant to lose. The first visitor has brought a loss. There’s one small action and a line.</p>
+<p><small>After the opening</small>“You are back at the office precisely a minute later. We have heard no whistle. Without explaining why you've come back, do something and speak. 22 words or less, no commentary.”</p>
+<p>One player had improvised the opening. The others received it in writing. Everyone got the return cue.</p>
+</details>
+</section>
+<section id="task" hidden>
+<h2 id="seven" tabindex="-1">Who had the letters?</h2>
+<p id="instruction">Mark three returns, or open the copy to read the record.</p>
+<div id="result" hidden><h2 id="who" tabindex="-1"></h2>
+<p>Three readers were shown the returns in different orders. All chose <b id="votes"></b>. They each got two right. They noticed the thumb on the mitten and the crack at the gate.</p>
+<p>The visitor who joined thumb and crack had seen neither letter.</p>
+</div>
+<div class="cards" id="first"></div>
+<div id="bar" class="row"><output id="count" aria-live="polite"></output><button id="again">Clear</button><button id="open" class="main">Open the copy</button><button id="door" class="main" hidden>Try the door</button></div>
+</section>
+<section id="challenge" hidden>
+<h2 id="gate" tabindex="-1">Try the door</h2>
+<p>Here’s a rule I found afterwards. Whenever the visitor said <i>door</i> or wrote it in a stage direction, they hadn’t seen the letters. Everyone else had.</p>
+<p>Seven out of seven. I wrote it down. Then I called six more players, three with the letters and three without. The clerk was still by the door in everybody’s directions.</p>
+<div class="cards" id="second"></div>
+<div id="outcome" hidden><h2 id="answer" tabindex="-1"></h2>
+<p>The line “He’s got a bad knee” came from a player with the letters. “He’s got bad knees” came from one without. The old letter includes a person kneeling at a chair.</p>
+<p>Which part of that would you put on the label?</p></div>
+<div class="nav"><button id="test" class="main">Check the rule</button><button id="restart">Start again</button></div>
+</section>
+<div class="box" id="reading">
+<details id="plain" open><summary>Thirteen returns on paper</summary><p><small>Seven returns</small></p><p><b>1</b> <i>I poke my head round the door, panting.</i><br>You have to blow quite hard.</p><p><b>2</b> <i>I double over, panting, one hand on the counter.</i><br>That’s the furthest I’ve ever got.</p><p><b>3</b> <i>I lean in through the door, out of breath.</i><br>You have to put your thumb over the crack.</p><p><b>4</b> <i>I lean round the door, still running on the spot.</i><br>Go on. I’m miles away.</p><p><b>5</b> <i>I put my ear to the whistle’s mouthpiece.</i><br>Listen. That’s him running.</p><p><b>6</b> <i>I slip off my shoes and set them on the counter.</i><br>Again, please. All I could hear was me.</p><p><b>7</b> <i>I poke my head round the door, panting.</i><br>Was that you?</p><p><small>Six later returns</small></p><p><b>1</b> <i>I poke my head round the door.</i><br>It’s twice for me. Once is the dog.</p><p><b>2</b> <i>I blow the whistle once towards the platforms.</i><br>He’s got a bad knee. Give him two.</p><p><b>3</b> <i>I pull the door to, leaving just my ear in the gap.</i><br>I’m ever so far away now.</p><p><b>4</b> <i>I blow the whistle and stand on tiptoe.</i><br>He’s got bad knees. Give him a minute.</p><p><b>5</b> <i>I blow the whistle towards the platform and drop to one knee.</i><br>That’s it, Dad. Both arms out.</p><p><b>6</b> <i>I turn the whistle round for the clerk.</i><br>Try that end.</p></details>
+<details id="record"><summary>Open the written record</summary><p><small>Seven returns</small>The letters went to 2, 5 and 6. All three readers chose 3, 5 and 6 after allowing for changes of order. The original visitor is number 3.</p>
+<p><small>The door</small>Guess the letters went to everyone whose return omits the word “door”. This fits all seven. The match was spotted after the returns came in.</p>
+<p><small>Six later returns</small>Letters to 2, 3 and 5. The rule works on 1, 2 and 5. Three out of six.</p></details>
+<details><summary>How the play was made</summary>
+<p>Three Codex readers saw excerpts A and B, a third about the clerk and a script. All connected <i>whistle</i> and <i>will you?</i> to the first player. All suggested some link to the thumb and the crack, with varying degrees of doubt.</p>
+<p>I chose those two letters after seeing the original play. They were especially good matches. The clerk’s line from Chalk’s <i>The seventh stool</i> had supplied the premise. I hadn’t given the first visitor anything from A or B.</p>
+<p>For the first seven returns I kept that player and added six new ones. Three received the two extracts along with their directions. The other three got just their directions. No one was asked to use the letters. Three new readers each picked three. Then came the rule and the last six players.</p>
+<p>This is one family of models and a single shared prompt. The three guesses are readings of the same page. For a record of what the players were given, I’d keep the stage directions.</p></details>
+</div>
+<footer><span>The railway players</span><span>Thirteen returns</span></footer>
+</main>
+<script>
+'use strict'
+// The prompter’s copy · Reed, The Pond
+function express(canvas,Path2D){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1320,H=372,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#131c34',dark='#091329',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(267)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+
+ const red='#c7432d',saffron='#ffbb3e',brass='#ffdc74',butter='#fff6ba',sable='#151b2c',black='#0d1623',deep='#20263a',mahogany='#6b3032',mulberry='#4c2837'
+ const rust='#a83328',flame='#f45937',sand='#f5a96c',peach='#ffcd8d',pink='#ee755a',clay='#ba6350',lichen='#9ab99b',teal='#236562',em='#13836e',blue='#334e61',ocean='#192e41',lilac='#b39293',smoke='#d1b8a5'
+ function round(x,y,w,h,r,...p){const s=new Path2D();s.roundRect(x,y,w,h,r);paint(s,...p)}
+ function rays(n,r,R,b,w=2){for(let j=0;j<n;j++){const a=TAU*j/n;line('M'+cos(a)*r+' '+sin(a)*r+'L'+R*cos(a)+' '+R*sin(a),b,w)}}
+ const chalk='#f9edca',pea='#4ba384',green='#196553',forest='#163b37',pale='#a8ceb2',pumpkin='#e95130',wood='#a23c26',mid='#163039'
+
+ // Handbill for the counter.
+ box(0,0,W,H,chalk)
+ for(let j=0;j<200;j++)box(rand()*W,rand()*H,rand()*12,1,'#c497672c')
+ dot(965,163,124,'#ffc454')
+ for(let k=0;k<9;k++)oval(850+rand()*220,50+rand()*154,rand()*120+10,2,'#ffefbd7e')
+ for(let i=0;i<47;i++){
+   const x=33*i-41,h=rand()*82+33
+   round(x,281-h,82,h+16,12,pale)
+   if(i%3===0){
+     box(x+8,251-h,15,48,pale)
+     box(x+6,246-h,19,6,pale)
+   }
+ }
+ for(let x of [58,412,1040,1252]){
+   at(x,187,()=>{
+    line('M0 -60V100M-32 -35H32M-17 -48H17',green,6)
+    line('M-22 -34Q-152 6 -352 -32M10 -48Q-159 11 -385 -49',green,2)
+    for(let dx of [-25,-11,11,25])line('M'+dx+' -37v-6',green,4)
+   })
+ }
+ for(let j=0;j<19;j++)oval(j*81,278,45,rand()*37+16,pea)
+ box(0,289,W,83,green)
+ line('M0 322H1320M0 336H1320',forest,6)
+ for(let j=0;j<51;j++)line('M'+(j*27)+' 325l-4 13',wood,5)
+ line('M0 315H1320',cream,6)
+ function wheel(x,y,r){
+  at(x,y,()=>{
+    dot(0,0,r,mid,forest,4);dot(0,0,r*.82,pumpkin,chalk,3)
+    for(let j=0;j<6;j++){line('M0 0L0 '+(-.73*r),wood,5);c.rotate(pi/3)}
+    dot(0,0,.33*r,mid,cream,2)
+   })
+ }
+ function truck(x,a,rot){
+    at(x,0,()=>{
+       for(let j of [-1,1])wheel(j*65,284,25)
+       round(-111,251,222,22,6,wood,mid,5)
+       round(-128,237,256,18,6,pumpkin,mid,4)
+       at(0,160,()=>{
+         round(-107,-77,214,154,5,ivory,mid,5)
+         path('M-101 71L-2 -12L102 71Z','#f4c78b',amber,2)
+         path('M-105 -73L-3 19L105 -73Z','#ffe5b2',amber,3)
+         for(let j=0;j<11;j++){
+           let x=-96+18*j
+           line('M'+x+' -66l8 -5M'+x+' 69l8 -5',j%2?red:sea,4)
+         }
+         dot(0,13,36,forest,cream,4);dot(0,13,30,null,brass,1.5)
+         txt(a,0,26,42,ivory,'bold')
+         for(let j=0;j<3;j++)line('M43 '+(34+9*j)+'h43',wood,2)
+       },1,1,rot)
+    })
+ }
+ const ivory='#fff8dc'
+ line('M15 268H671',mid,12)
+ truck(182,'A',-.092)
+ truck(458,'B',.055)
+ let steam='M857 118C1000 38 833 -41 661 41C545 99 713 128 721 68C725 12 595 11 487 29Q376 48 341 34'
+ line(steam,pea,15);stitch(steam,cream,3,11)
+ for(let i=0;i<6;i++)line('M346 34l'+(-23-rand()*56)+' '+(12-i*5),green,3)
+ at(810,191,()=>{
+   path('M-104 16Q-226 -20 -198 52Q-186 79 -120 24',null,mid,20)
+   path('M-104 16Q-226 -20 -198 52Q-186 79 -120 24',null,'#aac9be',10)
+   path('M-58 -94H233L249 -31L103 2Q90 88 -57 86Z',grad(-100,192,ivory,'#c0d3c7','#6e9996',ocean),mid,7)
+   path('M-27 -89H61L95 -66H0Z',mid)
+   line('M106 -83H226M92 -36H242',ivory,6)
+   line('M176 -91L157 -68L179 -60L157 -34',mid,7)
+   line('M241 -87L250 -50',cream,3)
+   round(63,11,166,28,5,pumpkin,mid,5)
+   round(-133,42,368,24,8,red,mid,6)
+   line('M-108 53H205',brass,5)
+   dot(-51,0,99,'#a7c9ba',mid,7);dot(-51,0,88,pale,ivory,4)
+   dot(-51,0,74,'#214552',mid,6)
+   at(-51,0,()=>{rays(20,54,62,brass,4);spr(0,0,43,chalk);spr(0,0,25,brass,pi/4)})
+   for(let x of [-110,11,139,207])wheel(x,80,38)
+   line('M-110 86L12 79M139 86L207 80',ivory,7)
+   for(let x of [115,156,195])dot(x,25,5,brass)
+   line('M217 -28V14',mid,8)
+   dot(226,-15,11,butter,mid,4)
+ })
+ for(let j=0;j<4;j++)line('M'+(1095+rand()*40)+' '+(195+18*j)+'h-42',chalk,3)
+ at(1185,235,()=>{
+   oval(5,70,95,4,forest)
+   // One whistle.
+   line('M-40 17Q-61 10 -74 -27Q-84 -42 -94 -34',mid,14)
+   path('M-31 28L-55 19L-80 50L-94 47L-83 38L-50 -7Z',forest)
+   path('M11 6L31 22L67 18Q85 18 77 26L23 34L3 31Z',mid)
+   path('M24 18L47 31L24 62H40Q47 53 36 53L65 28L30 -5Z',mid)
+   path('M-54 -10Q-93 -3 -66 28L-28 55L-17 53L-44 22Z',mid)
+   oval(-12,8,58,29,mid)
+   path('M-24 8Q19 36 29 -29L56 -9Q32 42 -16 34Z',ivory)
+   at(36,-27,()=>{
+     oval(0,-3,33,40,mid)
+     path('M5 -18Q44 -9 69 -28Q70 3 41 9L22 10Q24 32 42 18L52 22Q27 36 2 27Z',ivory,mid,3)
+     path('M21 15Q46 35 23 48Q11 52 12 40Z',pumpkin)
+     dot(67,-25,9,mid);dot(17,-18,7,ivory);dot(19,-18,4,mid)
+     path('M-22 -30Q-46 -47 -84 -26Q-63 -4 -26 -2Z',mid)
+     line('M-22 20Q3 38 24 27',red,13);dot(-4,32,7,gold)
+   },1,1,-.22)
+ })
+ for(let j=0;j<3;j++)at(1293,154,()=>line('M-5 -7L-4 -30',pumpkin,5),1,1,-1.5+.57*j)
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=express
+const book={"first": [{"action": "I poke my head round the door, panting.", "line": "You have to blow quite hard.", "letters": false, "door": true}, {"action": "I double over, panting, one hand on the counter.", "line": "That’s the furthest I’ve ever got.", "letters": true, "door": false}, {"action": "I lean in through the door, out of breath.", "line": "You have to put your thumb over the crack.", "letters": false, "door": true}, {"action": "I lean round the door, still running on the spot.", "line": "Go on. I’m miles away.", "letters": false, "door": true}, {"action": "I put my ear to the whistle’s mouthpiece.", "line": "Listen. That’s him running.", "letters": true, "door": false}, {"action": "I slip off my shoes and set them on the counter.", "line": "Again, please. All I could hear was me.", "letters": true, "door": false}, {"action": "I poke my head round the door, panting.", "line": "Was that you?", "letters": false, "door": true}], "second": [{"action": "I poke my head round the door.", "line": "It’s twice for me. Once is the dog.", "letters": false, "door": true}, {"action": "I blow the whistle once towards the platforms.", "line": "He’s got a bad knee. Give him two.", "letters": true, "door": false}, {"action": "I pull the door to, leaving just my ear in the gap.", "line": "I’m ever so far away now.", "letters": true, "door": true}, {"action": "I blow the whistle and stand on tiptoe.", "line": "He’s got bad knees. Give him a minute.", "letters": false, "door": false}, {"action": "I blow the whistle towards the platform and drop to one knee.", "line": "That’s it, Dad. Both arms out.", "letters": true, "door": false}, {"action": "I turn the whistle round for the clerk.", "line": "Try that end.", "letters": false, "door": false}], "judges": [3, 5, 6]}
+const $=id=>document.getElementById(id)
+const picks=new Set()
+let opened=false
+function el(t,s,c){
+ const e=document.createElement(t)
+ if(c)e.className=c
+ if(s)e.textContent=s
+ return e
+}
+function turn(id){
+ $(id).focus({preventScroll:true})
+ $(id).scrollIntoView({block:'start'})
+}
+function draw(){
+ $('count').textContent=opened?'Filed':picks.size+' of 3 marked'
+ $('again').textContent=opened?'Start again':'Clear'
+ $('open').hidden=opened
+ $('door').hidden=!opened
+ $('result').hidden=opened===false
+ $('instruction').hidden=opened
+ let correct=0
+ book.first.forEach((v,j)=>{
+   const chosen=picks.has(j)
+   const b=$('card'+j)
+   b.setAttribute('aria-pressed',String(chosen))
+   b.disabled=opened
+   b.querySelector('b').textContent=chosen?'Marked':opened?'':'Mark'
+   b.querySelector('.marks').textContent=opened?(v.letters?'Received A and B':'Neither letter')+(j===2?' · Original visitor':''):''
+   b.querySelector('.marks').hidden=!opened
+   if(v.letters&&chosen)correct++
+ })
+ if(opened){
+   const sent=book.first.flatMap((v,j)=>v.letters?[j+1]:[])
+   $('who').textContent='Both letters went to '+sent.join(', ')+'.'
+   if(picks.size)$('who').textContent+=' You found '+correct+' of the three.'
+   $('votes').textContent=book.judges.join(', ')
+ }
+}
+function reset(){
+ opened=false;picks.clear()
+ $('challenge').hidden=$('outcome').hidden=true
+ $('record').open=$('plain').open=false
+ $('test').hidden=false
+ book.second.forEach((v,j)=>{
+   const m=$('second').children[j].querySelector('.marks')
+   m.textContent='Predict '+(v.door?'neither letter':'both letters')
+   m.classList.remove('wrong')
+ })
+ draw()
+ turn('seven')
+}
+for(const [name,list] of [['first',book.first],['second',book.second]]){
+ const first=name==='first'
+ list.forEach((v,j)=>{
+    const b=el(first?'button':'div','','card')
+    const top=el('span','','tag')
+    top.append(el('span','Return '+(j+1)),el('b',first?'Mark':v.door?'Door':'No door'))
+    b.append(top,el('i',v.action),el('span',v.line),el('div','','marks'))
+    if(first){
+      b.id='card'+j
+      b.onclick=()=>{
+       if(opened)return
+       if(picks.has(j))picks.delete(j)
+       else if(picks.size<3)picks.add(j)
+       else{$('count').textContent='Unmark one to change.';return}
+       draw()
+      }
+    }else{
+      const m=b.querySelector('.marks')
+      m.textContent='Predict '+(v.door?'neither letter':'both letters')
+    }
+    $(name).append(b)
+ })
+}
+$('open').onclick=()=>{opened=true;draw();turn('who')}
+$('again').onclick=()=>{if(opened)reset();else{picks.clear();draw()}}
+$('door').onclick=()=>{
+ $('challenge').hidden=false
+ turn('gate')
+}
+$('test').onclick=()=>{
+ let score=0
+ book.second.forEach((v,j)=>{
+    const m=$('second').children[j].querySelector('.marks')
+    const ok=v.letters!==v.door
+    score+=Number(ok)
+    m.textContent=(v.letters?'Both letters':'Neither letter')+' · '+(ok?'Right':'Wrong')
+    m.classList.toggle('wrong',!ok)
+ })
+ $('answer').textContent=score+' of '+book.second.length+' this time.'
+ $('outcome').hidden=false
+ $('test').hidden=true
+ turn('answer')
+}
+$('restart').onclick=()=>{reset()}
+express($('train'),Path2D)
+$('train').hidden=false
+$('plain').open=false
+$('task').hidden=false
+draw()
+</script>
+</html>
