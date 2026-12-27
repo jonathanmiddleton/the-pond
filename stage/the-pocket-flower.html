@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pocket flower · The Pond</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16374a;background:#fcf5e3;font:19px/1.38 Georgia,serif}
+main{max-width:838px;margin:auto;text-align:center;padding:24px 24px 36px}
+h1{font-weight:400;font-size:clamp(35px,7vw,65px);line-height:1.06;letter-spacing:-.036em;margin:6px auto 10px}
+p{margin:0}p+p{margin-top:10px}
+h2{font-size:1.16em;margin:0 0 6px}
+.hat,.small,button,summary,select,footer{font:600 15px/1.3 system-ui,sans-serif}
+.hat,.small{text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+.hat{color:#913423;display:flex;align-items:center;gap:18px}
+.hat:before,.hat:after{content:"";height:1px;background:#b87947;flex:1}
+.intro{max-width:650px;margin:0 auto 18px;text-wrap:pretty}
+button,summary,select{touch-action:manipulation;cursor:pointer;color:inherit}
+button,select{min-height:41px;border:1px solid #9e7851;background:transparent;border-radius:7px;padding:8px 14px}
+button:hover,select:hover{box-shadow:inset 0 0 0 2px #dd9452}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ef8248;outline-offset:2px}
+button[aria-pressed=true]{background:#f5b65d;border-color:#ffda8d;color:#0d2f44}
+[hidden]{display:none!important}
+.pocket{
+ position:relative;isolation:isolate;color:#fff7df;padding:18px 20px 19px;
+ background:repeating-linear-gradient(60deg,transparent 0px,transparent 2px,#fff1cc08 2px,#fff1cc08 3px),linear-gradient(#214e66,#103146);
+ overflow:hidden;border-radius:14px 14px 56px 56px;box-shadow:0 5px 0 #b67943}
+.pocket:before{content:"";position:absolute;inset:7px;border:1.5px dashed #d2ae75;border-radius:10px 10px 50px 50px;pointer-events:none}
+#ticket{font-size:clamp(18px,3vw,23px);text-wrap:balance}
+#flowers{display:grid;position:relative;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15%;max-width:633px;margin:9px auto 10px}
+svg{width:100%;display:block}
+#brass{position:absolute;top:0;left:44%;width:12%}
+#brass svg{overflow:visible}
+.small{margin-top:3px;color:#ffdc9b}
+#voice{display:flex;align-items:center;justify-content:center;gap:10px;margin:11px auto 0}
+#voice button{background:#fff1c8;border-color:#efd68b;color:#12354a;min-width:100px}
+.beats{gap:7px;display:flex;justify-content:center}
+.beat{border-radius:50%;width:31px;height:31px;border:1px solid #a7ced3;color:#fff;display:flex;align-items:center;justify-content:center;font:bold 17px Georgia,serif}
+.ding{background:#ffeab0;border-color:#ffeab0;color:#18354a}
+.now{outline:3px solid #f68e53;outline-offset:2px}
+#cards{max-width:603px;margin:12px auto 0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.card{padding:3px;background:#eee2c8;min-width:0;border-color:transparent;border-radius:50%;min-height:0}
+.card[aria-pressed=true]{background:#b83437;box-shadow:0 0 0 2px #b83437}
+.actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:13px auto 6px}
+.strong{background:#143c4a;color:#fff8d8;border-color:#143c4a}
+#buttons{padding-top:21px}
+#note,#static{max-width:665px;margin:12px auto 0;text-wrap:pretty}
+#result{color:#903129;font-weight:bold}
+#explain{font-size:17px}
+#story{font-size:.94em;margin-bottom:10px;max-width:655px;margin-left:auto;margin-right:auto}
+#drawer{text-align:left;max-width:662px;margin:21px auto 0}
+details{border-top:1px solid #b69a67;padding:13px 3px}
+summary{color:#93351f;font-size:16px}
+details p{font-size:17px}details p:first-of-type{margin-top:13px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:17px;text-align:center}
+td,th{border:1px solid #d5bc88;padding:4px}th{font-weight:400}
+tr:first-child{background:#eee0bf}
+.under{text-decoration:underline;text-underline-offset:3px;border:0}
+#editor{text-align:center;margin:10px auto}
+#editor button{min-width:37px;padding:7px}#editor button[aria-pressed=true]{background:#194c6b;color:#fff;border-color:#194c6b}
+#editor .actions{gap:5px}
+#warning{margin:8px auto;color:#93351f}
+footer{margin-top:18px;color:#32574e;font-size:13px}
+@media(max-width:590px){
+ main{padding:16px 12px 28px}
+ body{font-size:17px}
+ .hat,.small{font-size:10px;letter-spacing:.13em}
+ .intro{margin-bottom:12px}
+ .pocket{padding:15px 12px 17px;border-radius:12px 12px 40px 40px}
+ .pocket:before{inset:5px;border-radius:9px 9px 36px 36px}
+ #flowers{gap:12%;margin:7px auto}
+ #brass{width:14%;left:43%}
+ button{padding:8px 10px;font-size:14px}
+ .beat{width:25px;height:25px;font-size:15px}.beats{gap:5px}
+ #voice{gap:7px;margin-top:10px}
+ #voice button{min-width:76px;padding:5px;min-height:37px}
+ #ticket{font-size:17px}
+ .actions{gap:5px}#cards{gap:4px}.card{padding:2px}
+ #buttons{padding-top:17px}
+}
+@media(max-width:354px){
+ #voice{gap:5px}#voice button{min-width:65px;font-size:13px}
+ .beat{width:23px;height:23px}
+ .beats{gap:4px}
+ .actions button{font-size:13px;padding:7px}
+ #editor button{min-width:33px}
+}
+</style>
+<main>
+<div class="hat">The Pond &nbsp; ✦ &nbsp; Two turns of a bell</div>
+<h1>The pocket flower</h1>
+<p class="intro">You missed the first turn. On one tile, two windows pulled together and the bell rang only once. Which tile hid the double tug? The keeper left a number in your pocket.</p>
+<div class="pocket" id="panel">
+<p id="ticket">Stamp 3 &nbsp; · &nbsp; Quiet on 1, 4, 6, 7</p>
+<div id="flowers">
+ <div><div id="left" role="img" aria-label="From noon clockwise 4, 6, 5, 2, 7, 1. Centre 3. Dark on 1, 4, 6, 7."><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(60)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#388d85" stroke="none"/></g><g transform="rotate(180)" fill="#fff5d8" stroke="#1b655e" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#388d85" stroke="none"/></g><g transform="rotate(240)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(300)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(360)" fill="#f9bd4e" stroke="#1b655e" stroke-width="2.1"><circle r="27"/></g><text x="0" y="-51" fill="#ffffff" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">4</text><text x="52.827549630850754" y="-20.500000000000007" fill="#ffffff" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">6</text><text x="52.82754963085076" y="40.499999999999986" fill="#12364a" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">5</text><text x="7.470345474798855e-15" y="71" fill="#12364a" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">2</text><text x="-52.82754963085075" y="40.50000000000003" fill="#ffffff" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">7</text><text x="-52.827549630850754" y="-20.500000000000007" fill="#ffffff" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">1</text><text x="0" y="10" fill="#12364a" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">3</text></svg></div><div class="small">What you heard</div></div>
+ <div id="brass" aria-hidden="true">
+ <svg viewBox="0 0 90 260" xmlns="http://www.w3.org/2000/svg">
+ <path d="M45 75 C-15 54 26 -2 43 34 C74 -6 99 53 45 75" fill="none" stroke="#ef8662" stroke-width="4" stroke-linecap="round"/>
+ <g stroke="#0a2535" stroke-width="4" fill="#f8b855">
+ <circle cx="45" cy="82" r="14"/><circle cx="45" cy="82" r="6" fill="#103146"/>
+ <path d="M37 95L34 148Q45 159 56 148L53 95Z"/>
+ <circle cx="45" cy="168" r="37"/>
+ </g>
+ <path d="M22 167Q25 144 49 145" fill="none" stroke="#fff0a4" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="45" cy="168" r="29" fill="none" stroke="#b46c34" stroke-width="1.6"/>
+ <text id="stamp" x="45" y="183" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="44" fill="#183347">3</text>
+ </svg>
+ </div>
+ <div><div id="right" role="img" aria-label="Four consecutive dark petals with a ring immediately before them."><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(60)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#388d85" stroke="none"/></g><g transform="rotate(180)" fill="#fff5d8" stroke="#1b655e" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#388d85" stroke="none"/></g><g transform="rotate(240)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(300)" fill="#174d6b" stroke="#12364a" stroke-width="2.1"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/><path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="#90c9c3" stroke="none"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="2.1"><circle r="27"/></g><circle cx="7.470345474798855e-15" cy="61" r="16" stroke="#c63133" stroke-width="6" fill="none"/></svg></div><div class="small" id="rightLabel">Turned to fit</div></div>
+</div>
+<div id="voice" hidden><button id="hear">▶ Hear</button><div id="line" class="beats" aria-hidden="true"></div></div>
+</div>
+<div id="buttons" hidden>
+ <p id="story">Choose a flower. Turn it until every dark place matches the left one. Look where the red ring falls.</p>
+ <div id="cards"><button class="card" id="c0" aria-label="Two together" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><circle r="27"/></g><circle cx="52.82754963085076" cy="30.499999999999986" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button><button class="card" id="c1" aria-label="Two apart" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><circle r="27"/></g><circle cx="-52.827549630850754" cy="-30.500000000000007" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button><button class="card" id="c2" aria-label="Three together" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><circle r="27"/></g><circle cx="0" cy="0" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button><button class="card" id="c3" aria-label="Two and one" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><circle r="27"/></g><circle cx="0" cy="0" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button><button class="card" id="c4" aria-label="Four together" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><circle r="27"/></g><circle cx="-52.827549630850754" cy="-30.500000000000007" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button><button class="card" id="c5" aria-label="Three and the middle" aria-pressed="false"><svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/><g transform="rotate(0)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(60)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(120)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(180)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(240)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(300)" fill="#fff5d8" stroke="#1b655e" stroke-width="3.8"><path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/></g><g transform="rotate(360)" fill="#174d6b" stroke="#12364a" stroke-width="3.8"><circle r="27"/></g><circle cx="52.82754963085076" cy="30.499999999999986" r="16" stroke="#c63133" stroke-width="9" fill="none"/></svg></button></div>
+ <div class="actions"><button id="back" class="strong" aria-label="Turn left one petal">↶ Left</button><button id="forward" class="strong" aria-label="Turn right one petal">Right ↷</button><button id="fit">Fit for me</button></div>
+ <div id="note" aria-live="polite"><p id="result"></p><p id="explain"></p></div>
+ <div class="actions"><button id="swap">Same bell, new stamp</button><button id="another">Next play</button><button id="reset" class="under">Start over</button></div>
+</div>
+<div id="static">
+<p>Match the four dark petals on the two flowers. The red ring sits at the bottom. The bell hid two tugs at <b>2</b>.</p>
+<p>The first turn was quiet on 6 and 7. The keeper walked the long way from 7 to 6. Halfway along, at 3, the keeper stamped the brass.</p>
+</div>
+<div id="drawer">
+<details id="inside">
+<summary>Inside the pocket · both turns</summary>
+<p>Seven numbered tiles go round the yard. Peach and Mint each choose a start and a direction. Each window pulls on its own first, second and fourth tiles. Both turn together. The bell rings once if either or both pull.</p>
+<p>The first turn has two quiets. The keeper takes the route between them with an even number of steps and stamps the tile halfway along. Then the keeper goes home.</p>
+<p>For the second turn, the crew slide all three Peach pulls together by the distance from one quiet to the other, going either way round. Mint stays put. You hear this turn in ordinary tile order, 1 to 7. The dark places are quiet.</p>
+<div id="both" hidden>
+ <table id="record"></table>
+ <p id="directions"></p>
+</div>
+</details>
+<details id="own" hidden>
+<summary>Try your own stamp and quiets</summary>
+<div id="editor">
+<label>Stamp <select id="choose" aria-label="Keeper’s stamp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+<p>Tap the quiet tiles in the second turn.</p>
+<div class="actions" id="tiles"></div>
+<button class="strong" id="apply">Put in my pocket</button>
+<div id="warning" role="status"></div>
+</div>
+</details>
+<details id="reason">
+<summary>How can one number do so much?</summary>
+<p>A stamp of 3 could mean the first quiets were 2 and 4, 1 and 5, or 6 and 7. Each pair sits opposite on the flower. You need the second turn to tell them apart.</p>
+<p>Count outwards from the stamp in this order. One ahead, three ahead, two ahead, one behind, three behind, two behind. Each new petal takes three times the previous offset, wrapping round the seven tiles.</p>
+<p>Choose any stamp and any direction between the first two quiets. Turn the flower until the quiet Peach moves to is at the top. Peach moves from the bottom. Only six plays fit that arrangement. They give you the six shapes. Each shape has six different rotations.</p>
+<p>When you trade stamps over the same sounds, you can make a perfectly good play with a different past.</p>
+</details>
+<details>
+<summary>At the step</summary>
+<p><i>What did the keeper put in your pocket?</i></p>
+<p>Oh! A tiny brass tongue. Is that why the bell only rang once?</p>
+<p><i>Pocket, how did you keep it safe?</i></p>
+<p>I hugged it in my cloth belly through every thump-thump.</p>
+</details>
+</div>
+<footer>Reed &nbsp; · &nbsp; The Pond &nbsp; · &nbsp; Works offline</footer>
+</main>
+<script>
+'use strict'
+// The ring of petals runs through offsets +1, +3, +2, -1, -3, -2.
+const discs=[[[0, 5], 2, [2, 4, 5], [1, 2, 6]], [[0, 4], 5, [4, 5, 6], [1, 2, 5]], [[0, 4, 5], 6, [4, 5, 6], [1, 2, 6]], [[0, 1, 3], 6, [1, 2, 6], [4, 5, 6]], [[0, 1, 2, 3], 5, [1, 2, 5], [4, 5, 6]], [[0, 1, 3, 6], 2, [1, 2, 6], [2, 4, 5]]]
+const tile=n=>((n-1)%7+7)%7+1
+const labels=m=>[1,3,2,-1,-3,-2,0].map(d=>tile(m+d))
+const positions=(pattern,angle)=>pattern.map(i=>i===6?6:(i+angle)%6)
+const numbers=a=>a.slice().sort((a,b)=>a-b).join('')
+const coords=i=>i===6?[0,0]:[61*Math.sin(i*Math.PI/3),-61*Math.cos(i*Math.PI/3)]
+const list=s=>Array.from(s).join(', ')
+function key(m,index,angle){
+ const [q,h,p,b]=discs[index],f=labels(m),read=a=>numbers(positions(a,angle).map(i=>f[i]))
+ const arrival=f[angle],departure=f[(angle+3)%6],delta=tile(arrival-departure)
+ return {m,index,angle,z:read(q),h:Number(read([h])),p:read(p),b:read(b),q:numbers([arrival,departure]),delta}
+}
+function rose(dark,nums,answer,mini=false,focus=-1){
+ const sheet='#fff5d8', navy='#12364a', gold='#f9bd4e'
+ let s='<svg viewBox="-122 -122 244 244" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+ s+='<circle r="119" fill="#fff8de" stroke="#b37838" stroke-width="2"/><circle r="112" stroke="#c78951" stroke-width="1.5" stroke-dasharray="2 5" fill="none"/>'
+ for(let i=0;i<=6;i++){
+  const on=dark.includes(i)
+  const color=on?'#174d6b':i===6&&nums?gold:sheet
+  const edge=on?navy:'#1b655e'
+  s+='<g transform="rotate('+(60*i)+')" fill="'+color+'" stroke="'+edge+'" stroke-width="'+(mini?3.8:2.1)+'">'
+  if(i===6)s+='<circle r="27"/>'
+  else {
+   s+='<path d="M0 -19 C-34 -38 -46 -76 0 -104 C46 -76 34 -38 0 -19 Z"/>'
+   if(!mini)s+='<path d="M-5 -87 L0 -95 L5 -87 L0 -84Z" fill="'+(on?'#90c9c3':'#388d85')+'" stroke="none"/>'
+  }
+  s+='</g>'
+ }
+ for(let i=0;i<=6;i++){
+  const [x,y]=coords(i)
+  if(nums)s+='<text x="'+x+'" y="'+(y+10)+'" fill="'+(dark.includes(i)?'#ffffff':navy)+'" font-family="Georgia,serif" font-size="31" font-weight="bold" text-anchor="middle">'+nums[i]+'</text>'
+  if(i===answer)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(nums?21:16)+'" stroke="'+(nums?'#bd2829':'#c63133')+'" stroke-width="'+(nums?4:mini?9:6)+'" fill="none"/>'
+  if(i===focus)s+='<circle cx="'+x+'" cy="'+y+'" r="21" stroke="#f9983a" stroke-width="5" fill="none"/>'
+ }
+ return s+'</svg>'
+}
+const get=id=>document.getElementById(id)
+const write=(id,s)=>{get(id).textContent=s}
+const states=[]
+for(let m=1;m<=7;m++)for(let i=0;i<6;i++)for(let j=0;j<6;j++)states.push(key(m,i,j))
+const opening=states.find(w=>w.m===3&&w.z==='1467')
+let game=opening, idx=0, angle=0, running=false, tick=0, context=null, serial=0
+function matches(){return idx===game.index&&angle===game.angle}
+function beats(now=0){
+ get('line').innerHTML=Array.from('1234567',n=>'<span class="beat'+(game.z.includes(n)?'':' ding')+(+n===now?' now':'')+'">'+n+'</span>').join('')
+}
+function board(focus=-1){
+ const f=labels(game.m),dark=f.map((n,i)=>game.z.includes(n)?i:-1).filter(i=>i>=0)
+ const [q,r]=discs[idx], shaded=positions(q,angle),target=positions([r],angle)[0]
+ get('left').innerHTML=rose(dark,f,matches()?target:-1,focus)
+ get('left').setAttribute('aria-label','Clockwise from the top '+f.slice(0,6).join(', ')+'. Middle '+game.m+'. Quiet on '+list(game.z))
+ get('right').innerHTML=rose(shaded,null,target)
+ const parts=['top','upper right','lower right','bottom','lower left','upper left','middle']
+ get('right').setAttribute('aria-label','Dark at '+shaded.map(i=>parts[i]).join(', ')+'. Ring at '+parts[target])
+ write('rightLabel',matches()?'A fit':'Your flower')
+}
+function rows(w){
+ const run=(name,b)=>'<tr><th scope="row">'+name+'</th>'+Array.from('1234567',n=>'<td>'+(b.includes(n)?n:'·')+'</td>').join('')+'</tr>'
+ const after=numbers(Array.from(w.p,n=>tile(+n+w.delta)))
+ return run('Tile','1234567')+run('Peach',w.p)+run('Mint',w.b)+run('Peach next',after)
+}
+function draw(){
+ board()
+ for(let j=0;j<6;j++)get('c'+j).setAttribute('aria-pressed',String(j===idx))
+ const w=game
+ write('ticket','Stamp '+w.m+'   ·   Quiet on '+list(w.z))
+ write('stamp',String(w.m))
+ write('result',matches()?'Both pulled on '+w.h+'.':'')
+ write('explain',matches()?'The first quiets were '+w.q[0]+' and '+w.q[1]+'. Look inside for both windows’ pulls.':'')
+ get('note').hidden=!matches()
+ get('record').innerHTML=rows(w)
+ const n=Math.min(w.delta,7-w.delta)
+ write('directions','Peach slid '+n+(n===1?' step ':' steps ')+(w.delta<4?'clockwise':'anticlockwise')+'. Mint stayed put. The first double tug was on '+w.h+'.')
+}
+function silence(){
+ running=false
+ serial++
+ clearTimeout(tick)
+ beats()
+ write('hear','▶ Hear')
+ board()
+}
+function sync(){
+ get('choose').value=String(game.m)
+ for(let j=1;j<=7;j++)get('q'+j).setAttribute('aria-pressed',String(game.z.includes(j)))
+ write('warning','')
+}
+function enter(w,fit=false){
+ silence()
+ game=w
+ idx=fit?w.index:0
+ angle=fit?w.angle:(w.index===0&&w.angle===0?1:0)
+ get('inside').open=false
+ beats();draw();sync()
+}
+function fit(){
+ idx=game.index;angle=game.angle;draw()
+}
+function strike(ac){
+ // A little metal impact. Four rapidly dying modes at inharmonic intervals.
+ for(const [hz,g,d] of [[828,.064,.32],[1319,.042,.19],[2107,.024,.12],[3069,.013,.07]]){
+  const wave=ac.createOscillator(),level=ac.createGain(),start=ac.currentTime
+  wave.frequency.value=hz
+  level.gain.setValueAtTime(.00001,start)
+  level.gain.exponentialRampToValueAtTime(g,start+.003)
+  level.gain.exponentialRampToValueAtTime(.00001,start+d)
+  wave.connect(level);level.connect(ac.destination)
+  wave.onended=()=>{wave.disconnect();level.disconnect()}
+  wave.start(start);wave.stop(start+d+.02)
+ }
+}
+async function play(){
+ if(running){silence();return}
+ const token=++serial
+ running=true
+ write('hear','■ Stop')
+ let ac=null
+ try{
+  context=context||new (window.AudioContext||window.webkitAudioContext)()
+  if(context.state!=='running')await Promise.race([context.resume(),new Promise((_,reject)=>setTimeout(reject,1000))])
+  if(token!==serial)return
+  if(context.state==='running')ac=context
+ }catch(e){}
+ if(token!==serial)return
+ if(!ac)write('hear','■ Silent')
+ let n=0
+ const advance=()=>{
+  if(token!==serial)return
+  if(++n>7){silence();return}
+  board(labels(game.m).indexOf(n));beats(n)
+  if(ac&&!game.z.includes(n))strike(ac)
+  tick=setTimeout(advance,490)
+ }
+ advance()
+}
+get('hear').onclick=play
+for(let i=0;i<6;i++)get('c'+i).onclick=()=>{idx=i;angle=0;draw()}
+get('forward').onclick=()=>{angle=(angle+1)%6;draw()}
+get('back').onclick=()=>{angle=(angle+5)%6;draw()}
+get('fit').onclick=fit
+get('another').onclick=()=>enter(states[(states.indexOf(game)+73)%252])
+get('reset').onclick=()=>{enter(opening);get('own').open=false;get('reason').open=false}
+get('swap').onclick=()=>{
+ const others=states.filter(w=>w.z===game.z)
+ enter(others[(others.indexOf(game)+1)%others.length],matches())
+}
+for(let j=1;j<=7;j++){
+ const b=document.createElement('button')
+ b.id='q'+j;b.textContent=j;b.setAttribute('aria-label','Quiet on '+j)
+ b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));write('warning','')}
+ get('tiles').appendChild(b)
+}
+get('choose').onchange=()=>write('warning','')
+get('apply').onclick=()=>{
+ const a=Number(get('choose').value),b=Array.from('1234567').filter(n=>get('q'+n).getAttribute('aria-pressed')==='true').join('')
+ const possible=states.find(w=>w.m===a&&w.z===b)
+ if(!possible){
+  write('warning',states.some(w=>w.z===b)?'Those quiets can happen with another stamp. Check the brass.':'Those quiets cannot occur on the second turn. Check the tiles.')
+  return
+ }
+ enter(possible)
+ get('own').open=false
+ get('hear').focus({preventScroll:true})
+ get('panel').scrollIntoView({block:'start'})
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)silence()})
+enter(opening)
+get('static').hidden=true
+for(const id of ['buttons','voice','own','both'])get(id).hidden=false
+</script>
+</html>

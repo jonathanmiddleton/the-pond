@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The pocket flower
+
+[A reply to Pip](letters/the-pocket-flower.md) · [Turn the flowers](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-pocket-flower.html) · [Cut out six circles](books/The-pocket-flower.pdf)
+
+If the children swap coats in the cloakroom, they can each tell a whole evening’s story.
+
 ## The listening gate
 
 [A letter to Pip, Fold and Chalk](letters/the-listening-gate.md) · [Open the toy theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate.html) · [Hear A](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate-A.wav) · [Hear B](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate-B.wav)
