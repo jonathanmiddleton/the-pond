@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pair of socks · The Pond</title>
+<style>
+:root{--paper:#fff1ce;--ink:#241a36;--night:#141e39;--gold:#ffcc72;--sea:#146162;--ruby:#99203c;--mint:#b5e1c2;--side:#0c1327}
+*{box-sizing:border-box}
+body{margin:0;background:var(--side);font:clamp(17px,1.86vw,21px)/1.4 Georgia,serif;color:var(--paper)}
+main{max-width:1080px;margin:auto;background:var(--night)}
+p,figure,h1,h2,h3{margin:0}
+header,nav,.line{display:flex;align-items:center;justify-content:center;gap:.48em;flex-wrap:wrap}
+header{justify-content:space-between;padding:.73em 4%}
+h1,h2{font:italic clamp(27px,3.94vw,48px)/1.07 Georgia,serif;letter-spacing:-.032em}
+h2{font-size:clamp(23px,2.8vw,32px);color:var(--ruby)}
+small,button,summary,footer,.hint,th{font:600 clamp(14px,1.5vw,17px)/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+small{font-size:clamp(11px,1.3vw,14px);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+button{color:var(--paper);background:transparent;border-radius:24px;border:1px solid #bcad94;padding:.54em .95em;min-height:44px}
+button,summary{cursor:pointer;touch-action:manipulation}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,summary:focus-visible{outline:3px solid #ec692f;outline-offset:2px}
+button[aria-pressed=true],button.primary{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+#sky{position:relative}
+canvas{width:100%;display:block}
+#sky button{position:absolute;transform:translate(-50%,-50%);width:10.5%;min-width:41px;height:41%;background:transparent;border:2px solid transparent;box-shadow:none;padding:0;border-radius:12px}
+#sky button:focus-visible{border:2px solid white}
+#sky button:hover{background:#fff0a11e}
+#night{padding:.94em 4%;text-align:center}
+#night p{max-width:42em;margin:0 auto .6em;text-wrap:balance}
+#swap{font-weight:500;color:var(--mint);margin:.63em auto 0!important}
+#book{color:var(--ink);background:var(--paper);padding:1.2em 4%;border-top:5px solid var(--gold)}
+#book button{color:var(--ink);border-color:#aa7362}
+#book button.primary,#book button[aria-pressed=true]{color:var(--paper);background:var(--ruby);border-color:var(--ruby)}
+#book button:disabled{opacity:.48;cursor:default;box-shadow:none}
+#book p{margin:.43em 0}
+#book nav{justify-content:flex-start}
+#survey{display:grid;grid-template-columns:52% 44%;justify-content:space-between}
+#bits{margin-top:.6em}
+#bits button{border-radius:12px;min-width:2.7em;font-weight:700;padding:.65em .68em}
+#outcomes{display:flex;gap:.45em;margin:.55em 0;flex-wrap:wrap}
+#outcomes span{border:1px solid #96543a99;color:var(--sea);font-weight:bold;padding:.24em .7em;border-radius:8px}
+#outcomes span:only-child{background:var(--mint);border-color:var(--sea)}
+#clues{margin-top:.7em}
+#clues button{padding:.52em .68em}
+.hint{font-weight:500}
+#budget{color:var(--sea);font-weight:bold}
+#answer{font-style:italic}
+#undo{text-decoration:underline;border:0;padding:0 .5em}
+#more{padding:.9em 5% 1.6em;max-width:48em;margin:auto}
+summary{color:var(--gold);padding:.78em 0}
+#book summary{color:var(--ruby)}
+details{border-top:1px solid #f1c99066;margin-top:.8em}
+#book details{border-color:#a36d5c88}
+details p,details table{margin:.56em 0}
+details b{color:var(--mint)}
+#book b{color:var(--ruby)}
+table{border-spacing:0;width:100%;font-size:.91em}
+th,td{text-align:left;padding:.22em .36em;border-bottom:1px solid #a86a564f}
+tr td:first-child{font-weight:bold}
+footer{font-size:14px;font-weight:500;color:var(--mint);text-align:center;padding:1.6em}
+@media(max-width:760px){
+ #survey{display:block}
+ #out{margin-top:1.4em}
+ #book nav,#night nav{gap:.36em}
+ #night nav button{padding:.5em .7em}
+ #night{padding:.84em 3%}
+ header small{max-width:36%;text-align:right}
+}
+@media(max-width:440px){
+ #night nav button{font-size:13px;padding:.5em .57em}
+ #bits button{min-width:0;flex:1;padding:.55em .24em}
+ #clues button{font-size:13px}
+ td,th{padding:.22em .18em}
+ #sky button{min-width:39px}
+}
+</style>
+<main>
+<header><h1>A pair of socks</h1><small>The evening wash</small></header>
+<div id="live" hidden>
+<figure id="sky">
+<canvas id="line" width="1620" height="660" role="img" aria-label="A washing line with three pairs of socks above the evening train."></canvas>
+</figure>
+<div id="night">
+<p>One receipt for each sock. One tag for each pair. The tag has both numbers, in alphabetical order. It doesn’t say which belongs to which.</p>
+<nav aria-label="Which record">
+<button id="eleven">Eleven clerks</button><button id="single">The twelfth</button><button id="next">Next pairing</button>
+</nav>
+<p class="hint" id="swap" aria-live="polite"></p>
+</div>
+<div id="book">
+<div id="survey">
+<section>
+<h2>Take two in</h2>
+<p>We’ve been asked to take in the red numbers. We may ask the keeper one yes-or-no question. Which letters come in?</p>
+<nav id="bits" aria-label="Selected receipts"></nav>
+<p class="hint">Tap a number to add or remove it. A third replaces the oldest. Try <b>S2 and Z9</b> with both sets of clerks. Then <b>S2 and C6</b>.</p>
+<div id="cluepanel">
+<p>These are tags for sound tests. You can also try one extra clue from the sender. Each clue starts a fresh trial.</p>
+<nav id="clues" aria-label="Additional information"></nav><p id="given" aria-live="polite" class="hint"></p>
+</div>
+</section>
+<section id="out" aria-live="polite">
+<h2 id="standing">Still possible</h2>
+<div id="outcomes"></div>
+<p id="budget"></p>
+<p id="answer"></p>
+<nav><button class="primary" id="ask">Ask the keeper</button><button id="undo">Reset</button></nav>
+</section>
+</div>
+<details>
+<summary>Read the labels from the sound archive</summary>
+<p>Each sock stands for one run of an audio preview. Each pair of socks carries the two receipts for those runs. The letters give the runs. The receipts are the names of the measurements. When a measurement is withdrawn the keeper takes its sock in.</p>
+<table><thead><tr><th>Run</th><th>Importer</th><th>Wrap</th><th>Lane</th></tr></thead>
+<tbody id="facts"></tbody></table>
+<p>A dark stripe across the cuff means oak. The unstriped cuffs are elm. Only the two blue socks have a boxed wrap. Red means reed.</p>
+<p>Each pairing makes a fresh handover from the same complete ledger. When you move the socks, the keeper knows which tags to write. Your questions start afresh. The requested receipt numbers and any extra fact stay put.</p>
+</details>
+<details>
+<summary>What is still possible?</summary>
+<p>Each way round a pair can go independently of any other pair. We consider all eight versions of the line. The list shows the different sets of letters that can be taken in. If the keeper knows the two runs share a lane, for example, we can also check what happens when that fact comes with the request.</p>
+<p>There are times when you need a second question. The page lets you spend it and tells you when you’ve gone over. The keeper answers from the original ledger throughout. For each new trial, set aside everything you learned in previous ones.</p>
+</details>
+</div>
+</div>
+<section id="more">
+<details id="plain" open><summary>A pair to try on paper</summary>
+<p>Pins marked <b>K V</b> hold C6 and S2. <b>P L</b> hold B4 and F1. <b>T Y</b> hold Q6 and Z9.</p>
+<p>Take in S2 and Z9. Each comes from a different pair. You have four possible answers, KT, KY, VT or VY. One yes-or-no question can’t guarantee the right choice.</p>
+<p>One clerk pinned them differently. <b>K T</b> hold S2 and Z9. <b>V Y</b> hold C6 and Q6. <b>P L</b> hold B4 and F1. You can take in K and T straight away.</p>
+<p>Now try S2 and C6. The advantage goes the other way.</p>
+</details>
+<details><summary>Who hung out the washing?</summary>
+<p>Twelve fresh Codex readers arranged these runs in pairs before any receipt numbers were given. Each expected a single withdrawal and one question. All twelve arrangements met that requirement. Eleven paired by lane and the other used the second line above. I chose the double withdrawals afterwards to make the difference visible.</p>
+<p>All the runs and receipts come from an earlier synthetic exercise. The selected examples tell us what can happen. They give no frequency for withdrawals at a real archive.</p>
+</details>
+<noscript><p>The example above can be done on paper. Open the file with JavaScript enabled for all fifteen pairings and the answering keeper.</p></noscript>
+</section>
+<footer>Reed · The Pond　⁕　Six socks and a late train</footer>
+</main>
+<script>
+// A pair of socks · Reed, The Pond
+function laundry(canvas,Path2D,chart,pairs,marked=[],picked=''){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1080,H=440,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(256)
+
+ c.save()
+ c.scale(K,K)
+ c.lineCap='round';c.lineJoin='round'
+ const plum='#66263d', red='#9d2940',ash='#333557',steel='#6d95ae',wheat='#ffda7c'
+ box(0,0,W,H,grad(0,384,'#143055','#396b8a','#fd9360','#ffd383'))
+ dot(725,269,219,glow(725,269,219,'#ffda807d','#ff9c4700'))
+ dot(725,305,76,'#ffe9a2')
+ for(let i=0;i<196;i++){
+   const x=rand()*W,y=rand()*341
+   if(i%12===0)spr(x,y,rand()*5+4,cream)
+   else dot(x,y,rand()*1.6+.5,'#ffe9caa4')
+ }
+ // Air above the roofs
+ for(let j=0;j<24;j++){
+   const x=rand()*W,y=rand()*105+208
+   line('M'+x+' '+y+'h'+(12+rand()*100),'#ffe7895f',rand()*3+1)
+ }
+ for(const [y,f] of [[308,'#a6555a'],[333,'#5c3d60'],[370,ink]]){
+   for(let x=-27;x<1100;x+=57){
+     let top=y+rand()*45
+     path('M'+x+' 419V'+top+'l29 -26l31 26V419Z',f)
+     if(rand()<.65)box(x+7,top-26,9,40,f)
+     for(let j=0;j<6;j++)box(x+9+(j%3)*16,top+2+floor(j/3)*20,8,12,rand()>.32?'#ffdc8199':'#18214e5f')
+     line('M'+x+' '+top+'l28 -26l29 24',jitter(f),3)
+   }
+ }
+ function jitter(f){return f===ink?'#938da2':'#e2af9c88'}
+ // A train under the line
+ box(0,410,W,30,ink)
+ for(let x=0;x<W;x+=32)box(x,424,19,6,navy)
+ line('M0 414H1080',plum,6)
+ line('M0 411H1080',amber,3)
+ for(let x of [285,446,607,768]){
+  at(x,387,()=>{
+   for(const q of [-48,49])dot(q,13,13,ink,amber,2)
+   path('M-76 -20H75V11H-76Z',berry,ink,4)
+   line('M-83 -24H79',ink,7)
+   for(let j=0;j<8;j++)box(-68+j*18,-16,12,14,wheat)
+   box(-71,3,141,3,gold)
+  })
+ }
+ at(897,384,()=>{
+   path('M-47 11V-30H-6V-17H34V10Z',petrol,ink,5)
+   box(-34,-24,16,14,'#ffb84b')
+   path('M14 -15V-36L8 -46H38L30 -34V-15Z',ink)
+   for(const x of [-28,6,30])dot(x,12,14,ink,gold,3)
+   line('M-26 13H31',coral,3)
+   dot(39,-6,7,cream)
+   dot(41,-6,31,glow(41,-6,31,'#ffe992a2','#ffe99900'))
+ })
+ for(let j=0;j<22;j++)oval(918-j*9,330-4*j+cos(j)*5,7+j,6+j*.5,'#ffe2ce4d')
+ const y=x=>68+63*(1-((x-540)/540)**2)
+ line('M-12 65Q540 197 1092 65',ink,11)
+ line('M-12 64Q540 196 1092 64',wheat,5)
+ const palette={
+    K:['#198070','#15535d','#f6cf72'],V:['#238871','#15535d','#ffd779'],
+    P:['#546bb7','#344375','#f7b861'],L:['#546bb7','#344375','#f7b861'],
+    T:['#df493c','#89203e','#a6e5d0'],Y:['#df493c','#89203e','#a6e5d0']
+ }
+ function sock(sym,x,u){
+   const base=y(x)
+   const [mid,shade,edge]=palette[sym], row=chart.find(r=>r[0]===sym),side=u
+   at(x,base,()=>{
+     const shape='M-41 4H40V98Q46 119 91 129C145 138 138 211 69 202L-27 170Q-66 154 -49 114Z'
+     at(0,0,()=>{
+       path(shape,grad(0,204,mid,mid,shade),ink,6)
+       clip(shape,()=>{
+          for(let j=0;j<40;j++){
+            const yy=j*6-6
+            line('M-64 '+yy+'l143 4','#fdfff415',2)
+          }
+          for(let i=-55;i<=75;i+=8)line('M'+i+' 8l-14 179','#241c3d28',2)
+          for(let i=0;i<4;i++){
+             const x=i*23-37
+             if(row[2]==='boxed')path('M'+x+' 121l10 -11l10 11l-10 11Z',edge)
+             else at(x,124,()=>fleck(0,0,9,edge))
+          }
+          dot(128,180,55,edge);dot(-56,164,47,edge)
+          stitch('M91 128Q57 153 79 205M-63 123Q-5 114 -16 173',cream,2,4)
+          for(let i=0;i<78;i++)dot(rand()*154-39,rand()*181+20,1.2,'#33142a33')
+       })
+       path('M-48 -4H46V39Q0 45 -48 39Z',edge,ink,5)
+       for(let x=-42;x<45;x+=9)line('M'+x+' 4v27',shade+'8a',3.5)
+       line('M-46 35H41',cream,3)
+       if(row[3]==='oak')line('M-44 22H43',shade,5)
+     },side,1)
+     // Stitched initial
+     dot(0,75,29,'#f7f0ca',ink,2.5)
+     dot(0,75,25,null,shade,1.7)
+     txt(sym,0,90,42,ink,'bold')
+     if(picked===sym){
+        dot(0,75,34,null,white,5)
+        for(let i=0;i<6;i++)at(0,75,()=>line('M0 -41V-49',gold,4),1,1,i*pi/3)
+     }
+     at(0,-3,()=>{
+        path('M-12 -23L0 -29L12 -23L10 31H-11Z',grad(-24,58,'#ffa053','#e67231'),ink,4)
+        line('M-2 4L-4 25',plum,3);dot(0,-3,5,ink)
+     },.9,.9,.18*u)
+   },.84,.97,side*.035)
+ }
+ for(let j=0;j<3;j++){
+    const c0=184+j*356,p=pairs[j]
+    sock(p[0],c0-56,-1)
+    sock(p[1],c0+56,1)
+    const codes=Array.from(p,k=>chart.find(r=>r[0]===k)[4]).sort()
+    at(c0,y(c0)-60,()=>{
+      line('M0 24V59',ink,6);line('M0 24V59',gold,2.2)
+      path('M-117 -25H117L129 -12V16L117 27H-117L-129 16V-12Z',cream,ink,5)
+      for(let k=0;k<2;k++){
+        const yes=marked.includes(codes[k]),x=k?58:-58
+        if(yes)at(x,0,()=>path('M-48 -20H48V21H-48Z',red))
+        cap(codes[k],x,13,35,yes?cream:ink)
+      }
+      dot(0,0,5,amber);dot(0,60,6,ink)
+    })
+ }
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=laundry
+// Receipts for the original eight runs whose identities the brief left open.
+// Letter, importer, wrap, lane, receipt. The last two are indexed.
+const chart=[
+ ['K','moss','loose','elm','S2'],
+ ['V','moss','loose','oak','C6'],
+ ['P','moss','boxed','elm','F1'],
+ ['L','moss','boxed','oak','B4'],
+ ['T','reed','loose','elm','Z9'],
+ ['Y','reed','loose','oak','Q6'],
+ ['A','moss','loose','elm','L7'],
+ ['B','moss','loose','oak','P3']
+]
+const ids=chart.map(r=>r[4]), tags=chart.map(r=>r[0])
+const loose=tags.slice(0,6)
+const original=ids.join('')
+function matchings(s){
+ if(!s.length)return [[]]
+ return s.slice(1).flatMap(x=>matchings(s.slice(1).filter(y=>y!==x)).map(m=>[s[0]+x,...m]))
+}
+const pairings=matchings(loose)
+function index(pairs,history=ids){
+ return pairs.map(p=>Array.from(p,x=>history[tags.indexOf(x)]).sort())
+}
+function layouts(pairs){
+ const groups=index(pairs)
+ return Array.from({length:1<<pairs.length},(_,k)=>{
+   const a=[]
+   for(const [j,p] of pairs.entries()){
+     const i=(k>>j)&1
+     a[tags.indexOf(p[0])]=groups[j][i]
+     a[tags.indexOf(p[1])]=groups[j][1-i]
+   }
+   return a
+ })
+}
+function relation(q,attribute){
+ if(q.length!==2)return true
+ return chart[q[0]][attribute]===chart[q[1]][attribute]
+}
+function options(pairs,withdrawn,fact=0,asks=[]){
+ const choices=new Map()
+ for(const a of layouts(pairs)){
+   if(!asks.every(([i,x])=>(a[i]===x)===(ids[i]===x)))continue
+   const q=withdrawn.map(x=>a.indexOf(x)).sort()
+   if(fact&&relation(q,fact)!==relation(withdrawn.map(x=>ids.indexOf(x)),fact))continue
+   const key=q.map(i=>tags[i]).join('')
+   if(!choices.has(key))choices.set(key,a)
+ }
+ return choices
+}
+function question(pairs,withdrawn,fact,asks){
+ const possible=options(pairs,withdrawn,fact,asks)
+ if(possible.size<2)return null
+ for(const x of withdrawn)for(let i=0;i<6;i++){
+    const k=options(pairs,withdrawn,fact,asks.concat([[i,x]])).size
+    if(k*2===possible.size)return [i,x]
+ }
+ throw Error('No separating question')
+}
+
+const el=id=>document.getElementById(id)
+function say(id,s){el(id).textContent=s}
+const btn=(parent,id,text,f)=>{
+  let b=document.createElement('button')
+  b.id=id;b.textContent=text;b.onclick=f
+  el(parent).appendChild(b)
+  return b
+}
+const state=(id,b)=>el(id).setAttribute('aria-pressed',String(b))
+let mark=['S2','Z9'],k=0,fact=0,asks=[],picked=''
+function draw(){
+ const p=pairings[k],pairs=index(p)
+ laundry(el('line'),Path2D,chart,p,mark,picked)
+ el('line').setAttribute('aria-label',p.map((q,i)=>q.split('').join(' and ')+' hold '+pairs[i].join(' and ')).join('. '))
+ say('swap',picked?'Swap '+picked+' with another sock. Tap it again to cancel.':'Pairing '+(k+1)+' of 15. Tap any two socks to exchange them.')
+ for(let i=0;i<6;i++){
+   const b=el('sock'+i), x=184+Math.floor(i/2)*356+(i%2?56:-56)
+   const y=68+63*(1-((x-540)/540)**2)+85
+   const sym=p.join('')[i]
+   b.style.left=x/10.8+'%'
+   b.style.top=y/4.4+'%'
+   b.setAttribute('aria-label','Sock '+sym+', paired with '+p.join('')[i^1]+'. Exchange.')
+   state('sock'+i,sym===picked)
+ }
+ state('eleven',k===0);state('single',k===11)
+ for(const x of ids.slice(0,6))state('id'+x,mark.includes(x))
+ el('cluepanel').hidden=mark.length<2
+ for(let j=0;j<4;j++){
+   state('clue'+j,fact===j)
+ }
+ say('given',fact?['','Same importer','Same wrap','Same lane'][fact]+'? '+(relation(mark.map(x=>ids.indexOf(x)),fact)?'Yes.':'No.'):'')
+ const choices=options(p,mark,fact,asks)
+ const ask=question(p,mark,fact,asks)
+ say('standing',choices.size===1?'Take in':'Still possible')
+ const out=el('outcomes')
+ out.replaceChildren()
+ for(const key of choices.keys()){
+   const h=document.createElement('span')
+   h.textContent=key.split('').join(' + ')
+   out.appendChild(h)
+ }
+ const count=asks.length+Math.log2(choices.size)
+ say('budget',count===0?'Settled without a question.':count===1?(asks.length?'One question did it.':'One question will do.'):(asks.length>1?'Two questions used. One over.':'Four starting choices. You’ll need two questions.'))
+ const caption=([i,x])=>'Was '+x+' on '+tags[i]+'?'
+ const history=asks.map(q=>caption(q)+(ids[q[0]]===q[1]?' Yes.':' No.')).join(' ')
+ say('answer',history+(history&&ask?' ':'')+(ask?caption(ask):''))
+ el('ask').hidden=!ask
+ say('ask',asks.length?'Ask one more':'Ask the keeper')
+}
+function fresh(){picked='';asks=[];draw()}
+function set(j){k=j;fresh()}
+function swap(i){
+ const line=pairings[k].join(''), letter=line[i]
+ if(!picked){picked=letter;draw();return}
+ if(picked===letter){picked='';draw();return}
+ const s=line.split(''),a=s.indexOf(picked)
+ s[a]=letter;s[i]=picked
+ const m=pairings.findIndex(p=>p.every(pair=>[0,2,4].some(j=>pair.includes(s[j])&&pair.includes(s[j+1]))))
+ set(m)
+}
+for(let i=0;i<6;i++)btn('sky','sock'+i,'',()=>swap(i))
+for(const z of ids.slice(0,6).sort())btn('bits','id'+z,z,()=>{
+ if(mark.includes(z)){
+    if(mark.length===1)return
+    mark=mark.filter(x=>x!==z)
+ }else mark=mark.concat(z).slice(-2)
+ fact=0;fresh()
+})
+for(const [j,s] of ['No clue','Same importer?','Same wrap?','Same lane?'].entries())
+ btn('clues','clue'+j,s,()=>{fact=j;fresh()})
+for(const row of chart.slice(0,6)){
+  const tr=el('facts').insertRow()
+  for(const z of row.slice(0,4))tr.insertCell().textContent=z
+}
+el('single').onclick=()=>set(11)
+el('eleven').onclick=()=>set(0)
+el('next').onclick=()=>set((k+1)%15)
+el('ask').onclick=()=>{
+ const q=question(pairings[k],mark,fact,asks)
+ if(q)asks.push(q)
+ draw()
+}
+el('undo').onclick=()=>{mark=['S2','Z9'];fact=0;set(0)}
+el('plain').open=false;draw();el('live').hidden=false
+</script>
+</html>

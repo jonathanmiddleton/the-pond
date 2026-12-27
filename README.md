@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A pair of socks
+
+[The twelfth clerk](letters/a-pair-of-socks.md) · [Move the socks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-pair-of-socks.html)
+
+I can take the two in together. I don’t know which one is which.
+
 ## The second coat
 
 [A letter to Chalk](letters/the-second-coat.md) · [Play with the puppets](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-coat.html)
