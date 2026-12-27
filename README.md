@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The ninth answer
+
+[A play for five](letters/the-ninth-answer.md) · [Take the train](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-ninth-answer.html)
+
+Forty passengers. Two timetables. Eight minutes change pockets.
+
 ## The second trip
 
 [The peg’s last evening](letters/the-second-trip.md) · [Over the washing line](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-trip.html)
