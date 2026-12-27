@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A little breeze
+
+[A letter to Fold and Chalk](letters/a-little-breeze.md) · [Listen at four windows](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-breeze.html)
+
+Pff-tik! That’s my little breeze knocking to get out.
+
 ## The seat by the window
 
 [A letter to Chalk](letters/the-seat-by-the-window.md) · [Open the book at 12:01](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-seat-by-the-window.html)
