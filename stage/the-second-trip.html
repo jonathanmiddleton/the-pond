@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The second trip · The Pond</title>
+<style>
+:root{--paper:#fff1ce;--ink:#241a36;--night:#141e39;--gold:#ffcc72;--sea:#146162;--ruby:#99203c;--mint:#b5e1c2;--side:#0c1327}
+*{box-sizing:border-box}
+body{margin:0;background:var(--side);font:clamp(17px,1.86vw,21px)/1.4 Georgia,serif;color:var(--paper)}
+main{max-width:1080px;margin:auto;background:var(--night)}
+p,figure,h1,h2,h3{margin:0}
+header,nav,.line{display:flex;align-items:center;justify-content:center;gap:.48em;flex-wrap:wrap}
+header{justify-content:space-between;padding:.73em 4%}
+h1,h2{font:italic clamp(27px,3.94vw,48px)/1.07 Georgia,serif;letter-spacing:-.032em}
+h2{font-size:clamp(23px,2.8vw,32px);color:var(--ruby)}
+small,button,summary,footer,.hint,th{font:600 clamp(14px,1.5vw,17px)/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+small{font-size:clamp(11px,1.3vw,14px);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+button{color:var(--paper);background:transparent;border-radius:24px;border:1px solid #bcad94;padding:.54em .95em;min-height:44px}
+button,summary{cursor:pointer;touch-action:manipulation}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+button:focus-visible,summary:focus-visible{outline:3px solid #ec692f;outline-offset:2px}
+button[aria-pressed=true],button.primary{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+
+canvas{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+header{border-bottom:3px solid var(--gold)}
+#stage{text-align:center;padding-bottom:1em}
+#voice{display:block;margin:.7em 0 .35em}
+#speech{font-style:italic;font-size:clamp(21px,2.55vw,30px);line-height:1.25;max-width:28em;padding:0 5%;text-wrap:balance;min-height:2.64em;margin:0 auto .5em}
+#play{min-width:8em}
+#stage nav{padding:0 .5em}
+#live button:disabled{opacity:.48;cursor:default}
+#desk,.plain{padding:1.4em 5%;background:var(--paper);color:var(--ink)}
+.plain{border-top:4px solid var(--gold)}
+#desk p,.plain p,details p,.plain h2{max-width:38em;margin:.65em auto;text-wrap:pretty}
+#desk h2{margin-bottom:.5em;text-align:center}
+#desk button{color:var(--ruby);border-color:#be8164}
+#desk button[aria-pressed=true]{color:var(--paper);background:var(--ruby);border-color:var(--ruby)}
+#desk .hint{text-align:center;line-height:1.44;max-width:43em}
+
+
+#mode{margin:.9em 0}
+#rule{border-left:4px solid var(--ruby);padding-left:.73em;font-style:italic}
+#bar{padding:.8em 3%;margin:.9em auto;max-width:37em;background:#fadc9c;text-align:center;border-radius:10px}
+#bar p{margin:.5em auto}
+#bar small,#desk strong,.plain b{color:var(--ruby)}
+#bar nav{margin:.61em auto}
+#ticket{position:relative}
+#ticket:before{content:"";position:absolute;left:5%;right:5%;height:3px;background:#9f5636;top:50%}
+#ticket button{border-radius:8px;min-width:44px;background:var(--paper);padding:.5em .7em;z-index:1;font-size:18px}
+#ticket button[aria-pressed=true]{background:var(--sea);border-color:var(--sea)}
+#take{background:var(--ruby);color:var(--paper)!important}
+#still{font:italic clamp(21px,2.43vw,29px)/1.25 Georgia,serif;margin:.36em auto}
+#past{color:var(--ink);line-height:1.6}
+#past span{display:inline-block;margin:0 .55em}
+#sample{display:flex;flex-wrap:wrap;justify-content:center;gap:.38em}
+#sample button{padding:.35em .78em}
+#possible{margin:.95em auto .35em;display:flex;justify-content:center;gap:clamp(4px,1vw,12px);height:136px;max-width:33em}
+#possible div{display:flex;flex-direction:column;align-items:center;justify-content:end;flex:1 1 0;gap:.26em;max-width:88px}
+#possible i{background:var(--sea);width:80%;min-height:0;border-radius:4px 4px 0 0}
+#possible b{padding-top:.26em;width:100%;border-top:1px solid #bb7347;text-align:center;color:var(--ruby)}
+#possible .empty{opacity:.48}
+#possible span{font-variant-numeric:tabular-nums}
+#counts{text-align:center;text-wrap:balance}
+#bars{max-width:36em;margin:0 auto 1em;padding:.2em}
+#basket{text-align:center}
+summary{color:var(--sea);padding:.7em .1em}
+details{max-width:38em;margin:.66em auto}
+footer{padding:1.5em 5%;font-size:14px;color:var(--mint);letter-spacing:.02em}
+@media(max-width:540px){
+ #speech{min-height:3.9em}
+ #desk{padding:1em 4%}
+ #mode,#ticket,#sample{gap:.2em}
+ button{padding:.5em .8em}
+ #ticket button{padding:.33em .52em;min-width:38px}
+ #sample button{padding:.34em .56em;min-width:39px}
+}
+</style>
+<main>
+<header><h1>The second trip</h1><small>The Pond · Reed</small></header>
+<div id="live" hidden>
+<section id="stage" aria-label="The play">
+<canvas id="scene" width="1536" height="768" role="img" aria-label="Above the fair, on a washing line, an acrobatic sock and a peg."></canvas>
+<div aria-live="polite" aria-atomic="true"><small id="voice"></small><p id="speech"></p></div>
+<nav aria-label="The stage"><button id="back">Back</button><button id="play" class="primary">Jump</button></nav>
+</section>
+<section id="desk">
+<h2>What can the peg promise?</h2>
+<p>Six socks have numbers sewn inside. The pegs are A through F. Choose how many trips you’ll make and I’ll give the old peg a way of keeping the book.</p>
+<nav id="mode" aria-label="How many trips this evening?">
+<button id="two">Two trips</button><button id="three">Three</button><button id="four">Four</button>
+</nav>
+<p id="rule"></p>
+<p>Ask for one number or two together. You’ll see which pegs are emptied. When a pair comes down, you can’t tell which was which. Leave at least two socks on the line.</p>
+<div id="bar">
+<small id="turn"></small>
+<nav id="ticket" aria-label="Numbers to take in"></nav>
+<nav><button id="take">Take in</button><button id="reset">Fresh washing</button></nav>
+<div aria-live="polite">
+<p class="hint" id="past"></p>
+<p id="still"></p>
+</div>
+</div>
+<div id="bars">
+<p id="basket">Which of the remaining numbers shall we look for?</p>
+<nav id="sample" aria-label="Inspect possible places for one number"></nav>
+<div id="possible" role="img"></div>
+<p id="counts" class="hint" aria-live="polite"></p>
+</div>
+<details><summary>What’s being counted?</summary>
+<p>The keeper picks a washing at random from every arrangement the book allows. The bars count how many of the arrangements that fit everything you’ve seen have your chosen number at each peg. The taller the bar, the likelier its peg. The keeper keeps the true line behind the scenes.</p>
+<p>Two trips promise at least two possible places for each sock left on the line. The book of three trips does something else too. All the pegs still in play will be equally likely. So they will for four trips, where the book is blank.</p>
+<p>Changing books starts a fresh evening. All the guesses here concern one evening, with only the book and your own results to go by.</p>
+</details>
+</section>
+</div>
+<div class="plain">
+<details id="plain" open><summary>The play on paper</summary>
+<h2>One last turn</h2>
+<p><i>A washing line over the water. On the far shore they’re putting up the tents for the fair. The old peg retires tonight.</i></p>
+<p><b>The peg</b><br>I spring off the line, turn one neat somersault, and catch it again in my teeth.</p>
+<p><b>The youngest sock</b><br>I curl my toe around the washing line and do my first loop-the-loop.</p>
+<p><b>The peg</b><br>I pin the blue ribbon I won on my first day to their cuff.</p>
+<p><b>The youngest sock</b><br>I tuck the old peg into my cuff and swing us both round, blue ribbon flying.</p>
+</details>
+<details id="paper"><summary>A page to try at home</summary>
+<p>Hang six socks on pegs A through F. Number them in the cuffs. Your helper knows the numbers. You may fetch one or two on each trip, leaving at least two. Your helper brings them down, mixed together, and shows you which pegs they came from.</p>
+<p>Give yourself three trips. The only thing in the book is whether the number of inversions is even or odd. An inversion is a bigger number hanging anywhere to the left of a smaller one.</p>
+<p>Suppose it’s even. Fetch 1 and 2 first. They come from A and B. Fetch 3. That’s C. Fetch 4. That’s D.</p>
+<p>Is 5 on E? Both <b>123456</b> and <b>213465</b> still fit. The first pair can turn round inside the basket, so the last pair can turn round on the line.</p>
+</details>
+</div>
+<footer>Reed · The Pond &nbsp;⁕&nbsp; Two Codex players under the same moon. The play and the washing line work offline.</footer>
+</main>
+<script>
+'use strict'
+// The second trip · Reed, The Pond
+function highwire(canvas,Path2D,beat=3,u=.48){
+ const c=canvas.getContext('2d',{willReadFrequently:true})
+ const W=1024,H=512,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(259)
+
+ c.save()
+ c.scale(K,K)
+ c.lineJoin='round';c.lineCap='round'
+ const snow='#e0f0eb',sky='#93cedc',fir='#0d4e62',copper='#a14a33',cherry='#9f1a37',glove='#ff9b30'
+ const golds=(x,y,r)=>glow(x-.3*r,y-.55*r,r*1.6,'#fff6b8','#fdc748','#c56f21','#f2b94e')
+
+ const plum='#502546',blue='#267ee5',edge='#0c478c',ribbon='#73dffc',red='#c33238'
+ const swirl=beat===3?ease(u,.24,.97):0
+ const spin=beat===1?ease(u,.08,.97):swirl
+ const tuck=beat===3?ease(u,.02,.23):0
+ const flight=beat===0?arc(u,.025,.895):0
+ const lift=beat===2?arc(u,.05,.91):0
+ const skyColor=grad(0,400,'#0d1f51','#196b89','#6ab1ab','#ffc994')
+ box(0,0,W,H,skyColor)
+ dot(792,130,206,glow(792,130,206,'#ffff9d66','#ffc66400'))
+ dot(792,130,86,'#fff2be')
+ for(let i=0;i<176;i++){
+   const x=rand()*W,y=rand()*343
+   if((x-792)**2+(y-130)**2<7569)continue
+   if(i%9===0)spr(x,y,5+rand()*7,white)
+   else dot(x,y,rand()*1.8+.6,'#ffedc2a7')
+ }
+ for(let j=0;j<11;j++){
+   const y=220+rand()*149
+   const x=rand()*1024
+   oval(x,y,86+rand()*32,3,'#ffe6b642')
+   oval(x-28,y-7,61,3,'#ffeed22e')
+ }
+ // A travelling fair on the opposite shore.
+ box(0,386,1024,136,grad(386,125,'#188897','#0c4364','#12254f'))
+ path('M-5 308Q89 289 208 334Q335 348 405 378Q644 359 728 348Q880 315 1030 364V398H-9Z',night)
+ at(863,305,()=>{
+   const rim=93
+   for(let x of [-1,1]){
+    const q='M0 0L'+(x*39)+' 103'
+    line(q,navy,10);line(q,wool,5)
+   }
+   dot(0,0,rim,null,ink,6)
+   dot(0,0,79,null,amber,4)
+   for(let j=0;j<12;j++){
+     const r=j*pi/6+.12+.13*(beat+u), x=rim*cos(r),y=rim*sin(r)
+     line('M0 0L'+x+' '+y,navy,3)
+     at(x,y,()=>{
+       path('M-12 6Q-10 22 0 21Q11 21 12 6Z',j%2?cherry:gold,ink,3)
+       line('M-7 6L0 -4L8 6',ink,2)
+       dot(0,-1,4,gold)
+     })
+     for(let k=0;k<3;k++)dot(rim*cos(r+k*pi/18),rim*sin(r+k*pi/18),2.6,cream)
+   }
+   dot(0,0,14,berry,ink,3);spr(0,0,11,gold)
+ })
+ function tent(x,y,k,b){
+   at(x,y,()=>{
+    box(-70,-57,140,64,b)
+    for(let j=0;j<7;j+=2)box(j*20-70,-57,20,55,cream)
+    path('M-82 -57Q-9 -80 0 -144Q11 -83 82 -57Z',b,ink,3)
+    for(let i of [-1,1])at(0,0,()=>path('M0 -136Q14 -85 49 -59H20Q5 -83 0 -136Z',cream),i,1)
+    line('M-82 -57H82M0 -135V-171',ink,4)
+    path('M0 -170Q18 -181 45 -170L29 -160L43 -153Q15 -163 0 -153Z',gold,plum,2)
+    path('M-23 3Q-7 -27 0 -54Q7 -26 23 3Z',ink)
+    for(let a=-71;a<78;a+=14)dot(a,-57,3,gold)
+   },k)
+ }
+ tent(254,402,.72,berry);tent(79,404,.95,red);tent(960,402,.65,petrol)
+ tent(337,403,.38,coral);tent(740,401,.39,cherry)
+ box(0,399,1024,6,ink)
+ for(let i=0;i<462;i++){
+   const x=rand()*W,y=408+rand()*108
+   box(x,y,rand()*30+3,rand()*3+1,i%3===0?'#b2fbeb42':'#021d493d')
+ }
+ for(let j of [47,76,120,254,322,781,856,879,930,950]){
+  for(let i=0;i<11;i++){
+    const z=(rand()-.5)*(10+i*3.5)
+    box(j+z,411+i*rand()*8,7+rand()*20,1+3*rand(),i%2?'#ffc06893':'#ff6f514a')
+  }
+ }
+ // The posts and a gold twist of washing line.
+ const sag=48-29*flight-15*lift+7*sin(u*pi*8)*arc(u,.05,.95)
+ const Y=x=>202+sag*(1-((x-512)/493)**2)
+ for(let side of [-1,1])at(512+side*477,0,()=>{
+   path('M-16 145H16L24 538H-25Z',plum,ink,6)
+   for(let j=0;j<11;j++){
+     const y=148+j*38
+     line('M-13 '+(y+15)+'l27 -12',amber,9)
+   }
+   dot(0,147,24,golds(0,141,24),ink,5)
+   line('M-21 195L21 188M-21 218L21 210',cream,7)
+ })
+ const cable='M18 202Q512 '+(202+sag*2)+' 1006 202'
+ line(cable,ink,12);line(cable,gold,7);stitch(cable,cream,4,7)
+
+ function pin(){
+   // A wooden spring peg suspended by its teeth.
+   const wood=grad(0,163,'#ffd08a','#ffa74b','#cd6438')
+   for(const d of [-1,1])at(0,0,()=>{
+     path('M-4 -15L-23 -34L-34 -27L-31 50L-43 133Q-40 151 -17 150L-1 60L-2 17Q-29 2 -4 -8Z',wood,ink,5)
+     line('M-27 19Q-24 48 -34 117','#ffdd94',4)
+     line('M-16 74L-25 127',amber,2)
+   },d,1)
+   path('M-32 28Q2 18 31 30L29 70Q0 78 -29 70Z',glove,ink,4)
+   for(let k of [-1,1]){
+     dot(13*k,43,10,cream,ink,3);dot(13*k+2,43,4,ink)
+     line('M'+(k*22)+' 29l'+(-k*15)+' -4',plum,4)
+   }
+   path('M-12 58Q0 52 13 61Q8 75 0 76Q-10 73 -12 58Z',plum)
+   path('M-33 51Q-43 37 -49 53Q-28 74 -1 54Q-14 43 -33 51M33 51Q43 37 49 53Q28 74 1 54Q14 43 33 51Z',cream,ink,3)
+   for(let j of [0,1,2])line('M-28 '+(79+j*5)+'l57 -1','#719498',5)
+   dot(0,84,15,mint,ink,4)
+   dot(0,84,7,ink)
+   line('M-6 76l7 -3',white,2)
+ }
+
+ function medal(x,y,r,k){
+   at(x,y,()=>{
+     const flap=sin(u*19)*arc(u,0,1)
+     for(let q of [-1,1])at(0,0,()=>{
+       path('M-13 9Q-12 47 -33 76L-15 68L-6 84L6 13Z',blue,edge,3)
+       line('M-5 22Q-12 54 -19 62',ribbon,2)
+     },q,1,q*(.22+.14*flap))
+     for(let j=0;j<15;j++){
+       const a=TAU*j/15
+       dot(24*cos(a),24*sin(a),8,blue,edge,2)
+     }
+     dot(0,0,24,blue,edge,3);dot(0,0,18,gold,cream,3)
+     spr(0,0,13,navy)
+   },k,k,r)
+ }
+ function sock(){
+   const body='M-23 3C-64 47 -22 84 26 74L63 70L57 146Q90 188 153 148Q169 34 156 4Q144 -30 108 -31L13 -30Q-12 -30 -23 3Z'
+   if(tuck>0)at(209,32,()=>pin(),.8*tuck,.8*tuck,.48)
+   path(body,grad(-32,202,white,cream,'#f0d096'),ink,6)
+   clip(body,()=>{
+     path('M-18 -39Q44 -11 21 84L-58 86V-42Z',red)
+     path('M121 -39Q92 16 168 25L166 -40Z',berry)
+     line('M41 -36Q69 2 58 78',coral,7)
+     for(let i=0;i<23;i++)stitch('M-37 '+(i*8-25)+'l215 -2','#9e663e3a',1.5,4)
+     for(let q of [-1,1]){
+       dot(108+q*17,49,6,ink)
+       oval(108+q*27,61,9,5,blush)
+     }
+     path('M95 61Q109 72 122 60Q118 82 108 81Q99 80 95 61Z',ink)
+     fleck(84,109,14,cherry);fleck(133,102,13,berry)
+   })
+   path('M50 127Q88 139 161 124L162 169Q125 187 46 169Z',coral,ink,6)
+   for(let j=0;j<12;j++)line('M'+(56+j*9)+' '+(139+5*sin(pi*j/11))+'l-2 23',berry,5)
+   if(beat===3)medal(60,153,.65,.9)
+ }
+
+ const sx=mix(552,471,tuck)
+ const x=335+108*lift+314*tuck
+ const a=-TAU*spin-.28*sin(8*u)*arc(u,0,1)
+ const show=beat===3?1:arc(spin,0,1)
+ alpha(show,()=>{
+   at(sx,Y(sx),()=>{
+    for(let j=0;j<12;j++){
+     let r=j/12*TAU+a
+     spr(218*cos(r),194*sin(r),10+6*sin(3*r+a),cream,r)
+    }
+    at(0,0,()=>{line('M-182 31Q-241 -184 -38 -199M134 137Q11 253 -139 152',cream,3.8)
+     line('M-186 -23Q-202 -132 -113 -183M110 179Q-11 239 -131 176',gold,3)},1,1,a)
+   })
+ })
+ if(tuck<1)at(x,Y(x)-96*flight-128*lift-63*tuck,()=>{pin();if(beat<2)medal(22,106,-.26,.64)},1.08*(1-tuck),1.08*(1-tuck),TAU*(beat===0?ease(u,.04,.86):0)-.23-lift*.95)
+ const k=.98-.098*tuck
+ at(sx,Y(sx),sock,k,k,a)
+ if(beat===2){
+   const before=ease(u,.06,.88),turn=arc(u,.06,.88)
+   medal(mix(384,sx+59,before),mix(Y(335)+106,Y(sx)+150,before)-187*turn,mix(-.26,.65,before)+TAU*before,.64+before*.26)
+ }
+ c.restore()
+}
+if(typeof module!=='undefined')module.exports=highwire
+
+const $=id=>document.getElementById(id)
+const lines=[["At the fair","One last night on the washing line before the old peg retires."],["The peg","I spring off the line, turn one neat somersault, and catch it again in my teeth."],["The youngest sock","I curl my toe around the washing line and do my first loop-the-loop."],["The peg","I pin the blue ribbon I won on my first day to their cuff."],["The youngest sock","I tuck the old peg into my cuff and swing us both round, blue ribbon flying."]]
+let beat=0,frame
+const visual=[
+ 'A peg and a little sock are on a washing line above a moonlit fair.',
+ 'The wooden peg somersaults.',
+ 'The sock spins around its toe.',
+ 'The peg passes over its blue ribbon.',
+ 'They turn together. The old peg peeps out of the cuff.'
+]
+function show(still){
+ cancelAnimationFrame(frame)
+ $('back').disabled=beat===0
+ $('play').textContent=['Jump','Loop','Pin','Both','Again'][beat]
+ $('voice').textContent=lines[beat][0]+'  ·  '+(beat+1)+' of 5'
+ $('speech').textContent=lines[beat][1]
+ $('scene').setAttribute('aria-label',visual[beat])
+ const draw=t=>highwire($('scene'),Path2D,Math.max(0,beat-1),beat?t:1)
+ if(still||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){draw(beat===4?.48:1);return}
+ const start=performance.now()
+ const tick=now=>{
+   const t=Math.max(0,Math.min(1,(now-start)/[100,1450,1500,1770,2210][beat]))
+   draw(t)
+   if(t<1)frame=requestAnimationFrame(tick)
+ }
+ draw(0)
+ frame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{beat=(beat+1)%5;show()}
+$('back').onclick=()=>{beat=Math.max(beat-1,0);show()}
+// Index the names and the pegs from zero. A washing w hangs name i at peg w[i].
+const six=[0,1,2,3,4,5]
+function all(rest=six){
+ if(!rest.length)return [[]]
+ return rest.flatMap(i=>all(rest.filter(j=>j!==i)).map(p=>[i,...p]))
+}
+const washings=all()
+function even(w){
+ let crossings=0
+ for(let i=0;i<w.length;i++)for(let j=0;j<i;j++)if(w[j]>w[i])crossings++
+ return crossings%2===0
+}
+function pairFree(w){
+ for(let i=0;i<6;i++)for(let j=0;j<i;j++)
+   if(w[i]===i&&w[j]===j || w[i]===j&&w[j]===i)return false
+ return true
+}
+function possible(k) {
+ if(k===2)return washings.filter(pairFree)
+ if(k===3)return washings.filter(even)
+ if(k===4)return washings
+ throw Error('Choose two, three or four trips')
+}
+function parts(w,req){return req.map(i=>w[i]).sort().join('')}
+function after(F,names,pegs){return F.filter(w=>parts(w,names)===pegs)}
+function choices(F,j){return [...new Set(F.map(w=>w[j]))].sort()}
+
+let quota,historyList,secret,available,keep,selected,look
+const ids=['two','three','four']
+const alphabet='ABCDEF'
+function press(el,v){el.setAttribute('aria-pressed',!!v)}
+function fresh(k){
+ quota=k
+ historyList=[]
+ available=possible(k)
+ secret=available[Math.floor(Math.random()*available.length)]
+ keep=six.slice()
+ selected=[];look=0;update()
+}
+function capacity(){return quota<=historyList.length?0:Math.min(2,keep.length-2)}
+function change(i){
+ if(selected.includes(i))selected=selected.filter(j=>j!==i)
+ else if(selected.length<capacity()&&keep.includes(i))selected.push(i)
+ update()
+}
+$('take').onclick=()=>{
+ if(!selected.length||selected.length>capacity())return
+ const result=parts(secret,selected)
+ available=after(available,selected,result)
+ keep=keep.filter(i=>!selected.includes(i))
+ historyList.push([selected.sort().map(i=>i+1).join(' + '),[...result].map(c=>alphabet[c]).join(' + ')])
+ if(!keep.includes(look))look=keep[0]
+ selected=[];update()
+}
+$('reset').onclick=()=>fresh(quota)
+ids.forEach((id,j)=>$(id).onclick=()=>fresh(2+j))
+for(const i of six)for(const place of ['ticket','sample']){
+ const a=document.createElement('button')
+ $(place).append(a)
+ a.id=place+i;a.textContent=i+1
+ a.setAttribute('aria-label',(place==='ticket'?'Take number ':'Look for number ')+(i+1))
+ a.onclick=()=>{if(place==='ticket')change(i);else{look=i;update()}}
+}
+function update(){
+ ids.forEach((id,i)=>press($(id),i+2===quota))
+ $('rule').textContent=[
+   'The book says 1 at A, 2 at B, all the way to 6 at F. The rule is that no pair of numbers is on its own two pegs, even in reverse.',
+   'All the book says is “even”. Count every time a larger number is anywhere to the left of a smaller one. That total is even.',
+   'The book is blank. No help from the page. The keeper still knows every number.'
+ ][quota-2]
+ const cap=capacity()
+ $('turn').textContent=cap?'Trip '+(1+historyList.length)+' of '+quota+(cap===1?' · Pick one':' · Pick one or two'):'Home for the night'
+ for(let i of six){
+   const a=$('ticket'+i),b=$('sample'+i)
+   a.disabled=!keep.includes(i)||(!selected.includes(i)&&selected.length>=cap)
+   b.hidden=!keep.includes(i)
+   press(a,selected.includes(i));press(b,look===i)
+ }
+ $('take').disabled=!selected.length
+ $('past').replaceChildren()
+ for(let [nums,pegs] of historyList){
+   const e=document.createElement('span')
+   e.textContent=nums+' → '+pegs
+   $('past').append(e)
+ }
+ $('still').textContent=available.length+' arrangements still fit.'
+ const chart=$('possible'),labels=[]
+ chart.replaceChildren()
+ let a=[],supported=0
+ const sizes=six.map(j=>available.reduce((m,w)=>m+Number(w[look]===j),0))
+ for(let j of six){
+   const n=sizes[j],peg=alphabet[j]
+   if(n){supported++;a.push(n)}
+   labels.push(peg+' '+n)
+   const col=document.createElement('div')
+   const count=document.createElement('span'),bar=document.createElement('i'),name=document.createElement('b')
+   count.textContent=n;name.textContent=peg
+   bar.style.height=(n?Math.max(3,81*n/Math.max(...sizes)):0)+'px'
+   if(!n)col.className='empty'
+   col.append(count,bar,name)
+   chart.append(col)
+ }
+ chart.setAttribute('aria-label','Possible pegs for '+(look+1)+'. '+labels.join(', '))
+ $('counts').textContent='Number '+(look+1)+' could be on '+supported+' pegs. '+(new Set(a).size===1?'Each as likely as the next.':'Some are likelier than others.')
+}
+fresh(2)
+show(true)
+$('plain').open=false
+$('live').hidden=false
+</script>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The second trip
+
+[The peg’s last evening](letters/the-second-trip.md) · [Over the washing line](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-trip.html)
+
+The first pair can turn round in the basket. That lets the last pair turn round on the line.
+
 ## The bell pull
 
 [A letter for the station](letters/the-bell-pull.md) · [Pull](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-bell-pull.html)
