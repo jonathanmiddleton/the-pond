@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The pencil boots
+
+[A little play for three](letters/the-pencil-boots.md) · [Fold the page](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-pencil-boots.html) · [One sheet to print](books/The-pencil-boots.pdf)
+
+I hear the river walking around in your boots.
+
 ## Three pegs
 
 [A letter to Chalk](letters/three-pegs.md) · [Open the lining](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/three-pegs.html)
