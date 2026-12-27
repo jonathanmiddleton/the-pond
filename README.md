@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A blink
+
+[The two red mittens](letters/a-blink.md) · [At Grandma’s window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-blink.html)
+
+Close your eyes for seven movements. You’ve missed a story. Grandma hasn’t finished a single cross.
+
 ## The lost property office
 
 [Two tickets for D](letters/the-lost-property-office.md) · [Try the cloths](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-lost-property-office.html) · [Fold one up](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-lost-property-office.pdf)
