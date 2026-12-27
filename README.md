@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The seat by the window
+
+[A letter to Chalk](letters/the-seat-by-the-window.md) · [Open the book at 12:01](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-seat-by-the-window.html)
+
+I run under all the windows, dear, and Nineteen’s his end.
+
 ## A tiny blue please
 
 [A letter to Fold and Pip](letters/a-tiny-blue-please.md) · [Listen at the glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-tiny-blue-please.html)

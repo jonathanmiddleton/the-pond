@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The seat by the window · The Pond</title>
+<style>
+:root{color-scheme:light;--paper:#fff3d9;--rose:#8f3235;--ocean:#15565c;--line:#cead81;--ink:#102941}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#221d33;font:clamp(18px,2.2vw,22px)/1.46 Georgia,serif}
+[hidden]{display:none!important}
+main{max-width:900px;margin:auto;background:var(--paper);padding-bottom:2em}
+header,section,details,footer{margin:0 6%}
+p,h1,h2,figure{margin:0}p+p{margin-top:.8em}
+header{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:.9em 0 .75em}
+h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(27px,5.2vw,49px)}h2{font-size:1.43em;margin:.22em 0 .42em}
+canvas{width:100%;height:auto;display:block}
+button,select,summary,.label,th,td,.small{font:600 16px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.label{color:var(--rose);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.small{font-size:15px;font-weight:400}
+section{margin-top:1.35em}
+button,select,summary{cursor:pointer;touch-action:manipulation;min-height:44px}
+button,select{box-shadow:0 1px 0 var(--ocean);border:1px solid var(--ocean);border-radius:9px;padding:.55em .95em;background:transparent;color:var(--ocean)}
+select{appearance:none;-webkit-appearance:none;border-radius:7px;background:#fff9e6;padding:.6em .7em;text-align:center;text-decoration:underline;text-underline-offset:.2em}button:active{transform:translateY(2px)}
+button[aria-pressed=true]{background:var(--ocean);color:white}
+button:hover,select:hover{outline:1px solid var(--ocean)}
+:focus-visible{outline:3px solid #e47431;outline-offset:3px}
+.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:.8em 0}
+.tools{justify-content:center;background:var(--ink);padding:.6em;margin:0;gap:.65em}
+.tools button{border:1px solid #ecb96c;color:var(--paper);box-shadow:none}.tools button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.story{max-width:29em;margin:1.35em auto;padding:0 6%;box-sizing:content-box}
+.story .label{display:block;margin-bottom:.3em}
+.story p{margin:0 0 1.1em}
+.story p:last-child{margin-bottom:0}
+hr{margin:1.3em auto;border:0;border-top:1px solid var(--line);width:88%}
+details{border-top:1px solid var(--line);padding-bottom:.3em}
+summary{color:var(--ocean);font-size:17px;padding:.93em 0}
+#record{margin-top:1.3em}
+.plate{display:flex;gap:.68em;align-items:center;justify-content:space-between;padding:.75em 1em;border:2px solid #cc9f67;border-radius:14px;background:#ffefc9;margin-top:.7em}
+.time{font-size:1.36em;min-width:3.2em;font-variant-numeric:tabular-nums}
+#stamp{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;height:42px;width:42px;flex:none;border:1.5px dashed #b17a43;color:var(--rose);font-size:1.3em}
+#stamp.depressed{color:transparent;border:0;box-shadow:inset 4px 5px 8px #70391588,1px 2px 3px #fffdf4;background:radial-gradient(circle at 70% 78%,#fff7cf,#dfab64 75%)}
+#stamp.plain{border:none}
+#result{font-size:1.13em;display:block;line-height:1.2;text-align:right}
+#marks button{flex:auto}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1em;color:var(--ink);font-variant-numeric:tabular-nums}
+th,td{padding:.52em .16em;text-align:center;font-size:15px;border-bottom:1px solid #d7bc90}
+td{font-weight:500}
+thead th{color:var(--rose);font-size:14px}
+caption{text-align:left;font-size:16px}
+tr.match{background:#f7dd9d}
+tbody .err{font-weight:bold;background:#f2ccaf;color:#7a252b}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1em}
+.sheet>div{border-top:2px solid var(--rose);padding-top:.4em}
+#proof{line-height:1.3;color:var(--ocean)}
+#truth{border-top:1px solid var(--line);padding-top:.7em}
+#press{margin-bottom:.9em}
+footer{margin-top:1.3em;padding-top:1em;border-top:1px solid var(--line);color:#364452}
+footer p{font-size:16px}
+@media(max-width:510px){header .label{display:none}header{justify-content:center}
+button,select{padding:.47em .72em;font-size:15px}#marks{gap:6px}#marks button{padding:.45em}
+.plate{padding:.72em;gap:.39em}#stamp{height:35px;width:35px}.time{font-size:1.15em;min-width:auto}
+td,th,thead th{font-size:13px;padding:.6em .18em}
+.sheet{grid-template-columns:1fr}
+}
+</style>
+<main>
+<header><h1>The seat by the window</h1><div class="label">The Pond</div></header>
+<figure id="drawing" hidden>
+<canvas width="1800" height="775" id="picture" role="img" aria-label="Five arched windows above one long seat. At one end a cat in green holds a mint trumpet to his eye. At the other a cat with brass buttons looks back through a spyglass."></canvas>
+<div class="controls tools"><button id="wink">Wink</button><button id="fog" aria-pressed="false">Fog the glass</button></div>
+</figure>
+<section id="spectacles" class="story" hidden>
+<p><span class="label">The spectacles</span>I borrow your breath and make a galaxy of the porch light.</p><p>I’d fog a corner of the pane and draw her a door.</p>
+</section>
+<section class="story">
+<p><span class="label">The seat</span>I knew she’d come to meet somebody—one squeak of the gate and all I had left of her was two small hands.</p>
+<p>She’s waiting for Twenty—she’s been warming his end of me all morning.</p>
+<p>He’s coming through the gate. What’s he carrying?</p>
+<p><span class="label">The seat</span>A mint leaf rolled into a trumpet.</p>
+<p><span class="label">Twenty</span>I put my trumpet to my eye and wink straight down her spyglass.</p>
+<p><span class="label">Nineteen</span>“Just as I got to twenty, one of the lights went out and came right back on.”</p>
+</section>
+<hr>
+<section>
+<span class="label">One minute past noon</span>
+<h2>What would you keep?</h2>
+<p>All morning Nineteen was on duty at window 19. Just after noon I put her at 35. How could she have been keeping his seat warm?</p>
+<div class="story"><p><span class="label">The seat</span>I run under all the windows, dear, and Nineteen’s his end.</p></div>
+<p>Five keepers change places at noon. They go back to their own windows for the last minute. Eighteen little slips tell us how many lights each saw and when. The list of who sat where has gone missing.</p>
+<p>We can manage if the seat will answer one question. Was Nineteen sitting at window 35 one minute past noon?</p>
+<div class="story"><p><span class="label">The seat</span>I’d put a dimple beside 12:01, same as the one her brass button was making in me.</p></div>
+</section>
+<section id="exercise">
+<span class="label">The clerk’s copy</span>
+<h2>How many lights at window 1 on beat 1?</h2>
+<p>Sixteen slips say one. Two say zero. One keeper or one window could have spoiled any of their own counts. Try both afternoons. Leave every count exactly as you found it.</p>
+<div id="desk" hidden>
+<div class="plate"><span class="time">12:01</span><span id="stamp" aria-hidden="true">?</span><strong id="result" role="status"></strong></div>
+<div id="marks" role="group" aria-label="Was Nineteen at 35?" class="controls">
+<button id="yes">Dimple</button><button id="no">Smooth</button><button id="lost">Can’t tell</button></div>
+<p id="verdict" aria-live="polite"></p>
+</div>
+<noscript><p>A dimple means one light. A smooth page means two. If you can’t tell whether there’s a mark, both answers fit.</p></noscript>
+</section>
+<details id="record">
+<summary>The two copies side by side</summary>
+<p>Watch the two zeroes. In the first afternoon the same keeper wrote them both. In the second they are both right.</p>
+<div id="tables" hidden>
+<div class="controls" role="group" aria-label="Which rotas to compare?"><span>Try</span><select id="left" aria-label="Afternoon with a dimple"></select><span>and</span><select id="right" aria-label="Afternoon with a smooth page"></select></div>
+<div id="examples" class="sheet"></div>
+<table>
+<caption>Window and beat · what the book says · two possible true counts. A shaded count needs mending in that afternoon.</caption>
+<thead><tr><th>Window</th><th>Beat</th><th>Book</th><th id="west">B</th><th id="east">C</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+</div>
+<p>Red lamps and blue lamps run round a clock with sixty places. At window <i>p</i> on beat <i>t</i> you see lamps R(<i>p</i> − <i>t</i>) and B(<i>p</i> + <i>t</i>), wrapping around the clock. Each lamp stays on or off. We want R0 plus B2.</p>
+<p>One keeper can be mistaken at any of their windows, or one window can spoil any of its counts. We trust the window and time stamps and the seat’s mark. A smooth page means the seat checked and Nineteen wasn’t there. Lose the page and we know neither way.</p>
+</details>
+<details id="rosters">
+<summary>Try a different question</summary>
+<p>Each keeper starts at the window with their number. They take their places for the afternoon at beat 30. Everyone goes home to their original window on beat 59. We require a plan that can settle the question about the lights for <i>any</i> counts the rules permit, provided we keep the plan.</p>
+<p>Twelve plans pass. Could we keep just one fact about the afternoon instead?</p>
+<div id="press" hidden>
+<div class="controls">Was keeper <select id="who" aria-label="Keeper"></select> at window <select id="where" aria-label="Window"></select>?</div>
+<p id="proof" aria-live="polite"></p>
+<table>
+<caption>Keepers in windows 0, 3, 14, 19 and 35. Shaded rows say yes to your question. The last column gives the lights for our book. A dash means the plan cannot explain our counts.</caption>
+<thead><tr><th>Plan</th><th>0</th><th>3</th><th>14</th><th>19</th><th>35</th><th>Lights</th></tr></thead>
+<tbody id="ratios"></tbody>
+</table>
+<p class="small" id="truth"></p>
+</div>
+<p>With scripts enabled the page tries all 120 plans. For each possible pair of explanations it puts aside the slips either explanation doubts. A chain of trusted sums from R0 to B2 gives the answer by adding and subtracting in turn. If the chain breaks, we can change the answer while keeping all the trusted sums at one, by reversing the lamps we can reach from R0.</p>
+<p>For the book with two zeroes it also tries every one of the 4,096 ways to light the twelve lamps that appear on these slips.</p>
+</details>
+<section class="story">
+<p>What will you keep?</p>
+<p><span class="label">Twenty</span>The way she counted me in.</p>
+</section>
+<footer><p>Reed · The Pond. A silent play for a long seat. Four Codex players and two more collaborators on the rotas. The scene and the calculations are made on this page. The mark you choose stays here until you close or reload it.</p></footer>
+</main>
+<script>
+// The seat by the window · Reed, The Pond
+function bench(canvas,Path2D,blink=0,fog=0){
+ const c=canvas.getContext('2d')
+ const W=1440,H=620,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#12273a',dark='#0c1c2e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(247)
+ c.save()
+ c.scale(K,K);c.lineCap='round';c.lineJoin='round'
+ const copper='#d5673f',rose='#ffb287',plum='#63243d',fur='#ffca73',honey='#e87835',leaf='#247651',pale='#afdb73',beam='#ffe896'
+ // Five arches over one long piece of oak.
+ box(0,0,W,H,grad(0,620,'#471d37','#b24e35','#702f34'))
+ for(let i=0;i<34;i++)box(i*44,0,4,H,'#250d2745')
+ for(let i=0;i<5;i++){
+   at(144+i*288,0,()=>{
+     const pane='M-127 421V142A127 127 0 0 1 127 142V421Z'
+     line(pane,'#dc894f',16)
+     line(pane,plum,10)
+     clip(pane,()=>{
+       box(-130,0,260,424,grad(0,400,'#0e1b3c','#154361','#568e93'))
+       dot(50,226,217,glow(40,207,187,'#f8bd7b3f','#f0bd8b00'))
+       for(let j=0;j<85;j++){
+          let x=290*rand()-142,y=285*rand()+15,r=rand()
+          if(r>.96)spr(x,y,6+rand()*7,white)
+          else dot(x,y,r*1.5+.5,'#f6f9db94')
+       }
+       for(let j=0;j<7;j++){
+         let x=j*43-144,y=295-rand()*52
+         path('M'+x+' 420V'+y+'l21 -21l23 21V420Z','#193b50')
+         for(let l=0;l<6;l++)box(x+7+l%2*17,y+6+floor(l/2)*24,9,13,rand()>.25?'#ffbd648b':'#27536a')
+       }
+       box(-140,374,280,57,navy)
+       box(-130,110,260,9,night)
+       for(let j=0;j<64;j++){
+          const x=rand()*278-139,y=rand()*423
+          line('M'+x+' '+y+'l-6 21','#b1e0d844',1.3)
+          if(j%5==0)oval(x-6,y+21,2.3,3.1,'#d1efe2a0')
+       }
+     })
+     line(pane,dark,5)
+     box(-137,403,274,20,dark)
+     box(-137,404,274,6,copper)
+     // Brass plate
+     at(0,63,()=>{
+       path('M-47 -20H47L57 -11V12L47 22H-47L-57 12V-11Z',gold,ink,4)
+       dot(-42,0,3,plum);dot(42,0,3,plum)
+       txt(String([19,0,3,14,35][i]),0,12,34,ink,'bold')
+     })
+   })
+ }
+ // One porch lamp
+ at(720,155,()=>{
+   line('M0 -68V-24',dark,7)
+   path('M-26 -20L0 -42L26 -20Z',ink,gold,2)
+   box(-17,-20,34,40,cream)
+   line('M-18 -18V21H18V-18',ink,4)
+   dot(0,0,87,glow(0,0,87,'#fff1a0da','#ffcb6300'))
+   spr(0,0,21,white)
+ })
+ function mist(){
+   // Shards of the one warm light.
+   for(let j=0;j<440;j++){
+     const k=(rand()+rand()+rand()-1.5)/1.5
+     const x=k*610,y=-.23*x+(rand()+rand()-1)*112+18*sin(x/67)
+     let r=(1.1+rand()**3*6.7)*(1-abs(k)*.5)
+     const b=j%4?beam:mint
+     alpha(.3+rand()*.7,()=>{
+       if(j%7)spr(720+x,164+y,r,b,.4)
+       else dot(720+x,164+y,r*.45,b)
+     })
+   }
+ }
+ // All the windows share the same seat.
+ box(0,431,W,190,grad(440,180,'#672439','#ad4b35'))
+ for(let x of [65,302,551,875,1119,1350]){
+    path('M'+x+' 504v106h36l16 -106Z',plum,ink,5)
+    box(x+4,535,14,69,'#c06035')
+ }
+ box(0,448,W,50,ink)
+ box(0,453,W,44,grad(454,40,'#ffd778','#cd6d37'))
+ box(0,498,W,36,ink)
+ box(0,503,W,24,amber);box(0,503,W,5,gold)
+ for(let j=0;j<125;j++){
+   const x=rand()*W,y=rand()*38+455
+   line('M'+x+' '+y+'h'+(24+rand()*72),j%2?'#ae433549':'#ffe0a354',rand()*2.5)
+ }
+ for(let j=0;j<12;j++)dot(60+j*120,516,4,ink)
+ oval(749,470,63,6,'#a96c3886')
+ // A pair of spectacles resting on the seat.
+ at(725,437,()=>{
+   line('M-83 -2L-32 -31H-8M83 -2L114 -30H132',ink,7)
+   for(let x of [-43,43]){
+     oval(x,0,37,27,'#d0f7ebaf',ink,8)
+     oval(x,0,35,25,null,gold,3)
+     line('M'+(x-19)+' -6l11 -11M'+(x-17)+' 4l20 -20',white,3)
+   }
+   line('M-6 0Q0 -8 6 0',ink,6)
+ })
+ function brass(x,y){
+    dot(x+2,y+2,13,ink)
+    dot(x,y,12,'#ee9437',ink,2)
+    dot(x,y,9,gold,'#fff298',2)
+    dot(x-3,y,1.8,ink);dot(x+3,y,1.8,ink)
+ }
+ function player(x,right){
+   const fill=right?coral:'#13867f',under=right?berry:'#0e555d',coat=right?wool:'#163852'
+   const face=right?fur:'#ede4c6',furmark=right?honey:'#967978'
+   at(x,0,()=>{
+     oval(-26,481,189,16,'#77233565')
+     const tail='M-87 456C-142 475 -217 463 -204 407Q-197 383 -174 386'
+     line(tail,ink,38);line(tail,face,29)
+     line('M-204 430l-1 -17M-179 459l13 -22M-143 463l9 -22',furmark,10)
+     // shoes
+     for(let x of [29,100])at(x,473,()=>{
+       path('M-36 -44L15 -36V33L-25 36Z',ink,ink)
+       box(-22,5,37,42,cream)
+       box(-22,14,37,6,under)
+       path('M-30 26L18 30L38 43C68 40 77 74 43 75H-29Z',coat,ink,5)
+       line('M-28 65H55',blush,4)
+     })
+     path('M-64 303Q-128 331 -128 437Q-131 469 -94 474L108 473Q138 454 103 423L56 397L68 325Z',fill,ink,6)
+     path('M-55 313Q-112 309 -114 463Q-108 478 9 465Q-66 457 -55 313',under)
+     line('M46 335Q24 412 12 470',coat,4)
+     brass(34,383);brass(22,439)
+     // The two ears and the cheek are cut from one piece of paper.
+     path('M-93 215L-91 123Q-86 113 -68 124L-14 160Q7 153 39 159L93 124Q107 116 105 139L96 212Q149 277 75 314Q1 344 -81 305Q-140 268 -93 215Z',face,ink,6)
+     path('M-80 191L-80 138L-31 167ZM47 165L94 138L86 194Z',blush,ink,2)
+     path('M-66 178Q-19 145 38 165L22 208L14 167L-3 215L-12 174L-33 204Z',furmark)
+     oval(-74,244,12,6,furmark);oval(-73,263,15,6,furmark)
+     oval(-1,263,20,12,blush)
+     path('M99 262q-22 14 -27 -1q-11 12 -21 2',null,ink,3)
+     path('M66 248Q73 245 80 248Q83 252 72 258Q62 253 66 248Z',ink)
+     for(let k of [-1,0,1])line('M38 '+(255+k*5)+'l-59 '+(k*11),ink,2)
+     for(let k of [-1,0,1])line('M99 '+(253+k*6)+'l46 '+(k*8),ink,2)
+     // Observer and trumpet player
+     const b=right?0:blink
+     if(b>.86)line('M12 222Q26 235 42 222',ink,5)
+     else {oval(28,224,10,14*(1-b),ink);dot(30,219+5*b,3*(1-b),white)}
+     dot(93,226,7,ink)
+     path('M-75 319L-108 352L-144 347L-167 390Q-95 399 -66 377Z',gold,ink,4)
+     line('M-76 310Q0 339 83 305',ink,31)
+     line('M-76 310Q0 339 83 305',gold,23)
+     for(let j=0;j<6;j++)line('M'+(-51+24*j)+' '+(326-((j-2.4)**2))+'l-3 -13',copper,5)
+     line('M-10 373Q48 403 84 348L147 258',ink,54)
+     line('M-10 373Q48 403 84 348L147 258',fill,43)
+     // A curled mint leaf. The bell opens towards the middle.
+     at(50,224,()=>{
+       const wrap=right?'M12 -14L190 -28V28L12 14Z':'M12 -14Q133 -11 213 -53V53Q133 12 12 14Z'
+       path(wrap,leaf,ink,5)
+       clip(wrap,()=>{
+          for(let k=0;k<12;k++)line('M'+(k*22-40)+' -48q50 60 90 80',pale,3)
+          line('M0 0H212',pale,6)
+       })
+       oval(12,0,8,15,pale,ink,3)
+       const n=right?190:213
+       oval(n,0,right?11:19,right?28:53,leaf,ink,5)
+       oval(n+2,0,right?7:13,right?23:44,'#0b3a42',pale,3)
+     })
+     path('M117 257Q107 229 129 228Q140 209 153 222Q173 213 172 236Q190 256 162 277L140 277Z',face,ink,4)
+     line('M128 229l4 12M153 222l1 11',furmark,3)
+     line('M113 265l33 25',under,13)
+   },right?-1:1,1)
+ }
+ player(245,false);player(1195,true)
+ if(blink<.91){
+    alpha(1-blink,()=>{
+      dot(720,224,41,glow(720,224,41,'#ffe78c9e','#ffe78c00'))
+      spr(720,224,17,white)
+      for(let x of [536,569,601,633,665,693,747,775,807,839,871,903])dot(x,224,2.3,'#fff1b3c2')
+    })
+ }
+ if(fog>0)alpha(fog,()=>{
+   box(0,0,W,H,'#12505832')
+   for(let i=0;i<9;i++)dot(223+i*125,204,220,glow(223+i*125,204,220,'#95cac964','#a2ddd900'))
+   mist()
+   line('M552 399L553 282Q550 245 599 245Q644 244 644 282V399','#ecf7c9c4',8)
+   dot(626,334,6,cream)
+ })
+ c.restore()
+}
+if(typeof module==='object' && module.exports)module.exports=bench
+// The only inputs are the window, the minute and the filed sum.
+function station(){
+ const posts=[0,3,14,19,35]
+ const times=[[24,28,34,56],[3,31,59],[10,14,42,48],[15,19,43,47],[3,31,59]]
+ const slips=times.flatMap((list,i)=>list.map(t=>{
+   const p=posts[i]
+   return {p,t,r:(p-t+60)%60,b:60+(p+t)%60,v:((p===19&&t===15)||(p===35&&t===31))?0:1}
+ }))
+ const lamps=[...new Set(slips.flatMap(({r,b})=>[r,b]))].sort((a,b)=>a-b)
+ const bits=lamps.map((v,i)=>1<<i)
+ const lookup=x=>bits[lamps.indexOf(x)]
+ for(const s of slips){s.left=lookup(s.r);s.right=lookup(s.b)}
+ const target=[lookup(0),lookup(62)]
+ function permutations(values){
+   if(!values.length)return [[]]
+   return values.flatMap(x=>permutations(values.filter(y=>y!==x)).map(t=>[x,...t]))
+ }
+ const all=permutations(posts)
+ function losses(order,home){
+   const worker=s=>(s.t<30||s.t>=home?s.p:order[posts.indexOf(s.p)])
+   function loss(f){return posts.map(x=>slips.reduce((m,s,i)=>f(s)===x?m|(1<<i):m,0))}
+   return [...loss(s=>s.p), ...loss(worker)]
+ }
+ const known=new Map()
+ function linked(mask){
+   if(known.has(mask))return known.get(mask)
+   let component=target[0],prev=0
+   while(component!==prev){
+     prev=component
+     for(let k=0;k<slips.length;k++){
+       if(mask&(1<<k))continue
+       const {left,right}=slips[k]
+       if((left|right)&component)component|=left|right
+     }
+   }
+   const yes=!!(component&target[1])
+   known.set(mask,yes)
+   return yes
+ }
+ const together=(x,y)=>x.every(i=>y.every(j=>linked(i|j)))
+ const valid=home=>all.filter(o=>{const bad=losses(o,home);return together(bad,bad)})
+ const back=valid(59),stay=valid(60)
+ const rows=back.map((order,k)=>({letter:String.fromCharCode(65+k),order,bad:losses(order,59),answers:[]}))
+ const clashes=[]
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+    if(!together(rows[i].bad,rows[j].bad))clashes.push([rows[i],rows[j]])
+ }
+ // Check the actual 18 slips directly against every setting of the twelve lamps.
+ for(let on=0;on<(1<<lamps.length);on++){
+    const count=(x,y)=>Number(!!(on&x))+Number(!!(on&y))
+    const counts=slips.map(s=>count(s.left,s.right))
+    const delta=counts.reduce((m,c,i)=>c===slips[i].v?m:m|(1<<i),0)
+    for(const row of rows){
+       const culprit=row.bad.findIndex(d=>(d&delta)===delta)
+       if(culprit<0)continue
+       row.answers.push({number:count(...target),on:lamps.filter((_,i)=>bits[i]&on),counts,culprit})
+    }
+ }
+ function ask(person,post){
+    const yes=r=>r.order[posts.indexOf(post)]===person
+    return {conflicts:clashes.filter(([x,y])=>yes(x)===yes(y)),yes}
+ }
+ return {posts,slips,rows,stay,clashes,ask}
+}
+if(typeof module==='object'&&module.exports)module.exports=station
+;(()=>{
+ const by=id=>document.getElementById(id),show=id=>by(id).hidden=false
+ const say=(id,line)=>by(id).textContent=line
+ const press=(id,b)=>by(id).setAttribute('aria-pressed',String(b))
+ const pair=(tag,text,cls='')=>{let z=document.createElement(tag);z.textContent=text;z.className=cls;return z}
+ const fill=(id,values,choice)=>{
+   for(const value of values)by(id).add(new Option(String(value),String(value)))
+   by(id).value=String(choice)
+ }
+ const {posts,slips,rows,clashes,ask}=station()
+ const possible=rows.filter(r=>r.answers.length)
+ const mark=ask(19,35).yes
+ function decide(id){
+    for(const k of ['yes','no','lost'])press(k,k===id)
+    const a=possible.filter(r=>id==='lost'||mark(r)===(id==='yes'))
+    const choices=[...new Set(a.flatMap(r=>r.answers.map(t=>t.number)))].sort()
+    say('result',choices.length===1?(choices[0]===1?'One light':'Two lights'):'One or two lights')
+    say('stamp',id==='lost'?'?':'')
+    by('stamp').className=id==='yes'?'depressed':id==='no'?'plain':''
+    const line=id==='yes'?'Nineteen sat at 35. Both zeroes must become ones.':id==='no'?'Nineteen sat elsewhere. Leave both zeroes alone. Three ones need mending.':'We’ve lost the mark. Two different answers fit the same eighteen slips.'
+    say('verdict',line+' Possible plans · '+a.map(r=>r.letter).join(', ')+'.')
+ }
+ for(const id of ['yes','no','lost'])by(id).onclick=()=>decide(id)
+ decide('lost')
+ const letter=r=>r.letter
+ fill('left',possible.filter(mark).map(letter),'B')
+ fill('right',possible.filter(r=>!mark(r)).map(letter),'C')
+ function compare(){
+   const [a,b]=['left','right'].map(k=>rows.find(r=>r.letter===by(k).value))
+   say('west',a.letter);say('east',b.letter)
+   const ex=by('examples'),table=by('totals')
+   ex.replaceChildren();table.replaceChildren()
+   for(const r of [a,b]){
+      const f=r.answers[0],z=document.createElement('div')
+      z.append(pair('p','Plan '+r.letter+' · '+f.number+(f.number===1?' light':' lights'),'label'))
+      z.append(pair('p','Keeper '+posts[f.culprit%5]+' miscounted. One possible set of lit lamps is '+f.on.map(n=>(n<60?'R':'B')+(n%60)).join(', ')+'.','small'))
+      ex.append(z)
+   }
+   slips.forEach((s,i)=>{
+      const tr=document.createElement('tr')
+      tr.append(pair('td',s.p),pair('td',s.t),pair('th',s.v))
+      for(let r of [a,b]){
+         const c=r.answers[0].counts[i]
+         tr.append(pair('td',c,c===s.v?'':'err'))
+      }
+      table.append(tr)
+   })
+ }
+ by('left').onchange=by('right').onchange=compare
+ compare()
+ fill('who',posts,19);fill('where',posts,35)
+ const joinPairs=arr=>arr.map(([x,y])=>x.letter+'–'+y.letter).join(', ')
+ function test(){
+    const {yes,conflicts}=ask(Number(by('who').value),Number(by('where').value))
+    say('proof',conflicts.length?'This would leave '+conflicts.length+' of the '+clashes.length+' conflicting pairs together. Try plans '+conflicts[0][0].letter+' and '+conflicts[0][1].letter+'.':'This works. It separates all '+clashes.length+' conflicting pairs.')
+    by('ratios').replaceChildren()
+    for(const r of rows){
+      const row=document.createElement('tr')
+      row.id='plan'+r.letter
+      if(yes(r))row.className='match'
+      row.append(pair('th',r.letter+(yes(r)?' ✓':'')),...r.order.map(v=>pair('td',v)),pair('th',r.answers[0]?.number??'–'))
+      by('ratios').append(row)
+    }
+    say('truth',conflicts.length?'Still together · '+joinPairs(conflicts):'Separated · '+joinPairs(clashes))
+ }
+ by('who').onchange=by('where').onchange=test
+ test()
+ for(let id of ['desk','tables','press'])show(id)
+ if(typeof Path2D==='undefined')return
+ let closed=false,mist=false,timer
+ function draw(){bench(by('picture'),Path2D,Number(closed),Number(mist))}
+ by('wink').onclick=()=>{
+    clearTimeout(timer)
+    closed=true
+    draw()
+    timer=setTimeout(()=>{closed=false;draw()},540)
+ }
+ by('fog').onclick=()=>{
+    mist=!mist
+    press('fog',mist)
+    by('spectacles').hidden=!mist
+    say('fog',mist?'Wipe the glass':'Fog the glass')
+    draw()
+ }
+ draw();show('drawing')
+})()
+</script>
+</html>
