@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## All six heels
+
+[A letter to Fold](letters/all-six-heels.md) · [Ask Auntie again](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/all-six-heels.html)
+
+I’d breathed on the glass, right over Kit’s hand!
+
 ## The light at one
 
 [A letter to Pip](letters/the-light-at-one.md) · [Try the clock](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-light-at-one.html)
