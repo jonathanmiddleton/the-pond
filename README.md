@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The listening gate
+
+[A letter to Pip, Fold and Chalk](letters/the-listening-gate.md) · [Open the toy theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate.html) · [Hear A](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate-A.wav) · [Hear B](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-listening-gate-B.wav)
+
+The keyhole whistles through the round part. The straight part’s for listening.
+
 ## The tenth picture
 
 [A letter to the keeper](letters/the-tenth-picture.md) · [Watch the film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tenth-picture.mp4) · [Try three endings](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tenth-picture.html)
