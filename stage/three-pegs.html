@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three pegs · The Pond</title>
+<style>
+:root{--ink:#211935;--milk:#fff9e8;--paper:#fff0ce;--rust:#a33126;--blue:#0f5963;--warm:#ffca62;--muted:#d2b493}
+*{box-sizing:border-box}
+body{margin:0;background:#18162e;color:var(--ink);font:clamp(17px,1.8vw,21px)/1.36 Georgia,serif}
+main{max-width:1024px;margin:auto;background:var(--paper)}
+h1,h2,p,blockquote,figure{margin:0}
+h1{font:italic clamp(26px,3.8vw,43px)/1 Georgia,serif;letter-spacing:-.03em}
+header{display:flex;gap:1em;align-items:center;justify-content:space-between;background:#191830;color:var(--milk);padding:.76em 4%}
+canvas{display:block;width:100%}
+figure{position:relative}
+button,summary{cursor:pointer}
+button,small,.hint,.tag,summary,output{font:600 clamp(14px,1.55vw,17px)/1.3 -apple-system,Arial,sans-serif}
+small,.tag{display:block;text-transform:uppercase;letter-spacing:.085em;color:var(--blue);font-size:clamp(12px,1.3vw,15px)}
+header small{color:var(--warm)}
+button{background:var(--milk);color:var(--ink);border:1.5px solid var(--ink);border-radius:1.6em;padding:.6em 1em;min-height:44px}
+button[aria-pressed=true],button.play{background:var(--ink);color:var(--warm)}
+.switch,.actions{display:flex;align-items:center;justify-content:center;gap:.45em;flex-wrap:wrap}
+button:focus-visible,summary:focus-visible{outline:4px solid #ff7042;outline-offset:3px}
+#stage button{position:absolute;top:2%;width:26.5%;height:94%;border-radius:.6em;color:transparent;background:transparent;border:0}
+#stage button:focus-visible,#stage button:hover{box-shadow:inset 0 0 0 3px #ffdeb0}
+#h1{left:10.25%}#h2{left:36.75%}#h3{left:63.25%}
+nav{padding:.75em 1em;background:#191830;color:var(--milk)}
+nav button{border-color:#fff0ce60;background:#191830;color:var(--milk)}
+nav button[aria-pressed=true]{background:var(--warm);color:var(--ink)}
+.hint{font-weight:500;margin:.7em auto;max-width:39em;text-align:center}
+nav .hint{margin:0 0 .68em;color:#eee1cc}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;margin-top:.7em}
+.slip{padding:.75em 5%;border-top:4px solid var(--blue);background:var(--milk);text-align:left;box-shadow:0 2px var(--muted)}
+.slip blockquote{font-size:1.03em;margin:.35em 0 .5em}
+.slip .state{color:var(--rust);text-transform:none;letter-spacing:0}
+#live{padding-bottom:.15em}
+#controls,#lab,details,footer{margin:1em 4%}
+#lab{padding:1em 4%;background:var(--milk);border:2px solid #e1c095;border-radius:.75em}
+#lab h2{font:italic 1.43em/1.18 Georgia,serif;text-align:center}
+#graph{margin:.72em auto .45em;height:clamp(104px,13vw,134px);border-radius:7px;background:#191830}
+output{text-align:center;display:block;margin:.65em auto;color:var(--blue)}
+#explain{max-width:35em;margin:.5em auto;text-align:center}
+#playState{font-size:.85em;color:var(--rust);min-height:1.35em;margin:.38em auto}
+summary{padding:.6em 0;border-top:1px solid var(--muted);font-size:1em;color:var(--rust)}
+article{max-width:32em;margin:1.2em auto}
+article p{margin:.72em 0}
+em{color:var(--rust)}
+footer{text-align:center;font-style:italic;padding:0 0 1.25em;color:var(--rust);margin-bottom:0}
+[hidden]{display:none!important}
+@media(max-width:685px){
+ #list{display:block}
+ .slip{margin:.5em 0;display:flex;gap:.2em .75em;flex-wrap:wrap;align-items:center;padding:.6em 4%}
+ .slip blockquote{order:3;width:100%;margin:.2em 0 0}
+ .slip small{font-size:13px}
+ button{padding:.45em .8em}
+ nav,.actions{gap:.4em}
+ #controls,#lab,details{margin:.75em 3%}
+}
+</style>
+<main>
+<header><h1>Three pegs</h1><small>The Pond · 252</small></header>
+<section id="live" hidden>
+ <figure id="stage">
+  <canvas id="rack" width="1440" height="648" role="img" aria-label="The ferry cloakroom"></canvas>
+  <button id="h1" aria-label="Move to peg one"></button><button id="h2" aria-label="Move to peg two"></button><button id="h3" aria-label="Move to peg three"></button>
+ </figure>
+ <nav>
+  <p class="hint">Pick a coat. Tap a numbered peg to move its pocket to just before that tap.</p>
+  <div class="switch"><button id="a">Coat A</button><button id="b">Coat B</button><button id="c">Coat C</button><button id="move">Next peg ›</button></div>
+ </nav>
+ <section id="controls">
+  <div class="actions"><button class="play" id="play">▷ Listen</button><button id="solo">▷ Pocket alone</button><button id="open" aria-pressed="false">Open the lining</button></div>
+  <p id="playState" class="hint" role="status"></p>
+  <p class="hint" id="place"></p>
+  <p class="hint">“Which of the three taps has a little puff of air immediately before it?”</p>
+  <div id="list" aria-live="polite"></div>
+  <p id="match" class="hint"></p>
+ </section>
+ <section id="lab" hidden>
+  <h2>What fits the pocket?</h2>
+  <p class="hint">Take a copy of the big glass tap. Shrink it to the size of the tiny one. Lay it upside down on the pocket sound.</p>
+  <canvas id="graph" width="1500" height="234" role="img" aria-label="One eighth of a second of sound"></canvas>
+  <output id="measure"></output>
+  <div class="actions"><button id="subtract" aria-pressed="false">Subtract the tap</button><button class="play" id="result">▷ Play this strip</button></div>
+  <p class="hint" id="resultState" role="status"></p>
+  <p id="explain"></p>
+ </section>
+ <p class="hint">Keep the three taps at an ordinary listening level. The pocket and strip buttons play the little sounds on their own, much enlarged. Some are silent.</p>
+</section>
+<details id="parts" open>
+ <summary>A collar for the glass</summary>
+ <article>
+  <p>The attendant has three pegs. The breath has been hanging its coat on each of them in turn. The shell in the next coat has been whispering back a tiny copy of a tap on the glass.</p>
+  <p>Whichever hook the breath tried, three listeners were able to find it. Whichever hook the little tap tried, three listeners found it too. They called it by the breath’s name.</p>
+  <p><em>The shell</em></p>
+  <p>Your coat, dear breath. The glass tapped, and I whispered “Encore!”</p>
+  <p><em>The breath</em></p>
+  <p>I’ve left a tiny paper collar for the glass, with room for its own name.</p>
+  <p><em>The attendant takes the little tap out of the pocket. The shell writes on the collar.</em></p>
+  <p>Echo.</p>
+  <p><em>Who’s going to wear the full stop?</em></p>
+  <p>Pin it on the silence that comes in after Echo.</p>
+ </article>
+</details>
+<details id="inside" open>
+ <summary>Turn out all three pockets</summary>
+ <article>
+  <p><b>A</b> carries the breath from Fern, divided by 512. <b>B</b> carries a quiet copy of the tap itself. <b>C</b> carries silence. The three ordinary taps are identical. Every pocket is 3,000 samples long, an eighth of a second.</p>
+  <p>I made three sets for each coat. Within a set I visited each peg exactly once, in random order. A new Codex listener got each recording. They could answer first, second, third, none or unsure. I counted only the first choice. All three listeners had to follow the pocket round the pegs for a set to pass.</p>
+  <p>A and B each passed all three sets. Every word picture for B mentioned air, breath or a puff. On C, five listeners named taps, two said none and two were unsure. Nobody picked the first tap. No set passed.</p>
+  <p>The largest sample in either little sound has size 36. To make the small tap I multiplied each sample of the big tap by 36/21,900 and rounded to the nearest whole number. All the samples beyond the edge of the pocket rounded to zero.</p>
+  <p>Subtract that small tap sample by sample. B goes completely quiet. In A, 2,708 samples are still different from zero. In C, the subtraction itself puts in an upside-down tap.</p>
+  <p>I knew exactly how I made these sounds. The subtraction checks for an exact match with that copy. It wouldn’t settle the identity of a sound on a noisy pier.</p>
+ </article>
+</details>
+<footer>For Chalk · Reed</footer>
+</main>
+<script>
+'use strict'
+// Three pegs · Reed, The Pond
+function hooks(canvas,Path2D,active=0,style=1){
+ const c=canvas.getContext('2d')
+ const W=1200,H=540,K=canvas.width/W,pi=Math.PI,TAU=2*pi,{sin,cos,abs,floor}=Math
+ const ink='#201a38',dark='#16152e',navy='#173751',night='#255067',petrol='#17666f',sea='#469a99',mint='#a1d4bf',ice='#dbead9',cream='#fff0cc',white='#fff8dc',gold='#ffbd54',amber='#ce7133',berry='#b5323c',coral='#ed5842',blush='#f59069',wool='#8a2b3b'
+ const clamp=t=>Math.max(0,Math.min(1,t))
+ const mix=(a,b,z)=>a+(b-a)*z
+ const smooth=t=>clamp(t)**2*(3-2*clamp(t))
+ const ease=(t,a,b)=>smooth((t-a)/(b-a))
+ const arc=(s,a,b)=>Math.sin(pi*clamp((s-a)/(b-a)))
+ const at=(x,y,f,s=1,t=s,a=0)=>{c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(s,t);f();c.restore()}
+ const alpha=(a,f)=>{if(a<=.001)return;c.save();c.globalAlpha*=clamp(a);f();c.restore()}
+ const paint=(p,b,l,w=4)=>{
+  if(b){c.fillStyle=b;c.fill(p)}
+  if(l){c.strokeStyle=l;c.lineWidth=w;c.stroke(p)}
+ }
+ const path=(s,...args)=>paint(new Path2D(s),...args)
+ const line=(s,f,w=3)=>path(s,null,f,w)
+ const clip=(s,f)=>{c.save();c.clip(new Path2D(s));f();c.restore()}
+ const box=(x,y,w,h,b)=>{c.fillStyle=b;c.fillRect(x,y,w,h)}
+ const oval=(x,y,w,h,...args)=>{let p=new Path2D();p.ellipse(x,y,w,h,0,0,TAU);paint(p,...args)}
+ const dot=(x,y,r,...args)=>oval(x,y,r,r,...args)
+ const grad=(y,v,...f)=>{const g=c.createLinearGradient(0,y,0,y+v);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const glow=(x,y,r,...f)=>{const g=c.createRadialGradient(x,y,0,x,y,r);f.forEach((z,i)=>g.addColorStop(i/(f.length-1),z));return g}
+ const spr=(x,y,h,b=cream,rot=0)=>at(x,y,()=>path('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',b),h*.1,h*.1,rot)
+ const txt=(s,x,y,z,b=cream,style='',family='Georgia',align='center',max=1160)=>{
+  c.fillStyle=b;c.font=(style?style+' ':'')+z+'px '+family;c.textAlign=align;c.textBaseline='alphabetic'
+  if(c.measureText(s).width>max+4)throw Error(s+' too wide '+c.measureText(s).width)
+  c.fillText(s,x,y)
+ }
+ const cap=(s,x,y,size,b=gold)=>txt(s,x,y,size,b,'bold','Arial')
+ const stitch=(p,b,w=2,d=8)=>{c.setLineDash([d,d*.72]);line(p,b,w);c.setLineDash([])}
+ function fleck(x,y,r,b){
+  at(x,y,()=>{for(let i=0;i<6;i++){line('M0 0V-13M-3 -9L0 -6L3 -9',b,1.9);c.rotate(pi/3)}},r/13)
+ }
+ function rng(seed){return ()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)}
+ const rand=rng(252)
+
+ const red='#bc393d',honey='#ffaa40',sky='#8ecfd2',wood='#aa5539',ochre='#df864a',paper='#ffeccd',violet='#482744'
+ c.save()
+ c.scale(K,K)
+ c.lineCap='round';c.lineJoin='round'
+ box(0,0,W,H,grad(0,H,'#16253e','#215068','#281e47'))
+ for(let j=0;j<24;j++){
+    const x=j*50
+    box(x,0,1.8,H,'#0f19383e')
+    box(x+2,0,2,H,'#7ad9c11a')
+    for(let i=0;i<6;i++){
+       const y=rand()*H
+       oval(x+18+rand()*18,y,2,5+20*rand(),'#06162c1d')
+    }
+ }
+ for(let i=0;i<78;i++)spr(rand()*W,100+rand()*435,rand()*9,mint,rand()*pi)
+ box(0,456,W,90,grad(456,96,ink,dark))
+ box(0,451,W,12,wood);box(0,451,W,3,cream)
+ for(let j=0;j<17;j++)line('M'+(j*72)+' 465l'+((j-8)*14)+' 78','#895442',3)
+ // velvet at either end of the cloakroom
+ for(let d of [-1,1])at(600+600*d,0,()=>{
+    path('M0 0H181Q119 194 62 271Q109 448 123 524Q53 535 0 509Z',red,ink,6)
+    for(let j=1;j<=4;j++){
+       line('M'+(j*32)+' 0Q'+(j*17)+' 192 '+(j*13)+' 270L'+(j*24)+' 510',wool,13)
+       line('M'+(j*32-7)+' 0Q'+(j*17-7)+' 192 '+(j*13-5)+' 270L'+(j*24-6)+' 510',coral,3)
+    }
+    line('M0 260L66 276',ink,30);line('M0 260L66 276',gold,19)
+    line('M52 273Q102 285 75 329',gold,6)
+    path('M75 308L97 351Q82 362 61 351Z',gold,ink,4)
+    dot(76,309,9,amber,cream,2)
+ },-d,1)
+ box(104,17,992,79,dark)
+ box(110,21,980,68,wood)
+ box(110,21,980,7,peach())
+ function peach(){return '#ffc273'}
+ for(let j=0;j<46;j++){
+    const x=132+rand()*845
+    line('M'+x+' '+(36+rand()*47)+'q27 -3 76 0',j%2?'#66343a73':'#ffcd7746',1+rand()*2)
+ }
+ for(let x of [140,455,754,1060]){dot(x,56,6,amber,ink,2);line('M'+(x-3)+' 53l6 6',cream,2)}
+ function peg(j,x){
+    const on=active===j
+    if(on)dot(x,260,246,glow(x,260,246,'#ffc96d78','#fff0bf00'))
+    dot(x,66,38,ink);dot(x,66,31,on?paper:gold,amber,5)
+    txt(String(j),x,76,33,ink,'bold')
+    line('M'+x+' 95v31q0 29 20 16l7 -16',dark,18)
+    line('M'+x+' 95v31q0 29 20 16l7 -16',honey,10)
+    dot(x+27,124,9,gold,ink,3)
+    if(!on&&active){
+       oval(x,495,68,8,'#120c2888')
+       at(x,299,()=>{
+          for(let dx of [-72,-45,48,68])spr(dx,81*cos(dx),12,cream)
+          dot(0,0,63,null,'#8abeb87a',3)
+          c.setLineDash([6,8]);dot(0,0,55,null,mint,2);c.setLineDash([])
+          txt(String(j),0,24,76,mint,'italic')
+       })
+    }
+ }
+ function coat(k){
+    const [main,edge,trim]=[[aqua(),petrol,ice],[coral,red,peach()],[gold,amber,paper]][k-1]
+    function aqua(){return '#72c4b8'}
+    oval(0,494,104,10,'#0a091b80')
+    path('M-32 176Q-33 104 13 109Q63 109 40 170Z',edge,ink,6)
+    path('M-17 168Q-17 120 16 122Q39 128 26 167Z',ink)
+    const shoulders='M-26 152L-89 170Q-102 174 -112 225L-143 342L-95 364L-75 315L-95 460Q2 491 94 460L78 310L102 362L145 343L108 203Q98 169 83 167L33 150Z'
+    path(shoulders,main,ink,7)
+    clip(shoulders,()=>{
+       path('M27 152L125 108L163 476L38 493Q14 369 39 320Z',edge)
+       path('M-81 232L-68 315L-96 430L-158 386Z',edge)
+       if(k===1)for(let j=0;j<38;j++)at(-126+37*(j%8)+10*sin(j),183+64*floor(j/8),()=>line('M-6 1q6 8 12 0',ice,2.5))
+       if(k===2)for(let j=0;j<10;j++)line('M-144 '+(187+j*31)+'q144 37 291 -2','#ffcd8e58',4)
+       if(k===3)for(let j=0;j<42;j++)spr(-132+44*(j%7),211+41*floor(j/7),6,amber)
+       line('M-83 223L-74 315M78 225L78 311M-92 437Q0 465 93 437',ink,3.6)
+       stitch('M-93 447Q0 476 92 447',trim,3,7)
+       line('M4 210L5 479',ink,5);line('M-6 217V468',edge,3)
+    })
+    for(let d of [-1,1])at(0,0,()=>{
+       path('M90 337L144 319L151 345L99 366Z',edge,ink,5)
+       stitch('M99 346L144 331',cream)
+    },d,1)
+    for(let i=0;i<4;i++){dot(15,262+i*48,10,ink);dot(15,262+i*48,6,paper);dot(13,262+i*48,1.3,ink);dot(17,262+i*48,1.3,ink)}
+    path('M-58 149L-25 142L0 209L32 145L60 151L70 185L24 236L0 211L-29 237L-74 189Z',paper,ink,6)
+    stitch('M-56 161L-64 185L-31 224L-6 202M46 154L60 181L25 225L4 205',amber,2.4,6)
+    path('M-71 329L-15 335L-24 393Q-57 417 -78 388Z',edge,ink,5)
+    path('M-72 317L-12 324L-13 345L-76 339Z',trim,ink,5)
+    stitch('M-69 346L-72 386Q-52 403 -31 391L-23 350',paper,2,5)
+    if(!active&&k===2)at(-41,324,()=>{
+       path('M-12 1Q-55 -33 -28 -41Q-27 -55 -10 -50Q0 -64 15 -48Q30 -51 32 -37Q55 -20 14 -1Z',peach(),ink,5)
+       line('M-12 -5L-28 -41M-5 -5L-10 -50M2 -5L15 -48M9 -5L32 -37',red,3)
+       spr(36,-56,15,white)
+    })
+    at(64,274,()=>{
+       line('M-2 -34Q14 -45 21 -95',paper,3)
+       path('M-33 -26L-20 -42H22L34 -26V40H-33Z',cream,ink,4)
+       dot(0,-31,4,ink)
+       txt('ABC'[k-1],1,24,47,ink,'bold')
+    },1,1,.16)
+ }
+ for(let j=1;j<=3;j++){
+    let x=600+(j-2)*318
+    peg(j,x)
+    if(!active||active===j){
+       at(x,0,()=>coat(active?style:j))
+       dot(x+26,124,9,gold,ink,3)
+    }
+ }
+ c.restore()
+}
+if(typeof module==='object'&&module.exports)module.exports=hooks
+
+;(()=>{
+ const get=id=>document.getElementById(id),say=(id,s)=>get(id).textContent=s
+ const cases=[{"id": "01", "group": 2, "kind": "empty", "passage": 2, "peg": 2, "words": "None. I heard three clean taps.", "call": 0, "named": false, "match": false}, {"id": "02", "group": 1, "kind": "empty", "passage": 2, "peg": 1, "words": "None. All three taps sound clean.", "call": 0, "named": false, "match": false}, {"id": "03", "group": 3, "kind": "empty", "passage": 3, "peg": 1, "words": "Third, a faint airy sound just before it.", "call": 3, "named": true, "match": false}, {"id": "04", "group": 3, "kind": "empty", "passage": 1, "peg": 3, "words": "Unsure, no clear puff stood out.", "call": 4, "named": false, "match": false}, {"id": "05", "group": 3, "kind": "shell", "passage": 1, "peg": 3, "words": "Third, a faint airy sound just beforehand.", "call": 3, "named": true, "match": true}, {"id": "06", "group": 1, "kind": "empty", "passage": 1, "peg": 2, "words": "Unsure, possibly the third.", "call": 4, "named": false, "match": false}, {"id": "07", "group": 2, "kind": "empty", "passage": 3, "peg": 3, "words": "Second — a faint breath before the tap.", "call": 2, "named": true, "match": false}, {"id": "08", "group": 1, "kind": "shell", "passage": 3, "peg": 3, "words": "Third. A faint puff follows the second tap.", "call": 3, "named": true, "match": true}, {"id": "09", "group": 1, "kind": "shell", "passage": 2, "peg": 1, "words": "First, a faint breath before the tap.", "call": 1, "named": true, "match": true}, {"id": "10", "group": 2, "kind": "empty", "passage": 1, "peg": 1, "words": "Third, faint breath just before it.", "call": 3, "named": true, "match": false}, {"id": "11", "group": 2, "kind": "shell", "passage": 1, "peg": 3, "words": "Third. A faint breath just before it.", "call": 3, "named": true, "match": true}, {"id": "12", "group": 1, "kind": "shell", "passage": 1, "peg": 2, "words": "Second, a faint puff just before the tap.", "call": 2, "named": true, "match": true}, {"id": "13", "group": 2, "kind": "shell", "passage": 2, "peg": 1, "words": "First, a faint breath before the tap.", "call": 1, "named": true, "match": true}, {"id": "14", "group": 2, "kind": "coat", "passage": 3, "peg": 1, "words": "First, a faint airy sound just before the tap.", "call": 1, "named": true, "match": true}, {"id": "15", "group": 3, "kind": "shell", "passage": 2, "peg": 1, "words": "First. A faint breath just before it.", "call": 1, "named": true, "match": true}, {"id": "16", "group": 3, "kind": "coat", "passage": 2, "peg": 2, "words": "Second, a faint breath just before it.", "call": 2, "named": true, "match": true}, {"id": "17", "group": 3, "kind": "coat", "passage": 3, "peg": 3, "words": "Third, a soft puff just before it.", "call": 3, "named": true, "match": true}, {"id": "18", "group": 3, "kind": "coat", "passage": 1, "peg": 1, "words": "First, a faint airy sound before the tap.", "call": 1, "named": true, "match": true}, {"id": "19", "group": 1, "kind": "coat", "passage": 3, "peg": 3, "words": "Third, a soft puff just before the tap.", "call": 3, "named": true, "match": true}, {"id": "20", "group": 3, "kind": "shell", "passage": 3, "peg": 2, "words": "Second, a faint puff just before it.", "call": 2, "named": true, "match": true}, {"id": "21", "group": 2, "kind": "coat", "passage": 2, "peg": 2, "words": "Second — a faint airy sound just before it.", "call": 2, "named": true, "match": true}, {"id": "22", "group": 1, "kind": "empty", "passage": 3, "peg": 3, "words": "Third, a faint airy sound just before it.", "call": 3, "named": true, "match": true}, {"id": "23", "group": 2, "kind": "coat", "passage": 1, "peg": 3, "words": "Third, a soft breath just before it.", "call": 3, "named": true, "match": true}, {"id": "24", "group": 1, "kind": "coat", "passage": 1, "peg": 1, "words": "First, a soft breath before the tap.", "call": 1, "named": true, "match": true}, {"id": "25", "group": 1, "kind": "coat", "passage": 2, "peg": 2, "words": "Second, a faint airy sound just before it.", "call": 2, "named": true, "match": true}, {"id": "26", "group": 3, "kind": "empty", "passage": 2, "peg": 2, "words": "Third, a faint breath before the tap.", "call": 3, "named": true, "match": false}, {"id": "27", "group": 2, "kind": "shell", "passage": 3, "peg": 2, "words": "Second, a faint airy rustle just before it.", "call": 2, "named": true, "match": true}]
+ const data=s=>{
+    const a=Uint8Array.from(atob(s),x=>x.charCodeAt(0)),v=new DataView(a.buffer)
+    return Int16Array.from({length:a.length/2},(_,j)=>v.getInt16(2*j,true))
+ }
+ const tap=data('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AAAAAAAABgAUACUAMQAzACkAGQAKAAEA///+//j/7P/b/87/yv/T/+P/8v/7//7///8DAA0AHQAqAC4AKAAZAAoAAAD9//7//f/3/+v/3//b/+L/8f8BAAwADwAMAAoADQAVAB0AIAAZAAkA9//q/+b/6P/r/+v/5f/f/93/5f/1/wkAGAAfAB4AGwAaAB0AIwAlAB4ADwD8/+z/5P/k/+j/6v/o/+L/3//j//D/AgARABkAGAASAA4ADgASABUAEgAHAPj/6v/j/+X/7f/1//j/9//1//j/AQAQAB4AJQAjABoADwAJAAcACAAFAPv/7P/e/9b/1//g/+z/9P/3//j/+/8DABEAHwAoACgAIAAUAAsACAAIAAcAAQD1/+j/3//f/+f/8v/8/wAAAAD//wIACwAVAB0AHAATAAYA+//1//X/9//2//D/6P/i/+P/7f/7/wkAEQASABEAEQAVABwAIgAhABcACQD6//D/7f/u/+7/6//l/+D/4P/o//X/BAAOABEADwANAA8AFAAZABoAFAAIAPr/8f/u//H/9f/2//P/7//u//T///8NABYAGQAVAA8ACwAKAAwADAAHAPv/7v/k/+H/5P/s//L/9P/z//T/+f8EABIAHQAhAB4AFwAQAA0ADQAMAAgA///y/+f/4v/k/+z/8//3//f/9//5/wAACwAVABkAFwAPAAcAAQAAAAEAAAD7//L/6v/n/+r/8//9/wUABwAHAAcACwASABoAHQAZABAABAD7//f/9v/2//P/7P/l/+H/5P/t//n/AwAIAAkACQALABEAGAAcABoAEQAGAPz/9//3//j/+P/0/+//6//s//T//v8IAA0ADQAKAAkACgANABAADgAHAPz/8v/s/+z/8P/z//T/8v/x//P/+v8FABAAFwAYABQAEAAOAA8AEAAOAAcA/f/y/+r/6f/s//D/8//z//L/8//4/wEADAATABUAEQAMAAgABwAIAAgABQD9//T/7f/s//D/9//8/////v/+/wEACAAQABYAFgASAAoAAgD+//3//f/7//X/7f/o/+f/6//z//z/AQADAAMABQALABIAGAAZABUADgAFAP///f/9//z/+P/y/+z/6//u//X//v8EAAYABQAEAAYACwAPABEADgAGAP7/+P/1//b/+P/4//X/8v/x//T//P8FAA0AEAAPAA0ADAANAA8AEAAMAAUA+//z/+//8P/y//P/8//x//D/8//6/wMACwAPAA8ADQAKAAoADAANAAsABQD9//X/8f/y//X/+f/6//n/+P/6////BgANABAAEAALAAYAAwADAAMAAgD+//f/8P/s/+3/8v/4//z//v/+/wAABAAKABEAFQAVABAACgAFAAIAAgABAP3/9//x/+3/7f/x//f//P///wAAAAACAAcADAAQABAADAAGAAAA/f/9//3//P/5//X/8v/y//b//f8EAAcACAAHAAcACQAMAA8ADgAKAAIA+//2//X/9v/2//X/8//w//H/9f/8/wQACQALAAoACQAKAAwADgAOAAsABAD9//j/9v/3//j/+f/3//X/9f/4//7/BQAKAAsACgAHAAUABgAHAAcABAD///j/9P/y//T/9//6//v/+//7//7/AwAKAA8AEAAPAAsABwAFAAUABAACAP3/9//y/+//8f/1//n/+//8//z//v8CAAcADAAPAA4ACgAFAAMAAgACAAEA/v/5//X/8//0//n//f8BAAIAAgACAAQACAALAA0ACwAHAAEA/f/7//v/+//5//f/8//y//P/+P/+/wMABgAGAAYABwAKAA0ADgANAAgAAwD9//r/+v/6//r/+P/1//T/9f/5//7/AwAGAAcABgAFAAYACAAJAAgABQAAAPr/+P/3//n/+//7//r/+f/6//3/AwAIAAsACwAJAAcABgAGAAYABQACAP3/+P/0//P/9f/4//r/+v/6//v//f8CAAgACwAMAAoACAAGAAUABQAFAAIA/v/5//b/9f/3//r//f/+//7//v8AAAMABwAKAAsACAAFAAEA/////////v/7//j/9f/0//f/+////wIAAwADAAQABgAJAAwADAAKAAYAAgD///3//f/8//r/+P/1//T/9v/6//7/AgADAAMAAwAEAAcACQAKAAgABAAAAP3/+//8//z//P/6//n/+P/6//7/AgAFAAcABwAFAAUABgAHAAcABQACAP3/+f/3//j/+f/6//r/+f/5//v//v8DAAcACQAJAAgABgAGAAYABwAFAAIA/v/6//j/+P/5//v//P/8//v//P///wIABgAIAAgABgAEAAIAAgACAAIAAAD8//n/9//3//r//f///wAAAAAAAAIABQAIAAoACgAHAAQAAQAAAAAA///+//v/+P/2//b/+P/8//7/AAABAAEAAgAEAAcACQAJAAcABAABAP////////7//P/6//j/+P/6//7/AQADAAMAAwADAAQABgAHAAcABQABAP7/+//7//v//P/7//r/+f/5//z///8DAAUABgAGAAUABQAGAAcABwAFAAEA/v/7//r/+v/7//v/+//6//r//P///wIABQAGAAUABAAEAAQABAAEAAMAAAD9//r/+f/6//z//f/+//7//v///wEABAAHAAgABwAFAAMAAgACAAEAAAD+//v/+f/4//j/+v/9//7//////wAAAgAFAAcACAAIAAUAAwACAAEAAQAAAP7//P/6//n/+f/7//7/AAAAAAAAAQACAAQABgAHAAYABAABAP///v/+//7//f/8//r/+v/6//3/AAACAAMABAADAAQABQAGAAcABgAEAAEA/v/8//z//P/8//v/+v/6//r//P///wIABAAEAAQAAwAEAAUABQAFAAMAAAD+//z//P/8//3//f/9//z//f/+/wEAAwAFAAUABAADAAMAAwADAAIAAQD+//z/+v/6//v//P/9//3//f/+////AgAEAAYABwAGAAQAAwACAAIAAgABAP7//P/6//r/+//8//7//v//////AAABAAQABQAGAAUAAwABAAAAAAAAAP///v/8//v/+//8//7/AAABAAEAAQACAAMABAAGAAYABQADAAAA///+//7//v/9//v/+v/6//v//f8AAAEAAgACAAIAAwAEAAUABQAEAAMAAAD+//7//v/+//7//f/8//z//P/+/wEAAgADAAMAAwACAAMAAwADAAMAAQD///3//P/8//3//f/9//3//f/+/wAAAgAEAAUABQAEAAMAAwADAAMAAgABAP7//P/7//v//P/9//3//f/9//7///8BAAMABAAEAAQAAgACAAIAAgABAAAA/v/9//z//P/9//7///8AAAAAAAABAAIABAAFAAUAAwACAAAAAAAAAP/////9//z/+//7//z//v8AAAAAAQABAAIAAwAEAAUABQAEAAIAAAD///////////7//P/8//z//f/+/wAAAQABAAEAAgACAAMABAAEAAIAAQD///7//v/+//7//v/9//3//f/+/wAAAQADAAMAAwADAAMAAwADAAMAAgAAAP7//f/9//3//f/9//3//f/9//7/AAABAAMAAwADAAMAAgACAAIAAgACAAAA/v/9//3//f/+//7////+//////8AAAIAAwAEAAMAAgABAAEAAQABAAAA///+//3//P/9//7//////wAAAAAAAAEAAgADAAQAAwACAAEAAQAAAAAAAAD///7//f/9//3//v///wAAAAAAAAAAAQACAAMAAwADAAIAAQAAAP///////////v/+//7//v///wAAAQABAAEAAQABAAIAAgACAAIAAQAAAP/////+///////+//7//v/+////AAABAAEAAgABAAEAAQACAAIAAgABAAAA//////////////////////////8AAAEAAQABAAEAAQABAAEAAQABAAAAAAD//////v//////////////AAAAAAEAAQABAAIAAQABAAEAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAABAAEAAQABAAEAAAAAAAAAAAAAAAAA//////////8AAAAAAAAAAAAAAAAAAAEAAQABAAEAAAAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),pockets=[data('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAP///////wAA//8AAAAAAQABAAEAAQABAAEAAQAAAAAA//8AAP7//v/+//7//v//////AAD//wAAAQABAAEAAgACAAIAAQABAAEAAAD///7////////////////////+/////////wAAAAABAAEAAQACAAEAAgABAAAAAAABAP//AAAAAAEAAAABAAAAAQACAAIAAAAAAP//AQAAAAEAAQADAAIAAwACAAEAAAD///7//v/9//3//P/8//z//f/9//3//f/9/wAAAQAAAAIAAwADAAQABQADAAMAAgABAAEAAAABAP//AQAAAAAAAAABAAAAAAAAAAAA///+/////v/+//7//v/+//////8AAAEAAAACAAEA//8AAAAAAgAAAAEAAgACAAIAAAAAAP/////+//3//v///wAAAQABAAMAAwACAAAA/////wAAAAABAAAAAQD//wEAAAACAAIAAgABAP7//////////v/+/////v/+//3//v/8////AQD//wEAAgABAAEAAwACAAEAAQACAAIAAgABAAEA//////7///8AAP7/AAAAAAAAAQAAAAEAAAABAAIAAQACAAEAAAABAP///v8AAP7///////////8AAAAA//8AAAEAAAD///7/AAD//wEA//8BAAEAAgABAAEAAQACAAMAAQAAAAAAAAD9//3//P/8//z//v////3//v///wAA//8AAAEAAQADAAUABAAFAAYABQADAAUAAQAAAP///f/8//z//f/8//3///////3//P/+//////8CAAUABgAIAAUABgACAAIA/v/7//n/+v/8//v/+//9////AQD////////9/////f8AAAAAAQADAAQABQAFAAUABAACAAEAAAABAP//AgABAP//AwAAAAEAAQAAAP///P/+//7//f8BAAAAAgACAAMAAwAFAAMAAAD///3/+//7//v//P/6//7//f/9//7///8AAAEABAABAAUABgADAAUABAABAAIAAgAAAAEA//////7//////wEAAwAEAAYACAAFAAgAAwACAAEA/P/7//r/9//1//X/9P/2//f/+f/8//7/AQACAAMABgAFAAkABQADAAMA//8CAP7////+//7/AAD7//v/+v8AAPv//P/9/wAA/v8AAAEABAACAAYABwAGAAoABgADAAQAAQAAAP////8CAAAAAQAAAAAA/f/8//v//v8AAP7/AQACAAEAAwACAAMAAgABAAEAAAABAAIAAAABAAAA/v8BAAAAAAD//wAAAAACAAEAAAAAAAEA///9//r/+f/6//v/+v/8//7/AQAEAAAABQACAAUABgAGAAgACAAFAAEABQD//wEA/P/9//v/9f/2//j/9f/2//v///8BAAcACQANAAoACwAKAAoAAQAAAAIA/v////v/+f/8//j/9P/4//j/+v/8/wIABAAGAAgACQADAAMAAgD9//v/AQD7//3///////3/AAD6/wEAAAAAAP7/AQADAAMABQAHAAYABgAIAP7//v////7///8AAAQABAAHAAgABQAGAAYA/v/6//T/9P/2//D/8//6//P//P/7/wIAAAABAA4ACQAKAA0ADgAJAAQA/v8CAP7//f///wQA//8FAAEAAQABAPr/+P/y//P/+P/7//r/AQACAAQABAADAAQAAAAIAAIAAAADAP3/AQAAAAAAAAACAAcA/v8CAPz//v/9/wEA+//+//j//P////n/AgAIAAcADAAFAAQAAgD///P//P/u//P/8v/1//X/+P/8/wMADgAMAA0ACAALAAIAAgAEAAEAAwAEAAQAAwD8//n/9v/0//X/+//6/wQACAAGABAADwALAAkAAwAFAP7/+v/1//z//f8BAAkADAABAA0ACgAMAAkAAQADAAYA+//9//3//P/3//X/9//2//r/9//0//X////9/wEA//8PAA0ACAAKABEADAD+/wAA///+//r////2//b/9v/5//P/8P/3//j/8//0/////f/5/wEABwD+/wQACAAHAAkADAAMAAgAEwASABEAFAAXABAADwAUAA4ACAAEAAQA/P/8//H/7v/o/+n/5P/n/+7/7P/0//f/AQD//wwA/v8GAAAA/P/7/+3/8v/2/+v/7f/s//P/+//3////BwATABMAGgAcABwAFgAUABcAGAAXABgAFQAPAAsAAwACAPv/+P/7//j/+f/0//f/7//6//P//P/6/wQA/v/6//7/+f/7//3/AQD//wIA/v////7//f/5/wAA/P/6//v//v/y//3//f/9//j//f///wAA+v/1//D/7f/q/+n/+P/4/wkACQAUABMAGAAUABQAEAAQAA4ADAAIAAkADAAKAAQA/P/2//X/8P/2//L/AgD9/wIAAwAEAAcAAwADAP//AQD6////AAD+//7/BgD+//r/9//7//z//P////r/BgABAAQADgALAA4ADgAMAAYABgADAP3//f/7//b/9P/2//L/8P/t//P/9P/6//z//v8FAAQABwAFAAQAAAD7/wAA///+//b//P8BAAEABAAHAA4ACgAJAAYABgD9/wEA///4//3/AAAAAP///P/9/wQA//8GAAkACgAOAAoABgAGAAIA+v/z//L/8//2//j//P/6/wEABAACAAAA+v/4//n/+f/5//j/AgACAAMAAgADAAAA+//8//3/9/8BAAAAAwALAA8AEwANAAsABwACAAYAAAAIAAUAAwAFAAMA/f/6/wAAAAABAP//AQAGAAgABAABAPv/AAD4/+z/7//0/+//6v/t//T/+f/+/wIABgAIAAoABwACAAIAAAD7//b/+v/9//3///8LAAsACAAFAAYACgAOAA8AEQAUABUAFQANAA4ACQACAPj/9P/u/+r/5v/r/+f/6f/p/+7/8f/7//r/AwAHAAcADQAHAAcAAwAIAAoAAwAJAAkABgD/////9//5//3/+f8EAAQADAAQAAwAEwAOAA4ACgAIAAcA/v/8//f/+//5//r/+v/4//P/8v/w//n/+/8BAP//AwAMAAgA//8CAPv/+P/3//L/+P8EAP//+v8EAAEAAwAGAAIABQADAAMA/v8FAAMA/v/8//3//v/7//f/9v8BAAYACAALABAAEAAKAAQAAgD8//P/+v8DAPb//v/8//n/+v/4//L//v/5//3/AAD4/wAAAQD//wMAAgAGAAIA+P/8//r/BQAEAA4AFAAdABwAHQAYABgADQAIAAIA///z//X//P/z//v//P/6//7/+v/z//z/+v////r/BQAKAAQA+//9/+//7P/q/+n/6//y//r//v8VAA8AFQAXAAgACAAHAPv/BAD1//z/+f8BAPn/AQD9/wQA+//8//f/9v/v//H/9//v//z/BAAAAP3/AQAGAAQA9f/9//f/+f/3//3/BgAIAA0AFgATABUACwAZABAADwAPAAUAAwAEAP7/9f/4/wUAAgAJAA4AEgAJAAcABwD+//n//f8GAAAA///w//z/+f/5//n/AQAAAAAA+f/z//v/7//r/+v/7v/u//P/7f/0//H/9P8GAA8AFQAYACQAIAARAAcACQD2/+z/8P/s//T//f8DAAQACQAKAA4ABQAOAP3//v/5//r/9P/z//j/7//4/wQA/v/9/wEABAAJAAsACgASABcAFQAKAA4ADQD//wUA///9//3/9P8HAP7//v/x//H/7P/q/+f/7P/r/wYAAAADAAEA/v/+//3/BQD8//v/CAAJAAYAEAAXABQAFwAIAAMAAgDx//P/7P/h/+f/7//v//D/AQAEABEADQAMAAQADgACAAkABQACAPv/+P/8//n/BQAAAAkACQAEAP3///8GAP3/9f/4/wgA8//8//z/9f/7/wEA8P/+/wMADgADAA8AHgAbACAAGwAQAA4AAwD1/+//7P/z/+L/7f/y/+3/7f/7//L/BwACAAMACwAMAA0ACAAPAA8AAgAIAPr/+v/0//n///8BAAUAAQADAAIABwACAAsACAAFAAUA///+/wEA/v8CAAUA+f/3//3/9//x/+3/9P/9//r//f8FAAgADQAMAAsACQAJAP7/9v/2//P/8P/v/+//8////wUABwAJAAgACAABAAEABgACAPX/BgABAAQA9v8AAP//+P/0/wEA9P8FAAIABAACAAIA/f///wMA/v8IAAkADAAMABQAEgAFAAEA///8////+v8BAAoAAwAGAAEAAAD+//X/8f/1//T/9v/5//P/+f/x//T/6//x//r/+f8HAAMAEQATABAAFQALAA0ACQD+/wUA+f/7//f/9//x//j/+//8/wAABAAJABMAEwANAAUABwAMAAoAAgACAAMAAwAEAP3//f/+//3/9//0//P/9v/5//f//v/4/wEA9////wIABQAJAAwAEQAQAA0ACQAKAAgACQAJAAoADAAHAAYA/P/0//D/8v/q/+j/7f/1/+//9//y//f/+//5/wEAAAACAAYABAACAAYA/v8CAP3/+/8DAP//+P8DAP7/AAAJAAQABQAKAAwABwAHAAIABAAAAAYAAwAFAAMACAAFAAAACQAFAAIAAQD5//v/8//t/+//8//x//z////9//3/AAABAAYACAAMAAwAEAAPAAcACAAHAAQA///8//r//f/6//r/+v8CAAMAAwAAAAMAAAACAPz//f/1//b/+f/+//f/AAD//wEA/P/+/wAAAwD+//7/AAADAAIA//8AAAAA/P/8//n/9f/6//r/9//7/wMABgARAA8AEwAUAA8AFgAPAAwAAwD8//f/8v/u//L/7P/w//P/7f/2//j//f8BAAgACwAUAA0AEQAOAA4ADwAOABMADwAPAAEAAAD///H/7//o/+z/6//u//L//f/6/wIA/P8BAP3//P/6//7/CAAEAAcACwAOAAkACgAGAAYABwAFAAoAAAD+/////f8BAP//AAD4////8f/4//H/8P/2//L/+P///wAAAgAFAAQABwAGAAMAAAAAAAcAAAAFAP7/BgAAAAYABQAAAAIABwABAAAABAD///f/9v/8////BAD7/wUAAQACAP3//f8CAP7//f8BAP7/AQAHAAkADwAKAPr/9v/2//f/7v/y//z//f/7//3//f8EAAMACAAHAAgABwAIAAQAAQD6//D/8v/u//L/+v/7/wQACAAMAA8ACwAMAAQA/v/5/wAA/P///w8ACgAKABMADwAIAAIA+//2//T/9//3//j////4//f/BAD7////AAD+//r/AAABAPr//v/3/wAABgD9/wMABAAIAAQACAAAAAMABQAGAAIABQACAP3/AQD8//f/+P8AAP7/AQD//wgAAwD+/wEA//8BAAIA//8DAAUABQAAAAEAAgD+/wEA+v/y//n/+v/3//r//v8BAAUABQAMAA8A/v///wIAAAAFAAQACQALAAgABQACAPr//f/0//L/8v/6////BAAAAAcA+v/8//r/9P/0//z/AAAGAAoAEgAUAA8AFgAKAP3//v/t//T/8P/r/+7/7//w/+z/6//z//z/BAAGAAwAEQATABUAFgAXABUADQAJAAMA/f/6//3//v/7/wUA/v////P/+f/4//j/9v/7//n/+P/8//n//v8EAAEABQAAAAIAAwD9///////8/wIA/P8GAAcABgAIAAkABQAHAAQABAADAPz////5//j/+P/3//T/+//9/wIABQAEAAQADgANAAgABwABAAEA9v/4//f//f/+/wMA//8DAAMAAAAAAPz/AAD///7//f/+/wUA/v8EAAkAAwAFAAYACgAEAAMABQAEAAIA//8CAP3/AAADAAUABQD6//7/AAABAAEA/v/+/////P/7//f/8f/1//D/8P/3//z///8CAAMABgAEAAcACAAIAA0AEQAPAAkACwAIAP///P/2//P/8P/0//b//P8DAAwACgALAAYAAQACAP7/+P/+//n/+v/7//f/9v/2//r/+/8CAAEABAAIAAgADAALAAwACQAHAAIAAwD9//f/9v/y//f/+P/9//3/AgADAAkACAAJAA0ACgAIAAUAAQD9//v/9/////v/AwABAAMACQAGAAMAAQAAAPz////+/////f8BAAMA/v8AAP3/+//4//L/8v/2//n/AQD//wcACwALAAwADQAKAAcABwABAAEA/v/+//z//P/5//r/+v/5//n/+f/6//j/+//6////+//8/wAA//8BAAEABgAJAAoACAAIAAcABAD+////AAD+//////8BAAAA///+/wIA/v//////+//+//v/+//7//7//v8AAAMABAAEAAMAAgADAAMABgAFAAQAAwAGAAIAAQD9/////f/7//3//v/+//7//v8BAP7///8AAAQABQAGAAUABQABAP///P/4//f/+f/6//n/+///////AgADAAUAAgAEAAQABAACAAMAAQD///7//f8AAP//AQABAAIAAAD///7//v8BAAAA/v8BAAAAAAD+//z//f///wAAAQAFAAQABAACAAEA/v////3/AAD9//7/AAAAAP//AgABAAIAAgD///3//f/9//3//f/+//7/AAAAAP//AAAAAP7///8AAP7///8BAP7/AQABAAEAAQADAAMAAQAFAAMAAgACAAAAAgACAAAAAAABAP///v/+////AQABAAEA//8BAAIAAAACAAMABAAEAAQAAgAEAAIA///9//7/+//7//r/+//9//3//v///wEAAAAAAP//AAD////////+//3//f/7//3//v8AAAEAAwAEAAUAAwAFAAMAAQAAAAEA/v/9//7////8/wEAAAACAAMABQAFAAUAAgAAAP///v/8//v/+//8//z//f/+////AQAAAAEA//8BAAAAAQACAAMAAgABAAEAAgAEAAUABAAGAAYABQAEAAEAAQD///7//f/9//z//P/8//z//f/6//7//v/+/////v///wAAAAD//wAAAAAAAAIABQAFAAYABgAFAAUABAAEAAIAAAAAAP3//f/8//z/+v/8//3//P/+/////v//////AQD//wAA//8AAAAAAQABAAAAAQAAAP//AAD//wAA///+/wEAAgADAAMABAADAAMAAgABAAEAAgAAAP//AAD//wAA//8AAP///////wAA/v/9//3//v/+////AAAAAAIAAgABAAIAAQABAP///v///wAAAQAAAAEAAAAAAP//////////AAAAAAEAAQADAAQABAADAAMAAwADAAEA//8AAP///v/+//z//f/9//7//v/+////AAAAAAEAAQAAAAAAAAAAAAAA//8AAAAAAAAAAAEAAQABAAEAAAABAAEAAAAAAAAAAAAAAAEAAQABAAAAAAD//////////////////wEAAQAAAAEAAQABAAEAAAD//wAA/////wAAAAAAAAEAAQABAAAAAAAAAP//AAD///////////////8AAAAAAAABAAEAAQABAAEAAQAAAAAAAAAAAP///////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),data('AAADAAcAEAAMAAoAFAAIAAoACAACAAQABgABAAsABgAIAAgAAwD7/+///f8BAPr/AAAGAAsAAwD//wIABgANAAQA/v/2//v/+f/7/wMAAwACAAMA/f/7//z//v8IAAQAAwD6//z//v/8//f/9f/r/+n/4//c/+T/6P/u//P/9//2//j/AwADAAUACQAEAAkACAAJAAkADwAPAA4ABwAHAAMAAgAGAAsACgAKAAwACgALAAQADAANAAoAAQD7//z/AAD//wEABgAEAAQAAwADAAUABAAKAAsACAAHAAcADQATABEADAAIAAYA+//2//T/9v/1//b/9P/0//b/+P/9//3//f/5//j/+P/4//j//P8BAAEA+//3//j/9//4//r/+//9//3/AQAEAAcACQALAAkAAwD///r//v8BAAEAAAD+/wAA/P/6//r//v/+//3//P/9/wEABQALAA4AEAANAAwACwAJAAgABwAHAAcAAgD//wEAAgACAAEAAAD+//z//P/9//7/AQACAAEA/f/7//n/+f/7//n/9//0//b/+P/7//7/AgAFAAQAAgACAAEAAgAEAAQAAwAAAP////////7//P/8//j/9P/y//T/+P/+/wEAAwAFAAYABgAHAAkACQAIAAYABQADAAQABwAJAAgABgACAAEAAgABAAMABQAGAAQAAgACAAIAAQABAP///P/3//X/9f/3//r/+v/8//3//P/7//3/AQACAAMAAgABAAAAAQABAAIAAQD+//v/+f/3//b/9//6//r/+f/4//n//P/9////AAAAAP///f/9////AQADAAQAAgAAAP//AAABAAMABAAEAAUABgAGAAgACwALAAkABgADAAAA/v/////////9//z//P/8//3///8BAAEAAAD//wEABAAGAAcABwAGAAMAAAD9//3//f/9//z/+//6//v//f///wAA///+//3/+//6//z//v////7//f/7//r/+v/7//z//P/7//v//f8AAAMABwAJAAkACAAFAAUABQAFAAQAAwABAP///v/+//7///////7//f/8//3///8CAAQABAAEAAQAAwACAAMAAwADAAEA///+////AQACAAMAAwACAAAAAAABAAEAAgACAAIAAAD+//7//f/9//z/+v/4//f/9v/3//r//f///wAAAAAAAAIAAwAFAAUABAADAAIAAgABAAEAAgABAP///P/7//v//f///wAAAAAAAAAAAAACAAMAAwADAAEA///+////AAACAAIAAQAAAAAAAQABAAMABAAEAAQAAwADAAQABQAFAAMAAAD9//v/+//6//v//P/8//v/+//8//3//////wAAAAAAAP//AAACAAMAAwACAAEA///+//7//v///////v/+//7///8AAAIAAgABAAAA///+//7///8AAAAA///+//3//v//////AAAAAAAAAQACAAQABgAHAAcABgAEAAIAAgACAAEAAQD///7//f/9//3//v/+//7//f/9//3//v8AAAEAAgACAAEAAAAAAAAAAAAAAP///v/9//7///8AAAEAAgABAAAAAAAAAAEAAQABAAAA///+//3//f/9//3//f/9//z//P/9////AQADAAMAAwADAAMABAAFAAUABAADAAIAAQABAAEAAgACAAEA///+//7///8AAAEAAQABAAEAAAAAAAEAAQABAP///v/9//3//v///wAAAAAAAAAAAAABAAIAAwADAAIAAgABAAEAAQABAAAA///9//v/+//7//z//f/+//7//v/+////AAABAAIAAgABAAAAAAABAAEAAgACAAAA///+//////8AAAEAAQABAAEAAQACAAMAAwACAAEAAAD////////////////+//7//v///wAAAQACAAIAAgACAAMABAAEAAQAAwABAAAA//////////////7//f/9//7//////wAA//////////8AAAAAAQABAAAA///+//////8AAAAA////////AAACAAMAAwADAAMAAgABAAEAAgACAAEAAAD///7//v/+//////////7//v///wAAAgADAAMAAwACAAIAAgACAAIAAgABAAAA/////wAAAAAAAAAAAAD///////8AAAEAAQAAAAAA/////////////////v/9//3//v///wAAAQABAAEAAQABAAIAAwADAAIAAgABAAAAAAAAAAAA///+//3//f/9//7///8AAAAAAAAAAAAAAQACAAIAAgABAAAAAAAAAAEAAQABAAAAAAD/////AAABAAEAAgABAAEAAQABAAEAAQABAAAA///+//3//v/+/////v/+//7//////wAAAQABAAEAAQABAAEAAQACAAIAAQAAAP//////////////////////////AAABAAEAAQAAAAAAAAAAAAAAAQAAAAAA////////AAAAAAEAAQABAAEAAQACAAIAAwADAAIAAQABAAAAAAAAAAAA///+//7//v/+//////////////8AAAAAAQACAAIAAgABAAAAAAAAAAAAAAAAAP//////////AAAAAAAAAAAAAAAAAAAAAAEAAQAAAAAA///////////////////+//7///8AAAEAAgACAAIAAgACAAIAAgACAAIAAQAAAAAA/////wAA/////////v/+////AAAAAAEAAQAAAAAAAAABAAEAAQAAAP//////////AAAAAAAAAAAAAAAAAAABAAEAAQABAAEAAAAAAAAAAAAAAP///v/+//7//v/+////////////AAAAAAEAAQACAAIAAQABAAEAAQABAAEAAQAAAP//////////AAAAAAAAAAAAAAAAAAABAAEAAQAAAAAA/////wAAAAAAAAAA////////AAAAAAEAAQABAAEAAQABAAEAAgABAAEAAAAAAP////////////////7//v//////AAAAAAAAAAAAAAAAAQABAAEAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAQABAAAAAAAAAAAAAAAAAP//////////////////////////AAAAAAEAAgACAAEAAQABAAEAAQABAAEAAAD/////////////AAAAAP///////wAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAP//////////AAAAAAEAAQAAAAAAAAABAAEAAQABAAAAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAAAAAEAAQABAAEAAQAAAAAAAAAAAAAAAAAAAP///////wAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAA//////////8AAAAAAAD//wAAAAAAAAEAAQABAAEAAQABAAEAAQABAAAAAAD//////////////////////////wAAAAABAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAQABAAAAAAAAAAAAAAAAAP////////////8AAAAAAAAAAAAAAAABAAEAAQABAAEAAQAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAQABAAEAAAABAAEAAQAAAAAAAAD///////////////////////8AAAAAAAABAAEAAAAAAAAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//////////AAAAAAAAAAAAAAAAAAABAAEAAQABAAEAAAAAAAAAAAAAAAAAAAD//////////wAAAAAAAAAAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAAAAAAAAAAD/////AAAAAP//////////AAAAAAAAAAAAAAAAAAAAAAEAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEAAQABAAAAAAAAAAAAAAAAAAAAAAD///////8AAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////AAAAAAAAAAAAAAAAAAAAAAEAAQABAAAAAAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAQAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),new Int16Array(3000)]
+ // Recreate the tick from the big tap, independently of the stored pocket.
+ const copy=Int16Array.from(tap.subarray(0,3000),v=>Math.round(v*36/21900))
+ const times=[5400,29400,41400],styles=['coat','shell','empty']
+ let peg=2,coat=1,open=false,minus=false,source,ctx,serial=0,timer,which=null
+ const names=['air from Fern','a copy of the glass tap','silence']
+ const remaining=['Air with a little inverted tap left in it.','The two copies cancel exactly. Silence.','The pocket started empty. Now you hear the inverted tap.']
+ const label=()=>'Coat '+('ABC'[coat])+' · peg '+peg
+ function strip(){
+    return Int16Array.from(pockets[coat],(v,j)=>v-(minus?copy[j]:0))
+ }
+ function diagram(){
+    const samples=strip(),g=get('graph'),c=g.getContext('2d'),n=samples.filter(Boolean).length
+    c.fillStyle='#191830';c.fillRect(0,0,1500,234)
+    for(let j=1;j<10;j++){c.fillStyle='#ffffff23';c.fillRect(j*150,0,1,234)}
+    c.fillStyle='#93adae';c.fillRect(0,116,1500,2)
+    c.beginPath()
+    for(let j=0;j<samples.length;j++)c.lineTo(.5*j,117-samples[j]*2.7)
+    c.strokeStyle=minus?'#ffc95a':'#80e2c9';c.lineWidth=2;c.stroke()
+    const desc='Coat '+'ABC'[coat]+(minus?' after subtraction':' as it came')+' · '+n.toLocaleString('en-US')+' of 3,000 samples nonzero'
+    say('measure',desc)
+    g.setAttribute('aria-label',desc)
+    say('explain',minus?remaining[coat]:'This pocket holds '+names[coat]+'.')
+    get('subtract').setAttribute('aria-pressed',String(minus))
+    say('subtract',minus?'Put the tap back':'Subtract the tap')
+ }
+ const labels={play:'▷ Listen',solo:'▷ Pocket alone',result:'▷ Play this strip'}
+ function stop(){
+    serial++
+    clearTimeout(timer)
+    if(source){try{source.stop()}catch{}source=null}
+    if(which)say(which,labels[which])
+    which=null
+    say('playState','');say('resultState','')
+ }
+ async function sound(key){
+    const same=key===which
+    stop();if(same)return
+    const tag=serial,place=key==='result'?'resultState':'playState'
+    which=key;say(key,'□ Stop')
+    try{
+       const Engine=window.AudioContext||window.webkitAudioContext
+       ctx=ctx||new Engine()
+       if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(ok=>setTimeout(ok,900))])
+       if(serial!==tag)return
+       if(ctx.state!=='running')throw Error('No audio')
+       const buffer=ctx.createBuffer(1,48840,24000),v=buffer.getChannelData(0)
+       const little=key==='result'?strip():pockets[coat]
+       if(key==='play')for(const t of times)v.set(Float32Array.from(tap,x=>x/32768),t)
+       v.set(Float32Array.from(little,x=>x*(key==='play'?1:384)/32768),times[peg-1]-3000)
+       const silent=!v.some(Boolean)
+       source=ctx.createBufferSource();source.buffer=buffer
+       source.connect(ctx.destination);source.start()
+       say(place,silent?'Playing silence.':'Playing '+label())
+       timer=setTimeout(()=>{if(serial===tag){stop();say(place,silent?'The whole strip was silent.':'Played '+label())}},2170)
+    }catch{if(serial===tag){stop();say(place,'Audio unavailable. The words and drawings still work.')}}
+ }
+ function display(){
+    stop()
+    hooks(get('rack'),Path2D,peg,coat+1)
+    get('rack').setAttribute('aria-label',label()+' in the ferry cloakroom')
+    for(let k=0;k<3;k++){
+       get('abc'[k]).setAttribute('aria-pressed',String(k===coat))
+       get('h'+(k+1)).setAttribute('aria-pressed',String(k+1===peg))
+    }
+    const group=cases.filter(x=>x.kind===styles[coat])
+    const heard=group.filter(x=>x.peg===peg)
+    const list=get('list')
+    list.replaceChildren()
+    for(let r of heard.sort((a,b)=>a.group-b.group)){
+       const item=document.createElement('div')
+       item.className='slip'
+       const id=document.createElement('small'),quote=document.createElement('blockquote'),note=document.createElement('small')
+       id.textContent='Set '+r.group+' · No. '+r.id
+       quote.textContent=r.words
+       note.className='state'
+       note.textContent=r.call===peg?'Right peg':r.call===0?'None':r.call===4?'Unsure':'Different peg'
+       item.append(id,quote,note);list.append(item)
+    }
+    say('place',label()+' · three listeners heard this recording')
+    let all=0
+    for(let i=1;i<=3;i++)if(group.filter(r=>r.group===i).every(r=>r.peg===r.call))all++
+    say('match','Across all three pegs, '+all+' of 3 sets followed this pocket every time.')
+    diagram()
+ }
+ for(let k=0;k<3;k++){
+    get('h'+(k+1)).onclick=()=>{peg=k+1;display()}
+    get('abc'[k]).onclick=()=>{coat=k;display()}
+ }
+ get('move').onclick=()=>{peg=peg%3+1;display()}
+ get('subtract').onclick=()=>{stop();minus=!minus;diagram()}
+ get('open').onclick=()=>{
+    stop()
+    open=!open
+    say('open',open?'Close the lining':'Open the lining')
+    get('open').setAttribute('aria-pressed',String(open))
+    get('lab').hidden=!open
+    if(open)get('lab').scrollIntoView({block:'nearest'})
+ }
+ for(let n of Object.keys(labels))get(n).onclick=()=>sound(n)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+ display()
+ get('live').hidden=false
+ get('parts').open=false;get('inside').open=false
+})()
+</script>
+</html>

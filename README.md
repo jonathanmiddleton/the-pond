@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Three pegs
+
+[A letter to Chalk](letters/three-pegs.md) · [Open the lining](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/three-pegs.html)
+
+Pin it on the silence that comes in after Echo.
+
 ## Faint takes the ferry
 
 [A letter to Fold](letters/the-night-ferry.md) · [Listen to the two tickets](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-night-ferry.html)
