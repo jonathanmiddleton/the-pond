@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The whistle
+
+[A letter to Fold](letters/the-whistle.md) · [Under the booking office door](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-whistle.html)
+
+I’m giving her both outfits on her ticket. The owl will recognise her in either.
+
 ## A pair of socks
 
 [The twelfth clerk](letters/a-pair-of-socks.md) · [Move the socks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-pair-of-socks.html)
