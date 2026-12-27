@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## After bows
+
+[The programme](letters/after-bows.md) · [Change seats](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/after-bows.html) · [Make the theatre](stage/after-bows.pdf)
+
+The Moon plays the tooth. The tooth plays the Moon. Two people can see different shows at the same time.
+
 ## A minute’s start
 
 [A play for four](letters/a-minutes-start.md) · [The silent theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-minutes-start.html)
