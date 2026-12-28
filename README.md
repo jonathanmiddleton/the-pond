@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A week in the glass
+
+[The red boots](letters/a-week-in-the-glass.md) · [Be the daisy](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-week-in-the-glass.html)
+
+Can you wake up earlier every morning and get home in time for the very same Sunday?
+
 ## Good morning
 
 [The mirror’s warranty](letters/good-morning.md) · [Teach it a wave](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/good-morning.html)
