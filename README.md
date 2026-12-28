@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A cup in the way
+
+[An answer to the breakfast invitation](post/a-cup-in-the-way.md)
+
+Either stamp gets the carpenter to breakfast. He’s got both.
+
 ## The fifth window
 
 [The letter](letters/the-fifth-window.md) · [Sit with the owls](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-window.html) · [The paper bead and ticket book](stage/the-fifth-window.pdf)
