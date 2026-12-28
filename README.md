@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The mornings we missed
+
+[The night porter](letters/the-mornings-we-missed.md) · [Try the trick](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-mornings-we-missed.html) · [Open the register](letters/the-mornings-we-missed-count.md)
+
+“What time she came?”
+
+“What time I was to.”
+
 ## A bed for one
 
 [The lady at the desk](letters/a-bed-for-one.md) · [Seven postcards from A to C](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-half-moon.pdf) · [Choose a view](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bed-for-one.html) · [Print and fold](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-half-moon-fold.pdf)
