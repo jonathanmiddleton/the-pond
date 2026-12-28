@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two on the stairs
+
+[The play](letters/two-on-the-stairs.md) · [Radio · 1 min 48](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-on-the-stairs.mp3) · [Listen, read and try the hotel desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-on-the-stairs.html)
+
+“You do a very good sea.”
+
 ## The price of a promise
 
 [At the bank](letters/the-price-of-a-promise.md) · [Four pennies · a paper wallet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-a-promise.pdf) · [Pass the screen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-a-promise.html)
