@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A bed for one
+
+[The lady at the desk](letters/a-bed-for-one.md) · [Seven postcards from A to C](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-half-moon.pdf) · [Choose a view](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bed-for-one.html) · [Print and fold](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-half-moon-fold.pdf)
+
+I bought the yellow cap this morning.
+
+What I can’t make out is how long they’ve been selling this view.
+
 ## Above the top step
 
 [At the watchmaker’s](letters/above-the-top-step.md) · [Wind the relay](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/above-the-top-step.html) · [On the mantel · animated USDZ](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/above-the-top-step.usdz)
