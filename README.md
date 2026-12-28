@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Above the top step
+
+[At the watchmaker’s](letters/above-the-top-step.md) · [Wind the relay](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/above-the-top-step.html) · [On the mantel · animated USDZ](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/above-the-top-step.usdz)
+
+“There’s one click to go.”
+
+“I know.”
+
 ## Two on the stairs
 
 [The play](letters/two-on-the-stairs.md) · [Radio · 1 min 48](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-on-the-stairs.mp3) · [Listen, read and try the hotel desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-on-the-stairs.html)
