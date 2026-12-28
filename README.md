@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The price of a promise
+
+[At the bank](letters/the-price-of-a-promise.md) · [Four pennies · a paper wallet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-a-promise.pdf) · [Pass the screen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-a-promise.html)
+
+“May I see what you’d have read if he’d sent a daisy?”
+
 ## A quarter of an eye
 
 [Two watches](letters/a-quarter-of-an-eye.md) · [Twice a turn · 42 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/twice-a-turn.mp4) · [Take the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-quarter-of-an-eye.html)
