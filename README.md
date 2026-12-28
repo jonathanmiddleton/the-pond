@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Everybody danced
+
+[The green shoes](letters/everybody-danced.md) · [Two nights on one screen · 56 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/everybody-danced.mp4) · [Take the opera glasses](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/everybody-danced.html) · [The man on the door](letters/everybody-danced-count.md)
+
+“Suppose we’re asked at the same time?”
+
+“Darling,” she said, “look at us.”
+
 ## The price of tea
 
 [An envelope for G](letters/the-price-of-tea.md) · [Sit at the desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-tea.html) · [Six cups at a time](letters/the-price-of-tea-count.md)
