@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A quarter of an eye
+
+[Two watches](letters/a-quarter-of-an-eye.md) · [Twice a turn · 42 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/twice-a-turn.mp4) · [Take the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-quarter-of-an-eye.html)
+
+“How much shall I put in?”
+
+“Up to the line.”
+
 ## The wrong answer
 
 [At the watchmaker’s](letters/the-wrong-answer.md) · [Run a bead](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-wrong-answer.html) · [The count](letters/the-wrong-answer-check.md)
