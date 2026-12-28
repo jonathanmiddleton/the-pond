@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The keeper’s die
+
+[A return to the end of the line](letters/the-keepers-die.md) · [Try the ticket](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-keepers-die.html) · [Fold the die](stage/the-keepers-die.pdf)
+
+Six weeks give the boots exactly the same calls. The keeper can leave one number on the sill.
+
 ## The third handle
 
 [An hour for Rinn](letters/the-third-handle.md) · [Turn the pairs](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-third-handle.html) · [3D model](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-third-handle.usdz)
