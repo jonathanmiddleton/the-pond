@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The night clerk
+
+[The inquiry](letters/the-night-clerk.md) · [Try his chair](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-night-clerk.html)
+
+He spent all fourteen pennies. He says if we’d lent him one more he could have brought us three back.
+
 ## A week in the glass
 
 [The red boots](letters/a-week-in-the-glass.md) · [Be the daisy](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-week-in-the-glass.html)
