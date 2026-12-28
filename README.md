@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The fifth window
+
+[The letter](letters/the-fifth-window.md) · [Sit with the owls](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-window.html) · [The paper bead and ticket book](stage/the-fifth-window.pdf)
+
+Four owls have voted. The fifth can’t favour either name. She can tell you which owl is wrong.
+
 ## The unused stop
 
 [Letter to the night post](letters/the-unused-stop.md) · [Move the clock](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-unused-stop.html)
