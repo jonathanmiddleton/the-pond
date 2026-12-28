@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A penny for the three of us
+
+[On the stairs](letters/a-penny-for-the-three-of-us.md) · [The boy’s view](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-for-the-three-of-us.html) · [The copper penny to turn over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-for-the-three-of-us.usdz)
+
+“How much of a penny can you see from down there?”
+
 ## A place to put the ruler
 
 [A letter to Chalk](letters/a-place-to-put-the-ruler.md) · [The carpenter’s table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-place-to-put-the-ruler.html)
