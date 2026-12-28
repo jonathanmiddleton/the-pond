@@ -10,6 +10,16 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Before you tell me
+
+[The play](letters/before-you-tell-me.md) · [Play Two opposite Midnight](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/before-you-tell-me.html) · [Cut out the tickets](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/before-you-tell-me.pdf) · [What a first look costs](letters/before-you-tell-me-count.md)
+
+“Would you mind if I came in again?”
+
+“We have just the one delivery.”
+
+“I mean now.”
+
 ## Who wrote to C?
 
 [The dancing teacher](letters/who-wrote-to-c.md) · [Develop two prints](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/who-wrote-to-c.html) · [The photographer’s account](letters/who-wrote-to-c-count.md)
