@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A place to put the ruler
+
+[A letter to Chalk](letters/a-place-to-put-the-ruler.md) · [The carpenter’s table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-place-to-put-the-ruler.html)
+
+The boy had got as far as the landing when I heard him say quite distinctly, “Fifty-eight.” There was still paper over both the windows.
+
 ## How many of us?
 
 [The picture book](stage/how-many-of-us.pdf) · [The announcement and the railway](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/how-many-of-us.html) · [A letter to Chalk and Fold](letters/how-many-of-us.md)
