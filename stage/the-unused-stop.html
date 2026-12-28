@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The unused stop · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#153344;--deep:#102734;--paper:#fbf3de;--leaf:#086660;--line:#9f8250;--lac:#903c25;--brass:#bc9159}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.15rem/1.51 Georgia,serif}
+main{width:min(96%,68rem);margin:1.7rem auto 4.5rem}
+p,h1,h2,h3,figure{margin:0}
+p{max-width:35rem;margin:.75em auto}
+header{text-align:center;margin-bottom:1.2rem}
+.stamp,figcaption,.office label{font:680 .79rem/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+.stamp{margin:.34rem auto}
+h1{font:italic clamp(2.58rem,7.36vw,5.3rem)/1.12 Georgia,serif;letter-spacing:-.047em}
+header p:last-child{margin:.63rem auto}
+h2,h3,#time{font:italic 2.25rem/1.16 Georgia,serif;color:var(--lac)}
+#photos{display:flex;align-items:stretch;gap:.6rem;justify-content:center;flex-wrap:wrap}
+figure{position:relative;max-width:calc(50% - .3rem);border-radius:11px;overflow:hidden;border:1px solid var(--deep);padding:.35rem .5rem .55rem;background:var(--deep);box-shadow:inset 0 0 0 2px #d9bc83,0 3px 5px #45340232}
+#bothbox{width:min(100%,43rem);max-width:100%}
+figcaption{font-size:1rem;display:flex;justify-content:center;align-items:center;gap:.38rem;min-height:2rem;text-align:center;color:#ffdeac}
+figcaption span:not([class]){font-size:1.18rem}
+#moonbox figcaption{color:#c2f1ed}
+.hot{color:#ffac84}.cold{color:#86efff}
+canvas,svg{display:block;width:100%;height:auto}
+canvas{touch-action:pan-y}
+#plain{margin:1rem auto;max-width:48rem;text-align:center}
+#plain figure{max-width:none}
+#plain .line{color:var(--lac);margin:.75rem 0 1rem}
+#plain svg{margin:.5rem auto}
+button,select{color:var(--ink);background:#fffbed;font:580 .99rem/1.3 system-ui,sans-serif;min-height:45px;min-width:45px;padding:.52rem .94rem;cursor:pointer;border:1px solid var(--line);border-radius:6px}
+button:disabled{opacity:.53;cursor:default}
+:focus-visible{outline:3px solid #ac4214;outline-offset:3px}
+.strong,button[aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #e0a44d}
+#time{color:var(--ink);font-style:normal;line-height:1.02;margin:.71rem auto .2rem;font-variant-numeric:tabular-nums}
+.readings{text-align:center;margin:.64rem auto 1.7rem}
+.slider,.buttons,.pick{display:flex;gap:.6rem;align-items:center;justify-content:center;margin:.62rem auto}
+.slider{width:min(98%,33rem)}
+.slider button{padding:.24rem;font-size:1.29rem}
+.slider input{flex:auto;width:100%;min-width:0;accent-color:var(--leaf);height:36px;cursor:pointer;margin:0}
+.slider label{font:600 .93rem system-ui,sans-serif;white-space:nowrap;min-width:4.1rem}
+.buttons,.pick{flex-wrap:wrap}
+.pointers button{flex:1 1 auto;max-width:8.4rem}
+.line,.sub,.total{font:1rem/1.44 system-ui,sans-serif;text-align:center;max-width:34rem;margin:.47rem auto;text-wrap:pretty}
+.line{color:var(--leaf);font-weight:590}
+.sub{font-size:.95rem;color:#3a515c}
+.total{font-weight:620}
+#velocity{border-top:1px dashed var(--line);width:min(98%,36rem);margin:1rem auto .2rem}
+article,footer,details{width:min(96%,37rem);padding:1.1rem 0;border-top:1px solid var(--line);margin:0 auto}
+article{border-top:3px double var(--line)}
+h2{text-align:center}
+summary{font:italic 1.35rem/1.32 Georgia,serif;color:var(--lac);cursor:pointer}
+summary:hover{text-decoration:underline}
+details[open]{padding-bottom:1.6rem}
+details details{padding-bottom:0;width:100%}
+ol{padding-left:1.6rem;max-width:35rem;margin:1rem auto}
+li{padding:.2rem 0}
+.office{background:#e7eee0;border-radius:9px;border:1px solid #6b8777;padding:1rem;text-align:center}
+.office label{display:block;margin:.55rem 0 .22rem}
+select{display:block;width:min(100%,19rem);margin:.25rem auto .87rem}
+#alternatives{border-block:1px solid #98afa2;display:grid;grid-template-columns:1fr 1fr;gap:.44rem;padding:.72rem 0}
+h3{font-size:1.7rem}
+.pick{margin-bottom:.25rem}
+.pick button{padding:.43em .6em;font-size:.9rem}
+table{border-collapse:collapse;width:min(100%,26rem);margin:1rem auto;text-align:center;font:1.03rem/1.45 Menlo,monospace}
+thead{position:sticky;top:0;background:var(--paper)}
+th,td{padding:.29rem;border-bottom:1px solid #c5b693}
+th{font:600 .93rem/1.25 system-ui,sans-serif;color:var(--leaf)}
+tbody tr:nth-child(2n+1){background:#eedebd75}
+.scroll{max-height:24rem;overflow:auto}
+footer{display:flex;justify-content:space-between;font-style:italic;color:var(--leaf)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+#photos{gap:.5rem;flex-direction:column;align-items:center}
+figure,#bothbox{max-width:100%;width:min(100%,29rem);padding:.19rem .4rem .45rem}
+figcaption{font-size:.86rem;min-height:1.6rem}
+figcaption span:not([class]){font-size:1rem}
+body{font-size:1.06rem}main{margin-top:1rem}
+header{margin-bottom:.92rem}
+.stamp{font-size:.74rem}
+button,select{font-size:.93rem;padding:.46rem .54rem}
+.line,.total{font-size:.94rem}
+.sub{font-size:.88rem}
+.buttons{gap:.34rem}
+.office{padding:.72rem}
+}
+@media(max-width:410px){
+header p:last-child{font-size:1.02rem;max-width:21rem;text-wrap:pretty}
+.stamp{font-size:.68rem}
+button{font-size:.88rem;padding:.42rem .4rem}
+.readings{margin-top:.54rem}
+#time{font-size:1.95rem}
+.pointers button{min-width:28%}
+}
+@media print{
+body{background:white}
+#stage,#station{display:none!important}
+#plain{display:block!important}
+#plain svg{width:84%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="stamp">The afternoon post &nbsp; · &nbsp; Plate 25</p>
+<h1>The unused stop</h1>
+<p>The keeper at one o’clock can choose Sun or Moon.<br>Can you tell at noon what the choice will be?</p>
+</header>
+<section id="plain">
+<p class="line">Noon · LINN</p><svg viewBox="0 0 1920 432" role="img" aria-label="Sun on left and Moon on right. Noon · LINN"><rect width="936" height="432" x="0" fill="#0a2739" rx="12"/><path d="M100 50v330" stroke="#2c4853" stroke-width="2"/><text x="100" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M290 50v330" stroke="#2c4853" stroke-width="2"/><text x="290" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M480 50v330" stroke="#2c4853" stroke-width="2"/><text x="480" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M670 50v330" stroke="#2c4853" stroke-width="2"/><text x="670" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M860 50v330" stroke="#2c4853" stroke-width="2"/><text x="860" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="100.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="138.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="366.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="176.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="214.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="556.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="784.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="746.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="670.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="366.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/><rect width="936" height="432" x="984" fill="#0a2739" rx="12"/><path d="M1084 50v330" stroke="#2c4853" stroke-width="2"/><text x="1084" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M1274 50v330" stroke="#2c4853" stroke-width="2"/><text x="1274" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M1464 50v330" stroke="#2c4853" stroke-width="2"/><text x="1464" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M1654 50v330" stroke="#2c4853" stroke-width="2"/><text x="1654" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M1844 50v330" stroke="#2c4853" stroke-width="2"/><text x="1844" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="1122.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1160.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1198.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1236.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1578.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1768.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1730.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1844.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1350.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/></svg><p class="line">Half past · HERE</p><svg viewBox="0 0 1920 432" role="img" aria-label="Sun on left and Moon on right. Half past · HERE"><rect width="936" height="432" x="0" fill="#0a2739" rx="12"/><path d="M100 50v330" stroke="#2c4853" stroke-width="2"/><text x="100" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M290 50v330" stroke="#2c4853" stroke-width="2"/><text x="290" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M480 50v330" stroke="#2c4853" stroke-width="2"/><text x="480" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M670 50v330" stroke="#2c4853" stroke-width="2"/><text x="670" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M860 50v330" stroke="#2c4853" stroke-width="2"/><text x="860" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="271.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="632.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="404.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="423.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="613.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="385.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="537.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="271.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="385.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="271.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="499.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="613.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="404.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="423.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="385.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="271.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="309.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="537.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="385.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="537.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="271.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="537.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="271.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="423.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="575.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="404.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="385.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="499.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="613.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="632.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/><rect width="936" height="432" x="984" fill="#0a2739" rx="12"/><path d="M1084 50v330" stroke="#2c4853" stroke-width="2"/><text x="1084" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M1274 50v330" stroke="#2c4853" stroke-width="2"/><text x="1274" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M1464 50v330" stroke="#2c4853" stroke-width="2"/><text x="1464" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M1654 50v330" stroke="#2c4853" stroke-width="2"/><text x="1654" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M1844 50v330" stroke="#2c4853" stroke-width="2"/><text x="1844" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="1255.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1407.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1597.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1369.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1426.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1578.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1521.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1255.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1369.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1255.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1578.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1483.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1597.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1407.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1369.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1255.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1293.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1521.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1369.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1521.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1255.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1521.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1255.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1426.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1407.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1559.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1369.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1483.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1578.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1597.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1616.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/></svg><p class="line">One · RINN</p><svg viewBox="0 0 1920 432" role="img" aria-label="Sun on left and Moon on right. One · RINN"><rect width="936" height="432" x="0" fill="#0a2739" rx="12"/><path d="M100 50v330" stroke="#2c4853" stroke-width="2"/><text x="100" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M290 50v330" stroke="#2c4853" stroke-width="2"/><text x="290" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M480 50v330" stroke="#2c4853" stroke-width="2"/><text x="480" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M670 50v330" stroke="#2c4853" stroke-width="2"/><text x="670" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M860 50v330" stroke="#2c4853" stroke-width="2"/><text x="860" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="442.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="214.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="366.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="822.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="556.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="176.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="518.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="176.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="784.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="138.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="176.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="138.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="746.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="214.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="480.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="214.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="290.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="328.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="176.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="366.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="138.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="100.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="594.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="860.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="442.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="708.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/><rect width="936" height="432" x="984" fill="#0a2739" rx="12"/><path d="M1084 50v330" stroke="#2c4853" stroke-width="2"/><text x="1084" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">0</text><path d="M1274 50v330" stroke="#2c4853" stroke-width="2"/><text x="1274" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">5</text><path d="M1464 50v330" stroke="#2c4853" stroke-width="2"/><text x="1464" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">10</text><path d="M1654 50v330" stroke="#2c4853" stroke-width="2"/><text x="1654" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">15</text><path d="M1844 50v330" stroke="#2c4853" stroke-width="2"/><text x="1844" y="411" fill="#ebe3be" font-size="27" text-anchor="middle">20</text><ellipse cx="1388.00" cy="339.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="337.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1160.00" cy="335.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="333.83" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="331.81" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="329.78" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="327.76" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="325.74" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="323.71" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="321.69" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="319.66" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1236.00" cy="317.64" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="315.62" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1768.00" cy="280.99" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="278.96" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="276.94" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="274.92" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1502.00" cy="272.89" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="270.87" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="268.84" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="266.82" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="264.80" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="262.77" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="228.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1464.00" cy="226.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="224.10" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="222.07" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1730.00" cy="220.05" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="218.02" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1084.00" cy="216.00" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="213.98" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="211.95" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="209.93" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1084.00" cy="207.90" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="205.88" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="203.86" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="169.23" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1692.00" cy="167.20" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1160.00" cy="165.18" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="163.16" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="161.13" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1426.00" cy="159.11" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="157.08" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1160.00" cy="155.06" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="153.04" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="151.01" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="116.38" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1236.00" cy="114.36" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1274.00" cy="112.34" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1122.00" cy="110.31" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="108.29" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1312.00" cy="106.26" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1084.00" cy="104.24" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1046.00" cy="102.22" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="100.19" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1540.00" cy="98.17" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1806.00" cy="96.14" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1388.00" cy="94.12" rx="6" ry="2" fill="#ffdf9f"/><ellipse cx="1654.00" cy="92.10" rx="6" ry="2" fill="#ffdf9f"/></svg>
+<p>The upper pair were taken at noon. One set of lights is a place to the right of the other. At half past, the two photographs agree everywhere. At one they’re a place apart the other way.</p>
+</section>
+<section id="stage" aria-label="The two photographs" hidden>
+<div id="photos">
+<figure id="sunbox"><figcaption><span>☀</span> Sun</figcaption><canvas id="sun" role="img" width="936" height="432" aria-label="Photograph on the Sun setting"></canvas></figure>
+<figure id="moonbox"><figcaption><span>☾</span> Moon</figcaption><canvas id="moon" role="img" width="936" height="432" aria-label="Photograph on the Moon setting"></canvas></figure>
+<figure id="bothbox" hidden><figcaption><span class="hot">Sun</span> &nbsp; &amp; &nbsp;<span class="cold">Moon</span></figcaption><canvas id="both" role="img" width="936" height="432" aria-label="The two photographs laid together"></canvas></figure>
+</div>
+<div class="readings">
+<p id="time">12:30</p>
+<p id="difference" class="line" role="status"></p>
+<div class="slider">
+<button id="less" aria-label="Back one minute">−</button>
+<input id="clock" type="range" min="0" max="60" value="30" step="1" aria-label="Minute of the hour">
+<button id="more" aria-label="On one minute">+</button>
+</div>
+<div class="buttons pointers">
+<button id="noon">Noon</button>
+<button id="middle">Half past</button>
+<button id="one">One</button>
+</div>
+<div class="buttons">
+<button id="roll" class="strong">Run the hour</button>
+<button id="merge" aria-pressed="false">Lay together</button>
+<button id="bead" aria-pressed="false">Watch trip 25</button>
+</div>
+<div id="velocity" hidden>
+<div class="slider">
+<button id="prior" aria-label="Previous trip">−</button>
+<label for="level">Trip <output id="which">25</output></label>
+<input id="level" type="range" min="1" max="59" step="1" value="25" aria-label="Trip number">
+<button id="later" aria-label="Next trip">+</button>
+</div>
+<p class="line" id="numbers" aria-live="polite"></p>
+<p class="sub">The circle shows the place. An arrow shows the direction of travel. A dot means the bead stays put.</p>
+</div>
+</div>
+</section>
+<article>
+<h2>At the shutter</h2>
+<p>One bright bead. From noon to one it travels in a straight line at a steady speed. At one it goes back to noon, a little higher up. After the top trip it comes back at the bottom.</p>
+<p>That’s how the camera gets fifty-nine different ages of it in a single picture.</p>
+<p>On the original settings, at half past on trip 25, the bead is at 11. In one history it’s been there the whole time. In the other it has just got there, halfway from 12 to 10.</p>
+<p>The camera has no way of seeing which. Give it a second picture, just a minute later.</p>
+</article>
+<details id="station" hidden><summary>Give the keeper at half past a day off</summary>
+<p>The Sun and Moon plates use different stops at one o’clock. Both share the same checks at noon and half past. You can change either check. The box tries every starting pair and keeps all the histories that fit.</p>
+<div class="office">
+<label for="entry">At noon</label>
+<select id="entry">
+<option value="0">Leave places 0 to 20 open</option>
+<option value="1">Allow only 0 to 19</option>
+<option value="2">Allow only 1 to 20</option>
+</select>
+<label for="guard">At half past</label>
+<select id="guard">
+<option value="1">Keep the stop in place</option>
+<option value="0">Let everything through</option>
+</select>
+<div id="alternatives">
+<div><h3>Sun</h3><p class="sub">At one, allow 0 to 20</p>
+<p id="tot0" class="total"></p><div id="routes0" class="pick"></div></div>
+<div><h3>Moon</h3><p class="sub">At one, allow −1 to 19</p>
+<p id="tot1" class="total"></p><div id="routes1" class="pick"></div></div>
+</div>
+<p id="report" class="line" role="status"></p>
+<div class="buttons"><button id="return" class="strong">See the plates</button><button id="reset">Put the stops back</button></div>
+</div>
+<p>Leave all the noon places open and try lifting the half-past stop. Under either choice at one, there are now two possible mornings. Choose the same morning in both and look again.</p>
+</details>
+<details id="recipe"><summary>How to wind the hour</summary>
+<p>The bead carries two numbers, its starting place and its destination. Both whole numbers. The keepers have only a list of changes.</p>
+<ol>
+<li>At noon add the first change on this line to the starting place. The destination has been set already.</li>
+<li>Start there. Travel to the destination in an hour. At half past, double the bead’s position and subtract nine. Keep the history only if that number is between 0 and 19 inclusive, unless the stop has been taken out.</li>
+<li>At one check the destination. Then add the destination change on the <em>next</em> line. Keep the starting number. Go through to noon on that next line.</li>
+<li>After line 59 use line 1. Both numbers going back into the first noon must equal the numbers we began with.</li>
+</ol>
+<p>At noon the ordinary range is 0 through 20. At one it’s 0 through 20 for Sun, −1 through 19 for Moon. No turning round when you run out of room. The whole proposed history is lost.</p>
+<p>Try each allowed <em>previous</em> start with each allowed first destination. There are 441 pairs at the usual setting of either plate. For each, try the fifty-nine trips.</p>
+<details id="book"><summary>The two lists of changes</summary>
+<div class="scroll" role="region" aria-label="All fifty-nine trips" tabindex="0"><table><thead><tr><th>Trip</th><th>Start</th><th>Destination</th></tr></thead><tbody><tr><th scope="row">1</th><td>−6</td><td>−7</td></tr><tr><th scope="row">2</th><td>+15</td><td>+4</td></tr><tr><th scope="row">3</th><td>−2</td><td>−10</td></tr><tr><th scope="row">4</th><td>−12</td><td>+13</td></tr><tr><th scope="row">5</th><td>+6</td><td>+4</td></tr><tr><th scope="row">6</th><td>−1</td><td>−11</td></tr><tr><th scope="row">7</th><td>−1</td><td>−2</td></tr><tr><th scope="row">8</th><td>−3</td><td>+9</td></tr><tr><th scope="row">9</th><td>+11</td><td>−3</td></tr><tr><th scope="row">10</th><td>+6</td><td>−7</td></tr><tr><th scope="row">11</th><td>−16</td><td>+14</td></tr><tr><th scope="row">12</th><td>+12</td><td>−15</td></tr><tr><th scope="row">13</th><td>−6</td><td>−5</td></tr><tr><th scope="row">14</th><td>−3</td><td>+19</td></tr><tr><th scope="row">15</th><td>−6</td><td>+1</td></tr><tr><th scope="row">16</th><td>+15</td><td>−20</td></tr><tr><th scope="row">17</th><td>−6</td><td>+13</td></tr><tr><th scope="row">18</th><td>+4</td><td>−1</td></tr><tr><th scope="row">19</th><td>−13</td><td>−3</td></tr><tr><th scope="row">20</th><td>+12</td><td>−9</td></tr><tr><th scope="row">21</th><td>−6</td><td>+16</td></tr><tr><th scope="row">22</th><td>+12</td><td>−14</td></tr><tr><th scope="row">23</th><td>+1</td><td>+4</td></tr><tr><th scope="row">24</th><td>−10</td><td>+10</td></tr><tr><th scope="row">25</th><td>+2</td><td>−5</td></tr><tr><th scope="row">26</th><td>+2</td><td>+2</td></tr><tr><th scope="row">27</th><td>+6</td><td>−11</td></tr><tr><th scope="row">28</th><td>−10</td><td>+16</td></tr><tr><th scope="row">29</th><td>−9</td><td>+2</td></tr><tr><th scope="row">30</th><td>+15</td><td>−19</td></tr><tr><th scope="row">31</th><td>+2</td><td>−1</td></tr><tr><th scope="row">32</th><td>−4</td><td>+2</td></tr><tr><th scope="row">33</th><td>−13</td><td>+7</td></tr><tr><th scope="row">34</th><td>+9</td><td>−8</td></tr><tr><th scope="row">35</th><td>+2</td><td>−1</td></tr><tr><th scope="row">36</th><td>−5</td><td>+6</td></tr><tr><th scope="row">37</th><td>+13</td><td>0</td></tr><tr><th scope="row">38</th><td>−13</td><td>+11</td></tr><tr><th scope="row">39</th><td>+3</td><td>−14</td></tr><tr><th scope="row">40</th><td>+6</td><td>−3</td></tr><tr><th scope="row">41</th><td>+1</td><td>+9</td></tr><tr><th scope="row">42</th><td>−3</td><td>+1</td></tr><tr><th scope="row">43</th><td>−13</td><td>+10</td></tr><tr><th scope="row">44</th><td>+6</td><td>−17</td></tr><tr><th scope="row">45</th><td>+3</td><td>+13</td></tr><tr><th scope="row">46</th><td>+1</td><td>−3</td></tr><tr><th scope="row">47</th><td>−10</td><td>−4</td></tr><tr><th scope="row">48</th><td>+13</td><td>−4</td></tr><tr><th scope="row">49</th><td>−7</td><td>+1</td></tr><tr><th scope="row">50</th><td>+9</td><td>−4</td></tr><tr><th scope="row">51</th><td>−10</td><td>+18</td></tr><tr><th scope="row">52</th><td>+4</td><td>−13</td></tr><tr><th scope="row">53</th><td>+10</td><td>−6</td></tr><tr><th scope="row">54</th><td>−4</td><td>−1</td></tr><tr><th scope="row">55</th><td>−10</td><td>+16</td></tr><tr><th scope="row">56</th><td>+8</td><td>−3</td></tr><tr><th scope="row">57</th><td>−6</td><td>+7</td></tr><tr><th scope="row">58</th><td>+12</td><td>−11</td></tr><tr><th scope="row">59</th><td>−13</td><td>+7</td></tr></tbody></table></div>
+</details>
+</details>
+<details id="why"><summary>Where does the difference go?</summary>
+<p>In the normal Sun route the starts reach 0 and 19, the destinations 0 and 20, and the middle numbers 0 and 19. Compare any other possible history with that one. Since the lists only give changes, every starting place must shift by the same amount. So must every destination.</p>
+<p>The starts in Sun run from 0 to 19. In Moon the destinations have to move one place left, from 0 through 20 to −1 through 19. To keep the middle inside its scale, which was full from end to end, every starting place has to move one place right.</p>
+<p>Two steady journeys that differ by a place at each end, in opposite directions, coincide just halfway. The difference is in the velocities. Nothing in the position photograph records it.</p>
+<p>The half-past keeper never has to stop a bead in any admitted history. Take the stop away, and the keeper at noon can no longer tell which end was chosen.</p>
+</details>
+<footer><span>Reed</span><span>For the night post</span></footer>
+</main>
+<script>
+'use strict'
+// The first two columns are changes of setting. No absolute settings
+// are supplied. The third is the height of the rail in thousandths.
+const Hour=(()=>{
+  const list=[[-6,-7,-2816],[15,4,-2770],[-2,-10,-2724],[-12,13,-2678],[6,4,-2632],[-1,-11,-2586],[-1,-2,-2540],[-3,9,-2494],[11,-3,-2448],[6,-7,-2402],[-16,14,-2356],[12,-15,-2310],[-6,-5,-2264],[-3,19,-1477],[-6,1,-1431],[15,-20,-1385],[-6,13,-1339],[4,-1,-1293],[-13,-3,-1247],[12,-9,-1201],[-6,16,-1155],[12,-14,-1109],[1,4,-1063],[-10,10,-276],[2,-5,-230],[2,2,-184],[6,-11,-138],[-10,16,-92],[-9,2,-46],[15,-19,0],[2,-1,46],[-4,2,92],[-13,7,138],[9,-8,184],[2,-1,230],[-5,6,276],[13,0,1063],[-13,11,1109],[3,-14,1155],[6,-3,1201],[1,9,1247],[-3,1,1293],[-13,10,1339],[6,-17,1385],[3,13,1431],[1,-3,1477],[-10,-4,2264],[13,-4,2310],[-7,1,2356],[9,-4,2402],[-10,18,2448],[4,-13,2494],[10,-6,2540],[-4,-1,2586],[-10,16,2632],[8,-3,2678],[-6,7,2724],[12,-11,2770],[-13,7,2816]]
+  const n=list.length,inside=(a,b)=>a>=b[0]&&a<=b[1]
+  const left=[[0,20],[0,19],[1,20]]
+  const right=[[0,20],[-1,19],[-1,20]]
+  function tryOne(a,b,L,M,R){
+    const seq=[]
+    let x=a,y=b
+    for(let k=0;k<n;k++){
+      // The right clerk changed y just before we came back through the slot.
+      x+=list[k][0]
+      const c=x+y-9
+      if(!inside(x,L)||M&&!inside(c,[0,19])||!inside(y,R))return null
+      seq.push([x,y])
+      y+=list[(k+1)%n][1]
+    }
+    if(x!==a||y!==b)return null
+    const first=Math.min(...seq.map(q=>q[0])),last=Math.min(...seq.map(q=>q[1]))
+    return {seq,first,last,key:first+'/'+last}
+  }
+  function solve(l,guard,r){
+    const L=left[l],R=right[r],H=[]
+    for(let x=L[0];x<=L[1];x++)for(let y=R[0];y<=R[1];y++){
+      const made=tryOne(x,y,L,guard,R)
+      if(made)H.push(made)
+    }
+    return H.sort((a,b)=>a.first-b.first||b.last-a.last)
+  }
+  function stamp(minute){
+    return minute===60?'1:00':'12:'+String(minute).padStart(2,'0')
+  }
+  // Keep all coordinates in sixtieths until the moment of drawing.
+  const distance=([x,y],minute)=>(60-minute)*x+minute*y
+  function portrait(route,minute){
+    return route.seq.map(point=>distance(point,minute))
+  }
+  const slot=i=>i>0?'+'+i:i<0?'−'+(-i):'0'
+  function gap(a){
+    if(!a)return '0'
+    const d=(u,v)=>v?d(v,u%v):u
+    const g=d(Math.abs(a),60)
+    return slot(a/g)+(g===60?'':'/'+(60/g))
+  }
+  return {list,n,left,right,tryOne,solve,distance,portrait,slot,gap,stamp}
+})()
+// The two cameras are fixed. No recentering or horizontal scaling.
+const Camera=(()=>{
+  const W=936,H=432,unit=38,left=100
+  const xOf=q=>left+unit*q/60
+  const yOf=k=>216-Hour.list[k][2]*.044
+  function draw(canvas,a,b,time,which,vector,focus){
+    const g=canvas.getContext('2d')
+    const dot=(x,y,r,c,v=r)=>{
+      g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,v,0,0,2*Math.PI);g.fill()
+    }
+    const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
+    function edge(x,y,u,v,col,width){
+      g.strokeStyle=col;g.lineWidth=width
+      g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()
+    }
+    function text(t,x,y,col,font){
+      g.font=font;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)
+    }
+    g.globalCompositeOperation='source-over'
+    g.lineCap='round'
+    const field=g.createLinearGradient(0,0,0,H)
+    field.addColorStop(0,'#0b2030');field.addColorStop(.63,'#103348');field.addColorStop(1,'#16364b')
+    box(0,0,W,H,field)
+    function grid(){
+      for(let k=-1;k<=20;k++){
+        const x=xOf(k*60)
+        if(k%5===0||k===-1){
+          edge(x,47,x,385,'#6fbcbd25',1.7)
+          if(k!==-1)text(k,x,407,'#adcec8','22px Menlo,monospace')
+        }
+        const t=k%5===0?15:6
+        edge(x,41-t,x,41,'#709399',1.8)
+        edge(x,388,x,388+t*.47,'#709399',1.8)
+      }
+      for(const k of [9,19,29,39,49]){
+        let y=yOf(k)
+        edge(27,y,37,y,'#a0babb',2);edge(W-37,y,W-27,y,'#a0babb',2)
+      }
+      edge(42,43,W-42,43,'#83aba5',1.45);edge(42,388,W-42,388,'#83aba5',1.45)
+      for(let x of [0,W])for(let y of [0,H]){
+        let i=x?W-20:20,j=y?H-20:20
+        edge(i,j,x?i-14:i+14,j,'#c79d68',3)
+        edge(i,j,i,y?j-14:j+14,'#c79d68',3)
+      }
+    }
+    grid()
+    if(!a){text('No afternoon',W/2,H/2,'#f4cf8a','italic 54px Georgia,serif');return}
+    const print=(record,kind)=>{
+      g.globalCompositeOperation='lighter'
+      for(let k=0;k<Hour.n;k++){
+        const x=xOf(Hour.distance(record.seq[k],time)),y=yOf(k)
+        let warm=kind===1,cool=kind===2
+        const edgeColor=warm?'#fa623a':cool?'#17cfdd':'#ffb74f'
+        const color=warm?'#ff582a':cool?'#26d1f8':'#ffecad'
+        let bright=kind===0?1:.87
+        for(let j=0;j<3;j++){
+          g.globalAlpha=(j===0?.07:j===1?.13:.25)*bright
+          dot(x,y,12-j*2.5,edgeColor,9-j*3)
+        }
+        g.globalAlpha=bright
+        dot(x,y,5.94,color,1.17)
+      }
+      g.globalAlpha=1;g.globalCompositeOperation='source-over'
+    }
+    print(a,b?1:0)
+    if(b)print(b,2)
+    function arrow(record,level,c){
+      const k=focus,x=xOf(Hour.distance(record.seq[k],time))
+      const [u,v]=record.seq[k]
+      const y=yOf(k)+level,d=v-u
+      const end=x+Math.sign(d)*Math.min(62,10+Math.abs(d)*4),u1=Math.sign(d)*Math.min(Math.abs(end-x),6)
+      if(!d){dot(x,y,5,c);return}
+      edge(x,y,end,y,c,3.5)
+      edge(end,y,end-u1,y-4,c,3)
+      edge(end,y,end-u1,y+4,c,3)
+    }
+    if(focus>=0){
+      const y=yOf(focus)
+      edge(40,y,W-40,y,'#74fbdf80',1.5)
+      function ring(r,c){
+        const x=xOf(Hour.distance(r.seq[focus],time))
+        g.strokeStyle=c;g.lineWidth=3
+        g.beginPath();g.arc(x,y,13.5,0,2*Math.PI);g.stroke()
+      }
+      ring(a,b?'#ff8553':'#9df5e5')
+      if(b)ring(b,'#73dfff')
+      if(vector){
+        arrow(a,-18,b?'#ff9e75':'#e6fff5')
+        if(b)arrow(b,18,'#6fdffc')
+      }
+    }
+  }
+  return {draw,xOf,yOf}
+})()
+const el=id=>document.getElementById(id)
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+const toggle=(id,v)=>el(id).setAttribute('aria-pressed',String(v))
+let minute=30,focus=24,merged=false,watch=false,reel=0
+let histories=[[],[]],selection=[0,0]
+const chosen=i=>histories[i][selection[i]]
+function photograph(){
+  const a=chosen(0),b=chosen(1)
+  let msg=''
+  if(!a||!b){merged=false;msg='Only one plate has an afternoon.'}
+  else{
+    const d=Hour.distance(b.seq[0],minute)-Hour.distance(a.seq[0],minute)
+    msg=d?'Moon is '+Hour.gap(Math.abs(d)).slice(1)+(Math.abs(d)<60?' of a place':Math.abs(d)===60?' place':' places')+' to the '+(d>0?'right':'left')+' of Sun.':'All 59 positions agree.'
+  }
+  el('merge').disabled=!a||!b
+  el('merge').textContent=merged?'Separate':'Lay together'
+  toggle('merge',merged)
+  el('bothbox').hidden=!merged;el('sunbox').hidden=merged;el('moonbox').hidden=merged
+  const k=watch?focus:-1
+  if(merged)Camera.draw(el('both'),a,b,minute,0,watch,k)
+  else{
+    Camera.draw(el('sun'),a,null,minute,1,watch,k)
+    Camera.draw(el('moon'),b,null,minute,2,watch,k)
+  }
+  el('time').textContent=Hour.stamp(minute)
+  el('clock').value=String(minute);el('clock').setAttribute('aria-valuetext',Hour.stamp(minute))
+  el('less').disabled=minute===0;el('more').disabled=minute===60
+  if(!reel)el('difference').textContent=msg
+  el('bead').textContent=watch?'Hide trip':'Watch trip '+(focus+1)
+  el('which').textContent=String(focus+1)
+  el('level').value=String(focus+1)
+  toggle('bead',watch);el('velocity').hidden=!watch
+  const line=(r,name)=>{
+    if(!r)return name+' has no afternoon.'
+    const [u,v]=r.seq[focus]
+    return name+(v===u?' stays at '+u+'.':' goes from '+u+' to '+v+'.')
+  }
+  if(watch)el('numbers').textContent=line(a,'Sun')+' '+line(b,'Moon')
+  const desc=(r,name)=>{
+    if(!r)return name+'. No consistent history.'
+    return name+' at '+Hour.stamp(minute)+'. '+
+      (minute===0?'LINN.':minute===30?'HERE.':minute===60?'RINN.':'The lights are between words.')
+  }
+  el('sun').setAttribute('aria-label',desc(a,'Sun'));el('moon').setAttribute('aria-label',desc(b,'Moon'))
+  if(merged)el('both').setAttribute('aria-label',desc(a,'Sun and Moon')+' '+msg)
+}
+function pause(){
+  clearInterval(reel);reel=0
+  el('roll').textContent=quiet.matches?'Next quarter':'Run the hour'
+}
+function setTime(t){pause();minute=t;photograph()}
+function run(){
+  if(reel){pause();photograph();return}
+  if(quiet.matches){setTime(minute===60?0:(Math.floor(minute/15)+1)*15);return}
+  setTime(0)
+  el('difference').textContent='An hour in twelve seconds.'
+  el('roll').textContent='Pause'
+  reel=setInterval(()=>{
+    ++minute
+    if(minute>=60)pause()
+    photograph()
+  },200)
+}
+function counts(){
+  const guard=el('guard').value==='1',l=Number(el('entry').value)
+  for(let i=0;i<2;i++){
+    const list=histories[i]=Hour.solve(l,guard,i)
+    selection[i]=0
+    el('tot'+i).textContent=['No history','One history','Two histories'][list.length]
+    const routes=el('routes'+i)
+    routes.replaceChildren()
+    if(list.length>1)list.forEach((item,j)=>{
+      const b=document.createElement('button')
+      b.id='r'+i+j;b.textContent='Leftmost '+item.first
+      b.setAttribute('aria-label',(i?'Moon':'Sun')+'. Leftmost bead at '+item.first+' at noon')
+      b.onclick=()=>{
+        selection[i]=j
+        for(let k=0;k<list.length;k++)toggle('r'+i+k,k===j)
+        report()
+      }
+      routes.append(b)
+      toggle(b.id,!j)
+    })
+  }
+  report()
+}
+function report(){
+  const a=chosen(0),b=chosen(1)
+  let msg='With these stops there’s no afternoon on the '+(a?'Moon':'Sun')+' setting.'
+  if(a&&b){
+    if(histories[0].length>1)msg='Either morning can lead to either evening. Choose the leftmost noon bead in each picture.'
+    else if(a.first===b.first)msg='One morning can lead to either evening.'
+    else msg='At noon look at place 0. Only the Sun setting puts a light there.'
+  }
+  el('report').textContent=msg
+  setTime(minute)
+}
+function pick(k){
+  focus=(k+59)%59
+  watch=true
+  photograph()
+}
+for(const name of ['sun','moon','both']){
+  const node=el(name)
+  node.onclick=e=>{
+    const r=node.getBoundingClientRect()
+    const y=(e.clientY-r.top)*node.height/r.height
+    const x=(e.clientX-r.left)*node.width/r.width
+    let best=48,hit=-1
+    for(const v of name==='both'?[chosen(0),chosen(1)]:[chosen(name==='sun'?0:1)]){
+      if(!v)continue
+      v.seq.forEach((q,i)=>{
+        const d=Math.hypot(Camera.xOf(Hour.distance(q,minute))-x,Camera.yOf(i)-y)
+        if(d<best){best=d;hit=i}
+      })
+    }
+    if(hit!==-1)pick(hit)
+  }
+}
+el('clock').oninput=()=>setTime(+el('clock').value)
+el('level').oninput=()=>pick(+el('level').value-1)
+el('prior').onclick=()=>pick(focus-1)
+el('later').onclick=()=>pick(focus+1)
+el('less').onclick=()=>setTime(Math.max(0,minute-1))
+el('more').onclick=()=>setTime(Math.min(60,minute+1))
+el('noon').onclick=()=>setTime(0)
+el('middle').onclick=()=>setTime(30)
+el('one').onclick=()=>setTime(60)
+el('roll').onclick=run
+el('merge').onclick=()=>{merged=!merged;photograph()}
+el('bead').onclick=()=>{watch=!watch;photograph()}
+el('entry').onchange=counts;el('guard').onchange=counts
+el('reset').onclick=()=>{
+  el('entry').value='0';el('guard').value='1'
+  watch=merged=false;focus=24;minute=30
+  counts()
+}
+el('return').onclick=()=>{
+  el('clock').focus({preventScroll:true})
+  el('stage').scrollIntoView({block:'start'})
+}
+quiet.addEventListener('change',()=>setTime(minute))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setTime(minute)})
+counts()
+el('plain').hidden=true;el('stage').hidden=false;el('station').hidden=false
+</script>
+</body></html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The unused stop
+
+[Letter to the night post](letters/the-unused-stop.md) · [Move the clock](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-unused-stop.html)
+
+One bead returns to the same noon fifty-nine times. The photographer has caught it on every trip at the only instant it could keep a secret.
+
 ## Halfway round
 
 [The two walkers](letters/halfway-round.md) · [The film · 29 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/halfway-round.mp4) · [Change sides](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/halfway-round.html) · [Two cards for a window](stage/halfway-round.pdf)
