@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The third handle
+
+[An hour for Rinn](letters/the-third-handle.md) · [Turn the pairs](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-third-handle.html) · [3D model](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-third-handle.usdz)
+
+Any two handles from Twelve will fit exactly where the same two were in Thirteen. We’ve asked for all three back.
+
 ## The night clerk
 
 [The inquiry](letters/the-night-clerk.md) · [Try his chair](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-night-clerk.html)

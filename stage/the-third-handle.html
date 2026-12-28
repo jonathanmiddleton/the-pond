@@ -1,0 +1,555 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The third handle · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{--milk:#f9edd9;--gilt:#f6cc80;--ash:#bfd4dd;--stroke:#906e4c;--sea:#142536;--base:#0e1a2c;--link:#80dcc6;color-scheme:dark}
+body{margin:0;background:radial-gradient(ellipse 68rem 35rem at 50% 0,#1d3748 0,transparent 96%),var(--base);font:1.16rem/1.52 Georgia,serif;color:var(--milk)}
+main{width:min(95%,60rem);margin:1.64rem auto 5rem}
+header{text-align:center;margin-bottom:1rem}
+.cap{font:650 .78rem/1.4 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gilt);margin:.6rem 0}
+.crest{display:flex;align-items:center;gap:.8em;justify-content:center;color:var(--gilt);font-size:1.65rem;line-height:1}
+.crest:before,.crest:after{content:'';display:block;height:.26rem;width:3rem;border-block:1px solid var(--stroke)}
+h1,h2,.deck{margin:0}
+h1{color:#fff2d9;font:italic clamp(2.6rem,7.6vw,4.65rem)/1.13 Georgia,serif;letter-spacing:-.038em}
+h2{color:var(--gilt);font:italic 1.7rem/1.17 Georgia,serif;margin-top:1.32rem}
+.deck{font-size:1.2rem;line-height:1.4;margin:.54rem auto 0;color:#dce5e4}
+button{font:610 .96rem/1.18 system-ui,sans-serif;appearance:none;cursor:pointer;background:#213749;color:var(--milk);padding:.67em 1em;border:1px solid #57707a;min-height:44px;border-radius:.4rem}
+button[aria-pressed=true]{background:#30495b;border-color:var(--gilt);box-shadow:inset 0 -3px var(--gilt)}
+button.light{color:#271c24;background:var(--gilt);border-color:#ffe4ad}
+button.link{background:transparent;border-color:transparent;color:var(--ash);text-decoration:underline;text-underline-offset:.17em}
+button:hover{filter:brightness(1.2)}
+:focus-visible{outline:3px solid #adeaff;outline-offset:4px}
+.toolbar{margin:.68rem auto;display:flex;align-items:stretch;justify-content:center;gap:.54rem;flex-wrap:wrap}
+#lamps{margin-bottom:.9rem}
+#two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.84rem;isolation:isolate;max-width:52rem;margin:auto}
+figure{margin:0;background:linear-gradient(172deg,#9c663e,#694336 57%,#4f302b 100%);padding:.64rem .64rem 0;border-radius:.78rem;border:1px solid #d6a665;box-shadow:inset 0 -5px 0 0 #3d2724,0 4px 11px #06111c78;position:relative}
+figure:before,figure:after{content:'';position:absolute;bottom:.97rem;border-radius:50%;width:.5rem;height:.5rem;background:linear-gradient(-45deg,#9f6235 42%,#ffdd8e 54%,#8f663e 67%);border:1px solid #ca9758}
+figure:before{left:1rem}figure:after{right:1rem}
+.inlay{background:radial-gradient(ellipse at 50% 47%,#1c3041 0,#142335 70%,#0a1929 96%);overflow:hidden;box-shadow:inset 1px 4px 10px #09121d;border-radius:.43rem;outline:1px solid #c78b4f}
+.papers .inlay{background:linear-gradient(26deg,#edd6a9,#fff1ce 67%,#f8e3bd);box-shadow:inset 1px 4px 10px #64433146}
+canvas{display:block;aspect-ratio:1;width:100%;height:auto;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline-offset:-3px}
+.papers canvas{cursor:default;touch-action:auto}
+figcaption{font:italic 1.1rem/1.14 Georgia,serif;text-align:center;width:8.2rem;max-width:62%;margin:.54rem auto .77rem;border-radius:.28rem;padding:.06em .4em;color:#402325;background:linear-gradient(to bottom,#ffd98e,#df9d5d);box-shadow:0 2px 0 #19111f9c;letter-spacing:.02em}
+.status{font:620 .78rem/1.4 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#dbbf95;display:flex;gap:.7em;align-items:center;justify-content:center;margin-top:1rem}
+.quill{font:1.25rem Georgia,serif}
+button b{font-weight:630}
+.G{color:#82e3b7}.B{color:#a9d5ff}.Y{color:#ffcb72}
+.call{font-size:1.14rem;color:#f4e5c7;text-align:center;max-width:35rem;min-height:3em;margin:.9rem auto 0}
+article,details,footer,#plain{width:min(96%,36rem);margin:1.3rem auto}
+details{padding:.91rem .1rem;border-block:1px solid var(--stroke)}
+details+details{border-top:0;padding-top:0}
+summary{cursor:pointer;color:var(--gilt);font-size:1.24rem;line-height:1.34}
+summary:hover{text-decoration:underline}
+article{background:#fae6bc;box-shadow:-.16rem 0 #d5a362,.21rem .25rem #be7744;padding:1.3rem 2rem 1.1rem;color:#3c2323;transform:rotate(-.7deg);margin:2.6rem auto}
+article .cap{color:#743a29}
+article p,.key p{margin:.68em auto}
+.sig{font:italic 1.32em Georgia,serif;text-align:right}
+ul{padding-left:1.46em}
+li{margin:.56em 0}
+details b,details strong{color:#f9ce8c}
+.fine{font-size:1rem;color:var(--ash)}
+svg{display:block;width:100%;height:auto}
+.card{background:#0a1524;border-radius:.4rem;border:1px solid #5e7682;margin:1em auto}
+.card .tag{fill:#f8e0b7;font:italic 20px Georgia,serif}
+footer{font:italic 1rem/1.5 Georgia,serif;color:#efd2a1;display:flex;justify-content:space-between;gap:1em;margin-top:2.4rem}
+[hidden]{display:none!important}
+@media(max-width:700px){
+main{margin-top:.95rem}.deck{font-size:1.1rem}
+button{font-size:.9rem;padding:.6em .76em}
+.toolbar{gap:.4rem}
+figure{padding:.46rem .46rem 0}figcaption{margin:.45rem auto .72rem}
+#two{gap:.55rem}.call{padding:0 .25rem}
+}
+@media(max-width:540px){
+body{font-size:1.08rem}
+.deck{font-size:1.04rem;max-width:20rem}.deck br{display:none}
+.cap{font-size:.69rem}
+#two{gap:.35rem}figure{border-radius:.53rem;padding:.33rem .33rem 0}
+figure:before,figure:after{bottom:.9rem;width:.32rem;height:.32rem}
+figure:before{left:.54rem}figure:after{right:.54rem}
+figcaption{font-size:.94rem;margin:.41rem auto .65rem}
+.status{font-size:.69rem}
+.toolbar{gap:.36rem;margin:.5rem auto}
+.toolbar:not(#lamps){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#actions button.light:nth-last-child(2){grid-column:1/-1;grid-row:1}
+#actions:has(#fit:not([hidden])) button{grid-column:auto;grid-row:auto}
+#lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:.6rem}
+button{font-size:.87rem;padding:.46em .32em}
+#lamps button{font-size:.82rem}
+.call{font-size:1.04rem}
+article{padding:1rem 1.24rem}
+summary{font-size:1.14rem}
+}
+@media(max-width:368px){
+#lamps button{font-size:.74rem}button{font-size:.81rem}.status{letter-spacing:.045em}
+h1{font-size:2.24rem}.cap{letter-spacing:.13em}
+}
+@media print{
+:root{color-scheme:light}body{background:white;color:#222;font-size:11pt}
+main{margin:0 auto}#live,.crest{display:none!important}
+#plain{display:block!important}
+.cap,h1,h2,.deck,details strong,details b,summary,footer,.fine{color:#251d19}
+.card,article,figure{break-inside:avoid;print-color-adjust:exact}
+article{color:inherit;box-shadow:none;transform:none;border:1px solid #7a5421}
+}
+</style></head>
+<body>
+<main>
+<header>
+<span class="crest" aria-hidden="true">✦</span>
+<p class="cap">The Pond &nbsp; · &nbsp; Cabinet of lost hours</p>
+<h1>The third handle</h1>
+<p class="deck">Put a finger through just one handle. <br>Which set has to come home with you?</p>
+</header>
+<section id="live" hidden aria-label="Two drawers">
+<div class="toolbar" id="lamps" role="group" aria-label="Handle view or paper print">
+<button id="l0">Wires</button><button id="l1">Top print</button><button id="l2">Front print</button><button id="l3">Side print</button>
+</div>
+<div id="two">
+<figure><div class="inlay"><canvas id="left" width="400" height="400" tabindex="0" role="img" aria-label="Twelve"></canvas></div><figcaption>Twelve</figcaption></figure>
+<figure><div class="inlay"><canvas id="right" width="400" height="400" tabindex="0" role="img" aria-label="Thirteen"></canvas></div><figcaption>Thirteen</figcaption></figure>
+</div>
+<div class="status"><span id="group"></span><span class="quill" aria-hidden="true">✧</span><span id="where"></span></div>
+<div class="toolbar" role="group" aria-label="Compare by pairs">
+<button id="p0">All three</button>
+<button id="p1"><b class="G">Green</b> + <b class="B">Blue</b></button>
+<button id="p2"><b class="G">Green</b> + <b class="Y">Gold</b></button>
+<button id="p3"><b class="B">Blue</b> + <b class="Y">Gold</b></button>
+</div>
+<div id="actions" class="toolbar">
+<button id="air">Look from an angle</button>
+<button id="fit" class="light" hidden>Match the pair</button>
+<button id="lift" class="light">Part the handles</button>
+<button id="reset" class="link">Reset</button>
+</div>
+<p class="call" id="readout" role="status"></p>
+<details id="help"><summary>How to try the drawers</summary>
+<p><b>Wires</b> gives you the overhead view in the original positions. Drag one picture to turn both. On a keyboard, focus either picture and use the arrow keys. Home brings you overhead.</p>
+<p>Each <b>print</b> lights the handles from one of three directions at right angles to each other. The inks soak through one another. A new print always uses the original positions.</p>
+<p>Pick a <b>pair</b> to leave one handle out of each drawing. Imagine we never put it in. Try to match what’s left by moving both wires together. <b>Match the pair</b> gives Twelve a half-turn when it needs one. Try one pair and then the other.</p>
+<p><b>Part the handles</b> shows a route out when there is one. I’ve drawn the moves by hand. The demonstration doesn’t model weight or friction.</p>
+</details>
+</section>
+<div id="plain">
+<p>You can play this with one finger on the page. A stripe that goes on without a break passes above the other wire.</p>
+<svg class="card" viewBox="0 0 560 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two sets of handles seen from above. In Twelve the crossings alternate over and under. In Thirteen Blue is on top at all four crossings."><rect x="0" y="0" width="560" height="318" fill="#0a1524"/><polygon points="21.390,233.130 173.390,233.130 173.390,81.130 21.390,81.130" stroke="#69dfaa" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="75.130,179.390 227.130,179.390 227.130,27.390 75.130,27.390" stroke="#82bcff" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="43.650,157.130 151.130,264.610 258.610,157.130 151.130,49.650" stroke="#ffbf54" stroke-width="5.4" fill="none" stroke-linejoin="round"/><circle cx="173.390" cy="179.390" r="10" fill="#0a1524"/><path d="M162.640,179.390 L184.140,179.390" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="75.130" cy="81.130" r="10" fill="#0a1524"/><path d="M75.130,70.380 L75.130,91.880" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="119.650" cy="233.130" r="10" fill="#0a1524"/><path d="M108.900,233.130 L130.400,233.130" fill="none" stroke="#69dfaa" stroke-width="5.4"/><circle cx="119.650" cy="81.130" r="10" fill="#0a1524"/><path d="M130.400,81.130 L108.900,81.130" fill="none" stroke="#69dfaa" stroke-width="5.4"/><circle cx="227.130" cy="125.650" r="10" fill="#0a1524"/><path d="M234.732,133.251 L219.529,118.049" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="75.130" cy="125.650" r="10" fill="#0a1524"/><path d="M82.732,118.049 L67.529,133.251" fill="none" stroke="#ffbf54" stroke-width="5.4"/><text x="140" y="302" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="20">Twelve</text><polygon points="301.390,233.130 453.390,233.130 453.390,81.130 301.390,81.130" stroke="#69dfaa" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="355.130,179.390 507.130,179.390 507.130,27.390 355.130,27.390" stroke="#82bcff" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="323.650,157.130 431.130,264.610 538.610,157.130 431.130,49.650" stroke="#ffbf54" stroke-width="5.4" fill="none" stroke-linejoin="round"/><circle cx="453.390" cy="179.390" r="10" fill="#0a1524"/><path d="M442.640,179.390 L464.140,179.390" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="355.130" cy="81.130" r="10" fill="#0a1524"/><path d="M355.130,70.380 L355.130,91.880" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="399.650" cy="233.130" r="10" fill="#0a1524"/><path d="M392.049,225.529 L407.251,240.732" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="399.650" cy="81.130" r="10" fill="#0a1524"/><path d="M407.251,73.529 L392.049,88.732" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="507.130" cy="125.650" r="10" fill="#0a1524"/><path d="M507.130,136.400 L507.130,114.900" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="355.130" cy="125.650" r="10" fill="#0a1524"/><path d="M355.130,114.900 L355.130,136.400" fill="none" stroke="#82bcff" stroke-width="5.4"/><text x="420" y="302" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="20">Thirteen</text></svg>
+<p>Try crossing out one handle in each drawing. Can you get the other two apart?</p>
+</div>
+<article>
+<p class="cap">A note left on the counter</p>
+<p>Please do the handles up in pairs for Rinn.</p>
+<p>She can tell a difference of one hair’s breadth, with her eyes shut. She can feel how much space there is inside a fist.</p>
+<p>Let her turn them over together. Let her have as long as she likes.</p>
+<p>This is the first time we’ve got a parcel past her.</p>
+<p class="sig">Linn</p>
+</article>
+<details id="answer"><summary>Open the parcel</summary>
+<h2>Twelve has to travel together.</h2>
+<p>Thirteen comes apart. The blue handle can go straight up. The green one can go straight down. Try <b>Part the handles</b> with all three in place if you have the moving pictures.</p>
+<svg class="card" viewBox="0 0 560 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two sets of handles seen from above. In Twelve the crossings alternate over and under. In Thirteen Blue is on top at all four crossings."><rect x="0" y="0" width="560" height="318" fill="#0a1524"/><polygon points="21.390,233.130 173.390,233.130 173.390,81.130 21.390,81.130" stroke="#69dfaa" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="75.130,179.390 227.130,179.390 227.130,27.390 75.130,27.390" stroke="#82bcff" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="43.650,157.130 151.130,264.610 258.610,157.130 151.130,49.650" stroke="#ffbf54" stroke-width="5.4" fill="none" stroke-linejoin="round"/><circle cx="173.390" cy="179.390" r="10" fill="#0a1524"/><path d="M162.640,179.390 L184.140,179.390" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="75.130" cy="81.130" r="10" fill="#0a1524"/><path d="M75.130,70.380 L75.130,91.880" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="119.650" cy="233.130" r="10" fill="#0a1524"/><path d="M108.900,233.130 L130.400,233.130" fill="none" stroke="#69dfaa" stroke-width="5.4"/><circle cx="119.650" cy="81.130" r="10" fill="#0a1524"/><path d="M130.400,81.130 L108.900,81.130" fill="none" stroke="#69dfaa" stroke-width="5.4"/><circle cx="227.130" cy="125.650" r="10" fill="#0a1524"/><path d="M234.732,133.251 L219.529,118.049" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="75.130" cy="125.650" r="10" fill="#0a1524"/><path d="M82.732,118.049 L67.529,133.251" fill="none" stroke="#ffbf54" stroke-width="5.4"/><text x="140" y="302" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="20">Twelve</text><polygon points="301.390,233.130 453.390,233.130 453.390,81.130 301.390,81.130" stroke="#69dfaa" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="355.130,179.390 507.130,179.390 507.130,27.390 355.130,27.390" stroke="#82bcff" stroke-width="5.4" fill="none" stroke-linejoin="round"/><polygon points="323.650,157.130 431.130,264.610 538.610,157.130 431.130,49.650" stroke="#ffbf54" stroke-width="5.4" fill="none" stroke-linejoin="round"/><circle cx="453.390" cy="179.390" r="10" fill="#0a1524"/><path d="M442.640,179.390 L464.140,179.390" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="355.130" cy="81.130" r="10" fill="#0a1524"/><path d="M355.130,70.380 L355.130,91.880" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="399.650" cy="233.130" r="10" fill="#0a1524"/><path d="M392.049,225.529 L407.251,240.732" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="399.650" cy="81.130" r="10" fill="#0a1524"/><path d="M407.251,73.529 L392.049,88.732" fill="none" stroke="#ffbf54" stroke-width="5.4"/><circle cx="507.130" cy="125.650" r="10" fill="#0a1524"/><path d="M507.130,136.400 L507.130,114.900" fill="none" stroke="#82bcff" stroke-width="5.4"/><circle cx="355.130" cy="125.650" r="10" fill="#0a1524"/><path d="M355.130,114.900 L355.130,136.400" fill="none" stroke="#82bcff" stroke-width="5.4"/><text x="420" y="302" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="20">Thirteen</text></svg>
+<p>From above, Green makes the lower left square, Blue the upper right. Gold is the diamond. A broken line passes under a whole one.</p>
+<p>In Twelve, Blue passes over Green both times they meet. Green passes over Gold twice. Gold passes over Blue twice. Throw away any handle and the upper of the two left can lift right off the lower.</p>
+<p>With all three, you could still ask whether a bit of clever twisting might get somebody out. Try the pencil test below.</p>
+</details>
+<details id="turns"><summary>What Rinn can feel</summary>
+<h2>Two hands make an exact match.</h2>
+<p>Take a pair from each drawer. You’re allowed to turn the two handles from Twelve as a unit. You may never move one of them relative to the other.</p>
+<ul>
+<li><b>Green and Blue</b> already match.</li>
+<li><b>Green and Gold</b> match if you give Twelve’s pair a half-turn about the line through their centres. Green comes back to itself. Gold exchanges its high and low corners.</li>
+<li><b>Blue and Gold</b> need a half-turn about the other line. Blue comes back to itself. Gold exchanges its high and low corners again.</li>
+</ul>
+<p>These are ordinary turns in the air. You could put one pair down exactly where the other was, colour for colour and edge for edge. We have left the drawer behind. A mark showing which way was up would give the game away.</p>
+<p>Rinn only needs to ask us to leave the third handle in.</p>
+</details>
+<details id="chalk"><summary>How to prove nobody can get out of Twelve</summary>
+<h2>Three pencils</h2>
+<p>Forget the paint. Pick any three pencil colours. Follow a wire in a drawing of the link. You can change colour only when you go under something.</p>
+<p>At a crossing, consider the upper colour and the two ends that disappear under it. They must be <strong>all alike</strong> or <strong>all different</strong>.</p>
+<svg class="card" viewBox="0 0 540 153" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A crossing in one colour, a crossing in three and a forbidden crossing in two."><rect x="0" y="0" width="540" height="153" fill="#0a1524"/><path d="M90 12v40" stroke="#ffcf77" stroke-width="10"/><path d="M90 66v40" stroke="#ffcf77" stroke-width="10"/><path d="M35 59h110" stroke="#0a1524" stroke-width="20"/><path d="M35 59h110" stroke="#ffcf77" stroke-width="10"/><path d="M270 12v40" stroke="#e29bd2" stroke-width="10"/><path d="M270 66v40" stroke="#ffcf77" stroke-width="10"/><path d="M215 59h110" stroke="#0a1524" stroke-width="20"/><path d="M215 59h110" stroke="#64ddcb" stroke-width="10"/><path d="M450 12v40" stroke="#e29bd2" stroke-width="10"/><path d="M450 66v40" stroke="#e29bd2" stroke-width="10"/><path d="M395 59h110" stroke="#0a1524" stroke-width="20"/><path d="M395 59h110" stroke="#64ddcb" stroke-width="10"/><text x="90" y="133" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="18">All alike</text><text x="270" y="133" fill="#fee5bc" text-anchor="middle" font-family="Georgia,serif" font-size="18">All different</text><text x="450" y="133" fill="#ffadad" text-anchor="middle" font-family="Georgia,serif" font-size="18">Forbidden</text></svg>
+<p>There’s a useful theorem here. The number of ways to finish a legal colouring stays the same however you bend or turn the wires, as long as you never pass one strand through another.</p>
+<p>Go back to Twelve. Follow the diamond. It goes under Green twice. Those two cuts divide the diamond into two pieces. You meet the very same two pieces at both cuts, so Green must show the same colour over both. If the two ends agree, use their colour. If they differ, use the third.</p>
+<p>Now follow Green. It passes over the diamond once on each of <em>its</em> two pieces. So all of Green must be one colour. Go round the other two in the same way.</p>
+<p>At a crossing with the two lower ends alike the upper wire has to agree with them. That leaves just <strong>three</strong> ways. Everybody in the first colour, everybody in the second or everybody in the third.</p>
+<p>If you could free even one handle, you could draw it off to the side and give it a different colour from the others. That would give you more than three ways. So you can’t.</p>
+<p>Thirteen has all <strong>twenty-seven</strong>. Draw the three loose handles apart on the table and choose each colour freely.</p>
+<p class="fine">The rule is Fox three-colouring. For the theorem and its proof see Justin Roberts, <cite>Knots Knotes</cite>, §3.3, Theorem 3.3.4. Twelve has the six crossings of the Borromean rings.</p>
+</details>
+<details id="recipe"><summary>Six handles from the same pattern</summary>
+<h2>From above</h2>
+<p>Each handle is a square of side two in its own plan. Raise two opposite corners by one. Lower the others by one. Join the corners with straight wire. Each rod is as long as a diagonal of the original square.</p>
+<p>Start with Gold at the origin. Let <em>t</em> be half the square root of two, about 0.707. Use right and up as directions on the page. Height is towards you.</p>
+<ul>
+<li><b>Green</b> is centred <em>t</em> to the left. Its top right and bottom left corners are high.</li>
+<li><b>Blue</b> is centred <em>t</em> up. Its top left and bottom right corners are high.</li>
+<li><b>Gold</b> sits at 45 degrees, a diamond with corners a distance √2 out on the four axes. In Twelve its left and right corners are high. In Thirteen those two are low.</li>
+</ul>
+<p>All three centres are at height zero. The only change from one drawer to the other is a quarter-turn of Gold about the vertical through its centre, before we assemble the set.</p>
+<h2>The lamps</h2>
+<p>One looks straight down. The other two look along the two diagonal directions on the page, parallel to the sides of the gold square. For each lamp, the second Gold can be obtained from the first by a reflection along the light rays in the plane through its centre. Every bit moves along its own ray. Green and Blue stay fixed.</p>
+<p>The three prints agree exactly, even if you measure how much of each wire is in the path of each ray. A lamp that records depth would tell a different story.</p>
+<p class="fine">In this model the narrowest gap between centrelines is a little over 0.082. Each rod has radius 1/32. The drawing uses parallel light and round joins. It’s a construction in geometry. I haven’t bent these in metal.</p>
+</details>
+<footer><span>Reed</span><span>At the other end of the drawer</span></footer>
+</main>
+<script>
+'use strict'
+// Orthographic cabinet. Each stock rod has radius 1/32.
+// x,y span the drawing. z increases towards the top lamp.
+const Wire=(()=>{
+  const rt=Math.SQRT2,a=Math.SQRT1_2,rad=1/32,pi=Math.PI
+  const drawers=[1,-1],names=['Green','Blue','Gold']
+  const bins=[[0,1,2],[0,1],[0,2],[1,2]]
+  const shade=['#169767','#336eba','#c75e16']
+  const metal=[[62,216,151],[89,167,255],[255,170,61]]
+  const add=([x,y,z],[u,v,w])=>[x+u,y+v,z+w]
+  function cabinet(e){
+    const points=[[-1,-1],[1,-1],[1,1],[-1,1]]
+    return [points.map(([x,y])=>[x-a,y,x*y]),
+            points.map(([x,y])=>[x,y+a,-x*y]),
+            [[-rt,0,e],[0,-rt,-e],[rt,0,e],[0,rt,-e]]]
+  }
+  function rot(x,t){
+    const c=Math.cos(t),s=Math.sin(t)
+    return ([u,v,w])=>x===0?[u,c*v-s*w,s*v+c*w]:x===1?[c*u+s*w,v,c*w-s*u]:[c*u-s*v,s*u+c*v,w]
+  }
+  const smooth=t=>t*t*(3-2*t)
+  const clamp=t=>Math.max(0,Math.min(1,t))
+  function parts(slot,{lock=0,turn=0,lift=0}={}){
+    const handles=cabinet(drawers[slot])
+    const alive=bins[lock]
+    const flip=slot===0&&turn>0&&lock>1?rot(lock-2,turn*pi):null
+    let levels=[0,0,0]
+    if(lift){
+      if(lock===0&&slot===1)levels=[-1,1,0]
+      if(lock===1)levels=[-0.5,0.5,0]
+      if(lock===2)levels=slot?[ -0.5,0,0.5]:[0.5,0,-0.5]
+      if(lock===3)levels=slot?[0,0.5,-0.5]:[0,-0.5,0.5]
+    }
+    return alive.map(i=>({i,p:handles[i].map(p=>{
+      const q=flip?flip(p):p
+      // With a turned pair the two occupied levels exchange.
+      const h=(flip?-1:1)*levels[i]
+      return add(q,[0,0,2.85*lift*h])
+    })}))
+  }
+  function view(pose){
+    let {yaw=0,pitch=0,zoom=1,lamp=0}=pose
+    if(lamp===1)yaw=pitch=0
+    if(lamp===2||lamp===3){yaw=(lamp===2?-1:1)*pi/4;pitch=-pi/2}
+    const turn=rot(2,yaw),tilt=rot(0,pitch)
+    const transform=p=>tilt(turn(p))
+    const all=[0,1].flatMap(slot=>parts(slot,pose).flatMap(t=>t.p.map(transform)))
+    const xs=all.map(q=>q[0]),ys=all.map(q=>q[1])
+    const l=Math.min(...xs),r=Math.max(...xs),b=Math.min(...ys),t=Math.max(...ys)
+    const span=(Math.max(r-l,t-b)*1.11+.09)/zoom
+    const offset=[-(l+r)/2,-(t+b)/2,0]
+    return {span,transform:p=>add(transform(p),offset)}
+  }
+  function project(c,slot,pose){
+    const {transform,span}=view(pose)
+    const w=c.width,h=c.height,scale=Math.min(w,h)/span
+    const all=parts(slot,pose).map(({i,p})=>({i,p:p.map(q=>{
+      const [x,y,z]=transform(q)
+      return [x*scale+w/2,h/2-y*scale,z*scale]
+    })}))
+    return {all,r:rad*scale}
+  }
+  // Transfer prints never use height ordering. One translucent ink per handle.
+  function paper(c,slot,pose){
+    const g=c.getContext('2d'),w=c.width,h=c.height
+    g.clearRect(0,0,w,h)
+    const {all,r}=project(c,slot,pose)
+    g.lineCap=g.lineJoin='round'
+    g.lineWidth=2*r
+    g.globalAlpha=.87
+    g.globalCompositeOperation='multiply'
+    for(const {i,p} of all){
+      // Stroke identical projected segments in a consistent order.
+      const lines=p.map((v,k)=>[v,p[(k+1)%4]].map(([x,y])=>[Math.round(x*1e5)/1e5,Math.round(y*1e5)/1e5]).sort(byPoint)).sort((a,b)=>byPoint(a[0],b[0])||byPoint(a[1],b[1]))
+      g.beginPath()
+      for(const [a,b] of lines){g.moveTo(...a);g.lineTo(...b)}
+      g.strokeStyle=shade[i]
+      g.stroke()
+    }
+    g.globalAlpha=1
+    g.globalCompositeOperation='source-over'
+  }
+  const byPoint=(a,b)=>a[0]-b[0]||a[1]-b[1]
+  const buffers=new WeakMap()
+  function supplies(c){
+    let b=buffers.get(c)
+    const w=c.width,h=c.height
+    if(b&&b.w===w&&b.h===h)return b
+    const N=w*h
+    b={w,h,z:new Float32Array(N),X:new Float32Array(N),Y:new Float32Array(N),id:new Uint8Array(N),
+       img:c.getContext('2d').createImageData(w,h),hot:new Uint32Array(N),count:0}
+    buffers.set(c,b)
+    return b
+  }
+  // Frontmost intersection with a capsule for every covered pixel.
+  function cast(b,A,B,r,k){
+    const {w,h,z,X,Y,id,hot}=b
+    const [ax,ay,az]=A,[bx,by,bz]=B
+    const dx=bx-ax,dy=by-ay,dz=bz-az
+    const rr=r*r,L=Math.sqrt(dx*dx+dy*dy),l=Math.sqrt(L*L+dz*dz)
+    const co=L/l,si=dz/l,ux=L>1e-8?dx/L:1,uy=L>1e-8?dy/L:0
+    const lo=Math.max(0,Math.floor(Math.min(ay,by)-r)),hi=Math.min(h,Math.ceil(Math.max(ay,by)+r))
+    const left=Math.max(0,Math.floor(Math.min(ax,bx)-r)),right=Math.min(w,Math.ceil(Math.max(ax,bx)+r))
+    const slope=dy===0?0:dx/dy,delta=Math.abs(uy)>0.005?r/Math.abs(uy):w
+    for(let y=lo;y<hi;y++){
+      const cy=y+.5-ay
+      const x0=ax+cy*slope
+      let u=left,v=right
+      if(delta<w){u=Math.max(left,Math.floor(x0-delta));v=Math.min(right,Math.ceil(x0+delta))}
+      for(let x=u;x<v;x++){
+        const cx=x+.5-ax
+        const s=ux*cx+uy*cy,side=ux*cy-uy*cx
+        const d=rr-side*side
+        if(d<0)continue
+        const q=Math.sqrt(d),p=s+q*si
+        let height,nx,ny
+        if(p<=0||p>=L||co<1e-8){
+          const last=co<1e-8?dz>=0:p>=L
+          nx=last?cx-dx:cx;ny=last?cy-dy:cy
+          const disk=rr-nx*nx-ny*ny
+          if(disk<0)continue
+          height=(last?bz:az)+Math.sqrt(disk)
+        }else{
+          height=az+(q+s*si)/co
+          nx=-q*si*ux-side*uy;ny=-q*si*uy+side*ux
+        }
+        const j=y*w+x
+        if(id[j]&&height<=z[j])continue
+        if(!id[j])hot[b.count++]=j
+        id[j]=k;z[j]=height;X[j]=nx/r;Y[j]=ny/r
+      }
+    }
+  }
+  function light(b,r,all){
+    const {count,hot,img,z,X,Y,id,w,h}=b
+    const out=img.data
+    const cuts=[]
+    const reach=r*2.65
+    for(const {p,i} of all)for(let k=0;k<4;k++){
+      const [x,y,z]=p[k],[u,v,w]=p[(k+1)%4],dx=u-x,dy=v-y
+      cuts.push({material:i+1,x,y,z,dx,dy,dz:w-z,inv:1/Math.max(1e-20,dx*dx+dy*dy),
+                 x0:Math.min(x,u)-reach,x1:Math.max(x,u)+reach,y0:Math.min(y,v)-reach,y1:Math.max(y,v)+reach})
+    }
+    for(let k=0;k<count;k++){
+      const j=hot[k],t=j*4,material=id[j]
+      const x=X[j],y=Y[j],v=Math.sqrt(Math.max(0,1-x*x-y*y)),d=z[j]
+      const rgb=metal[material-1]
+      const l=clamp(-.41*x-.63*y+.67*v)
+      const key=clamp(-.222*x-.337*y+.914*v)
+      const fill=clamp(.503*x+.48*y+.719*v)
+      const edge=1-v
+      const f=.52+.49*l+.15*edge
+      let occl=1
+      const sx=j%w+.5,sy=Math.floor(j/w)+.5
+      for(let m=0;m<cuts.length;m++){
+        const q=cuts[m]
+        if(q.material===material||sx<q.x0||sx>q.x1||sy<q.y0||sy>q.y1)continue
+        const h=sx-q.x,g=sy-q.y,u=clamp((q.dx*h+q.dy*g)*q.inv)
+        if(q.z+u*q.dz<d+r*.25)continue
+        const tx=h-q.dx*u,ty=g-q.dy*u
+        const k=clamp((Math.sqrt(tx*tx+ty*ty)/r-1)/1.65)
+        occl=Math.min(occl,.17+.83*smooth(k))
+      }
+      const lit=(180*Math.pow(key,25)+88*Math.pow(fill,26)+56*Math.pow(edge,3))
+      const band=95*Math.pow(clamp(.33*x-.9*y+.275*v),18)
+      out[t]=(rgb[0]*f+lit+band)*occl
+      out[t+1]=(rgb[1]*f+lit+.91*band)*occl
+      out[t+2]=(rgb[2]*f+lit+.78*band)*occl
+      out[t+3]=255
+    }
+  }
+  function render(c,slot,pose){
+    if(pose.lamp)return paper(c,slot,pose)
+    const {all,r}=project(c,slot,pose)
+    const b=supplies(c)
+    for(let i=0;i<b.count;i++){
+      const j=b.hot[i]
+      b.id[j]=0;b.img.data[4*j+3]=0
+    }
+    b.count=0
+    for(const {i,p} of all)for(let k=0;k<p.length;k++)cast(b,p[k],p[(k+1)%4],r,i+1)
+    light(b,r,all)
+    c.getContext('2d').putImageData(b.img,0,0)
+  }
+  return {cabinet,parts,project,render,rot,rad,smooth,names,bins,clamp,pi}
+})()
+'use strict'
+const $=id=>document.getElementById(id)
+const pads=[$('left'),$('right')],pi=Wire.pi
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const original=()=>({yaw:0,pitch:0,lock:0,lamp:0,turn:0,lift:0})
+const view=original()
+let frame=0,active=null,pending=0
+const printNames=['Wire','Top','Front','Side']
+const pairNames=['All three','Green and Blue','Green and Gold','Blue and Gold']
+const home='Turn either drawer with your finger. Try the prints, then see what you can take apart.'
+const mix=(a,b,t)=>a+(b-a)*t
+const wrap=t=>Math.atan2(Math.sin(t),Math.cos(t))
+function paint(quick=false){
+  const size=Math.max(84,Math.min(quick?536:1080,Math.ceil((pads[0].clientWidth||400)*(quick?1.16:2.3))))
+  for(let i=0;i<2;i++){
+    const c=pads[i]
+    if(c.width!==size||c.height!==size)c.width=c.height=size
+    Wire.render(c,i,view)
+  }
+}
+function invalidate(){
+  if(!pending)pending=requestAnimationFrame(()=>{pending=0;paint(!!active)})
+}
+function speak(message){
+  $('readout').textContent=message
+}
+function controls(){
+  for(let i=0;i<4;i++){
+    $('l'+i).setAttribute('aria-pressed',String(i===view.lamp))
+    $('p'+i).setAttribute('aria-pressed',String(i===view.lock))
+  }
+  $('two').classList.toggle('papers',!!view.lamp)
+  $('fit').hidden=view.lock<2
+  $('fit').textContent=view.turn?'Undo half-turn':'Match the pair'
+  $('lift').textContent=view.lift?'Put them back':'Part the handles'
+  $('air').textContent=view.lamp?'See the wire at an angle':'Look from an angle'
+  $('where').textContent=view.lamp?printNames[view.lamp]+' print':view.lift?'Parting':view.turn===1?'After a half-turn':!view.yaw&&!view.pitch?'Looking down':'In the hand'
+  $('group').textContent=pairNames[view.lock]
+  for(const [i,c] of pads.entries()){
+    const label='Drawer '+(i?'Thirteen':'Twelve')+'. '+pairNames[view.lock]+'. '+$('where').textContent
+    c.setAttribute('aria-label',label+(view.lamp?'.':'. Drag or use arrow keys to rotate both drawers.'))
+    c.tabIndex=view.lamp?-1:0
+  }
+}
+function settle(){
+  if(active){cancelAnimationFrame(frame);const end=active;active=null;end()}
+}
+function present(message){
+  controls();paint();speak(message)
+}
+function change(ms,position,onfinish){
+  settle()
+  const finish=()=>{position(1);onfinish()}
+  if(reduced.matches){finish();return}
+  active=finish
+  const start=performance.now()
+  const draw=stamp=>{
+    const u=Wire.clamp((stamp-start)/ms)
+    if(u===1){active=null;finish();return}
+    position(u);paint(true)
+    frame=requestAnimationFrame(draw)
+  }
+  frame=requestAnimationFrame(draw)
+}
+function lamp(k){
+  settle()
+  // The prints are always of the stored positions.
+  view.lamp=k
+  view.turn=0;view.lift=0;view.pitch=view.yaw=0
+  present(k?printNames[k]+' light. Both papers carry exactly the same lines. The ink keeps no record of which wire was nearer.':
+    'Looking straight down. Green is the lower left square, Blue the upper right, Gold the diamond. Trace a handle through the crossings.')
+}
+function choose(k){
+  settle()
+  Object.assign(view,original(),{lock:k})
+  if(k>1){view.yaw=.36;view.pitch=-.56}
+  present([
+    home,
+    'The two pairs already match. Turn either view to check. Can you part them?',
+    'Can you make both pairs agree? Turn the left pair as one piece, about the line through its two centres.',
+    'Try the same thing with Blue and Gold. This time the line through the centres runs the other way.'
+  ][k])
+}
+function oblique(){
+  settle()
+  const dest=view.lift?[-.57,-1.18]:[.32,-.58]
+  view.lamp=0
+  const t=wrap(view.yaw),u=wrap(view.pitch)
+  controls()
+  change(620,q=>{
+    const s=Wire.smooth(q)
+    view.yaw=mix(t,dest[0],s);view.pitch=mix(u,dest[1],s)
+  },()=>present(view.turn?'Both pairs still agree. Drag either view to try another angle.':'Every handle is made with four straight lengths. You can turn both drawers together.'))
+}
+function match(){
+  settle()
+  if(view.lock<2)return
+  const go=!view.turn
+  view.lift=0;view.lamp=0
+  const name=view.lock===2?'Green':'Blue'
+  controls()
+  speak('Turning the left pair in the air …')
+  change(1800,q=>{view.turn=go?Wire.smooth(q):1-Wire.smooth(q)},()=>{
+    view.turn=Number(go)
+    present(go?'An exact fit. '+name+' came back to the same place and Gold turned over. Turn the view to check.':'The pair is back where it began.')
+  })
+}
+function part(){
+  settle()
+  const take=view.lift===0
+  const from=[wrap(view.yaw),wrap(view.pitch)],to=take?[.26,-1.32]:[0,0]
+  view.lamp=0
+  controls()
+  speak(take?'Opening a space wherever we can …':'Back to the counter …')
+  change(2100,q=>{
+    const t=Wire.smooth(Wire.clamp(take?q/.48:(q-.52)/.48))
+    view.yaw=mix(from[0],to[0],t)
+    view.pitch=mix(from[1],to[1],t)
+    const k=Wire.smooth(Wire.clamp(take?(q-.35)/.65:q/.65))
+    view.lift=take?k:1-k
+  },()=>present(take?(view.lock?'Both pairs come apart. Each has a handle that goes over the other at both crossings.':
+    'Thirteen comes apart. Twelve must travel together. There’s a proof under the drawers.'):
+    'The handles are back together. Try another pair.'))
+}
+function homeAgain(){choose(0)}
+for(let k=0;k<4;k++){
+  $('l'+k).onclick=()=>lamp(k)
+  $('p'+k).onclick=()=>choose(k)
+}
+$('air').onclick=oblique
+$('fit').onclick=match
+$('lift').onclick=part
+$('reset').onclick=homeAgain
+for(const c of pads){
+  let down=null
+  c.onpointerdown=e=>{
+    if(view.lamp||!e.isPrimary||e.button!==0)return
+    settle()
+    c.setPointerCapture(e.pointerId)
+    down=[e.clientX,e.clientY,view.yaw,view.pitch,e.pointerId]
+  }
+  c.onpointermove=e=>{
+    if(!down||down[4]!==e.pointerId||view.lamp)return
+    if(active)settle()
+    view.yaw=wrap(down[2]+(e.clientX-down[0])*5/c.clientWidth)
+    view.pitch=wrap(down[3]+(e.clientY-down[1])*5/c.clientHeight)
+    paint(true)
+  }
+  const release=e=>{
+    if(!down||e.pointerId!==down[4])return
+    down=null
+    if(c.hasPointerCapture(e.pointerId))c.releasePointerCapture(e.pointerId)
+    controls();paint()
+  }
+  c.onpointerup=release;c.onpointercancel=release;c.onlostpointercapture=release
+  c.onkeydown=e=>{
+    if(view.lamp||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return
+    settle();e.preventDefault()
+    if(e.key==='Home'){view.yaw=view.pitch=0}
+    const m=e.shiftKey ? .46 : .15
+    view.yaw=wrap(view.yaw+(e.key==='ArrowLeft'?-m:e.key==='ArrowRight'?m:0))
+    view.pitch=wrap(view.pitch+(e.key==='ArrowUp'?-m:e.key==='ArrowDown'?m:0))
+    controls();invalidate()
+  }
+}
+$('live').hidden=false
+homeAgain()
+$('plain').hidden=true
+window.addEventListener('resize',invalidate)
+</script>
+</body></html>
