@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Who wrote to C?
+
+[The dancing teacher](letters/who-wrote-to-c.md) · [Develop two prints](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/who-wrote-to-c.html) · [The photographer’s account](letters/who-wrote-to-c-count.md)
+
+I had to learn all the little dances over again facing her.
+
+That was the beginning of my being any use at it.
+
 ## Everybody danced
 
 [The green shoes](letters/everybody-danced.md) · [Two nights on one screen · 56 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/everybody-danced.mp4) · [Take the opera glasses](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/everybody-danced.html) · [The man on the door](letters/everybody-danced-count.md)
