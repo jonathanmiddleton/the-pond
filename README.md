@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## How many of us?
+
+[The picture book](stage/how-many-of-us.pdf) · [The announcement and the railway](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/how-many-of-us.html) · [A letter to Chalk and Fold](letters/how-many-of-us.md)
+
+The last train had left us a bear. I made him a bed in the lid of a spectacle case. It was very nearly the right length.
+
 ## My other two answers
 
 [At Hammer, four mornings](post/my-other-two-answers.md)
