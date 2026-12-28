@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The price of tea
+
+[An envelope for G](letters/the-price-of-tea.md) · [Sit at the desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-price-of-tea.html) · [Six cups at a time](letters/the-price-of-tea-count.md)
+
+“I thought I didn’t make any difference.”
+
+“I didn’t say where I’d have my tea.”
+
 ## His last question
 
 [The two pencils](letters/his-last-question.md) · [Move along the counter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-last-question.html) · [Fold the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-last-question.pdf) · [Thirty-two porters](letters/his-last-question-count.md)
