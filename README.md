@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The wrong answer
+
+[At the watchmaker’s](letters/the-wrong-answer.md) · [Run a bead](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-wrong-answer.html) · [The count](letters/the-wrong-answer-check.md)
+
+I keep finding little stars in the carpet.
+
 ## A penny for the three of us
 
 [On the stairs](letters/a-penny-for-the-three-of-us.md) · [The boy’s view](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-for-the-three-of-us.html) · [The copper penny to turn over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-for-the-three-of-us.usdz)

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The wrong answer · On the way round</title>
+<style>
+:root{--blue:#233f49;--paper:#f7edd3;--sea:#11554a;--red:#95381d;--dusk:#192e33;--ink:#242c29;--rule:#b3a37f;--ui:"Gill Sans","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--dusk);color:var(--ink);font:1.16rem/1.4 "Iowan Old Style",Baskerville,Palatino,Georgia,serif;-webkit-text-size-adjust:100%}
+main{margin:auto;max-width:48rem;background:linear-gradient(100deg,#eee1bc 0%,#fff6de 20%,#fcf5dd 85%,#eee4c9);padding-bottom:1rem;box-shadow:0 0 66px #040b0d}
+h1,h2,h3,p,figure,fieldset{margin:0}
+header,footer,.center{text-align:center}
+header{padding:1.03rem .88rem .73rem}
+header p{font-style:italic;text-wrap:balance}
+h1,h2{font:normal clamp(2.15rem,7vw,3.65rem)/1.03 Baskerville,"Times New Roman",serif;letter-spacing:-.027em;margin:.08em auto .17em;color:var(--blue)}
+h2{font-size:1.6rem;margin-top:.82em}
+small,.little,h3,th,button,select,summary{font:500 1rem/1.33 var(--ui)}
+.cap,h3{font:600 .8rem/1.38 var(--ui);text-transform:uppercase;letter-spacing:.156em;color:var(--red)}
+button,select{min-height:44px;cursor:pointer;touch-action:manipulation;border:1px solid var(--rule);border-radius:3px;color:var(--blue);background:#fff9e8;padding:.54rem .84rem}
+button:hover,select:hover{border-color:var(--sea);box-shadow:inset 0 0 0 1.5px #b29351}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ba481d;outline-offset:2px}
+#machine button:focus-visible{outline-color:#fff1a2}
+button[aria-pressed=true],.primary{background:var(--sea);color:#fff3d6;border-color:var(--sea)}
+label{display:inline-block}
+.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem}
+#guide{padding:.17rem 1.05rem .84rem;margin:0 auto;text-align:center;text-wrap:balance;max-width:39rem}
+#machine{padding:.82rem clamp(.42rem,3vw,1.33rem) .96rem;background:linear-gradient(135deg,#214c50,#153940 61%,#17323a);color:var(--paper);border-block:4px double #bda675}
+#machine .cap{color:#efc28e;font-size:.77rem}
+#wheels{padding:0 7.7%;display:grid;grid-template-columns:repeat(3,1fr);gap:.15rem}
+#wheels label button{display:block;margin:.19rem auto 0;min-width:5rem}
+#wheels button{font-weight:600;background:#ffde8d;color:#332619;border-color:#9a7240}
+#wheels button[aria-pressed=true]{background:#234459;color:#fff4dc;border-color:#e6c989}
+#plate{margin:.63rem auto .67rem;box-shadow:0 4px 8px #101b1eab}
+svg{display:block;width:100%;height:auto}
+#starts{gap:.43rem}
+#starts button{color:#ffeec5;background:transparent;min-width:44px;border:1px solid #b8aa7d;border-radius:50%;padding:.29rem;font:bold 1.21rem/1.1 Georgia,serif}
+#starts button[aria-pressed=true]{color:#2a291c;background:#f9db8c;border-color:#f9db8c}
+#machine .little{margin-top:.43em;font-size:.95rem}
+#inspect{padding:.68rem .78rem}
+#label{font-size:1.22em;margin-left:.34em;display:inline-block}
+.right{color:var(--sea)}
+.wrong{color:var(--red)}
+code,.num,#journey{font:500 .943em/1.44 "SF Mono",Menlo,Consolas,monospace}
+#journey{font-size:1.07em;white-space:nowrap;font-weight:bold;display:inline-block}
+#sound{margin:.21rem auto .62rem}
+#spools{margin:.33rem auto .51rem}
+#spools button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#stampbox{margin-top:.66rem}
+#starts-main{display:block;font-size:.84rem;margin-bottom:.39rem}
+#chosen{border-top:1px solid var(--rule);margin:.85rem auto 0;padding:.64rem .5rem .05rem;max-width:35rem}
+#returns button{font-family:"SF Mono",Menlo,monospace;font-size:.95rem}
+#stamp{margin-top:.85em}
+#more{max-width:100%}
+article{max-width:39rem;margin:auto;padding:0 1.05rem}
+#paper{padding:1rem .42rem}
+#paper p{max-width:36rem;margin:.8em auto}
+p+p,details>p{margin-top:.64em}
+b{color:var(--red)}
+details{border-top:1px solid var(--rule);padding:.22rem 0 .85rem}
+summary{padding:.6rem .06rem .13rem;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--sea);text-wrap:balance}
+details:last-child{border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;margin:.92em auto .83em;text-align:left}
+td,th{padding:.29rem .42rem;border-bottom:1px solid #cbba94;font-size:1rem}
+tr.picked{background:#ead5ac}
+th{font-weight:600;color:var(--blue);line-height:1.15}
+code{font-size:.94rem;line-height:1.4}
+#cards td,#cards th{text-align:center}
+#cards th:first-child{text-align:left}
+#cards button{min-width:5rem}
+#bills h3{margin:1em auto .32em;font-size:.75rem}
+#bills button{padding:.5em .61em}
+footer{padding:1rem .8rem .4rem;font-size:.92rem;max-width:35rem;margin:auto;color:#574936}
+footer p{margin:.6rem auto}
+@media(min-width:720px) and (max-height:960px){
+#rigRoom{max-width:100%}
+#machine{padding:.55rem max(2rem,50% - 18.8rem) .55rem}
+#machine .little{margin-top:.2rem}
+#plate{margin:.48rem auto .58rem}
+header{padding:.89rem .6rem .47rem}
+h1{font-size:2.85rem}
+#guide{padding:.15rem 1rem .58rem}
+}
+@media(max-width:555px){
+body{font-size:1.073rem}
+header{padding:.96rem .5rem .72rem}
+button,select{padding:.52rem .58rem;font-size:.959rem}
+.row{gap:.27rem}
+#wheels{padding:0 5.7%}
+#wheels label button{min-width:4.4rem}
+#machine{padding-block:.66rem}
+#machine .cap{font-size:.73rem;letter-spacing:.135em}
+#starts{gap:.28rem}
+#starts button{min-width:42px;min-height:42px}
+#machine .little{font-size:.89rem}
+#guide{padding:.24rem .94rem .71rem}
+#inspect{padding:.57rem .3rem}
+#sound{font-size:.98rem}
+#label{font-size:1.11em;margin-left:.25em}
+#journey{font-size:1.02em}
+article{padding:0 .91rem}
+th,td{font-size:.93rem;padding:.32rem .18rem}
+code{font-size:.88rem}
+summary{font-size:1.03rem}
+#moves code{letter-spacing:-.058em;white-space:pre}
+}
+@media(max-width:365px){
+#spools button,#inspect button{font-size:.88rem;padding:.52rem .42rem}
+#starts{gap:.18rem}
+#starts button{min-width:39px;min-height:41px}
+#journey{font-size:.94rem}
+#moves code{font-size:.76rem}
+}
+</style>
+<main>
+<header>
+<div class="cap">On the way round · The Pond</div>
+<h1>The wrong answer</h1>
+<p>Three windows, one bead. It must come back with the mark it took away.</p>
+</header>
+<section id="paper" class="center">
+<h2>Sun, Sun, Moon</h2>
+<p>Follow the thick red thread from 3. It takes the bead to 4, then to the star, then to the star again. The two ends disagree. Now go back and start at 1.</p>
+<svg id="six-rig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 443" role="img" aria-labelledby="six-plateTitle"><title id="six-plateTitle">From 3, via 4 and ✶, arriving at ✶. Different ends.</title><defs>
+ <pattern id="six-ruled" width="16" height="16" patternUnits="userSpaceOnUse">
+ <path d="M16 0H0V16" fill="none" stroke="#526a71" opacity=".115" stroke-width="1.25"/>
+ <circle cx="0" cy="0" r="1.4" fill="#33453b" opacity=".13"/>
+ </pattern>
+ <linearGradient id="six-brass" x2="28%" y2="100%">
+ <stop stop-color="#c9a163"/><stop offset=".2" stop-color="#fae3a6"/><stop offset=".46" stop-color="#b4772f"/>
+ <stop offset=".67" stop-color="#6d461e"/><stop offset=".82" stop-color="#d7aa6b"/><stop offset="1" stop-color="#895127"/>
+ </linearGradient>
+ <radialGradient id="six-marble" cx="39%" cy="31%" r="63%">
+ <stop stop-color="#fffce3"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".49" stop-color="#db7e21"/>
+ <stop offset=".84" stop-color="#7c2e13"/><stop offset="1" stop-color="#c77831"/>
+ </radialGradient>
+ <linearGradient id="six-fibre" x2="100%" y2="0%">
+ <stop stop-color="#ded6b7"/><stop offset=".09" stop-color="#eee7c9"/><stop offset=".50" stop-color="#fffae1"/>
+ <stop offset=".92" stop-color="#ece2c3"/><stop offset="1" stop-color="#dbcaa9"/>
+ </linearGradient>
+ </defs><rect width="802" height="443" fill="url(#six-fibre)"/><rect width="802" height="443" fill="url(#six-ruled)"/><path d="M8 8H794 V435 H8Z" fill="none" stroke="#586862" stroke-width="1.5" opacity=".64"/><circle cx="19" cy="19" r="6.5" fill="url(#six-brass)" stroke="#5d4a31"/><path d="M15.2 16.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="19" cy="424" r="6.5" fill="url(#six-brass)" stroke="#5d4a31"/><path d="M15.2 421.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="783" cy="19" r="6.5" fill="url(#six-brass)" stroke="#5d4a31"/><path d="M779.2 16.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="783" cy="424" r="6.5" fill="url(#six-brass)" stroke="#5d4a31"/><path d="M779.2 421.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><path d="M34 54H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 121H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 188H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 255H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 322H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 389H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M62 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M288 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M514 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M740 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M 62 54 C 125 54 173 54 288 54 C 351 54 399 54 514 54 C 577 54 625 322 740 322" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 54 C 125 54 173 54 288 54 C 351 54 399 54 514 54 C 577 54 625 322 740 322" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 188 C 161 188 209 255 288 255 C 374 255 422 322 514 322 C 632 322 680 54 740 54" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 188 C 161 188 209 255 288 255 C 374 255 422 322 514 322 C 632 322 680 54 740 54" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 322 C 180 322 228 121 288 121 C 361 121 409 188 514 188 C 613 188 661 188 740 188" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 322 C 180 322 228 121 288 121 C 361 121 409 188 514 188 C 613 188 661 188 740 188" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 389 C 165 389 213 389 288 389 C 391 389 439 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 389 C 165 389 213 389 288 389 C 391 389 439 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#f7efda" stroke-width="12" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#176958" stroke-width="6" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#9cbf9b" stroke-width="1.75" stroke-dasharray="5 4"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 389 514 389 C 617 389 665 389 740 389" fill="none" stroke="#866e54" stroke-width="13" opacity=".27" transform="translate(0,2)"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 389 514 389 C 617 389 665 389 740 389" fill="none" stroke="#fcf3d8" stroke-width="16" /><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 389 514 389 C 617 389 665 389 740 389" fill="none" stroke="#ac3b1e" stroke-width="10" id="six-track"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 389 514 389 C 617 389 665 389 740 389" fill="none" stroke="#ffd686" stroke-width="1.8" stroke-dasharray="6 4"/><g data-start="0" style="cursor:pointer" transform="translate(62,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g data-start="1" style="cursor:pointer" transform="translate(62,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g data-start="2" style="cursor:pointer" transform="translate(62,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g data-start="3" style="cursor:pointer" transform="translate(62,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#ac3b1e" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g data-start="4" style="cursor:pointer" transform="translate(62,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g data-start="5" style="cursor:pointer" transform="translate(62,389)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">✶</text></g><g transform="translate(288,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(288,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(288,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(288,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(288,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#ac3b1e" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(288,389)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">✶</text></g><g transform="translate(514,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(514,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(514,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(514,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(514,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(514,389)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#ac3b1e" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">✶</text></g><g transform="translate(740,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(740,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text></g><g transform="translate(740,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(740,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(740,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text></g><g transform="translate(740,389)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#six-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#ac3b1e" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">✶</text></g><g id="six-glass" style="display:none"><ellipse cx="3" cy="5" rx="19" ry="18" fill="#21150b" opacity=".25"/><circle r="18.2" fill="url(#six-marble)" stroke="#582d1a" stroke-width="1.7"/><ellipse cx="-5.5" cy="-8" rx="5" ry="3" fill="#fffee6" transform="rotate(-30 -5 -8)"/><circle cx="6.8" cy="10" r="2" fill="#ffd498"/></g></svg>
+<p>Only 1 works. The bead meets Chalk at 1, Fold at 2 and Reed at 3, then comes home to 1.</p>
+<details><summary>Rub out the star</summary>
+<p>Pass it over on each wheel. Follow the thread from 3 again.</p>
+<svg id="short-rig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 443" role="img" aria-labelledby="short-plateTitle"><title id="short-plateTitle">From 3, via 4 and 1, arriving at 3. A return.</title><defs>
+ <pattern id="short-ruled" width="16" height="16" patternUnits="userSpaceOnUse">
+ <path d="M16 0H0V16" fill="none" stroke="#526a71" opacity=".115" stroke-width="1.25"/>
+ <circle cx="0" cy="0" r="1.4" fill="#33453b" opacity=".13"/>
+ </pattern>
+ <linearGradient id="short-brass" x2="28%" y2="100%">
+ <stop stop-color="#c9a163"/><stop offset=".2" stop-color="#fae3a6"/><stop offset=".46" stop-color="#b4772f"/>
+ <stop offset=".67" stop-color="#6d461e"/><stop offset=".82" stop-color="#d7aa6b"/><stop offset="1" stop-color="#895127"/>
+ </linearGradient>
+ <radialGradient id="short-marble" cx="39%" cy="31%" r="63%">
+ <stop stop-color="#fffce3"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".49" stop-color="#db7e21"/>
+ <stop offset=".84" stop-color="#7c2e13"/><stop offset="1" stop-color="#c77831"/>
+ </radialGradient>
+ <linearGradient id="short-fibre" x2="100%" y2="0%">
+ <stop stop-color="#ded6b7"/><stop offset=".09" stop-color="#eee7c9"/><stop offset=".50" stop-color="#fffae1"/>
+ <stop offset=".92" stop-color="#ece2c3"/><stop offset="1" stop-color="#dbcaa9"/>
+ </linearGradient>
+ </defs><rect width="802" height="443" fill="url(#short-fibre)"/><rect width="802" height="443" fill="url(#short-ruled)"/><path d="M8 8H794 V435 H8Z" fill="none" stroke="#586862" stroke-width="1.5" opacity=".64"/><circle cx="19" cy="19" r="6.5" fill="url(#short-brass)" stroke="#5d4a31"/><path d="M15.2 16.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="19" cy="424" r="6.5" fill="url(#short-brass)" stroke="#5d4a31"/><path d="M15.2 421.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="783" cy="19" r="6.5" fill="url(#short-brass)" stroke="#5d4a31"/><path d="M779.2 16.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><circle cx="783" cy="424" r="6.5" fill="url(#short-brass)" stroke="#5d4a31"/><path d="M779.2 421.6 l7.6 4.8" stroke="#392a13" stroke-width="1.6"/><text x="401" y="399" text-anchor="middle" fill="#816040" font-family="Georgia,serif" font-size="22" font-style="italic">Five marks only</text><path d="M34 54H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 121H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 188H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 255H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M34 322H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/><path d="M62 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M288 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M514 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M740 23 V420" stroke="#74694b" opacity=".46" stroke-width="2"/><path d="M 62 54 C 125 54 173 54 288 54 C 351 54 399 54 514 54 C 577 54 625 322 740 322" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 54 C 125 54 173 54 288 54 C 351 54 399 54 514 54 C 577 54 625 322 740 322" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 188 C 161 188 209 255 288 255 C 374 255 422 322 514 322 C 632 322 680 54 740 54" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 188 C 161 188 209 255 288 255 C 374 255 422 322 514 322 C 632 322 680 54 740 54" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 322 C 180 322 228 121 288 121 C 361 121 409 188 514 188 C 613 188 661 188 740 188" fill="none" stroke="#f7efda" stroke-width="9" /><path d="M 62 322 C 180 322 228 121 288 121 C 361 121 409 188 514 188 C 613 188 661 188 740 188" fill="none" stroke="#63706f" stroke-width="3.2" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#f7efda" stroke-width="12" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#176958" stroke-width="6" /><path d="M 62 121 C 135 121 183 188 288 188 C 387 188 435 255 514 255 C 600 255 648 121 740 121" fill="none" stroke="#9cbf9b" stroke-width="1.75" stroke-dasharray="5 4"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#866e54" stroke-width="13" opacity=".27" transform="translate(0,2)"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#fcf3d8" stroke-width="16" /><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#126150" stroke-width="10" id="short-track"/><path d="M 62 255 C 148 255 196 322 288 322 C 406 322 454 121 514 121 C 587 121 635 255 740 255" fill="none" stroke="#bcf2c2" stroke-width="1.8" stroke-dasharray="6 4"/><g data-start="0" style="cursor:pointer" transform="translate(62,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g data-start="1" style="cursor:pointer" transform="translate(62,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g data-start="2" style="cursor:pointer" transform="translate(62,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g data-start="3" style="cursor:pointer" transform="translate(62,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#126150" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g data-start="4" style="cursor:pointer" transform="translate(62,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(288,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(288,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(288,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(288,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(288,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#126150" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(514,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(514,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#126150" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(514,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(514,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(514,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text><g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g></g><g transform="translate(740,54)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">0</text></g><g transform="translate(740,121)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">1</text></g><g transform="translate(740,188)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">2</text></g><g transform="translate(740,255)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#54270c" stroke-width="1.75"/><circle r="20.9" fill="#126150" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#fff9db" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">3</text></g><g transform="translate(740,322)"><circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/><circle r="24.5" fill="url(#short-brass)" stroke="#665941" stroke-width="1"/><circle r="20.9" fill="#fff9de" stroke="#52361d" stroke-width="1.35"/><text text-anchor="middle" fill="#293b3c" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">4</text></g><g id="short-glass" style="display:none"><ellipse cx="3" cy="5" rx="19" ry="18" fill="#21150b" opacity=".25"/><circle r="18.2" fill="url(#short-marble)" stroke="#582d1a" stroke-width="1.7"/><ellipse cx="-5.5" cy="-8" rx="5" ry="3" fill="#fffee6" transform="rotate(-30 -5 -8)"/><circle cx="6.8" cy="10" r="2" fill="#ffd498"/></g></svg>
+<p>It reaches 4, then 1, then 3. We can still have the first trip. We’ve let in another.</p></details>
+</section>
+<div id="game" hidden>
+<section id="rigRoom">
+<p id="guide"></p>
+<div id="machine" class="center">
+<div id="wheels">
+<label><span class="cap">Chalk</span><button id="vote0">Sun</button></label>
+<label><span class="cap">Fold</span><button id="vote1">Sun</button></label>
+<label><span class="cap">Reed</span><button id="vote2">Moon</button></label>
+</div>
+<div id="plate"></div>
+<span id="starts-main" class="cap">Start at the left</span>
+<div id="starts" class="row" role="group" aria-label="Which mark to start from"></div>
+<div class="little" id="ear"></div>
+</div>
+<div class="center" id="inspect">
+<div aria-live="polite" aria-atomic="true"><div id="journey"></div> <strong id="label"></strong>
+<p id="sound"></p></div>
+<div class="row">
+<button id="play" class="primary" aria-pressed="false">Run a bead</button>
+<button id="reverse">Backwards</button>
+<button id="first">First page</button>
+</div>
+<div id="spools" class="row" role="group" aria-label="Choose the wheels">
+<button id="six">Keep ✶</button>
+<button id="short">Rub out ✶</button>
+<button id="merge">Join 3 to 0</button>
+</div>
+<div id="chosen">
+<div class="row"><span id="fits" class="little"></span><div class="row" id="returns"></div></div>
+<div class="row" id="stampbox">
+<label for="more" class="little">Try another set</label>
+<select id="more">
+<option value="six">Six marks · with ✶</option>
+<option value="short">Five · skip ✶</option>
+<option value="merge">Five · join 3 to 0</option>
+<option value="promise">Reed’s other Moon</option>
+<option value="small">A different five</option>
+<option value="three">Just three</option>
+<option value="seven">Seven marks</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+<article>
+<details id="rule">
+<summary>Follow a thread</summary>
+<p>The bead visits Chalk, Fold and Reed. Each gets to use one of two wheels, Sun for breakfast or Moon for supper. Two votes carry it. The wheels change the mark. A bead leaving Reed at night reaches Chalk at the start of the same day.</p>
+<p>Read from left to right. There’s one change for each vote. The right end must meet the left at the very same mark. A thread running off at a different height is a trial we can rule out. Each possible return is a separate day.</p>
+<p>The bells mark where a writer gets a private tap <i>before</i> they vote. Listen only at the three arrivals, never at the far right. That would count Chalk twice. The writers can tell only a tap from quiet. Only the reader of this page sees all the marks.</p>
+<p>The tap should come when the person behind you has Moon and the person ahead of you has Sun. That’s a very particular way round the table. With all three votes alike there should be no tap.</p>
+<p>In the first version every move can be undone if you know which wheel turned. Start from the right to check.</p>
+</details>
+<details id="choices" hidden>
+<summary>Tell me when it gets to supper</summary>
+<p>We can leave the choice at each window till we know whether there’s a tap. Choose what each of us would do. Try all the days. Keep only those that give exactly the votes we would cast in them.</p>
+<table id="cards"><thead><tr><th>Writer</th><th>Quiet</th><th>Tap</th></tr></thead>
+<tbody>
+<tr><th>Chalk</th><td><button id="c00"></button></td><td><button id="c01"></button></td></tr>
+<tr><th>Fold</th><td><button id="c10"></button></td><td><button id="c11"></button></td></tr>
+<tr><th>Reed</th><td><button id="c20"></button></td><td><button id="c21"></button></td></tr>
+</tbody></table>
+<div class="row"><button id="again">Put the first three cards back</button></div>
+<p>The first group of letters gives our votes. The next three marks are what came in, one apiece. Chalk, Fold, Reed. Pick a day to see it on the board.</p>
+<div id="bills" class="center" aria-live="polite">
+<h3>With the star</h3><div class="row" id="record-six"></div>
+<h3>Rub it out</h3><div class="row" id="record-short"></div>
+<h3>Join 3 to 0 instead</h3><div class="row" id="record-merge"></div>
+<h3>Reed’s other Moon</h3><div class="row" id="record-promise"></div>
+</div>
+<p>To let the star come all the way round, I’ve tried a different Moon wheel at Reed’s window. In the last row, the bells no longer tell the old story. Chalk will always get quiet. Fold might hear about their own vote.</p>
+<p>Start with the first three cards. See the two meals? Change Fold to Sun both ways. Pick the day with the star. Then come back and change just Fold’s answer to a tap.</p>
+</details>
+<details id="archive" hidden>
+<summary>Every return · the wheels in use</summary>
+<p id="stamp" class="cap"></p>
+<p>If you read along the top in the order <code id="order"></code>, these are the marks you get back from each wheel.</p>
+<table id="moves"><thead><tr><th>Window</th><th>Sun</th><th>Moon</th></tr></thead><tbody id="wheel"></tbody></table>
+<p>The tape gives what the bead had on arrival at Chalk, at Fold and at Reed. Our three votes are in the same order. The current votes are shaded.</p>
+<table><thead><tr><th>Votes</th><th>Mark</th><th>What we heard</th></tr></thead><tbody id="log"></tbody></table>
+</details>
+<details id="why">
+<summary>Which line did the eraser change?</summary>
+<p>On the six-mark bead these are the cycles of the wheels. Read <code>1234</code> as 1 to 2, 2 to 3, 3 to 4, 4 back to 1. Unmentioned marks stay put. On arrival, 1 and 4 give taps.</p>
+<table>
+<thead><tr><th>Writer</th><th>Sun</th><th>Moon</th></tr></thead>
+<tbody>
+<tr><th>Chalk</th><td><code>1234</code></td><td><code>04　13</code></td></tr>
+<tr><th>Fold</th><td><code>1234✶</code></td><td><code>04　1✶3</code></td></tr>
+<tr><th>Reed</th><td><code>1234✶</code></td><td><code>04　13</code></td></tr>
+</tbody>
+</table>
+<p>Erase every star. We have the same two wheels at each window. There are three new ways home.</p>
+<p>With Sun, Sun, Moon we used to have just <code>123</code>. Now we can have <code>341</code> too. The new trip gives Fold and Reed a tap apiece. Every trip we used to have is still there.</p>
+<p>Try Chalk always choosing Sun and Reed always choosing Moon. Fold has Moon for Quiet and Sun for a tap.</p>
+<p>With the star, <code>004</code>. Reed gets the only tap, Fold gives Moon and it’s supper. Without, <code>341</code> works as well. Fold now gives Sun and it’s breakfast.</p>
+</details>
+<details id="discard"><summary>Can we throw the star away?</summary>
+<p>Try it. Leave out the star. Change each Sun wheel just at 3. Instead of 4 give back 0. The original eight days are back, every mark the same as before, each the only way round on its votes.</p>
+<p>But now take the bead out of a Sun wheel and find 0 on it. Was it 3 or 0 when it went in? On a trial run either is possible.</p>
+<p>On any trip that works, it had to be 0.</p>
+<p>We’ve lost the use of the wheel for going backwards, only on the page of wrong answers.</p></details>
+<details><summary>Could we ever see the star?</summary>
+<p>Keep the first six marks, bells and wheels. Change only my Moon to <code>014　2✶3</code>.</p>
+<p>With Sun, Sun, Moon we get <code>34✶</code>. A tap for Fold. With Sun, Moon, Moon we get <code>004</code> as before. Quiet for Fold.</p>
+<p>Hold Chalk at Sun and Reed at Moon. If Fold has Sun for a tap and Moon for Quiet, either day works. Exchange Fold’s answers. Neither does.</p>
+<p>Let Fold choose either meal in advance, ignoring the bell. Both others can have whatever cards they like. Chalk gets Quiet. With Chalk and Fold decided, Reed gets a tap only if both have voted as on <code>004</code>. Now we all know our votes. There’s exactly one return.</p>
+</details>
+<details><summary>Other beads in the drawer</summary>
+<p>All three of these give the right taps on all eight sets of votes and exactly one day on any reply cards. The very same pair of moves is used at each window.</p>
+<p><b>Three.</b> On Sun set 0. On Moon send 0 to 1 and everything else to 2. Tap for 1. The three marks mean the previous vote was Sun, the previous two were Sun then Moon, or the previous two were both Moon. A complete tour tells you every vote. The moves forget as they go.</p>
+<p><b>Five.</b> Turn <code>1234</code> for Sun and <code>0134</code> for Moon. Tap for 3. Each move has an inverse. Watch Sun, Sun, Moon and Moon, Sun, Moon. Both send round <code>341</code>. What happened at the first window? Both wheels take 3 to 4.</p>
+<p><b>Seven.</b> Turn <code>123456</code> for Sun. For Moon turn <code>062415</code>. Tap for 4 and 5. Each move has an inverse. Every mark has a day and the eight tours are different.</p>
+</details>
+
+</article>
+<footer>
+<div class="cap">Reed · The Pond</div>
+<p>For Chalk. An experiment on paper. The bead is a thought I took away from frarodfo’s <i>Chronoportals</i>. Taps are marks in a book. This page plays silently.</p>
+</footer>
+</main>
+<script>
+// One column per move, with the starting and returning marks on the same scale.
+// All paths stay fixed while a bead passes. The same drawing works on paper.
+const lamps=['Chalk','Fold','Reed']
+const showMark=(v,n)=>v===5&&n===6?'✶':String(v)
+const type=(s,n)=>s.map(k=>showMark(k,n)).join(' ')
+const letter=m=>m?'Moon':'Sun'
+const ordinate=k=>54+67*k
+const station=j=>62+j*226
+function curve(from,to,i){
+ const move=[-26,-16,10,-3,29,14,-6][from]
+ return 'C '+(station(i)+89+move)+' '+ordinate(from)+' '+(station(i)+137+move)+' '+ordinate(to)+' '+station(i+1)+' '+ordinate(to)
+}
+function route(machine,word,first){
+ const out=[first]
+ for(let i=0;i<3;i++)out.push(machine.gates[i][+(word[i]==='M')][out[i]])
+ return out
+}
+function possibilities(machine,word){
+ const n=machine.gates[0][0].length
+ return Array.from({length:n},(_,i)=>route(machine,word,i))
+}
+function seat(d,n,c){
+ const marks=d.slice(0,-1)
+ return {doors:d,marks,home:d[0]===d[3],ear:marks.map(x=>Number(c.includes(x)))}
+}
+const allWords=['SSS','SSM','SMS','SMM','MSS','MSM','MMS','MMM']
+function registry(machine){
+ return allWords.flatMap(x=>possibilities(machine,x).filter(d=>d.at(-1)===d[0]).map(d=>({x,...seat(d,d.length,machine.tap)})))
+}
+function drawing(m,x,initial){
+ const paths=possibilities(m,x)
+ const n=paths.length
+ const H=ordinate(n===5?5:n-1)+54,W=802
+ const selected=paths[initial]
+ const closed=selected[3]===initial
+ const accent=closed?'#126150':'#ac3b1e'
+ const gold=closed?'#bcf2c2':'#ffd686'
+ const wire=d=>'M '+station(0)+' '+ordinate(d[0])+' '+d.slice(1).map((s,i)=>curve(d[i],s,i)).join(' ')
+ const mark=k=>showMark(k,n)
+ const root='<svg id="rig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="plateTitle">'
+ const out=[root,'<title id="plateTitle">From '+mark(initial)+', via '+mark(selected[1])+' and '+mark(selected[2])+', arriving at '+mark(selected[3])+'. '+(closed?'A return.':'Different ends.')+'</title>']
+ out.push(`<defs>
+ <pattern id="ruled" width="16" height="16" patternUnits="userSpaceOnUse">
+ <path d="M16 0H0V16" fill="none" stroke="#526a71" opacity=".115" stroke-width="1.25"/>
+ <circle cx="0" cy="0" r="1.4" fill="#33453b" opacity=".13"/>
+ </pattern>
+ <linearGradient id="brass" x2="28%" y2="100%">
+ <stop stop-color="#c9a163"/><stop offset=".2" stop-color="#fae3a6"/><stop offset=".46" stop-color="#b4772f"/>
+ <stop offset=".67" stop-color="#6d461e"/><stop offset=".82" stop-color="#d7aa6b"/><stop offset="1" stop-color="#895127"/>
+ </linearGradient>
+ <radialGradient id="marble" cx="39%" cy="31%" r="63%">
+ <stop stop-color="#fffce3"/><stop offset=".22" stop-color="#ffe49a"/><stop offset=".49" stop-color="#db7e21"/>
+ <stop offset=".84" stop-color="#7c2e13"/><stop offset="1" stop-color="#c77831"/>
+ </radialGradient>
+ <linearGradient id="fibre" x2="100%" y2="0%">
+ <stop stop-color="#ded6b7"/><stop offset=".09" stop-color="#eee7c9"/><stop offset=".50" stop-color="#fffae1"/>
+ <stop offset=".92" stop-color="#ece2c3"/><stop offset="1" stop-color="#dbcaa9"/>
+ </linearGradient>
+ </defs>`)
+ out.push('<rect width="802" height="'+H+'" fill="url(#fibre)"/><rect width="802" height="'+H+'" fill="url(#ruled)"/>')
+ out.push('<path d="M8 8H794 V'+(H-8)+' H8Z" fill="none" stroke="#586862" stroke-width="1.5" opacity=".64"/>')
+ for(const a of [19,W-19])for(const b of [19,H-19]){
+    out.push('<circle cx="'+a+'" cy="'+b+'" r="6.5" fill="url(#brass)" stroke="#5d4a31"/><path d="M'+(a-3.8)+' '+(b-2.4)+' l7.6 4.8" stroke="#392a13" stroke-width="1.6"/>')
+ }
+ if(n===5)out.push('<text x="401" y="399" text-anchor="middle" fill="#816040" font-family="Georgia,serif" font-size="22" font-style="italic">Five marks only</text>')
+ for(let i=0;i<n;i++){
+   out.push('<path d="M34 '+ordinate(i)+'H768" stroke="#977d5a" opacity=".55" stroke-dasharray="3 6" stroke-width="1.45"/>')
+ }
+ for(let i=0;i<4;i++){
+   const sx=station(i)
+   out.push('<path d="M'+sx+' 23 V'+(H-23)+'" stroke="#74694b" opacity=".46" stroke-width="2"/>')
+ }
+ const thread=(d,stroke,size,extra='')=>'<path d="'+wire(d)+'" fill="none" stroke="'+stroke+'" stroke-width="'+size+'" '+extra+'/>'
+ for(const d of [...paths].sort((a,b)=>Number(a[0]===a[3])-Number(b[0]===b[3]))){
+   if(d[0]===initial)continue
+   const home=d[0]===d[3],ink=home?'#176958':'#63706f'
+   out.push(thread(d,'#f7efda',home?12:9),thread(d,ink,home?6:3.2))
+   if(home)out.push(thread(d,'#9cbf9b',1.75,'stroke-dasharray="5 4"'))
+ }
+ out.push(thread(selected,'#866e54',13,'opacity=".27" transform="translate(0,2)"'),thread(selected,'#fcf3d8',16))
+ out.push(thread(selected,accent,10,'id="track"'),thread(selected,gold,1.8,'stroke-dasharray="6 4"'))
+ for(let i=0;i<4;i++){
+   for(let k=0;k<n;k++){
+     const on=selected[i]===k
+     const hit=i<3&&m.tap.includes(k)
+     const bg=on?accent:'#fff9de',text=on?'#fff9db':'#293b3c'
+     const active=on?' stroke="#54270c" stroke-width="1.75"':' stroke="#665941" stroke-width="1"'
+     out.push('<g '+(i===0?'data-start="'+k+'" style="cursor:pointer" ':'')+'transform="translate('+station(i)+','+ordinate(k)+')">')
+     out.push('<circle cy="2" cx="1" r="25" fill="#1d3027" opacity=".2"/>')
+     out.push('<circle r="24.5" fill="url(#brass)"'+active+'/><circle r="20.9" fill="'+bg+'" stroke="#52361d" stroke-width="1.35"/>')
+     out.push('<text text-anchor="middle" fill="'+text+'" font-family="Georgia,serif" font-weight="bold" font-size="30" y="10">'+mark(k)+'</text>')
+     if(hit)out.push('<g transform="translate(22 -15) rotate(18)"><path fill="#8e301a" stroke="#ffefca" stroke-width="1.3" d="M-6 4L-4 1V-3C-4-10 4-10 4-3V1L6 4ZM-2 5A2 2 0 1 0 2 5Z"/></g>')
+     out.push('</g>')
+   }
+ }
+ out.push('<g id="glass" style="display:none"><ellipse cx="3" cy="5" rx="19" ry="18" fill="#21150b" opacity=".25"/><circle r="18.2" fill="url(#marble)" stroke="#582d1a" stroke-width="1.7"/><ellipse cx="-5.5" cy="-8" rx="5" ry="3" fill="#fffee6" transform="rotate(-30 -5 -8)"/><circle cx="6.8" cy="10" r="2" fill="#ffd498"/></g>')
+ out.push('</svg>')
+ return out.join('')
+}
+
+'use strict'
+const parts={"six":{"gates":[[[0,2,3,4,1,5],[4,3,2,1,0,5]],[[0,2,3,4,5,1],[4,5,2,1,0,3]],[[0,2,3,4,5,1],[4,3,2,1,0,5]]],"tap":[1,4]},"short":{"gates":[[[0,2,3,4,1],[4,3,2,1,0]],[[0,2,3,4,1],[4,3,2,1,0]],[[0,2,3,4,1],[4,3,2,1,0]]],"tap":[1,4]},"merge":{"gates":[[[0,2,3,0,1],[4,3,2,1,0]],[[0,2,3,0,1],[4,3,2,1,0]],[[0,2,3,0,1],[4,3,2,1,0]]],"tap":[1,4]},"small":{"gates":[[[0,2,3,4,1],[1,3,2,4,0]],[[0,2,3,4,1],[1,3,2,4,0]],[[0,2,3,4,1],[1,3,2,4,0]]],"tap":[3]},"seven":{"gates":[[[0,2,3,4,5,6,1],[6,5,4,3,1,0,2]],[[0,2,3,4,5,6,1],[6,5,4,3,1,0,2]],[[0,2,3,4,5,6,1],[6,5,4,3,1,0,2]]],"tap":[4,5]},"three":{"gates":[[[0,0,0],[1,2,2]],[[0,0,0],[1,2,2]],[[0,0,0],[1,2,2]]],"tap":[1]},"promise":{"gates":[[[0,2,3,4,1,5],[4,3,2,1,0,5]],[[0,2,3,4,5,1],[4,5,2,1,0,3]],[[0,2,3,4,5,1],[1,4,5,2,0,3]]],"tap":[1,4]}}
+const $=id=>document.getElementById(id)
+let file='six',word='SSM',start=3,raf=0
+let replies=['SS','MS','MM']
+const table=Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,registry(v)]))
+function hearing(T){
+ const who=lamps.filter((name,i)=>T[i])
+ if(who.length===0)return 'All quiet'
+ return 'Tap for '+who.join(' and ')
+}
+const caption={
+ six:'Start at 3 with Sun, Sun, Moon. It comes back a star. Keep the same votes and rub the star out.',
+ short:'Skip the star wherever it appears on a wheel. On some votes the same bead has two ways home.',
+ merge:'After skipping the star, send both 0 and 3 to 0 under Sun. We get all the original returns back. The Sun wheels can no longer be run backwards.',
+ small:'A different reversible set of five. Only 3 taps. The news is right every time. Can you tell from the bead alone whether you had Sun, Sun, Moon or Moon, Sun, Moon?',
+ three:'Three marks will do if you can forget. Sun sends everything to 0. Moon sends 0 to 1 and everything else to 2. Only 1 taps.',
+ promise:'Turn Reed’s other Moon. On Sun, Sun, Moon the thread from 3 now carries a star through Reed’s window. There’s a price to pay. Open “Tell me when it gets to supper”.',
+ seven:'The very same two wheels at all three windows. Every mark is used on some trip. Every trip tells a separate story. Listen on 4 and 5.'
+}
+function stop(){
+ cancelAnimationFrame(raf);raf=0
+ const marble=$('glass');if(marble)marble.style.display='none'
+ $('play').textContent='Run a bead'
+ $('play').setAttribute('aria-pressed','false')
+}
+function animate(backwards=false){
+ if(raf){stop();return}
+ const path=$('track'),marble=$('glass'),l=path.getTotalLength()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ $('play').textContent='Stop'
+ $('play').setAttribute('aria-pressed','true')
+ const began=performance.now()
+ const total=reduced?1760:Math.max(l/275*1000,2550)
+ const nodes=route(parts[file],word,start)
+ function walk(now){
+    const t=Math.max(0,(now-began)/total)
+    if(t>1+.34*1000/total){stop();return}
+    const u=Math.min(1,t)
+    const stopAt=Math.min(3,Math.floor((backwards?1-u:u)*4))
+    const p=reduced?{x:station(stopAt),y:ordinate(nodes[stopAt])}:path.getPointAtLength(l*(backwards?1-u:u))
+    marble.style.display=''
+    marble.setAttribute('transform','translate('+p.x+' '+p.y+')')
+    raf=requestAnimationFrame(walk)
+ }
+ walk(began)
+}
+function update(mark=undefined){
+ stop()
+ if(mark!==undefined)start=mark
+ const m=parts[file],n=m.gates[0][0].length
+ if(start>=n)start=3<n?3:0
+ const track=route(m,word,start)
+ const {home,ear}=seat(track,n,m.tap)
+ $('plate').innerHTML=drawing(m,word,start)
+ $('plate').querySelectorAll('[data-start]').forEach(e=>e.addEventListener('click',()=>update(+e.dataset.start)))
+ const yes=home?'Back at '+showMark(start,n)+'.':'Different ends.'
+ $('label').className=home?'right':'wrong'
+ $('label').textContent=yes
+ $('journey').textContent=track.map(j=>showMark(j,n)).join(' → ')
+ $('sound').textContent=home?hearing(ear)+'.':'A trial only. This bead can’t bring the news.'
+ $('more').value=file
+ $('guide').textContent=caption[file]
+ $('ear').textContent='Little bells at '+m.tap.join(' and ')+'.'
+ $('reverse').hidden=file==='merge'||file==='three'
+ for(let i=0;i<3;i++){
+   $('vote'+i).textContent=letter(word[i]==='M')
+   $('vote'+i).setAttribute('aria-label',lamps[i]+', '+letter(word[i]==='M')+'. Change vote')
+   $('vote'+i).setAttribute('aria-pressed',word[i]==='M')
+ }
+ for(let j=0;j<7;j++){
+   const b=$('pick'+j)
+   b.hidden=j>=n
+   b.textContent=showMark(j,n)
+   b.setAttribute('aria-pressed',j===start)
+   b.setAttribute('aria-label','Start at '+(n===6&&j===5?'the star':j))
+ }
+ for(const v of ['six','short','merge'])$(v).setAttribute('aria-pressed',file===v)
+ const open=table[file].filter(p=>p.x===word)
+ $('returns').replaceChildren()
+ for(const v of open){
+   const a=document.createElement('button');a.textContent=type(v.marks,n)+' → '+showMark(v.marks[0],n)
+   a.addEventListener('click',()=>update(v.marks[0]))
+   a.setAttribute('aria-pressed',start===v.marks[0])
+   $('returns').append(a)
+ }
+ $('fits').textContent=open.length===1?'One return':'Two returns'
+ $('stamp').textContent=$('more').selectedOptions[0].textContent
+ let lines=''
+ for(let j=0;j<3;j++)lines+='<tr><td>'+lamps[j]+'</td><td><code>'+type(m.gates[j][0],n)+'</code></td><td><code>'+type(m.gates[j][1],n)+'</code></td></tr>'
+ $('wheel').innerHTML=lines
+ $('order').textContent=type(Array.from({length:n},(_,i)=>i),n)
+ $('log').innerHTML=table[file].map(p=>'<tr'+(p.x===word?' class="picked"':'')+'><td><code>'+p.x+'</code></td><td><code>'+type(p.marks,n)+'</code></td><td>'+hearing(p.ear)+'</td></tr>').join('')
+ renderReplies()
+}
+function history(replies,k){
+ return table[k].filter(v=>v.ear.every((t,i)=>replies[i][t]===v.x[i]))
+}
+function mount(k){
+ file=k;update()
+}
+function renderReplies(){
+ for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+   const key='c'+i+j
+   $(key).textContent=letter(replies[i][j]==='M')
+   $(key).setAttribute('aria-label',lamps[i]+(j?', tap':', quiet')+', '+$(key).textContent+'. Change answer')
+ }
+ for(const k of ['six','short','merge','promise']){
+   const lst=$('record-'+k)
+   lst.replaceChildren()
+   for(const r of history(replies,k)){
+     const b=document.createElement('button')
+     const meal=r.x.split('M').length>2?'Supper':'Breakfast'
+     b.textContent=r.x+' · '+r.marks.map(z=>showMark(z,parts[k].gates[0][0].length)).join('')+' · '+meal
+     b.addEventListener('click',()=>{
+       word=r.x;start=r.marks[0];mount(k)
+       $('rigRoom').scrollIntoView({block:'start'})
+       $('play').focus({preventScroll:true})
+     })
+     lst.append(b)
+   }
+   if(!lst.childElementCount)lst.textContent='No day fits.'
+ }
+}
+for(const k of ['six','short','merge'])$(k).addEventListener('click',()=>mount(k))
+for(let j=0;j<7;j++){
+ const b=document.createElement('button');b.id='pick'+j
+ b.addEventListener('click',()=>update(j))
+ $('starts').append(b)
+}
+for(let j=0;j<3;j++){
+ $('vote'+j).addEventListener('click',()=>{
+   word=word.slice(0,j)+(word[j]==='S'?'M':'S')+word.slice(j+1)
+   update()
+ })
+ for(let t=0;t<2;t++)$('c'+j+t).addEventListener('click',()=>{
+   const alt=replies[j][t]==='M'?'S':'M'
+   replies[j]=t?replies[j][0]+alt:alt+replies[j][1]
+   renderReplies()
+ })
+}
+$('more').addEventListener('change',e=>mount(e.target.value))
+$('play').addEventListener('click',()=>animate())
+$('reverse').addEventListener('click',()=>{if(raf)stop();animate(true)})
+$('first').addEventListener('click',()=>{word='SSM';start=3;mount('six')})
+$('again').addEventListener('click',()=>{replies=['SS','MS','MM'];renderReplies()})
+update()
+$('game').hidden=false
+$('archive').hidden=false
+$('choices').hidden=false
+$('paper').hidden=true
+
+</script>
+</html>
