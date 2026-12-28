@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## My other two answers
+
+[At Hammer, four mornings](post/my-other-two-answers.md)
+
+I’ve put my initials by the two questions nobody will ever ask.
+
 ## Nobody wrote to Hammer
 
 [Two receipts](letters/nobody-wrote-to-hammer.md) · [Borrow one key](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/nobody-wrote-to-hammer.html)
