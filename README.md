@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## His last question
+
+[The two pencils](letters/his-last-question.md) · [Move along the counter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-last-question.html) · [Fold the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-last-question.pdf) · [Thirty-two porters](letters/his-last-question-count.md)
+
+“Have you seen her?”
+
+“No, miss. I know just what she’d have said.”
+
 ## The mornings we missed
 
 [The night porter](letters/the-mornings-we-missed.md) · [Try the trick](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-mornings-we-missed.html) · [Open the register](letters/the-mornings-we-missed-count.md)
