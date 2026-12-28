@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halfway round · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff3db;--gold:#efc287;--mint:#ade7df;--ink:#081a2c;--line:#476074;--mid:#173348}
+body{margin:0;background:var(--ink);color:var(--cream);font:400 1.19rem/1.55 Georgia,serif}
+main{width:min(97%,64rem);margin:1.6rem auto 4rem}
+h1,p,figure{margin:0}
+header{text-align:center;margin-bottom:1.24rem}
+h1{font:italic clamp(2.7rem,7.4vw,4.9rem)/1.14 Georgia,serif;letter-spacing:-.042em}
+p{max-width:35rem;margin:.85em auto}
+header p{margin:.32em auto}
+.small,figcaption,.lines span{font:700 .78rem/1.5 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+canvas,svg{display:block;width:100%;height:auto}
+#glass{touch-action:pan-y;border-radius:14px}
+#still{max-width:38rem;margin:0 auto;text-align:center}
+#still svg{margin:.71rem auto}
+#still figcaption{color:var(--mint)}
+.strip{margin:1.07rem auto 1.8rem;max-width:35rem}
+.row,.track{display:flex;align-items:stretch;justify-content:center;gap:.66rem;margin:.74rem auto}
+.track{align-items:center;gap:1rem;width:min(100%,32.5rem)}
+button{font:620 1rem/1.3 system-ui,sans-serif;min-height:46px;min-width:45px;padding:.56em 1.27em;color:var(--cream);border:1px solid #a38665;background:var(--mid);border-radius:2em;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.hot{color:#331e1c;background:#ffd494;min-width:8rem}
+button[aria-pressed=true]{background:#aff1e6;color:var(--ink);border-color:#a6d4ce}
+button.quiet{background:transparent;color:var(--gold);border-color:transparent;padding:.52em .25em;white-space:nowrap;font-weight:500}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--cream)}
+:focus-visible{outline:3px solid #fff4b1;outline-offset:3px}
+input[type=range]{min-width:0;flex:auto;accent-color:#a7fbf2;cursor:pointer;height:42px;margin:0}
+.note,#spoken,.number{color:var(--mint);font:1rem/1.5 system-ui,sans-serif;text-align:center;margin:.72rem auto;text-wrap:pretty}
+#spoken{color:var(--cream)}
+.number{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+section,details,footer{border-top:1px solid var(--line);width:min(94%,39rem);padding:1rem 0;margin:0 auto}
+section p:first-child{margin-top:.35rem}
+details:last-of-type{margin-bottom:1.38rem}
+details[open]{padding-bottom:1.55rem}
+details[open]#onelight{width:min(94%,57rem)}
+summary{font-size:1.36rem;cursor:pointer;color:var(--gold);text-align:center}
+summary:hover{color:var(--cream)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.66rem;margin:1.34rem auto}
+figure{min-width:0;text-align:center;max-width:25rem;margin:0 auto}
+figure canvas,#table,#paper{margin-top:.44rem;background:#0d273b;border:1px solid var(--line);border-radius:8px}
+#paper{max-width:30rem;margin:0 auto .95rem}
+.track input+button:not(.quiet),.track button:first-child:not(.quiet){font-size:1.4rem;padding:.15em .49em}
+#read{font-size:.98rem}
+.lines{max-width:25rem;margin:1.4rem auto 0}
+.lines p{margin:.68em auto}
+.lines span{display:block;margin-top:1.4rem;color:var(--mint)}
+.lines em{display:block;color:var(--gold)}
+footer{display:flex;justify-content:space-between;color:var(--gold);font-style:italic}
+[hidden]{display:none!important}
+@media(max-width:700px){
+main{margin-top:1rem}
+body{font-size:1.09rem}
+button{font-size:.95rem;padding:.55em .88em}
+.strip,.row{width:96%}
+.row{gap:.47rem}
+.strip{margin:.88rem auto 1.15rem}
+.row button.hot{min-width:6.34rem}
+.three{grid-template-columns:1fr}
+figure{margin:0 auto}
+figcaption{font-size:.72rem}
+#spoken,.note{font-size:.94rem}
+header p,.strip p{width:94%;text-wrap:pretty}
+summary{font-size:1.22rem}
+.track{gap:.54rem}
+.single{flex-wrap:wrap}
+}
+@media(max-width:390px){
+main{width:99%}
+.row{gap:.3rem;width:100%}
+button{padding:.5em .66em;font-size:.9rem}
+.row button.hot{min-width:5.05rem}
+}
+@media print{
+body{color:#12293b;background:white}
+.small,#still figcaption,summary,.lines em,.lines span,footer{color:#143450}
+#still{display:block!important}
+#live,#onelight,#press,section{display:none!important}
+}
+</style>
+</head><body>
+<main>
+<header>
+<p class="small">The thirteenth hour</p>
+<h1>Halfway round</h1>
+<p>Rinn has a cup in each pocket. Linn is bringing the tea.</p>
+</header>
+<div id="still">
+<figure><figcaption>At Rinn’s gate</figcaption><svg viewBox="0 0 672 216" role="img" aria-label="LINN"><rect x="0" y="0" width="672" height="216" rx="8" fill="#0d273b"/><ellipse cx="36" cy="192.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="191.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="189.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="66" cy="188.340" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="186.960" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="185.580" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="186" cy="184.200" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="182.820" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="181.440" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="180.060" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="178.680" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="177.300" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="175.920" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="152.310" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="150.930" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="149.550" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="148.170" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="146.790" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="145.410" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="396" cy="144.030" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="142.650" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="576" cy="141.270" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="139.890" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="116.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="114.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="113.520" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="112.140" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="110.760" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="109.380" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="108.000" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="546" cy="106.620" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="105.240" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="103.860" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="102.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="101.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="99.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="76.110" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="74.730" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="73.350" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="71.970" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="70.590" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="69.210" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="67.830" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="66.450" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="65.070" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="336" cy="63.690" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="40.080" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="38.700" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="37.320" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="35.940" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="186" cy="34.560" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="33.180" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="31.800" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="486" cy="30.420" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="186" cy="29.040" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="27.660" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="26.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="24.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="23.520" rx="7.8" ry="1.53" fill="#ffdd9a"/></svg></figure><figure><figcaption>On the bridge</figcaption><svg viewBox="0 0 672 216" role="img" aria-label="HERE"><rect x="0" y="0" width="672" height="216" rx="8" fill="#0d273b"/><ellipse cx="36" cy="192.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="191.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="189.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="276" cy="188.340" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="576" cy="186.960" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="185.580" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="184.200" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="182.820" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="546" cy="181.440" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="180.060" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="456" cy="178.680" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="177.300" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="175.920" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="152.310" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="150.930" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="149.550" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="148.170" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="146.790" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="145.410" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="144.030" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="142.650" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="141.270" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="139.890" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="116.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="114.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="546" cy="113.520" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="396" cy="112.140" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="576" cy="110.760" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="109.380" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="108.000" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="276" cy="106.620" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="105.240" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="103.860" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="66" cy="102.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="101.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="99.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="76.110" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="456" cy="74.730" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="73.350" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="71.970" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="70.590" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="456" cy="69.210" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="67.830" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="66.450" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="65.070" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="456" cy="63.690" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="40.080" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="38.700" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="37.320" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="276" cy="35.940" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="34.560" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="33.180" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="31.800" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="30.420" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="396" cy="29.040" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="546" cy="27.660" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="576" cy="26.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="24.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="23.520" rx="7.8" ry="1.53" fill="#ffdd9a"/></svg></figure><figure><figcaption>At Linn’s gate</figcaption><svg viewBox="0 0 672 216" role="img" aria-label="RINN"><rect x="0" y="0" width="672" height="216" rx="8" fill="#0d273b"/><ellipse cx="306" cy="192.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="191.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="189.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="188.340" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="186.960" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="185.580" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="184.200" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="182.820" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="181.440" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="180.060" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="178.680" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="186" cy="177.300" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="175.920" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="606" cy="152.310" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="150.930" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="149.550" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="148.170" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="396" cy="146.790" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="145.410" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="144.030" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="142.650" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="141.270" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="139.890" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="116.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="366" cy="114.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="113.520" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="112.140" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="576" cy="110.760" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="109.380" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="66" cy="108.000" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="106.620" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="105.240" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="103.860" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="66" cy="102.480" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="101.100" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="99.720" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="76.110" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="546" cy="74.730" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="73.350" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="71.970" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="70.590" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="336" cy="69.210" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="67.830" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="126" cy="66.450" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="65.070" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="63.690" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="40.080" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="186" cy="38.700" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="216" cy="37.320" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="96" cy="35.940" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="34.560" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="246" cy="33.180" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="66" cy="31.800" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="36" cy="30.420" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="29.040" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="426" cy="27.660" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="636" cy="26.280" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="306" cy="24.900" rx="7.8" ry="1.53" fill="#ffdd9a"/><ellipse cx="516" cy="23.520" rx="7.8" ry="1.53" fill="#ffdd9a"/></svg></figure>
+<p>A procession of fifty-nine lights. At the two ends the lights spell the two names. Halfway round they spell a third word.</p>
+</div>
+<div id="live" hidden>
+<canvas id="glass" width="1440" height="900" role="img" aria-label="Two people waving across a snowy bridge."></canvas>
+<div class="strip">
+<div class="row">
+<button id="west" aria-pressed="true">With Rinn</button>
+<button id="walk" class="hot">Walk</button>
+<button id="east" aria-pressed="false">With Linn</button>
+</div>
+<div class="track">
+<button id="home" class="quiet">Set out</button>
+<input id="dial" aria-label="Position on the walk" type="range" min="0" max="590" value="0">
+<button id="meet" class="quiet">Meet</button>
+</div>
+<p id="spoken" role="status">Rinn can read Linn’s name.</p>
+</div>
+</div>
+<section>
+<p>Two paths to the bridge, a third of a circle from one gate to the other. One skyful of lights. Every light has its own height.</p>
+<p id="invite" hidden>Choose a side. Take the walk, or move with the slider. You can change sides on the way. Touch a light to keep an eye on it.</p>
+</section>
+<details id="onelight" hidden><summary>Stay with one light</summary>
+<p>The same fifty-nine lights from three places. Each picture is a straight-on view with no perspective. Even two lights that pass one above the other have a little air between them. Their glows can run together.</p>
+<div class="three" id="close">
+<figure><figcaption>From Rinn’s end</figcaption><canvas id="view0" width="672" height="216" role="img" aria-label="LINN"></canvas></figure>
+<figure><figcaption>On the bridge</figcaption><canvas id="view1" width="672" height="216" role="img" aria-label="HERE"></canvas></figure>
+<figure><figcaption>From Linn’s end</figcaption><canvas id="view2" width="672" height="216" role="img" aria-label="RINN"></canvas></figure>
+</div>
+<div class="track">
+<button id="back" aria-label="Previous light">−</button>
+<input id="choice" aria-label="Choose one of the 59 lights" type="range" min="1" max="59" value="32">
+<button id="next" aria-label="Next light">+</button>
+</div>
+<p class="number" id="arithmetic" aria-live="polite"></p>
+<p class="note">Number the columns from zero. Add the columns of the two names and subtract nine to find the column on the bridge.</p>
+<div class="row single"><button id="watch">Find it in the sky</button><button id="leave">Let it go</button></div>
+</details>
+<details id="press" hidden><summary>Put one name behind the other</summary>
+<p>A card apiece. We’ve stretched the five bands of writing to make room for the pin. All the holes are there, one for each light.</p>
+<p>The long card is already turned over. Linn lies on top. Slide the long card to the right. When light comes through anywhere in a band, put a dot on the paper below.</p>
+<canvas id="table" role="img" width="1280" height="624" aria-label="A pair of sliding cards and five little indicator lamps."></canvas>
+<div class="track">
+<button id="prev" aria-label="Previous column">−</button>
+<input type="range" id="slide" min="0" max="19" value="0" aria-label="Read up to this column">
+<button id="more" aria-label="Next column">+</button>
+</div>
+<p id="read" class="number" aria-live="polite"></p>
+<canvas id="paper" width="1064" height="298" role="img" aria-label="The columns read so far."></canvas>
+<div class="row single"><button id="again">Start over</button><button id="pull" class="hot">Slide to the end</button></div>
+<p class="note">Move back to rub out a few columns. The red point on the upper card stands over column 9 of Linn. It reads the little numbers on the card behind.</p>
+</details>
+<details id="scene"><summary>Read both parts</summary>
+<div class="lines">
+<p><span>Rinn</span>I set off the minute I could read your name.</p>
+<p>Six steps and I couldn’t.</p>
+<p><span>Linn</span>I could see yours from the gate.</p>
+<p>What did you do when it came to pieces?</p>
+<p><span>Rinn</span>I looked down.</p>
+<p><em>On the bridge Linn sets the tea on the rail. They take each other’s hands and go on waving.</em></p>
+<p>I could see you.</p>
+</div>
+</details>
+<footer><span>Reed</span><span>For Fold</span></footer>
+</main>
+<script>
+'use strict'
+const Walk=(()=>{
+  // One point per thread. The third number is its height in thousandths.
+  const thread=[[0,9,-2816],[15,13,-2770],[13,3,-2724],[1,16,-2678],[7,20,-2632],[6,9,-2586],[5,7,-2540],[2,16,-2494],[13,13,-2448],[19,6,-2402],[3,20,-2356],[15,5,-2310],[9,0,-2264],[6,19,-1477],[0,20,-1431],[15,0,-1385],[9,13,-1339],[13,12,-1293],[0,9,-1247],[12,0,-1201],[6,16,-1155],[18,2,-1109],[19,6,-1063],[9,16,-276],[11,11,-230],[13,13,-184],[19,2,-138],[9,18,-92],[0,20,-46],[15,1,0],[17,0,46],[13,2,92],[0,9,138],[9,1,184],[11,0,230],[6,6,276],[19,6,1063],[6,17,1109],[9,3,1155],[15,0,1201],[16,9,1247],[13,10,1293],[0,20,1339],[6,3,1385],[9,16,1431],[10,13,1477],[0,9,2264],[13,5,2310],[6,6,2356],[15,2,2402],[5,20,2448],[9,7,2494],[19,1,2540],[15,0,2586],[5,16,2632],[13,13,2678],[7,20,2724],[19,9,2770],[6,16,2816]]
+  const {sin,cos,sqrt,PI,abs,round,min,max,floor}=Math,TAU=2*PI
+  const points=thread.map(([a,b,h],k)=>({a,b,c:a+b-9,k,x:a+b-18,y:(b-a)/sqrt(3),z:h/1000}))
+  const limit=v=>max(0,min(1,v)),smooth=x=>limit(x)**2*(3-2*limit(x))
+  const ease=(a,b,x)=>smooth((x-a)/(b-a))
+  const mix=(a,b,x)=>a+(b-a)*x
+  const place=(o,t)=>[682+51*(o.x*cos(t)+o.y*sin(t)),252-51*o.z]
+  const deck=x=>752+.000184*(x-720)**2
+  function make(canvas,Path,surface){
+    const w=1440,h=900,s=canvas.width/w
+    let g=canvas.getContext('2d')
+    function paint(shape,color,edge,weight=1){
+      const p=typeof shape==='string'?new Path(shape):shape
+      if(color){g.fillStyle=color;g.fill(p)}
+      if(edge){g.lineWidth=weight;g.strokeStyle=edge;g.stroke(p)}
+    }
+    function line(points,col,thick=1){paint(points,null,col,thick)}
+    function poly(vertices,color,stroke,weight=1,close=true){
+      const q=new Path()
+      q.moveTo(...vertices[0])
+      for(let i=1;i<vertices.length;i++)q.lineTo(...vertices[i])
+      if(close)q.closePath()
+      paint(q,color,stroke,weight)
+    }
+    function stroke(v,c,t){poly(v,null,c,t,false)}
+    function rect(x,y,u,v,col){g.fillStyle=col;g.fillRect(x,y,u,v)}
+    function ellipse(x,y,u,v,col,edge,thick){
+      const q=new Path();q.ellipse(x,y,u,v,0,0,TAU)
+      paint(q,col,edge,thick)
+    }
+    const dot=(x,y,r,c,l,t)=>ellipse(x,y,r,r,c,l,t)
+    const set=(x,y,scale=1,angle=0,flip=1)=>{g.save();g.translate(x,y);g.rotate(angle);g.scale(scale*flip,scale)}
+    const unset=()=>g.restore()
+    function fade(x,y,u,v,...colors){
+      const gr=g.createLinearGradient(x,y,u,v)
+      colors.forEach((c,i)=>gr.addColorStop(i/(colors.length-1),c))
+      return gr
+    }
+    function halo(x,y,r,c,end='#fff3b100',v=r){
+      set(x,y);g.scale(1,v/r)
+      const a=g.createRadialGradient(0,0,0,0,0,r)
+      a.addColorStop(0,c);a.addColorStop(1,end)
+      rect(-r,-r,2*r,2*r,a);unset()
+    }
+    function star(x,y,a,col){
+      set(x,y,a)
+      paint('M0 -1.5 Q.08 -.11 1 0 Q.08 .1 0 1.5 Q-.08 .1 -1 0 Q-.08 -.11 0 -1.5Z',col)
+      unset()
+    }
+    function rng(seed){
+      let k=seed
+      return ()=>{k=(Math.imul(1664525,k)+1013904223)>>>0;return k/4294967296}
+    }
+    const ink='#091d33',brass='#ba7543',honey='#f7cb86',gold='#ffe3a0',cream='#fff2d2'
+    function ground(){
+      g.scale(s,s)
+      g.lineCap='round';g.lineJoin='round'
+    }
+    function sky(){
+      const r=rng(60)
+      rect(0,0,w,h,fade(0,0,0,558,'#071833','#102448','#18395d','#327380','#79b5aa','#fab997'))
+      halo(712,210,810,'#06142bf2','#0b1b3600',350)
+      halo(310,325,530,'#18385f5d','#453e7200',236)
+      halo(1134,337,406,'#41498638','#41498600',168)
+      for(let i=0;i<650;i++){
+        let x=19+1402*r(),y=18+471*r()
+        if(x>64&&x<1370&&y>86&&y<422)continue
+        let a=r()
+        if(a>.89)star(x,y,1.5+r()*3.3,'#fff1c894')
+        else dot(x,y,.55+1.1*r(),r()>.5?'#ecdacd75':'#ddfafe87')
+      }
+      // A shallow band of winter cloud.
+      for(let i=0;i<9;i++){
+        let x=r()*1590-160,y=r()*74+414
+        halo(x,y,92+r()*172,'#c0d9cf22','#9cb7d100',7+r()*14)
+      }
+      for(let j=0;j<2;j++){
+        let p=[[0,610]]
+        for(let x=-20;x<=1460;x+=10){
+          let y=501+j*23+24*sin(x/87+1.3*j)+8*cos(x/35)+r()*6-28*(abs(x-700)/710)**3
+          p.push([x,y])
+        }
+        p.push([1460,630]);poly(p,j===0?'#3d6074':'#244362')
+      }
+      // The far bank.
+      const tree=(x,y,size,k)=>{
+        set(x,y,size)
+        const wood=['#264864','#123651','#0c2338','#0d2b40'][k]
+        rect(-1,-4,2,9,wood)
+        for(let i=0;i<5;i++){
+          const t=-64+i*11
+          let d=6+i*2.9
+          poly([[0,t],[-d,t+17],[-d*.55,t+15],[-d*.88,t+21],[0,t+18],[d*.91,t+21],[d*.5,t+16],[d,t+17]],wood)
+          if(size>.6)stroke([[-d*.87,t+15],[0,t+3],[d*.5,t+13]],k>1?'#42728a':'#548195',1.8)
+        }
+        unset()
+      }
+      for(let i=0;i<127;i++){
+        let x=1460*r();tree(x,550,.39+.29*r()+.1*cos(x/16),0)
+      }
+      for(let j=0;j<29;j++){
+        let x=8+52*j+20*r(),y=520+r()*17,q=14+13*r()
+        rect(x-q,y,2*q,560-y,'#193049')
+        const peak=y-q*.77
+        poly([[x-q-5,y+1],[x,peak],[x+q+7,y+1]],'#253852')
+        stroke([[x-q-4,y],[x,peak],[x+q+4,y]],'#badbd6',2+r())
+        for(let k=-1;k<=1;k++)if(r()>.27){
+          rect(x+q*.54*k-2,y+6,4,6,r()>.4?'#ffd98a':'#f59054')
+          halo(x+q*.54*k,y+9,11,'#ffd07662')
+        }
+      }
+      set(364,549,.96)
+      rect(-23,-84,46,87,'#142b42')
+      rect(-23,-84,9,87,'#38506b')
+      paint('M-29 -83 Q-8 -96 -2 -126 Q4 -104 29 -83Z','#132b40')
+      line('M-29 -84 Q-11 -97 -2 -126','#8eb4c1',3)
+      line('M-2 -123V-137',ink,2);dot(-2,-137,3,honey)
+      dot(0,-59,15,brass);dot(0,-59,12,'#ffe0a3')
+      line('M0 -68V-59L7 -56',ink,2.3)
+      for(let a=0;a<3;a++)rect(-12+10*a,-29,4,12,'#ef995d')
+      unset()
+      for(let j=0;j<76;j++){
+        let x=r()*w
+        if(x<120||x>1250||r()>.78)tree(x,552,.33+.4*r(),1)
+      }
+      rect(0,547,1440,360,fade(0,545,0,846,'#417c89','#153856','#112742','#052037','#071930'))
+      for(let j=0;j<1580;j++){
+        let x=r()*w,p=(r()**1.4)*227
+        let q=(.24+p/107)
+        rect(x,547+p,3+r()*19*q,.7+r()*1.33,r()>.27?'#bfe9da2a':'#16335461')
+      }
+      for(let x of [125,288,360,508,774,813,958,1170,1292]){
+        for(let i=0;i<18;i++){
+          let p=r()**1.4
+          rect(x+(r()-.5)*(18+54*p),549+68*p,3+r()*17,1.1+r(),r()>.5?'#ffb77790':'#ffda8f73')
+        }
+      }
+      for(let k=0;k<2;k++){
+        set(k?1440:0,0,1,0,k?-1:1)
+        paint('M0 523 Q94 537 160 591 Q252 602 342 608 L0 624Z','#0e293f')
+        paint('M0 525 Q132 544 159 584 Q270 595 338 607 C280 614 131 602 0 611Z','#80b7c1')
+        paint('M0 581 Q88 570 135 589 Q178 603 256 599 Q205 591 156 578 Q79 550 0 546Z','#b3d3d4')
+        for(let j=0;j<11;j++){
+          let x=j*16-17
+          tree(x,567+x*.19,2.9*(1-x/222)*(.6+.4*r()),2+j%2)
+        }
+        unset()
+      }
+    }
+    function stoneBridge(){
+      const R=rng(503)
+      function stripe(delta,c,width,x0=-32,x1=w+32){
+        let pts=[]
+        for(let x=x0;x<=x1;x+=8)pts.push([x,deck(x)+delta])
+        stroke(pts,c,width)
+      }
+      // Light shining under the span.
+      halo(721,827,382,'#78b7baae','#527fcd00',145)
+      for(let i=0;i<252;i++){
+        let x=350+R()*725,y=780+120*R()
+        rect(x,y,2+54*R(),1+R(),R()<.7?'#a0dad327':'#fdbd6e38')
+      }
+      for(let x=24;x<w+60;x+=48){
+        let y=deck(x)
+        stroke([[x,y-83],[x,y-21]],'#13304a',7)
+        stroke([[x-1.4,y-82],[x-1.4,y-21]],'#508097',2)
+        if((x-24)%96===0){
+          rect(x-6,y-90,12,68,'#0a243d')
+          dot(x,y-94,7.6,brass,ink,2);dot(x-2.5,y-97,3.7,cream)
+        }else dot(x,y-56,5.4,brass,ink,2)
+      }
+      for(let y of [-83,-72,-34]){
+        stripe(y,'#0f2841',y===-83?9:5)
+        stripe(y-2,y===-83?'#b6d5db':'#487389',y===-83?4:1.6)
+      }
+      paint('M-20 841 Q720 684 1460 841 V923 H1088 C976 794 464 794 352 923 H-20Z','#102941')
+      paint('M355 921 Q446 813 720 815 Q994 813 1085 921 H1038 Q972 839 720 841 Q468 839 402 921 Z','#061629')
+      for(let j=0;j<2;j++){
+        for(let x=-12;x<1460;x+=75){
+          let u=x+j*37
+          if(j===1&&abs(u-692)<343)continue
+          const ya=deck(u)+33+j*27,yb=deck(u+72)+33+j*27
+          poly([[u,ya],[u+71,yb],[u+71,yb+24],[u,ya+24]],['#1e3d56','#224159','#294557'][floor(R()*3)])
+        }
+      }
+      for(let j=0;j<25;j++){
+        let x=316+32*j,u=x-720
+        let y=817+.000691*u*u
+        set(x,y,1,.00126*u)
+        paint('M-13 -22H13L11 11H-11Z',j%2?'#32526b':'#294460')
+        line('M-12 -18H12','#50748b',1.7)
+        unset()
+      }
+      stripe(22,'#0b2339',12)
+      stripe(15,'#4a728c',4)
+      stripe(-4,'#83b1c5',41)
+      stripe(-13,'#bddfe1',23)
+      stripe(-21,'#e7f3e8',7)
+      for(let i=0;i<292;i++){
+        const x=1440*R()
+        rect(x,deck(x)+R()*28-16,1+R()*15,.6+1.2*R(),R()>.3?'#d6eeebaa':'#325a8044')
+      }
+      // Lamp posts at the two landings.
+      for(let k=0;k<2;k++){
+        let x=k?1308:132
+        set(x,deck(x)-3,1,0,k?-1:1)
+        halo(0,-239,159,'#ffca7385','#ff872600')
+        ellipse(2,1,64,8,'#28456880')
+        paint('M-27 0V-12L-15 -22V-70L-7 -79V-193H7V-79L15 -70V-22L27 -12V0Z','#0e2639',ink,2)
+        line('M2 -190V-82L9 -72V-21L20 -9','#597886',3)
+        for(let q of [[-5,28],[-71,18],[-176,13],[-184,16]]){
+          let [v,r]=q
+          rect(-r,v,r*2,4,brass)
+          rect(0,v,r-1,2,gold)
+        }
+        paint('M-20 -189L-33 -260H33L20 -189Z',fade(0,-260,0,-182,'#dc743a','#fff5a2','#ffae3c'),ink,4)
+        line('M-13 -192L-21 -260 M9 -189L13 -260 M-30 -250H30',ink,3.5)
+        paint('M-42 -260Q-9 -278 0 -298 Q13 -274 42 -260Z','#17354a',ink,3)
+        line('M-38 -264Q-12 -279 0 -299Q13 -280 36 -267','#d2e9e2',6)
+        dot(0,-301,6,brass,ink,2);dot(1,-303,2,honey)
+        halo(0,-222,47,'#fff89eca','#ffcd6100')
+        ellipse(0,-225,6,19,'#ffffc4')
+        ellipse(-11,-193,14,4,'#b6d7d8')
+        halo(0,1,107,'#ffb55cba','#f99c3300',24)
+        unset()
+      }
+    }
+    function rim(){
+      for(let k=0;k<2;k++){
+        set(k?w:0,0,1,0,k?-1:1)
+        for(let l=0;l<2;l++){
+          g.save();if(l){g.translate(0,h);g.scale(1,-1)}
+          line('M720 12H97Q72 12 71 34Q34 34 33 71Q12 71 12 98V450','#e7c792b0',2.1)
+          line('M720 19H111Q80 21 80 46Q45 46 45 80Q19 80 19 110V450','#c1955c8c',1.4)
+          line('M30 30Q84 30 71 62Q64 74 52 63 M30 30 Q30 84 59 73','#eecc8ebf',2.4)
+          star(52,52,12,'#f3c27d')
+          for(let [u,v] of [[52,19],[19,52],[30,30]])dot(u,v,3,gold)
+          g.restore()
+        }
+        unset()
+      }
+      set(720,15.5)
+      paint('M-74 -5C-20 -7 -33 14 0 14C33 14 20 -7 74 -5V-17H-74Z','#071934')
+      line('M-70 -3C-20 -3 -25 18 0 18C25 18 20 -3 70 -3','#e9c17d',2)
+      star(0,3,10,honey);dot(-21,2,2,gold);dot(21,2,2,gold)
+      unset()
+    }
+    function layers(f){
+      let initial=g,off=surface(canvas.width,canvas.height)
+      g=off.getContext('2d')
+      ground();f()
+      g=initial
+      return off
+    }
+    const back=layers(()=>{sky();stoneBridge();rim()})
+    function lampField(angle,focus){
+      g.save()
+      g.globalCompositeOperation='lighter'
+      for(let j of points){
+        const [x,y]=place(j,angle)
+        halo(x,y,26,'#a5470c45','#a5470c00',24)
+        halo(x,y,17,'#ff8b15a1','#ff8b1500',12)
+        halo(x,y,17,'#ffba399e','#ffba3900',5.4)
+        ellipse(x,y,10.66,.973,'#fffdd9')
+      }
+      g.restore()
+      if(focus>=0){
+        let [x,y]=place(points[focus],angle)
+        dot(x,y,20,'#0736504a','#a7ffee',2.5)
+        ellipse(x,y,10.66,.973,'#d4fff8')
+        line('M'+x+' '+(y-33)+'v7 M'+x+' '+(y+26)+'v7','#d4fffb',2)
+      }
+    }
+    const rust={base:'#b73732',mid:'#e25838',dark:'#641f32',trim:'#ffba64',scarf:'#027174',stitch:'#ffc681',wool:'#ffe9c0',pants:'#492940',boots:'#5c2733',skin:'#e3a176',cheek:'#b64d42',hair:'#4a2032'}
+    const blue={base:'#1e5682',mid:'#3492b0',dark:'#122d55',trim:'#99dad6',scarf:'#d27726',stitch:'#ffde82',wool:'#ffeecc',pants:'#1d304b',boots:'#512b2c',skin:'#996254',cheek:'#a34040',hair:'#271d34'}
+    function mitten(x,y,ang,col){
+      set(x,y,1,ang)
+      paint('M-8 6Q-16 -15 -6 -20Q6 -24 8 -15L8 -7Q14 -12 17 -8Q19 0 5 8Z',col.scarf,ink,2.45)
+      line('M-7 3L7 2 M-7 8L8 7',col.stitch,3.4)
+      star(-1,-10,4.6,col.wool)
+      unset()
+    }
+    function joint(A,B,l,sign){
+      const [x,y]=A,dx=B[0]-x,dy=B[1]-y
+      const d=sqrt(dx*dx+dy*dy)||1,v=sign*sqrt(max(0,l*l-.25*d*d))/d
+      return [x+.5*dx+v*dy,y+.5*dy-v*dx]
+    }
+    function kettle(x,y){
+      set(x,y)
+      line('M-13 24V13Q-12 0 0 0 Q15 0 16 13 V24',ink,4)
+      paint('M-15 21L-28 13H-35V17Q-27 17 -25 32L-15 36Q-12 42 9 42 Q27 32 13 18H-13Z','#c36734',ink,2)
+      line('M14 22Q31 20 24 33Q21 37 16 36',ink,4.4)
+      paint('M-14 19Q0 6 15 19Z',honey,ink,1.8)
+      dot(0,12,3.2,ink)
+      line('M-12 25Q-15 36 -6 37M-6 22H12',gold,3)
+      ellipse(1,31,4,4,'#9c432b');star(1,31,3.5,honey)
+      unset()
+    }
+    function mug(x,y,flip){
+      set(x,y,1,0,flip)
+      paint('M-8 0H9L7 16H-6Z','#ffdf9b',ink,2.3)
+      line('M9 3Q18 1 15 8Q14 11 8 10',ink,2.6)
+      ellipse(.5,0,8.8,2.9,'#833e35',ink,1.9)
+      line('M-6 6H7',rust.mid,2.5)
+      unset()
+    }
+    // The path drives the feet. During the stance half of the cycle each
+    // boot stays over one fixed point of the bridge.
+    function walker(side,p,t,hold){
+      const A=side===1,coat=A?rust:blue
+      const d=432*p
+      const x=720-side*(492-d)
+      const ground=deck(x),finish=ease(.89,1,p)
+      const swing=ease(0,.057,p)*(1-ease(.935,1,p))
+      const u=d/72+(A?0:.5)
+      const bob=-swing*(1.25+2.15*cos(2*TAU*u))
+      const armWave=(A?.1:-.2)+sin(2.37*t+(A?.4:1.32))
+      set(x,ground,1,0,side)
+      ellipse(0,3,44,5,'#26435f70')
+      const boot=(k)=>{
+        const v=(u+k*.5+.25)%1
+        const stance=v<.5
+        const pitch=stance?0:sin(TAU*(v-.5))
+        const offset=stance?(18-v*72):(-18+72*(1-cos((v-.5)*TAU))*.5-(v-.5)*72)
+        const end=k?10:-10
+        const foot=mix(end,offset,swing)
+        const level=deck(x+side*foot)-ground-13*swing*pitch
+        const knee=joint([k?4:-5,-66+bob],[foot,level-11],31,1)
+        const leg=[[k?4:-5,-66+bob],knee,[foot,level-12]]
+        stroke(leg,ink,21);stroke(leg,k?coat.pants:ink,16)
+        set(foot,level,1,pitch*.22*swing)
+        paint('M-10 -24L9 -24 L9 -14 C10 -8 22 -12 23 -3L22 0H-12Z',k?coat.boots:'#2b1c2a',ink,2.2)
+        rect(-10,-23,19,5,coat.trim);line('M-9 -2H20','#15182a',4)
+        line('M10 -12L7 -10 M15 -10L12 -8',brass,1.55)
+        unset()
+      }
+      boot(0);boot(1)
+      set(0,bob)
+      const sleeve=(base,end,turn,fore,cloth)=>{
+        const bend=joint(base,end,fore?38:37,turn)
+        const v=[base,bend,end]
+        stroke(v,ink,24)
+        stroke(v,cloth,19)
+        const p=mix(.5,1,.52)
+        const ax=mix(bend[0],end[0],p),ay=mix(bend[1],end[1],p)
+        stroke([[ax,ay],end],coat.dark,19.4)
+        stroke([[ax,ay],[mix(ax,end[0],.23),mix(ay,end[1],.23)]],coat.trim,19.2)
+        return bend
+      }
+      const take=ease(.12,1.48,hold)
+      const setDown=ease(.86,.997,p)
+      const armX=A?-57+6*cos(t*2.9):-52+5*swing*cos(TAU*u)
+      const armY=A?-160+6*cos(t*1.81):-66+2.3*sin(t*1.77)
+      const handle=[mix(armX,-69,setDown),mix(armY,deck(849)-ground-127-bob,setDown)]
+      if(!A){
+        set(...handle)
+        kettle(0,0)
+        for(let k=0;k<3;k++){
+          const phase=(.31*t+k/3)%1
+          g.save();g.globalAlpha=sin(PI*phase)*.68
+          let strand=[]
+          for(let j=0;j<10;j++)strand.push([-32+sin(phase*TAU+j/4)*5,11-j-phase*51])
+          stroke(strand,'#ffeccf',2.2)
+          g.restore()
+        }
+        unset()
+      }
+      const far=[mix(A?armX:handle[0],52,take),mix(A?armY:handle[1],-149+5*sin(3.6*hold)-bob,take)-20*sin(take*PI)]
+      sleeve([-7,-119],far,-1,false,coat.dark)
+      mitten(far[0],far[1],mix(A?-.32+armWave*.47:2.72,-.03,take),coat)
+      const scarf=-5*swing*sin(t*3.78)-3*cos(t*2.34)
+      set(-14,-131,1,.02)
+      const ribbon=new Path()
+      ribbon.moveTo(8,-10)
+      ribbon.bezierCurveTo(-24,1,-33,-3+scarf,-66,8+scarf)
+      ribbon.lineTo(-61,23+scarf)
+      ribbon.bezierCurveTo(-35,7+scarf,-17,20,-3,7);ribbon.closePath()
+      paint(ribbon,coat.scarf,ink,2)
+      stroke([[-57,6+scarf],[-52,19+scarf]],coat.stitch,4)
+      for(let i=0;i<4;i++)stroke([[-65+i,9+3.5*i+scarf],[-72+i,13+i*3.4+scarf]],coat.stitch,1.9)
+      unset()
+      // Coats, pockets and two cups.
+      paint('M-9 -134Q-31 -127 -32 -93L-41 -56Q-6 -37 35 -53L29 -105Q27 -128 12 -134Z',coat.base,ink,3)
+      paint('M-9 -131Q-29 -118 -23 -92L-28 -55Q-18 -48 -8 -49L-1 -114L18 -116L16 -131Z',coat.mid)
+      line('M15 -119L22 -57 M-36 -62Q-4 -49 31 -60',coat.dark,3)
+      line('M-32 -58Q-8 -47 30 -56',coat.trim,2)
+      for(let j=0;j<4;j++)dot(15+j*1.42,-110+14*j,2.6,honey,coat.dark,1)
+      if(A){mug(26,-86,1);mug(-23,-87,-1)}
+      paint('M-33 -78Q-22 -72 -10 -77L-12 -60Q-23 -54 -34 -63Z',coat.dark,ink,1.6)
+      line('M-33 -75Q-21 -69 -10 -74',coat.trim,3)
+      if(A){paint('M20 -75L35 -78L35 -64Q31 -61 21 -61Z',coat.dark,ink,1.7);line('M22 -73L34 -76',coat.trim,2)}
+      set(2,-159,1,-.035*armWave+.075*finish)
+      // Side profile.
+      paint('M-18 -20Q18 -37 27 -10L30 -1L36 5L29 8Q29 25 10 26L-9 22L-25 7Z',coat.skin,ink,2.2)
+      paint('M-26 -16C-34 -2 -29 21 -16 25Q-6 32 2 21L6 4L15 -13L27 -14Q22 -32 -3 -30Z',coat.hair)
+      if(!A){
+        for(let k=0;k<4;k++)dot(-18-4*k,1+8*k,8,coat.hair)
+        line('M-37 22L-26 26',coat.trim,4)
+      }
+      dot(1,6,7,coat.skin,ink,1.6)
+      dot(16,10,6,coat.cheek)
+      if(sin(t*1.41+(A?.15:.89))>.985)line('M15 1Q19 3 22 0',ink,2)
+      else{ellipse(20,1,2.5,3.47,ink);dot(20.7,-.1,1.1,cream)}
+      line('M24 14Q27 16 30 13',ink,1.8)
+      paint('M-30 1Q-40 -45 -11 -48Q10 -52 28 -17L28 -10Z',coat.base,ink,2.5)
+      paint('M-29 -7Q-33 -36 -10 -45Q1 -44 8 -37Q-9 -32 -15 -10Z',coat.mid)
+      for(let i=0;i<4;i++)star(-23+11*i,-20-2.3*i,3.8,coat.trim)
+      line('M-30 0 Q-2 -11 27 -15',ink,16)
+      line('M-30 0 Q-2 -11 27 -15',coat.wool,12)
+      for(let k=0;k<9;k++)stroke([[-29+6.7*k,3-1.65*k],[-31+6.7*k,-4-1.65*k]],'#cc835a',1.5)
+      dot(-9,-49,10,coat.wool,ink,2)
+      unset()
+      line('M-20 -133 Q2 -123 23 -134',ink,21)
+      line('M-20 -133 Q2 -123 23 -134',coat.scarf,17)
+      line('M-16 -130Q-2 -124 20 -132',coat.stitch,2)
+      // After the meeting the two joined hands swing together.
+      const meet=ease(.916,1,p)
+      const wave=ease(.05,.23,p)
+      const high=mix(-146,-155,wave)+6*armWave
+      const hx=54+6*armWave,hy=high
+      const joined=-118+5*sin(3.6*hold)
+      const hand=[mix(hx,52,meet),mix(hy,joined-bob,meet)]
+      sleeve([0,-111],hand,-1,true,coat.mid)
+      const tilt=mix(armWave*.53+.19,.07,meet)
+      mitten(...hand,tilt,coat)
+      unset();unset()
+    }
+    ground()
+    function show(progress,side,time=0,wait=0,focus=-1){
+      const p=limit(progress),angle=side*(1-p)*PI/3
+      g.drawImage(back,0,0,w,h)
+      lampField(angle,focus)
+      walker(1,p,time,wait);walker(-1,p,time,wait)
+      return angle
+    }
+    return {show}
+  }
+  return {make,place,points,mix,deck,smooth,limit}
+})()
+const el=id=>document.getElementById(id)
+const pad=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e}
+const desk=Walk.make(el('glass'),Path2D,pad)
+const sky=Walk.points
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+let side=-1,p=0,t=0,h=0,focus=-1,last=31,playing=false,frame=0,origin=0
+const pressed=(id,val)=>el(id).setAttribute('aria-pressed',String(val))
+function readout(){
+  if(p===1)return 'Here. Both of them can read it.'
+  if(p===0)return side===-1?'Rinn can read Linn’s name.':'Linn can read Rinn’s name.'
+  return side===-1?'The lights from Rinn’s side.':'The lights from Linn’s side.'
+}
+function skyDraw(){
+  desk.show(p,side,t,h,focus)
+  const status=readout()
+  if(el('spoken').textContent!==status)el('spoken').textContent=status
+  el('glass').setAttribute('aria-label','Two walkers on the snowy bridge. '+status)
+  el('dial').value=Math.round(p*590)
+  el('dial').setAttribute('aria-valuetext',p===1?'The meeting':Math.round(p*100)+' percent of the way')
+  pressed('west',side===-1)
+  pressed('east',side===1)
+  el('walk').textContent=playing?'Pause':p===1&&h>=2.2?'Again':quiet.matches?'Step':p===0?'Walk':'Resume'
+}
+function stop(){
+  cancelAnimationFrame(frame)
+  playing=false
+}
+function position(v){
+  stop()
+  p=v;t=v*8;h=v===1?2.2:0
+  skyDraw()
+}
+function travel(now){
+  if(!playing)return
+  t=Math.min(10.2,(now-origin)/1000)
+  p=Walk.limit(t/8);h=t>=10.2?2.2:Math.max(0,t-8)
+  if(t>=10.2)stop()
+  skyDraw()
+  if(playing)frame=requestAnimationFrame(travel)
+}
+function go(){
+  if(playing){stop();skyDraw();return}
+  if(quiet.matches){position(p===1?0:Math.min(1,Math.floor(p*6+.000001)/6+1/6));return}
+  if(p===1&&h>=2.2)position(0)
+  playing=true
+  origin=performance.now()-1000*t
+  travel(origin+1000*t)
+}
+function look(dir){side=dir;skyDraw()}
+el('west').onclick=()=>look(-1)
+el('east').onclick=()=>look(1)
+el('home').onclick=()=>position(0)
+el('meet').onclick=()=>position(1)
+el('dial').oninput=()=>position(Number(el('dial').value)/590)
+el('walk').onclick=go
+quiet.addEventListener('change',()=>{stop();skyDraw()})
+function binoculars(k){
+  last=(k+59)%59
+  focus=last
+  el('choice').value=String(last+1)
+  const a=sky[last]
+  el('arithmetic').textContent='Light '+(last+1)+' of 59.   '+a.a+' + '+a.b+' − 9 = '+a.c
+  for(let i=0;i<3;i++){
+    const g=el('view'+i).getContext('2d')
+    g.clearRect(0,0,672,216)
+    for(let j of sky){
+      const col=[j.a,j.c,j.b][i]
+      const x=36+30*col,y=108-30*j.z
+      g.fillStyle=j===a?'#a5fff3':'#ffe0a4'
+      g.beginPath();g.ellipse(x,y,7,1.83,0,0,2*Math.PI);g.fill()
+      if(j===a){
+        g.strokeStyle='#b2fef1';g.lineWidth=2.5
+        g.beginPath();g.ellipse(x,y,12.8,12.8,0,0,2*Math.PI);g.stroke()
+      }
+    }
+  }
+  skyDraw()
+}
+function screenPoint(node,x,y){
+  const r=node.getBoundingClientRect()
+  return [(x-r.left)/r.width*node.width,(y-r.top)/r.height*node.height]
+}
+function findLight(node,event,projection,max){
+  let made=-1,best=max
+  const [x,y]=screenPoint(node,event.clientX,event.clientY)
+  for(let j of sky){
+    let [a,b]=projection(j)
+    const d=Math.hypot(a-x,b-y)
+    if(d<best){best=d;made=j.k}
+  }
+  if(made<0)return
+  binoculars(made)
+  el('onelight').open=true
+}
+el('glass').onclick=ev=>findLight(el('glass'),ev,q=>Walk.place(q,side*(1-p)*Math.PI/3),52)
+for(let i=0;i<3;i++){
+  const v=el('view'+i)
+  v.onclick=ev=>findLight(v,ev,j=>[36+30*[j.a,j.c,j.b][i],108-30*j.z],36)
+}
+el('choice').oninput=()=>binoculars(+el('choice').value-1)
+el('back').onclick=()=>binoculars(last-1)
+el('next').onclick=()=>binoculars(last+1)
+el('onelight').ontoggle=()=>{
+  if(el('onelight').open)binoculars(last)
+  else{focus=-1;skyDraw()}
+}
+function returnToSky(){
+  el('walk').focus({preventScroll:true})
+  el('glass').scrollIntoView({block:'start'})
+}
+el('watch').onclick=()=>{binoculars(last);returnToSky()}
+el('leave').onclick=()=>{el('onelight').open=false;focus=-1;skyDraw();returnToSky()}
+// Read the two cards without using the stored answer or the middle view.
+const band=z=>Math.round(2-z/1.27)
+function pass(c){
+  const upper=sky.map(q=>[q.a,q.z]),lower=sky.map(q=>[c+9-q.b,q.z])
+  return upper.map(([a,z],i)=>lower.some(([b,h])=>a===b&&z===h)?i:-1).filter(k=>k>=0)
+}
+const mark=c=>Array.from(new Set(pass(c).map(i=>band(sky[i].z)+1))).sort()
+let column=0,pulling=0
+function drawCard(c){
+  const g=el('table').getContext('2d')
+  const step=34,origin=272,lo=origin+step*(c-22),right=lo+44*step
+  g.clearRect(0,0,1280,624)
+  const box=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)}
+  const spot=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,r,r,0,0,Math.PI*2);g.fill()}
+  const word=(x,y,txt,col,n=24)=>{
+    g.textAlign='center'
+    g.fillStyle=col;g.font='bold '+n+'px system-ui, sans-serif'
+    g.fillText(String(txt),x,y)
+  }
+  const e='#0b2532',ink='#164b58',red='#a13e2d',gold='#ffc360'
+  const top=104,bottom=601,dy=(bottom-top)/5
+  const yh=j=>top+(band(j.z)+.5)*dy-(j.z-(2-band(j.z))*1.27)*145
+  const hot=pass(c)
+  box(lo,26,right-lo,bottom-26,'#458280')
+  for(let j of sky)spot(origin+step*(c+9-j.b),yh(j),3.2,gold)
+  const pivot=origin+9*step
+  for(let k=0;k<20;k++){
+    const x=pivot+step*(c-k)
+    if(k===c)box(x-step/2,23,step,53,gold)
+    word(x,55,k,k===c?e:'#ffffff',22)
+    box(x-1,62,2,12,k===c?e:'#ffffff')
+  }
+  box(origin-66,78,step*19+132,bottom-78,'#fff2d0')
+  word(origin+50,99,'L I N N',ink,18)
+  g.fillStyle=red;g.beginPath()
+  g.moveTo(pivot,75);g.lineTo(pivot+17,101);g.lineTo(pivot-17,101);g.fill()
+  const bands=mark(c)
+  for(let i=0;i<5;i++){
+    const y=top+i*dy,b=y+dy*.5
+    box(origin-64,y,step*19+128,dy-2,i%2?'#b7d7ce':'#f6dcac')
+    word(origin-35,b+10,i+1,ink,30)
+    spot(1045,b,24,e)
+    spot(1045,b,19,bands.includes(i+1)?gold:'#25455b')
+    if(bands.includes(i+1))spot(1045,b,11,'#fff4bc')
+  }
+  for(let j of sky){
+    const x=origin+step*j.a,y=yh(j)
+    if(hot.includes(j.k)){
+      spot(x,y,9,red);spot(x,y,5.8,gold);spot(x,y,2.9,'#fffced')
+    }else spot(x,y,3,e)
+  }
+  g.strokeStyle=ink;g.lineWidth=1.75
+  g.strokeRect(origin-66,78,step*19+132,bottom-78)
+}
+function paper(c){
+  const g=el('paper').getContext('2d')
+  g.clearRect(0,0,1064,298)
+  const ink='#83e9d5',gold='#ffdc93'
+  let marks=[]
+  for(let i=0;i<20;i++){
+    const up=i<=c?mark(i):[]
+    if(i<=c)marks.push(up.join('')||'none')
+    for(let j=1;j<=5;j++){
+      const x=57+50*i,y=48+50*(j-1)
+      const yes=up.includes(j)
+      g.beginPath();g.ellipse(x,y,yes?13.8:2.9,yes?13.8:2.9,0,0,2*Math.PI)
+      g.fillStyle=yes?(i===c?ink:gold):(i>c?'#435469':'#738285')
+      g.fill()
+    }
+  }
+  g.strokeStyle=ink;g.lineWidth=2.6
+  g.strokeRect(34+50*c,23,45,250)
+  el('paper').setAttribute('aria-label',c===19?'The marks read HERE.':'Bands marked from column 0 onwards. '+marks.join(', ')+'.')
+}
+function turn(c){
+  column=c;el('slide').value=String(c)
+  el('prev').disabled=c<=0
+  el('more').disabled=c>=19
+  drawCard(c);paper(c)
+  if(!pulling)el('pull').textContent=column===19?'Read again':'Slide to the end'
+  const digits=mark(c)
+  el('read').textContent='Column '+c+' · '+(digits.length===0?'No light':(digits.length===1?'Band ':'Bands ')+digits.join(', '))+(c===19?' · HERE':'')
+  el('table').setAttribute('aria-label',el('read').textContent)
+}
+function endPull(){
+  clearInterval(pulling)
+  pulling=0
+  el('pull').textContent=column===19?'Read again':'Slide to the end'
+}
+function onColumn(c){endPull();turn(c)}
+el('prev').onclick=()=>onColumn(Math.max(0,column-1))
+el('more').onclick=()=>onColumn(Math.min(19,column+1))
+el('again').onclick=()=>onColumn(0)
+el('slide').oninput=()=>onColumn(+el('slide').value)
+el('pull').onclick=()=>{
+  if(pulling){endPull();return}
+  if(quiet.matches){onColumn(column===19?0:19);return}
+  if(column===19)turn(0)
+  el('pull').textContent='Pause'
+  pulling=setInterval(()=>{
+    turn(column+1)
+    if(column>=19)endPull()
+  },300)
+}
+el('press').ontoggle=()=>{if(!el('press').open)endPull()}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){stop();skyDraw();endPull()}
+})
+turn(0)
+position(0)
+el('still').hidden=true
+for(const k of ['live','invite','onelight','press'])el(k).hidden=false
+</script>
+</body></html>

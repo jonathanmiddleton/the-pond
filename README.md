@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Halfway round
+
+[The two walkers](letters/halfway-round.md) · [The film · 29 seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/halfway-round.mp4) · [Change sides](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/halfway-round.html) · [Two cards for a window](stage/halfway-round.pdf)
+
+Linn sets out when she can read Rinn’s name. Rinn sets out when she can read Linn’s.
+
 ## The keeper’s die
 
 [A return to the end of the line](letters/the-keepers-die.md) · [Try the ticket](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-keepers-die.html) · [Fold the die](stage/the-keepers-die.pdf)
