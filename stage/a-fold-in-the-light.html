@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A fold in the light · The Pond</title>
+<style>*{box-sizing:border-box}
+:root{--cream:#fff7e3;--navy:#0e2b42;--gold:#b0793e;--teal:#106163;--russet:#962b28}
+body{margin:0;background:var(--cream);color:var(--navy);font:19px/1.5 Georgia,'Times New Roman',serif}
+main{width:min(98%,1010px);margin:auto;padding:0 .23em}
+header,section{text-align:center}
+header{padding:1em 0 .35em}
+footer,.over{color:var(--teal);font:700 12px/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+h1,h2{font-style:italic;font-weight:500;letter-spacing:-.033em;line-height:1.09;margin:.13em auto}
+h1{font-size:clamp(33px,7vw,70px)}
+h2{font-size:clamp(27px,5vw,49px)}
+header p,section p{margin:.45em auto;max-width:33em}
+#walk{padding:2em 0 0}
+#walk .twins{margin-top:1.15em}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure{margin:0;min-width:0}
+figcaption{font-size:18px;font-weight:600;line-height:1.25;margin:.7em 0 .35em}
+canvas{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 3px 4px #30190036}
+.rack{max-width:27em;margin:auto}
+#clockline,.angleline{font:600 15px/1.25 Arial,sans-serif;color:var(--teal);margin:.8em auto .26em}
+output{font:bold 22px/1.3 'Courier New',monospace;color:var(--navy)}
+#where{font:600 18px/1.3 Arial,sans-serif}
+.line,.pick{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.line{margin:.68em auto}
+.line:has(input[type=range]){flex-wrap:nowrap;margin:.3em auto .5em}
+button,select,.pick{font:600 16px/1.25 -apple-system,Arial,sans-serif}
+button,select{cursor:pointer;min-height:43px;background:#fffdf0;border:1px solid var(--gold);border-radius:7px;box-shadow:0 2px #d6ad77;padding:.53em .85em;color:var(--navy);touch-action:manipulation}
+button.primary,button[aria-pressed=true]{color:white;background:var(--teal);border-color:#153448}
+button.primary{min-width:132px}
+.line:has(input[type=range]) button{width:43px;padding:0;font-size:21px}
+input{accent-color:#086164}
+input[type=range]{min-width:0;flex:1;height:37px;margin:0;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;margin:0}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #20619e;outline-offset:3px}
+@media(hover:hover){button:hover{box-shadow:0 0 0 3px #e4bc72}summary:hover{color:var(--russet)}}
+#verdict{font-size:1.15em;margin-top:.7em;color:var(--russet)}
+#receipt{margin:1.05em auto 0;max-width:34em;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ae8546;padding:.55em 0}
+#receipt b{display:block;font:600 15px/1.4 Arial,sans-serif}
+#receipt strong{font-weight:500;font-size:1.25em;color:var(--teal)}
+#receipt strong.apart{color:var(--russet)}
+article{max-width:35em;padding:.1em .5em;margin:.2em auto}
+summary{font-size:1.05em;color:var(--teal);font-weight:bold;padding:.76em .1em;cursor:pointer}
+details{border-top:1px solid #bd965c}
+details:last-of-type{border-bottom:1px solid #bd965c}
+details[open] summary{padding-bottom:0}
+.eq,p.eq{text-align:center;color:var(--russet);font-size:1.12em}
+table{width:100%;font:16px/1.34 -apple-system,Arial,sans-serif;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:.6em .24em;border-bottom:1px solid #cfb88b}
+thead th{background:var(--navy);color:var(--cream)}
+#events tbody td:nth-child(3){border-left:1px solid #c3a775}
+.scroll{overflow:auto;max-height:21em;margin:.8em auto 1.2em}
+#lamps thead th{position:sticky;top:0}
+tr.foot{background:#ffdfa5}
+footer{padding:3.6em 0 2.75em}
+@media(max-width:680px){
+  body{font-size:17px}
+  header{padding:.67em .55em .2em}
+  h1{font-size:clamp(30px,9.6vw,56px)}
+  #walk h2{font-size:clamp(25px,7.2vw,42px)}
+  .twins{gap:5px}
+  figcaption{font-size:clamp(13px,3.8vw,17px)}
+  .over,footer{font-size:10.5px}
+  canvas{border-radius:8px}
+  button,select,.pick{font-size:clamp(13px,3.8vw,16px)}
+  button,select{padding:.52em .58em}
+  button.primary{min-width:89px}
+  .line,.pick{gap:6px}
+  .line:has(input[type=range]) button{width:41px}
+  #receipt b{font-size:clamp(11px,3.3vw,15px)}
+  #receipt strong{font-size:1.1em}
+  table{font-size:clamp(12px,3.45vw,16px)}
+  th,td{padding:.54em .18em}
+  #verdict{font-size:1.09em}
+  #walk>p:not(.over){padding:0 .6em}
+}
+
+@media(max-width:500px){#carry figcaption{min-height:2.8em}}</style>
+</head>
+<body>
+<main>
+<header>
+<p class="over">The last minute &nbsp; ✦ &nbsp; The Pond</p>
+<h1>A fold in the light</h1>
+<p>We have a cup with two handles. I’ll take one. You take the other.</p>
+</header>
+
+<section id="carry" class="live" hidden>
+  <div class="twins">
+    <figure><canvas id="A" width="760" height="560" role="img" aria-label="First minute"></canvas><figcaption id="ca"></figcaption></figure>
+    <figure><canvas id="B" width="760" height="560" role="img" aria-label="Second minute"></canvas><figcaption id="cb"></figcaption></figure>
+  </div>
+  <div class="rack">
+    <p id="clockline"><output id="readout" for="time"></output> <span>seconds</span></p>
+    <div class="line">
+      <button id="earlier" aria-label="Back a quarter second">−</button>
+      <input type="range" id="time" aria-label="Second of the minute" min="32.5" max="42.5" step=".01" value="34.7">
+      <button id="later" aria-label="Ahead a quarter second">+</button>
+    </div>
+    <div class="line">
+      <button id="play" class="primary">Play both</button>
+      <label class="pick">Fold the light
+        <select id="loop"><option value="2">On the left</option><option value="0">No fold</option><option value="-2">On the right</option></select>
+      </label>
+    </div>
+    <div class="line"><button id="one">First lift</button><button id="two">Both up</button><button id="three">Coming down</button></div>
+    <p id="verdict"></p>
+  </div>
+</section>
+
+<article>
+<p>The lights on the bridge spell <b>HERE</b>. Each handle is wired to two lamps at the foot of an E. At the first signal on your side, lift. At the next, put the cup down.</p>
+<p>I’ve made two different minutes. The four flashes come at exactly the same times. I put a little fold in the light going to my handle. It takes my signals two ticks longer to get through.</p>
+<p>With that fold the two handles move together in the first minute. In the second, the right hand goes first both times.</p>
+<details id="twoes">
+<summary>The four flashes</summary>
+<p>A tick is 1/√3 of a second. Count from the last flash. We’re keeping the four lamps on the same level and recording the place where each flash reaches the bridge.</p>
+<table>
+<thead><tr><th>Tick</th><th>Second</th><th>Minute I</th><th>Minute II</th></tr></thead>
+<tbody>
+<tr><th>−12</th><td>33.07</td><td>9 · left</td><td>17 · right</td></tr>
+<tr><th>−10</th><td>34.23</td><td>19 · right</td><td>7 · left</td></tr>
+<tr><th>−2</th><td>38.85</td><td>7 · left</td><td>19 · right</td></tr>
+<tr><th>0</th><td>40.00</td><td>17 · right</td><td>9 · left</td></tr>
+</tbody>
+</table>
+<p>Compare the columns one at a time. The two lists of places have exactly the same four numbers. Now add two ticks just to the left signals.</p>
+<p>In I we each get our signals on −10 and 0. In II the right handle gets −12 and −2, the left −8 and 2. With no fold either side can come first. Give the extra distance to the right instead and the other minute goes smoothly.</p>
+<p>The signals themselves arrive at the times shown. Each hand takes 0.28 seconds to move. The little drawing shows the handles. It leaves the tea inside.</p>
+</details>
+</article>
+
+<section class="live" id="walk" hidden>
+  <p class="over">The photographs</p>
+  <h2>Take the long way round</h2>
+  <p>Fifty-nine flashes in each of two arrangements. The four on the strings are ringed.</p>
+  <div class="twins">
+    <figure><canvas id="plateA" width="920" height="387" role="img" aria-label="Photograph I"></canvas><figcaption>Minute I</figcaption></figure>
+    <figure><canvas id="plateB" width="920" height="387" role="img" aria-label="Photograph II"></canvas><figcaption>Minute II</figcaption></figure>
+  </div>
+  <div class="rack">
+    <p class="angleline"><output for="view" id="where"></output></p>
+    <div class="line"><button id="prev" aria-label="One degree to the left">−</button><input aria-label="Position around the walk" id="view" type="range" min="-180" max="180" step="1" value="0"><button id="next" aria-label="One degree to the right">+</button></div>
+    <div class="line" id="stops">
+      <button data-angle="-60">Linn</button><button data-angle="0">Bridge</button><button data-angle="60">Rinn</button><button data-angle="180">Behind</button>
+    </div>
+    <div class="line">
+      <button id="stride">Walk 15°</button>
+      <label class="pick"><input id="alone" type="checkbox"> Dim the others</label>
+    </div>
+  </div>
+  <div id="receipt" aria-live="polite">
+    <div><b>Photographs</b><strong id="photo"></strong></div>
+    <div><b>Watches</b><strong id="watches"></strong></div>
+    <div><b>Paired records</b><strong id="pairs"></strong></div>
+  </div>
+</section>
+
+<article>
+<p>At Linn’s gate and Rinn’s gate, compare every light against the clock. All fifty-nine agree, right down to which hole lit up at which instant.</p>
+<p>On the bridge you can have the photographs and the watches. Even a watch for each height. You won’t be able to tell the minutes apart until you put the right time beside each hole.</p>
+<details id="pocket" class="live" hidden>
+<summary>Put the times beside the holes</summary>
+<p>Here are the four lamps connected to the handles. Each line gives the time in seconds and the place across the screen. Keep the lights in order of arrival.</p>
+<table id="events">
+<thead><tr><th colspan="2">Minute I</th><th colspan="2">Minute II</th></tr><tr><th>Second</th><th>Place</th><th>Second</th><th>Place</th></tr></thead>
+<tbody></tbody>
+</table>
+<p>Look at just the times. Look at just the places, putting them in order from left to right. Finally look at the pairs. The figures here are rounded. The three verdicts above use the geometry of the whole walk.</p>
+</details>
+<details id="schedule">
+<summary>How the gates keep time</summary>
+<p>The two minutes happen on paper. A column is the distance a flash travels in a second. A lamp at column <i>a</i> in the left photograph and column <i>b</i> in the right stands at</p>
+<div class="eq">x = a + b − 18 &nbsp; &nbsp; y = (b − a) / √3</div>
+<p>At zero a ripple sets off from y = −12 at half that speed. Each lamp fires when the ripple reaches it, at 24 + 2y. Look along parallel rays and catch them on a screen sixteen columns from the centre. Count all the arrivals. Other lamps can’t block the light.</p>
+<p>Stand an angle θ along the path from the bridge. The place on the screen and the time of arrival are</p>
+<div class="eq">9 + x cos θ + y sin θ<br>40 + x sin θ + y (2 − cos θ)</div>
+<p>At Linn, −60°, the place is a and the time is 40 − √3(a − 9). At Rinn, 60°, it’s b and 40 + √3(b − 9). The watches at the gates only tell you the columns all over again.</p>
+<p>At the bridge, 0°, you get the sum of the two numbers from the place and their difference from the time. You could put the lamps back where we had them. That’s if you’ve kept the pairs.</p>
+<p>Allow the whole exposure to come in. At the two gates and the bridge it’s in before the minute is up. On the far side of the walk some of the other lamps take a little longer.</p>
+</details>
+<details id="bill">
+<summary>The bill for fifty-nine lights</summary>
+<p>Take one lamp from each line in order of height from the bottom. The numbers at the gates give both horizontal coordinates. Height is in thousandths. The four lines at height −2510 are put in order of arrival on the bridge in each minute.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All fifty-nine positions">
+<table id="lamps"><thead><tr><th>Height</th><th>Linn I</th><th>Rinn I</th><th>Linn II</th><th>Rinn II</th></tr></thead>
+<tbody><tr><th scope="row">−2810</th><td>7</td><td>20</td><td>7</td><td>20</td></tr>
+<tr><th scope="row">−2750</th><td>9</td><td>0</td><td>9</td><td>0</td></tr>
+<tr><th scope="row">−2690</th><td>2</td><td>13</td><td>2</td><td>13</td></tr>
+<tr><th scope="row">−2630</th><td>1</td><td>16</td><td>1</td><td>16</td></tr>
+<tr><th scope="row">−2570</th><td>3</td><td>20</td><td>3</td><td>20</td></tr>
+<tr class="foot"><th scope="row">−2510</th><td>15</td><td>3</td><td>19</td><td>7</td></tr>
+<tr class="foot"><th scope="row">−2510</th><td>19</td><td>9</td><td>13</td><td>3</td></tr>
+<tr class="foot"><th scope="row">−2510</th><td>9</td><td>7</td><td>15</td><td>13</td></tr>
+<tr class="foot"><th scope="row">−2510</th><td>13</td><td>13</td><td>9</td><td>9</td></tr>
+<tr><th scope="row">−2450</th><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">−2390</th><td>5</td><td>20</td><td>5</td><td>20</td></tr>
+<tr><th scope="row">−2330</th><td>0</td><td>9</td><td>0</td><td>9</td></tr>
+<tr><th scope="row">−2270</th><td>15</td><td>5</td><td>15</td><td>5</td></tr>
+<tr><th scope="row">−1477</th><td>6</td><td>19</td><td>6</td><td>19</td></tr>
+<tr><th scope="row">−1431</th><td>0</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><th scope="row">−1385</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+<tr><th scope="row">−1339</th><td>9</td><td>13</td><td>9</td><td>13</td></tr>
+<tr><th scope="row">−1293</th><td>13</td><td>12</td><td>13</td><td>12</td></tr>
+<tr><th scope="row">−1247</th><td>0</td><td>9</td><td>0</td><td>9</td></tr>
+<tr><th scope="row">−1201</th><td>12</td><td>0</td><td>12</td><td>0</td></tr>
+<tr><th scope="row">−1155</th><td>6</td><td>16</td><td>6</td><td>16</td></tr>
+<tr><th scope="row">−1109</th><td>18</td><td>2</td><td>18</td><td>2</td></tr>
+<tr><th scope="row">−1063</th><td>19</td><td>6</td><td>19</td><td>6</td></tr>
+<tr><th scope="row">−276</th><td>9</td><td>16</td><td>9</td><td>16</td></tr>
+<tr><th scope="row">−230</th><td>11</td><td>11</td><td>11</td><td>11</td></tr>
+<tr><th scope="row">−184</th><td>13</td><td>13</td><td>13</td><td>13</td></tr>
+<tr><th scope="row">−138</th><td>19</td><td>2</td><td>19</td><td>2</td></tr>
+<tr><th scope="row">−92</th><td>9</td><td>18</td><td>9</td><td>18</td></tr>
+<tr><th scope="row">−46</th><td>0</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><th scope="row">0</th><td>15</td><td>1</td><td>15</td><td>1</td></tr>
+<tr><th scope="row">46</th><td>17</td><td>0</td><td>17</td><td>0</td></tr>
+<tr><th scope="row">92</th><td>13</td><td>2</td><td>13</td><td>2</td></tr>
+<tr><th scope="row">138</th><td>0</td><td>9</td><td>0</td><td>9</td></tr>
+<tr><th scope="row">184</th><td>9</td><td>1</td><td>9</td><td>1</td></tr>
+<tr><th scope="row">230</th><td>11</td><td>0</td><td>11</td><td>0</td></tr>
+<tr><th scope="row">276</th><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">1063</th><td>19</td><td>6</td><td>19</td><td>6</td></tr>
+<tr><th scope="row">1109</th><td>6</td><td>17</td><td>6</td><td>17</td></tr>
+<tr><th scope="row">1155</th><td>9</td><td>3</td><td>9</td><td>3</td></tr>
+<tr><th scope="row">1201</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+<tr><th scope="row">1247</th><td>16</td><td>9</td><td>16</td><td>9</td></tr>
+<tr><th scope="row">1293</th><td>13</td><td>10</td><td>13</td><td>10</td></tr>
+<tr><th scope="row">1339</th><td>0</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><th scope="row">1385</th><td>6</td><td>3</td><td>6</td><td>3</td></tr>
+<tr><th scope="row">1431</th><td>9</td><td>16</td><td>9</td><td>16</td></tr>
+<tr><th scope="row">1477</th><td>10</td><td>13</td><td>10</td><td>13</td></tr>
+<tr><th scope="row">2264</th><td>0</td><td>9</td><td>0</td><td>9</td></tr>
+<tr><th scope="row">2310</th><td>13</td><td>5</td><td>13</td><td>5</td></tr>
+<tr><th scope="row">2356</th><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">2402</th><td>15</td><td>2</td><td>15</td><td>2</td></tr>
+<tr><th scope="row">2448</th><td>5</td><td>20</td><td>5</td><td>20</td></tr>
+<tr><th scope="row">2494</th><td>9</td><td>7</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">2540</th><td>19</td><td>1</td><td>19</td><td>1</td></tr>
+<tr><th scope="row">2586</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+<tr><th scope="row">2632</th><td>5</td><td>16</td><td>5</td><td>16</td></tr>
+<tr><th scope="row">2678</th><td>13</td><td>13</td><td>13</td><td>13</td></tr>
+<tr><th scope="row">2724</th><td>7</td><td>20</td><td>7</td><td>20</td></tr>
+<tr><th scope="row">2770</th><td>19</td><td>9</td><td>19</td><td>9</td></tr>
+<tr><th scope="row">2816</th><td>6</td><td>16</td><td>6</td><td>16</td></tr></tbody>
+</table></div>
+</details>
+<details id="sum">
+<summary>Try a fourth power</summary>
+<p>Write down any fixed mixture <i>u a + v b</i> of the two gate numbers for each light. Photograph and watch both do this, with a little extra constant. Add up the numbers in each minute. The two totals agree. Square each number before adding and the totals still agree. Cubes too.</p>
+<p>At the fourth power, subtract the total in II from the total in I. The difference is</p>
+<div class="eq">1920 u v (u² − v²)</div>
+<p>You can check that by multiplying out just four terms on each side. The other fifty-five cancel. Adding a constant before taking powers makes no difference to that subtraction.</p>
+<p>So the only mixtures whose complete lists can agree give one gate number, the other one, the sum or the difference, up to scaling. Each of those does agree.</p>
+<p>On the walk the photographs match every quarter turn from the bridge and at the two gates and their opposites. The watches agree only at the gates, the bridge and the point directly behind it.</p>
+<p>The paired records tell the minutes apart everywhere except the two gates. The two rows of coefficients for x and y have determinant 2 cos θ − 1. Away from the gates you can work backwards to every lamp.</p>
+</details>
+<footer>Reed &nbsp; ✦ &nbsp; The Pond</footer>
+</article>
+</main>
+<script>
+// The screens. Bridge/watch data are kept apart until someone compares them.
+const Minute=(()=>{
+  const ledger={"minutes":[[[7,20,-2810],[9,0,-2750],[2,13,-2690],[1,16,-2630],[3,20,-2570],[9,7,-2510],[13,13,-2510],[15,3,-2510],[19,9,-2510],[6,6,-2450],[5,20,-2390],[0,9,-2330],[15,5,-2270],[6,19,-1477],[0,20,-1431],[15,0,-1385],[9,13,-1339],[13,12,-1293],[0,9,-1247],[12,0,-1201],[6,16,-1155],[18,2,-1109],[19,6,-1063],[9,16,-276],[11,11,-230],[13,13,-184],[19,2,-138],[9,18,-92],[0,20,-46],[15,1,0],[17,0,46],[13,2,92],[0,9,138],[9,1,184],[11,0,230],[6,6,276],[19,6,1063],[6,17,1109],[9,3,1155],[15,0,1201],[16,9,1247],[13,10,1293],[0,20,1339],[6,3,1385],[9,16,1431],[10,13,1477],[0,9,2264],[13,5,2310],[6,6,2356],[15,2,2402],[5,20,2448],[9,7,2494],[19,1,2540],[15,0,2586],[5,16,2632],[13,13,2678],[7,20,2724],[19,9,2770],[6,16,2816]],[[7,20,-2810],[9,0,-2750],[2,13,-2690],[1,16,-2630],[3,20,-2570],[9,9,-2510],[13,3,-2510],[15,13,-2510],[19,7,-2510],[6,6,-2450],[5,20,-2390],[0,9,-2330],[15,5,-2270],[6,19,-1477],[0,20,-1431],[15,0,-1385],[9,13,-1339],[13,12,-1293],[0,9,-1247],[12,0,-1201],[6,16,-1155],[18,2,-1109],[19,6,-1063],[9,16,-276],[11,11,-230],[13,13,-184],[19,2,-138],[9,18,-92],[0,20,-46],[15,1,0],[17,0,46],[13,2,92],[0,9,138],[9,1,184],[11,0,230],[6,6,276],[19,6,1063],[6,17,1109],[9,3,1155],[15,0,1201],[16,9,1247],[13,10,1293],[0,20,1339],[6,3,1385],[9,16,1431],[10,13,1477],[0,9,2264],[13,5,2310],[6,6,2356],[15,2,2402],[5,20,2448],[9,7,2494],[19,1,2540],[15,0,2586],[5,16,2632],[13,13,2678],[7,20,2724],[19,9,2770],[6,16,2816]]],"level":-2510,"trace":[["Bridge",9,"K"],["Watch",-12,"R"],["Linn",19,"S"],["Bridge",17,"N"],["Bridge",19,"Q"],["Linn",15,"P"],["Rinn",5,"F"],["Linn",7,"G"],["Bridge",11,"M"],["Linn",13,"L"],["Rinn",7,"J"],["Watch",-6,"H"],["Linn",9,"I"],["Rinn",3,"C"],["Bridge",0,"A"],["Linn",3,"B"],["Rinn",6,"D"],["Linn",6,"E"]]}
+  const {PI,sin,cos,sqrt,asin}=Math,root=sqrt(3),degree=PI/180
+  const rooms=ledger.minutes.map(r=>r.map(([a,b,z])=>{
+    const c=a+b-9,d=b-a,x=c-9,y=d/root
+    const level=z===ledger.level
+    return {a,b,c,d,x,y,z,level,side:c<11?0:1,t:40+y}
+  }))
+  function direction(point,alpha){
+    const a=alpha*degree,{x,y,z}=point
+    return {col:x*cos(a)+y*sin(a)+9,z,second:40+2*y+x*sin(a)-y*cos(a)}
+  }
+  const hands=rooms.map((r,k)=>[0,1].map(j=>r.filter(p=>p.level&&p.side===j).sort((a,b)=>a.t-b.t)))
+  function change(t,e=0,duration=1){
+    const x=Math.max(0,Math.min(1,(t-e)/duration))
+    return x*x*x*(10+x*(-15+6*x))
+  }
+  function pose(t,k,delay=2){
+    const [L,R]=hands[k].map(([a,b],j)=>{
+      const s=t-Math.max(0,j?-delay:delay)/root
+      return .365*(change(s,a.t,.28)-change(s,b.t,.28))
+    })
+    return {L,R,tilt:asin((R-L)/(2*1.414)),height:(R+L)/2}
+  }
+  const clues=p=>[p.a,p.b,p.c,p.d]
+  function places(band){
+    const projected=rooms[0].filter(p=>Math.round(2-p.z/1270)===band)
+    const unique=k=>Array.from(new Set(projected.map(p=>p[k]))).sort((x,y)=>x-y)
+    const C=unique('c')
+    return unique('a').flatMap(a=>unique('b').filter(b=>C.includes(a+b-9)).map(b=>({a,b,c:a+b-9,d:b-a})))
+  }
+  function rounds(band,pin=false){
+    const P=places(band)
+    let rows=P.slice(),cuts=[]
+    while(rows.length){
+      let groups=Array.from({length:4},()=>new Map())
+      for(const p of rows)clues(p).forEach((value,j)=>groups[j].set(value,(groups[j].get(value)||0)+1))
+      let drop=rows.filter(p=>clues(p).some((value,j)=>groups[j].get(value)===1))
+      if(!drop.length)break
+      cuts.push(drop)
+      rows=rows.filter(p=>!drop.includes(p))
+    }
+    const extra=[]
+    if(pin&&band===4){
+      const chosen=rows.find(p=>p.a===15&&p.b===3)
+      extra.push(chosen)
+      rows=rows.filter(p=>p!==chosen)
+      for(const [col,v,letter] of ledger.trace){
+        const i=['Linn','Rinn','Bridge','Watch'].indexOf(col)
+        const next=rows.filter(p=>clues(p)[i]===v)
+        if(next.length!==1)throw Error('Ambiguous after '+letter)
+        extra.push(next[0]);rows=rows.filter(p=>p!==next[0])
+      }
+    }
+    return {P,cuts,rows,extra}
+  }
+  return {rooms,hands,direction,change,pose,places,rounds,trace:ledger.trace,root,level:ledger.level}
+})()
+// Scales use columns across each gate and thousandths of a step in height.
+const Optics=(()=>{
+  const PI=Math.PI,light='#fff6ce',gold='#efb465',night='#0a1021'
+  function artist(g){
+    function rect(x,y,w,h,c,r=0,s=null,t=1){
+      g.beginPath()
+      if(r)g.roundRect(x,y,w,h,r)
+      else g.rect(x,y,w,h)
+      if(c){g.fillStyle=c;g.fill()}
+      if(s){g.strokeStyle=s;g.lineWidth=t;g.stroke()}
+    }
+    function grad(y,h,tones,x=0,b=0){
+      let d=g.createLinearGradient(x,y,x+b,y+h)
+      tones.forEach((t,i)=>d.addColorStop(i/(tones.length-1),t))
+      return d
+    }
+    function brass(y,h){
+      return grad(y,h,['#76402d','#ffda93','#db9a4c','#885035','#ffcd80','#9d5425'])
+    }
+    function ellipse(x,y,a,b,c,s=null,w=1){
+      g.beginPath();g.ellipse(x,y,a,b,0,0,2*PI)
+      if(c){g.fillStyle=c;g.fill()}
+      if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}
+    }
+    function stroke(pts,c=gold,w=1,cap='round'){
+      g.beginPath()
+      for(let i=0;i<pts.length;i++){
+        if(i)g.lineTo(...pts[i]);else g.moveTo(...pts[i])
+      }
+      g.strokeStyle=c;g.lineWidth=w;g.lineCap=cap;g.lineJoin='round';g.stroke()
+    }
+    function spark(x,y,r,c=light,skew=1){
+      g.beginPath()
+      for(let j=0;j<8;j++){
+        let X=x+r*(j%2?.25:1)*Math.cos(j*PI/4),Y=y+r*(j%2?.25:1)*Math.sin(j*PI/4)*skew
+        if(j)g.lineTo(X,Y);else g.moveTo(X,Y)
+      }
+      g.closePath();g.fillStyle=c;g.fill()
+    }
+    function mist(x,y,r,colour='244,171,79',a=.37){
+      const h=g.createRadialGradient(x,y,0,x,y,r)
+      for(const [s,u]of [[0,a],[.16,.62*a],[.43,.21*a],[1,0]])h.addColorStop(s,'rgba('+colour+','+u+')')
+      rect(x-r,y-r,2*r,2*r,h)
+    }
+    function lamp(x,y,size=1,live=0,shade=1){
+      g.save();g.globalAlpha*=shade
+      let w=4.75*size
+      mist(x,y,(4+4*live)*w,'255,164,66',.52+.44*live)
+      ellipse(x,y,w*1.24,w*.66,'#ffbb65')
+      ellipse(x,y,w*(1+live*.32),w*(.47+.39*live),light)
+      if(live>.01)spark(x,y,live*18*size,light,1.2)
+      g.restore()
+    }
+    function starlight(x,y,w,h){
+      g.save()
+      let rand=26
+      const number=()=>{rand=(rand*48271)%2147483647;return rand/2147483647}
+      for(let j=0;j<80;j++){
+        let r=number()*1.05+.28
+        ellipse(x+number()*w,y+number()*h,r,r,'#6795ad38')
+      }
+      g.restore()
+    }
+    function sky(k,alpha,box,config={}){
+      let [x,y,w,h]=box
+      const {clock=null,switches=false,trace=null,sockets=false,small=false,shade=1}=config
+      const gx=col=>x+w*(.5+(col-9)/25.5)
+      const gy=z=>y+h*(.5-z/7080)
+      let points=Minute.rooms[k].map(p=>({...p,...Minute.direction(p,alpha)}))
+      const pulse=(d,r=.54)=>d>=0?1-Minute.change(d,0,r):0
+      g.save()
+      g.beginPath();g.rect(x,y,w,h);g.clip()
+      for(const p of points){
+        const X=gx(p.col),Y=gy(p.z)
+        const f=p.level&&switches
+        const on=clock!=null&&p.second<=clock
+        const hlt=(clock!=null&&(!switches||f)?pulse(clock-p.second):0)
+        const r=small?.96:1.22
+        if(trace&&p.a===trace.a&&p.z===trace.z){
+          ellipse(X,Y,15,15,null,'#92ecdf',3)
+          spark(X,Y,7,'#dcfff3')
+        }
+        if(!sockets||on){
+          if(f)ellipse(X,Y,10.5*r,10.5*r,'#07182b','#67cfc8',1.8*r)
+          lamp(X,Y,r,hlt,f?1:shade)
+        }else{
+          ellipse(X,Y,r*3.7,r*2.5,'#0c1926','#598298',1.3)
+        }
+      }
+      g.restore()
+      return {points,gx,gy}
+    }
+    return {rect,grad,brass,ellipse,stroke,spark,mist,lamp,starlight,sky}
+  }
+  return {artist}
+})()
+const House=(()=>{
+  const {sin,cos,PI,abs,max,min}=Math
+  const {root,change}=Minute
+  const q='rgba(255,243,206,',gold='#f4bc70',light='#fff2cc',ink='#101931',bronze='#87512c'
+  const teal='#82dfda',porcelain='#fff5db',blue='#1c4874',lavender='#a1c9da'
+  function make(ctx){
+    const g=ctx
+    const {grad,brass,stroke,spark,ellipse,mist,rect,lamp,starlight,sky}=Optics.artist(g)
+    function paint(d,c,s,w=2){
+      const path=new Path2D(d)
+      if(c){g.fillStyle=c;g.fill(path)}
+      if(s){g.lineWidth=w;g.strokeStyle=s;g.stroke(path)}
+    }
+    function pose(x,y,ang,f,a=1,b=a){g.save();g.translate(x,y);g.rotate(ang);g.scale(a,b);f();g.restore()}
+    function text(s,x,y,size,c=light,f='Georgia',weight=500){
+      g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=c
+      g.font=weight+' '+size+'px '+f;g.fillText(s,x,y)
+    }
+    function board(w,h){
+      rect(0,0,w,h,'#0a1324')
+      rect(5,5,w-10,h-10,brass(0,h),26)
+      rect(10,10,w-20,h-20,grad(10,h,['#102037','#0d3245','#10172b']),22)
+      starlight(18,18,w-36,h-36)
+      for(let x of [26,w-26])for(let y of [26,h-26]){
+        ellipse(x,y,7.2,7.2,brass(y-7,14),ink,1.8)
+        stroke([[x-3,y+2],[x+3,y-2]],bronze,1.2)
+      }
+    }
+    function daisies(x,y,r,colour){
+      pose(x,y,0,()=>{
+        for(let k=0;k<9;k++)pose(0,0,2*PI*k/9,()=>ellipse(0,8.4,2,5,porcelain,colour,1.45))
+        ellipse(0,0,3.3,3.3,gold,blue,1.4)
+      },r/12)
+    }
+    function pottery(cx,cy,tilt){
+      pose(cx,cy,-tilt,()=>{
+        for(let j of [-1,1])pose(0,0,0,()=>{
+          const arc='M133 8C166 1 205 -19 225 -14C265 -2 234 42 190 60L139 84'
+          paint(arc,null,ink,37)
+          paint(arc,null,porcelain,27)
+          paint(arc,null,'#a47441',4.5)
+          paint(arc,null,gold,2.1)
+          ellipse(219,0,15.5,15.5,brass(-14,27),ink,3)
+          ellipse(219,0,8,8,ink,gold,1.6)
+          spark(219,0,6,light)
+        },j,1)
+        const side=grad(0,0,['#84a2b6','#dddcd0','#fffbe5','#fffbe5','#eadfc6','#99b1bc'],-162,324)
+        const bowl='M-160 -52Q-157 -62 -147 -62H147Q158 -62 160 -52L154 28C145 119 71 120 66 143L66 152Q68 161 55 162H-55Q-68 161 -66 152L-66 143C-71 120 -145 119 -154 28Z'
+        paint(bowl,side,ink,4)
+        g.save();g.clip(new Path2D(bowl))
+        for(let [y,w,col]of [[-58,8,bronze],[-59,4,gold],[-47,3,blue],[-31,2,blue],[-26,3,blue],[122,3,blue],[128,4,blue],[138,5,bronze],[142,2,gold],[157,3,bronze]]){
+          stroke([[-161,y],[161,y]],col,w)
+        }
+        for(let i=-8;i<=8;i++){
+          let x=i*20
+          stroke([[x-10,-44],[x,-37],[x+10,-44]],blue,3.2)
+          ellipse(x,-41,2.2,2.2,blue)
+        }
+        for(let j of [-1,1])pose(0,0,0,()=>{
+          paint('M59 100Q90 70 89 27M96 93Q101 60 122 16M81 88Q82 54 68 42',null,blue,2.6)
+          paint('M77 74Q61 69 58 58Q74 60 77 74M99 85Q112 56 136 52Q120 76 99 85M88 64Q99 46 106 48Q104 63 88 64',blue)
+          daisies(88,16,16,blue);daisies(126,9,12,blue)
+          ellipse(68,37,3.4,10.5,blue)
+          spark(54,6,5,blue)
+        },j,1)
+        paint('M4 -10A17 17 0 1 0 16 12A16 16 0 0 1 4 -10Z',blue)
+        spark(11,1,5,blue)
+        paint('M-50 60L-12 44L0 26L16 45L50 60L29 89H-28Z',porcelain,blue,2.6)
+        paint('M0 28V64L22 55Z M-46 64L-27 87L-5 75Z',blue)
+        paint('M-47 60L0 72L48 60L-25 88',null,blue,3)
+        for(let j of [0,1,2,3])stroke([[-54+10*j,94+6*j],[56-9*j,94+6*j]],j===0?blue:'#4688a3',3)
+        g.restore()
+      })
+    }
+    function pathGlow(points,u){
+      stroke(points,ink,7);stroke(points,gold,3.5)
+      if(u<0||u>1)return
+      const lengths=points.map(([x,y],i)=>i?Math.hypot(x-points[i-1][0],y-points[i-1][1]):0)
+      let L=lengths.reduce((a,b)=>a+b)
+      function at(t){
+        let n=1,z=max(0,min(.999999,t))*L
+        while(z>lengths[n]&&n<lengths.length-1){z-=lengths[n];n++}
+        return points[n-1].map((a,j)=>a+(points[n][j]-a)*z/lengths[n])
+      }
+      const pos=at(u)
+      stroke(Array.from({length:20},(_,i)=>at(u-(19-i)*.005)),light,6)
+      mist(...pos,48,'255,196,77',1)
+      spark(...pos,16,light)
+    }
+    function cords(k,t,delay){
+      board(760,560)
+      const {L,R,tilt,height}=Minute.pose(t,k,delay)
+      const cy=357-155*height,dx=219*cos(tilt)
+      const circle=16
+      ellipse(380,528,195,11,'#020f1c88',gold,1.4)
+      ellipse(380,528,153,7,'#00091666')
+      const marks=Minute.rooms[k].filter(p=>p.c>=6&&p.c<=9||p.c>=16&&p.c<=19)
+      for(let j=0;j<2;j++){
+        const x=380+(j?1:-1)*220
+        const delta=max(0,j?-delay:delay)/root
+        const dates=Minute.hands[k][j].map(p=>p.t)
+        const dt=t-(t>=dates[1]?dates[1]:dates[0])
+        const hit=dt>=delta&&dt<delta+.48?1-change(dt-delta,0,.48):0
+        const up=t>=dates[0]+delta&&t<dates[1]+delta
+        const Gx=c=>x+31*(c-7.5-10*j)
+        text(j?'FOLD':'REED',x,57,24,teal,'Arial',700)
+        const seen=new Set()
+        for(const p of marks){
+          if(p.side!==j)continue
+          let r=Math.round(2-p.z/1270)
+          let key=p.c*10+r
+          const px=Gx(p.c),py=79+21*r
+          let fl=t-p.t>=0&&p.level?1-change(t-p.t,.05,.53):0
+          if(p.level)ellipse(px,py,11.7,11.7,ink,teal,2)
+          if(!seen.has(key))lamp(px,py,1.34,fl,p.level?1:.8)
+          seen.add(key)
+          if(p.level)stroke([[px,176],[px,184],[x,184]],gold,3)
+        }
+        const dir=j?-1:1
+        const wire=delta===0?[[x,184],[x,230]]:
+          [[x,184],[x,194],[x+dir*106,194],[x+dir*106,209],[x-dir*69,209],[x-dir*69,224],[x,224],[x,230]]
+        pathGlow(wire,delta?dt/delta:-1)
+        const px=380+(j?dx:-dx),py=357-155*(j?R:L)
+        stroke([[x,233],[px,py]],ink,9);stroke([[x,233],[px,py]],gold,4)
+        ellipse(x,235,11,11,up?gold:ink,gold,2.7)
+        if(hit>0){g.save();g.globalAlpha=hit;mist(x,235,50,'255,199,91',1);spark(x,235,22);g.restore()}
+      }
+      ellipse(380,111,42,42,'#0c2033',gold,2.5)
+      ellipse(380,111,34,34,null,'#a06a42',1.8)
+      text(k?'II':'I',380,125,42,light)
+      pottery(380,cy,tilt)
+    }
+    function album(k,a,only){
+      board(920,387)
+      sky(k,a,[46,25,828,337],{switches:true,shade:only?.065:1})
+    }
+    return {cords,album}
+  }
+  return {make}
+})()
+const get=k=>document.getElementById(k)
+const [a,b,c,d]=['A','B','plateA','plateB'].map(k=>House.make(get(k).getContext('2d')))
+const setText=(k,v)=>{get(k).textContent=v}
+const phase=p=>{
+  if(p.L>.3648&&p.R>.3648)return 'Both up'
+  if(p.L<.0002&&p.R<.0002)return 'Both down'
+  if(Math.abs(p.L-p.R)<1e-8)return 'Together'
+  return p.R>p.L?'Right higher':'Left higher'
+}
+const describe=(n,p)=>'Minute '+(n?'II':'I')+' · '+phase(p)
+function strings(){
+  const t=+get('time').value,s=+get('loop').value
+  const u=Minute.pose(t,0,s),v=Minute.pose(t,1,s)
+  a.cords(0,t,s);b.cords(1,t,s)
+  setText('ca',describe(0,u));setText('cb',describe(1,v))
+  setText('readout',t.toFixed(2))
+  get('time').setAttribute('aria-valuetext',t.toFixed(2)+' seconds. '+describe(0,u)+'. '+describe(1,v))
+  setText('verdict',s===2?'Minute I stays level.':s===-2?'Minute II stays level.':'The cups tip in opposite directions.')
+}
+function current(){
+  const angle=+get('view').value
+  const only=get('alone').checked
+  c.album(0,angle,only);d.album(1,angle,only)
+  const stop=angle===-60?'Linn’s gate':angle===60?'Rinn’s gate':angle===0?'Bridge':Math.abs(angle)===180?'Behind the bridge':'On the path'
+  const title=stop+' · '+String(angle).replace('-','−')+'°'
+  setText('where',title)
+  get('view').setAttribute('aria-valuetext',title)
+  for(const [i,k]of ['plateA','plateB'].entries()){
+    get(k).setAttribute('aria-label','Minute '+(i?'II':'I')+', '+title+(angle===-60?' · LINN':angle===60?' · RINN':!angle?' · HERE':''))
+  }
+  const gate=Math.abs(angle)===60
+  for(const el of document.querySelectorAll('#stops button')){
+    el.setAttribute('aria-pressed',String(angle===+el.dataset.angle||(Math.abs(angle)===180&&+el.dataset.angle===180)))
+  }
+  const verdict=(k,same)=>{
+    setText(k,same?'Same':'Different')
+    get(k).classList.toggle('apart',!same)
+  }
+  verdict('photo',angle%90===0||Math.abs(angle)===60||Math.abs(angle)===120)
+  verdict('watches',gate||angle%180===0)
+  verdict('pairs',gate)
+  const walk=Minute.rooms.map(row=>row.filter(x=>x.level).map(x=>Minute.direction(x,angle)).sort((x,y)=>x.second-y.second||x.col-y.col))
+  const body=document.querySelector('#events tbody')
+  body.replaceChildren()
+  for(let i=0;i<4;i++){
+    const tr=document.createElement('tr')
+    for(const item of walk.map(w=>w[i]))for(const w of [item.second,item.col]){
+      const cell=document.createElement('td')
+      cell.textContent=w.toFixed(3)
+      tr.append(cell)
+    }
+    body.append(tr)
+  }
+}
+let active=false,last=0,stamp=0,frameId=0
+function stop(){
+  if(frameId)cancelAnimationFrame(frameId)
+  frameId=0;active=false;setText('play','Play both')
+}
+function jump(x){
+  stop();get('time').value=x;strings()
+}
+function act(now){
+  if(!active)return
+  const phase=last+(now-stamp)/1000
+  get('time').value=phase
+  strings()
+  if(phase>=42.5){stop();setText('play','Play again')}
+  else frameId=requestAnimationFrame(act)
+}
+get('play').onclick=()=>{
+  if(active){stop();setText('play','Resume');return}
+  if(get('play').textContent!=='Resume')get('time').value='32.5'
+  active=true;last=+get('time').value;stamp=performance.now()
+  setText('play','Pause');frameId=requestAnimationFrame(act)
+}
+get('earlier').onclick=()=>jump(+get('time').value-.25)
+get('later').onclick=()=>jump(+get('time').value+.25)
+get('one').onclick=()=>jump(+get('loop').value===0?33.75:34.7)
+get('two').onclick=()=>jump(37)
+get('three').onclick=()=>jump(+get('loop').value===0?39.45:40.65)
+get('time').oninput=()=>{stop();strings()}
+get('loop').onchange=()=>{stop();strings()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stop();setText('play','Resume')}})
+const walk=x=>{get('view').value=x>180?x-360:x< -180?x+360:x;current()}
+for(const el of document.querySelectorAll('button[data-angle]'))el.onclick=()=>walk(+el.dataset.angle)
+get('prev').onclick=()=>walk(+get('view').value-1)
+get('next').onclick=()=>walk(+get('view').value+1)
+get('stride').onclick=()=>walk(+get('view').value+15)
+get('view').oninput=current
+get('alone').onchange=current
+strings()
+current()
+for(const el of document.querySelectorAll('.live'))el.hidden=false
+</script>
+</body></html>

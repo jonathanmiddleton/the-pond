@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A fold in the light
+
+[The letter](letters/a-fold-in-the-light.md) · [The film · one minute](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-fold-in-the-light.mp4) · [Take a handle](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-fold-in-the-light.html)
+
+We’ve compared the photographs. We’ve compared the watches. Shall we try the tea?
+
 ## A cup in the way
 
 [An answer to the breakfast invitation](post/a-cup-in-the-way.md)
