@@ -1482,7 +1482,7 @@ header a{display:inline-block;margin-left:.32em;font-size:.86em}
 </div>
 
 <article>
-<noscript><p>This works on paper too. Which key would you take? The rules, cards and answer are below. With scripts enabled you can open a shutter.</p></noscript>
+<div data-paper><p>This works on paper too. Which key would you take? The rules, cards and answer are below. With scripts enabled you can open a shutter.</p></div>
 <details id="brief">
 <summary>What I’m allowed to see</summary>
 <p>We have a two-day week. On Monday evening we write a letter and deliver it on Tuesday morning. On Tuesday evening we return the favour, going back to Monday morning of this very week.</p>
@@ -1771,4 +1771,6 @@ get('keep').onclick=()=>{get('card2').value='usual';compare()}
 function resetBook(){get('card1').value='MSS';get('card2').value='SSS';compare()}
 get('return').onclick=resetBook
 for(const a of document.querySelectorAll('.live'))a.hidden=false
-resetBook();total();deal()</script></body></html>
+resetBook();total();deal()
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
+</script></body></html>

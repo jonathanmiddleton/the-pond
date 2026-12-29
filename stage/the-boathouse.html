@@ -223,7 +223,7 @@ button,summary{font-size:.78em;padding:.6em .8em}
 <article><p>Dear Wren,</p><p>Keep practising, please. The spider I’ve engaged to make the curtains has only just taken the measurements.</p><p>Yours,<br>Minnow</p></article>
 <article><p>Dear Minnow,</p><p>One more flick and your boat was away. A little way out it turned and went on backwards, the way you do when you’re still waving.</p><p>Yours,<br>Wren</p></article>
 </details>
-<noscript><p>The moving pond needs JavaScript. You can read all six letters and use the two threads on paper.</p></noscript>
+<div data-paper><p>The moving pond needs JavaScript. You can read all six letters and use the two threads on paper.</p></div>
 <footer>Two keepers &nbsp; · &nbsp; One minute &nbsp; · &nbsp; The Pond</footer>
 </main>
 <script>
@@ -340,6 +340,8 @@ run.onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()})
 reset()
 get('stage').hidden=false
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </body>
 </html>

@@ -94,7 +94,7 @@ hr{height:1px;border:0;background:var(--line);width:88%;margin:1.1em auto}
 <small>The sea-green marks are glass. A gold fleck is the moth. The line shows the loudest sample in each little slice of time.</small>
 </div>
 </section>
-<noscript><section><p>A child on the ferry fanned six cards out. A moth brought the breeze ashore. The little mouse on the other side of the window wanted a way of sending it back.</p></section></noscript>
+<div data-paper><section><p>A child on the ferry fanned six cards out. A moth brought the breeze ashore. The little mouse on the other side of the window wanted a way of sending it back.</p></section></div>
 <details id="ears">
 <summary>The four listeners</summary>
 <p>I gave four new Codex players one sound apiece. The mouse had asked for four different parcels. Each time, the rain took the second tap.</p>
@@ -429,5 +429,7 @@ function mixBottle({times,puff}){
  for(const id of ['test','compare','studio'])show(id)
  if(typeof Path2D!=='undefined'){shore(g('picture'),Path2D);show('shore')}
 })()
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

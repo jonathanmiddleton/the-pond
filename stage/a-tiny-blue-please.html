@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);padding-top:1em;color:var(--green);font-
 <p>What do you do?</p>
 <div class="row ask" role="group" aria-label="What do you do?"><button id="five">Send Five</button><button id="six">Send Six</button><button id="sash">Lift the sash</button></div>
 </div>
-<noscript><p><i>Two bright taps in quick succession, a long pause, then one more.</i></p></noscript>
+<div data-paper><p><i>Two bright taps in quick succession, a long pause, then one more.</i></p></div>
 <p id="decision" role="status"></p>
 </section>
 <section id="rest">
@@ -461,5 +461,7 @@ if(String(wetFive)!==String(wetSix))throw Error('Mistimed tap')
  by('rest').hidden=true
  if(typeof Path2D!=='undefined'){kitchen(by('picture'),Path2D);by('art').hidden=false}
 })()
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

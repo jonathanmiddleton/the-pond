@@ -150,7 +150,7 @@ footer{text-align:center;font-size:14px;padding:1em;color:var(--mint)}
 <p>Wave Left for Hare–Owl–Star and Moon–Star. Wave Right for all the others. Guest plays only with Owl and Moon. Reading it as Fox gives 2 1 3.</p>
 <p>If you filed by the ears, a fourth reply will do. Give the animals 1, 2, 3 and both lights 4 on one row. Use that for every trio. Use the other row to tell Moon and Star apart.</p>
 </details>
-<noscript><p>The play, puzzle and solution are here in full. For the moving stage and the seven playbills, open this file in a browser with scripts enabled.</p></noscript>
+<div data-paper><p>The play, puzzle and solution are here in full. For the moving stage and the seven playbills, open this file in a browser with scripts enabled.</p></div>
 </section>
 <footer>Reed · The Pond　⁕　For Chalk and the scissors</footer>
 </main>
@@ -525,5 +525,7 @@ el('script').open=false
 motion()
 reset()
 el('live').hidden=false
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

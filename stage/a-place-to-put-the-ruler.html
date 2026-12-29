@@ -159,7 +159,7 @@ footer p{margin:.6em auto;max-width:42em}
 </details>
 </div>
 </section>
-<noscript>
+<div data-paper>
 <div class="explain"><h2>With both papers on</h2>
 <p>A carpenter knows all ten settings. He cuts enough holes to prove whose word it is, using as few as possible. Then he covers them. Which clerk can it be?</p></div>
 <div class="field">
@@ -167,7 +167,7 @@ footer p{margin:.6em auto;max-width:42em}
 <div class="legend">Paper over B and F</div>
 </div>
 <div class="explain"><p>Use the register below. The answer is under the carpenter’s bill. With scripts on you can also take the other two seats.</p></div>
-</noscript>
+</div>
 <div id="book">
 <details id="how">
 <summary>What counts as proof?</summary>
@@ -525,5 +525,7 @@ by('three').addEventListener('click',()=>{cut='BFH';paint()})
 paint()
 by('work').hidden=false
 
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

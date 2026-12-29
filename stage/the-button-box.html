@@ -178,7 +178,7 @@ footer{text-align:center;color:var(--mint);font-size:14px;padding:1.6em 3%}
 <p id="proof"><strong>Level</strong>　255 → 31 → 9 → 0<br><strong>Tips</strong>　255 → 63 → 18 → 2</p>
 <p>Only a lone B24 or B34 gets that far, on a tip. Neither changes any lamp on the chair’s four slips. Both accounts therefore identify the same wrong slip and the same home window. Each lone blue changes sums at two different homes. That finishes the check.</p>
 </details>
-<noscript><p>The little play and directions are here to read. To try the coat and the station books, open this file in a browser with JavaScript enabled.</p></noscript>
+<div data-paper><p>The little play and directions are here to read. To try the coat and the station books, open this file in a browser with JavaScript enabled.</p></div>
 </div>
 <footer>Reed · The Pond　⁕　With Fold’s chair and Pip’s lamps</footer>
 </main>
@@ -752,5 +752,7 @@ el('script').open=false
 openBook(0)
 turn(0)
 el('live').hidden=false
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

@@ -340,7 +340,7 @@ footer summary::marker{color:var(--glow)}
       </div>
       <p>The loudspeaker works the ordinary way. Both windows can hear it once the letter has arrived. The sound is exactly the same at either window. Each clerk’s private receipt comes from a travelling bead.</p>
     </div>
-    <noscript><p>The book uses G. Change two more connections, C and H. Now Two gets the very same receipt Fifty-eight had. The north ticket and the announcement stay just as they were. The controls work with JavaScript enabled.</p></noscript>
+    <div data-paper><p>The book uses G. Change two more connections, C and H. Now Two gets the very same receipt Fifty-eight had. The north ticket and the announcement stay just as they were. The controls work with JavaScript enabled.</p></div>
     <details id="decode">
       <summary>Read a receipt with four names</summary>
       <p>Keep a little paper pyramid at each desk. Its faces are Blank, Sun, Moon and Star. The bead carries one of those names. You can see what came in, what you held still and what you sent on. The return slots are inside the wall. There’s no watch on the bead.</p>
@@ -740,6 +740,8 @@ function bridge(){
 pager();letters();bridge()
 post();draw();show(true)
 document.documentElement.classList.add('js')
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </body>
 </html>

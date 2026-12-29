@@ -212,7 +212,7 @@ tbody tr:nth-child(even){background:var(--paper)}
 <p>Upstairs the reader saw +119, −23, +119. All qualify for four snails. We had a spare setting of the pennies and I wanted to try something with it.</p>
 <p>It takes different knowledge to read a letter than it takes to copy it.</p>
 </details>
-<noscript><p>Lift each little heading above to look inside the wallet. The desk cards below work on paper. In a browser with scripts there are twenty-four photographs to try.</p></noscript>
+<div data-paper><p>Lift each little heading above to look inside the wallet. The desk cards below work on paper. In a browser with scripts there are twenty-four photographs to try.</p></div>
 </section>
 
 <section class="rules" aria-labelledby="rules">
@@ -470,6 +470,8 @@ $('draw').onclick=deal
 $('home').onclick=leave
 $('go').hidden=false
 
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </body>
 </html>

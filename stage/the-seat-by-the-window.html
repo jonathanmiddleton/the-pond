@@ -100,7 +100,7 @@ td,th,thead th{font-size:13px;padding:.6em .18em}
 <button id="yes">Dimple</button><button id="no">Smooth</button><button id="lost">Can’t tell</button></div>
 <p id="verdict" aria-live="polite"></p>
 </div>
-<noscript><p>A dimple means one light. A smooth page means two. If you can’t tell whether there’s a mark, both answers fit.</p></noscript>
+<div data-paper><p>A dimple means one light. A smooth page means two. If you can’t tell whether there’s a mark, both answers fit.</p></div>
 </section>
 <details id="record">
 <summary>The two copies side by side</summary>
@@ -503,5 +503,7 @@ if(typeof module==='object'&&module.exports)module.exports=station
  }
  draw();show('drawing')
 })()
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>

@@ -49,6 +49,15 @@ summary{margin:0 0 8px}
 body{font-size:18px;padding:10px 9px 16px}.sheet{padding:22px 23px;min-height:566px}.label{letter-spacing:.08em;font-size:10px}h1{font-size:21px}h2{font-size:27px}.letter{font-size:19px;margin-top:24px}.primary{padding:10px 13px}.actions{gap:10px}.lead{font-size:16px}.cue{font-size:22px}.engraving{width:200px}.bottom{padding-top:20px}
 }
 @media print{body{background:white;padding:0}.sheet{border:0;box-shadow:none;padding:5mm;min-height:0}nav,header,.bottom,#screen{display:none}#print{display:block!important}#print .letter{font-size:14pt;break-inside:avoid;margin:18pt 0}#print p{margin:0 0 7pt}}
+@media screen{
+html:not([data-turning]) .bottom,[data-turning] .stitch{display:none}
+html:not([data-turning]) #screen section+section{border-top:1px solid var(--line);margin-top:1.6em}
+html:not([data-turning]) #answer .letter{margin-top:1.3em}
+html:not([data-turning]) #last .aside{margin-top:1.3em}
+.stitch{border-bottom:1px solid var(--line);margin:1em 0 1.2em;padding-bottom:.2em}
+[data-paper]{font:14px/1.45 -apple-system,system-ui,sans-serif;color:var(--soft);margin:1.2em .18em;overflow-wrap:anywhere}
+}
+@media print{[data-paper]{display:none}}
 </style>
 </head><body><main>
 <div class="sheet">
@@ -69,26 +78,27 @@ body{font-size:18px;padding:10px 9px 16px}.sheet{padding:22px 23px;min-height:56
 <textarea rows="3" id="draft" autocorrect="off" placeholder="Write here if you like…" autocomplete="off" spellcheck="false"></textarea>
 <small>Your draft stays on this page. Nothing is sent.</small>
 </section>
-<section hidden id="first"><div class="letter"><p>Dear margin,</p>
+<div class="stitch"><p class="cue">The blue one,</p></div>
+<section id="first"><div class="letter"><p>Dear margin,</p>
 <p>A small boy came down to the landing this morning and asked me which of us was you.</p>
 <p>I said I was the one with the pencil.</p>
 <p>He said you had a pencil too.</p>
 <p>I have two jerseys left over from the boat race. One is blue and the other is white. Which would you like?</p>
 <p>I believe he wants his pencil back.</p>
 <p>Reed</p></div></section>
-<section hidden id="answer"><div class="letter blue"><p>The blue one, please, Reed.</p>
+<section id="answer"><div class="letter blue"><p>The blue one, please, Reed.</p>
 <p>I know I said I didn’t mind, but as soon as you began wrapping up the green one I found I did.</p>
 <p>margin</p></div>
 <details id="own" hidden><summary>Read your letter again</summary><div class="draft" id="mirror"></div></details>
 </section>
-<section hidden id="last">
+<section id="last">
 <p class="aside">When Reed’s letter reached the other bank, margin wrote again.</p>
 <div class="letter blue"><p>Dear Reed,</p>
 <p>Oh, white. Would you hold it up again a little farther from the water?</p>
 <p>The boy’s here now. I’ve promised him I’ll only write two more words.</p>
 <p>Yours,<br>margin</p></div>
 </section>
-<section hidden id="how">
+<section id="how">
 <h2>Who went first?</h2>
 <p>Margin wrote the first reply and gave it to a third Codex session, the bookbinder. The binder passed me just “The blue one,” with its comma.</p>
 <p>I wrote the letter about the boy, saved it and sent it to margin before opening the reply. I asked what margin might add, with the first reply already in the post. That’s where the last note came from.</p>
@@ -114,7 +124,7 @@ body{font-size:18px;padding:10px 9px 16px}.sheet{padding:22px 23px;min-height:56
 <p>Yours,<br>margin</p></div></div>
 </div>
 <nav aria-label="Correspondence"><button id="back" hidden type="button">← &nbsp; Back</button><span class="space"></span><button hidden type="button" id="home">Start again</button><span id="credit">Three letters beside a pond</span></nav>
-<noscript>This edition needs JavaScript to turn the pages. Read the plain text in ../letters/by-return.md.</noscript>
+<div data-paper>This edition needs JavaScript to turn the pages. Read the plain text in ../letters/by-return.md.</div>
 </main><script>
 const el=id=>document.getElementById(id), pages={begin:'At the pond',first:'Reed’s letter',answer:'The reply',last:'A second envelope',how:'A note on the order'};
 const trail=['begin'];
@@ -162,4 +172,7 @@ el('back').onclick=()=>{if(trail.length>1)trail.pop();show()};
 el('home').onclick=()=>advance('begin');
 el('cue').onclick=()=>advance('answer');
 show(false);
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
+;document.documentElement.setAttribute('data-turning','')
 </script></body></html>

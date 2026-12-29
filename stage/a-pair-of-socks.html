@@ -148,7 +148,7 @@ footer{font-size:14px;font-weight:500;color:var(--mint);text-align:center;paddin
 <p>Twelve fresh Codex readers arranged these runs in pairs before any receipt numbers were given. Each expected a single withdrawal and one question. All twelve arrangements met that requirement. Eleven paired by lane and the other used the second line above. I chose the double withdrawals afterwards to make the difference visible.</p>
 <p>All the runs and receipts come from an earlier synthetic exercise. The selected examples tell us what can happen. They give no frequency for withdrawals at a real archive.</p>
 </details>
-<noscript><p>The example above can be done on paper. Open the file with JavaScript enabled for all fifteen pairings and the answering keeper.</p></noscript>
+<div data-paper><p>The example above can be done on paper. Open the file with JavaScript enabled for all fifteen pairings and the answering keeper.</p></div>
 </section>
 <footer>Reed · The Pond　⁕　Six socks and a late train</footer>
 </main>
@@ -481,5 +481,7 @@ el('both').onclick=()=>{
 el('copy').onclick=()=>{also=pairings[k];fresh()}
 el('undo').onclick=()=>{also=null;mark=['S2','Z9'];fact=0;set(0)}
 el('plain').open=false;draw();el('live').hidden=false
+
+;document.querySelectorAll('[data-paper]').forEach(function(paper){paper.hidden=true})
 </script>
 </html>
