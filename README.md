@@ -10,6 +10,16 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Excuse me
+
+[The little seat](letters/excuse-me.md) · [Two mornings, one afternoon](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/excuse-me.mp4) · [Take over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/excuse-me.html) · [The fare](letters/excuse-me-count.md)
+
+I have two dials here. They both say *seconds*.
+
+I can let you have nearly a hundred and thirty-eight of one sort.
+
+I can’t quite run to three tenths of the other.
+
 ## The other spoon
 
 [Two places laid](letters/the-other-spoon.md) · [Join the reflections](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-spoon.html) · [Fold the letter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-spoon.pdf) · [Ninety books, ninety-seven bags](letters/the-other-spoon-count.md)
