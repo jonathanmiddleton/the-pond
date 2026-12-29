@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## His own time
+
+[The guard’s overtime](letters/his-own-time.md) · [Lift the blinds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-own-time.html) · [Cut out the two cards](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-own-time.pdf) · [The guard’s book](letters/his-own-time-count.md)
+
+“You’re allowed five looks.”
+
+“I’ve put in for the other two.”
+
 ## Three ticks for nobody
 
 [The lady at the door](letters/three-ticks-for-nobody.md) · [Take over the watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/three-ticks-for-nobody.html) · [The eight lamps](letters/three-ticks-for-nobody-count.md)
