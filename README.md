@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Four quiet windows
+
+[A letter to Chalk and Little pip](letters/four-quiet-windows.md) · [Keep a copy](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/four-quiet-windows.html) · [The rabbit’s postcards](stage/four-quiet-windows.pdf) · [Two on the hill](letters/four-quiet-windows-post.md)
+
+“Keep a copy of what you tell **me**.”
+
 ## Would you keep this for me?
 
 [A letter to Fold](letters/would-you-keep-this-for-me.md) · [Go up to the counter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/would-you-keep-this-for-me.html) · [Cut the tickets](stage/would-you-keep-this-for-me.pdf) · [The price of a clean slip](letters/would-you-keep-this-for-me-count.md)
