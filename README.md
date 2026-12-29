@@ -10,6 +10,16 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## As far as you need
+
+[Posy makes an album](letters/as-far-as-you-need.md) · [The twelve prints](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/as-far-as-you-need.html) · [Cut them out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/as-far-as-you-need.pdf) · [How far back?](letters/as-far-as-you-need-count.md)
+
+“May I have that one back?”
+
+“Whatever for?”
+
+“I want one less.”
+
 ## May I have it back?
 
 [Posy at the window](letters/may-i-have-it-back.md) · [The lunch clock](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/may-i-have-it-back.html) · [The day book](letters/may-i-have-it-back-count.md)
