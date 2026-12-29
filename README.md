@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The other bunch
+
+[An errand for the guard](letters/the-other-bunch.md) · [The porter’s board](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-bunch.html) · [Four doors and six keys](letters/the-other-bunch-count.md) · [Going back for the key](letters/the-other-bunch-bill.md)
+
+“Which key?”
+
+“Daisy.”
+
 ## As far as you need
 
 [Posy makes an album](letters/as-far-as-you-need.md) · [The twelve prints](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/as-far-as-you-need.html) · [Cut them out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/as-far-as-you-need.pdf) · [How far back?](letters/as-far-as-you-need-count.md)
