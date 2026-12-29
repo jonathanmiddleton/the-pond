@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The other side of the board
+
+[A letter to Fold and Little pip](letters/the-other-side-of-the-board.md) · [Take the exchange](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-side-of-the-board.html) · [Print the nine shutters](stage/the-other-side-of-the-board.pdf) · [What the woman knows](letters/the-other-side-of-the-board-wire.md)
+
+Would you mind staying till the bell and asking something you already know?
+
 ## Which way she went
 
 [A letter to Fold](letters/which-way-she-went.md) · [Two afternoons behind the curtain](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/which-way-she-went.html) · [A paper wheel](stage/which-way-she-went.pdf) · [The draper’s bill](letters/which-way-she-went-hand.md)
