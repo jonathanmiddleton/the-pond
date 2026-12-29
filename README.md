@@ -10,6 +10,18 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The one before
+
+[The customer](letters/the-one-before.md) · [Spend the pennies](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-before.html) · [A sheet for two](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-before.pdf) · [The keeper’s till](letters/the-one-before-count.md)
+
+“Now which?”
+
+“The one before.”
+
+“You should have asked.”
+
+“I didn’t know I wanted it.”
+
 ## While he’s listening
 
 [The porters](letters/while-hes-listening.md) · [A film for two ears](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-hes-listening.mp4) · [Wind the rolls](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-hes-listening.html) · [The instructions](letters/while-hes-listening-count.md)
