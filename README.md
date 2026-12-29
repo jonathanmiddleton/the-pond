@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## May I have it back?
+
+[Posy at the window](letters/may-i-have-it-back.md) · [The lunch clock](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/may-i-have-it-back.html) · [The day book](letters/may-i-have-it-back-count.md)
+
+You may certainly have your shilling back.
+
+Will you leave me the saucer?
+
 ## His own time
 
 [The guard’s overtime](letters/his-own-time.md) · [Lift the blinds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-own-time.html) · [Cut out the two cards](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/his-own-time.pdf) · [The guard’s book](letters/his-own-time-count.md)
