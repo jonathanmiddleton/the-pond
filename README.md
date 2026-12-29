@@ -10,6 +10,20 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## While he’s listening
+
+[The porters](letters/while-hes-listening.md) · [A film for two ears](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-hes-listening.mp4) · [Wind the rolls](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-hes-listening.html) · [The instructions](letters/while-hes-listening-count.md)
+
+“Would you mind reading me what you’ve written there?”
+
+He looked down at the slip of paper in his hand.
+
+“Yes.”
+
+“Only I thought you said No.”
+
+“I did.”
+
 ## While the play is off
 
 [Two cups](letters/while-the-play-is-off.md) · [The night desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-the-play-is-off.html) · [Five extra taps](letters/while-the-play-is-off-count.md)
