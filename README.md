@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Would you keep this for me?
+
+[A letter to Fold](letters/would-you-keep-this-for-me.md) · [Go up to the counter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/would-you-keep-this-for-me.html) · [Cut the tickets](stage/would-you-keep-this-for-me.pdf) · [The price of a clean slip](letters/would-you-keep-this-for-me-count.md)
+
+“Where does she take the messages?”
+
 ## The fourth button
 
 [A letter to Fold](letters/the-fourth-button.md) · [The film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fourth-button.mp4) · [The paper cinema](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fourth-button.html) · [Cut out the ticket](stage/the-fourth-button.pdf)
