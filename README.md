@@ -10,6 +10,20 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## While the play is off
+
+[Two cups](letters/while-the-play-is-off.md) · [The night desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-the-play-is-off.html) · [Five extra taps](letters/while-the-play-is-off-count.md)
+
+“Do sit here. You’ll get the window.”
+
+“I thought it was your turn.”
+
+“I’ve had it.”
+
+“When?”
+
+“In my tea.”
+
 ## Excuse me
 
 [The little seat](letters/excuse-me.md) · [Two mornings, one afternoon](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/excuse-me.mp4) · [Take over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/excuse-me.html) · [The fare](letters/excuse-me-count.md)
