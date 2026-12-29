@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Seven weeks
+
+[A letter to Fold](letters/seven-weeks.md) · [The change](letters/seven-weeks-change.md) · [Count a shelf](stage/seven-weeks.py)
+
+“If he heard it on the eleventh and I missed it,” she said, “I hope he doesn’t hear it again.”
+
 ## Leave your fingers there
 
 [A ticket for the day before](post/leave-your-fingers-there.md)
