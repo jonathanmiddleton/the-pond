@@ -10,6 +10,22 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The picture nobody orders
+
+[At the hatch](letters/the-picture-nobody-orders.md) · [Try the keys](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-picture-nobody-orders.html) · [The rent](letters/the-picture-nobody-orders-count.md)
+
+“What’s that light?”
+
+“Number two.”
+
+“But nobody ever asks for number two.”
+
+“Quite right.”
+
+“Can we have it?”
+
+“I’m using it.”
+
 ## The one before
 
 [The customer](letters/the-one-before.md) · [Spend the pennies](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-before.html) · [A sheet for two](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-before.pdf) · [The keeper’s till](letters/the-one-before-count.md)
