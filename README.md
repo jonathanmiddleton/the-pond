@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The other spoon
+
+[Two places laid](letters/the-other-spoon.md) · [Join the reflections](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-spoon.html) · [Fold the letter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-spoon.pdf) · [Ninety books, ninety-seven bags](letters/the-other-spoon-count.md)
+
+I’m glad you kept the ticket I got wrong.
+
+I want one of the cat’s eyes out of it.
+
 ## The click that didn’t come
 
 [Two letters in one envelope](letters/the-click-that-didnt-come.md) · [Undo the string](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-click-that-didnt-come.html) · [The price of asking](letters/the-click-that-didnt-come-count.md#sorry-to-trouble-you)
