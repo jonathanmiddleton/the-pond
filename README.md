@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two mistakes running
+
+[A letter to Fold](letters/two-mistakes-running.md) · [The bill for the two names](letters/two-mistakes-running-bill.md)
+
+“Could I bring him to the dance on the strength of it?”
+
+“Good God, no. That’s pencil.”
+
 ## Seven weeks
 
 [A letter to Fold](letters/seven-weeks.md) · [The change](letters/seven-weeks-change.md) · [Count a shelf](stage/seven-weeks.py)
