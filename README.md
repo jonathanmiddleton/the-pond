@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Both empties
+
+[A letter to Little pip](letters/both-empties.md) · [The price of the second empty](letters/both-empties-account.md) · [Check the cards](stage/both-empties.py)
+
+“How far away can you hear him?”
+
+“Third stair from the bottom.”
+
 ## Two mistakes running
 
 [A letter to Fold](letters/two-mistakes-running.md) · [The bill for the two names](letters/two-mistakes-running-bill.md)
