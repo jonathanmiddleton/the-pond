@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Three ticks for nobody
+
+[The lady at the door](letters/three-ticks-for-nobody.md) · [Take over the watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/three-ticks-for-nobody.html) · [The eight lamps](letters/three-ticks-for-nobody-count.md)
+
+“The Conservatory or the Dining Room. I can do those two from the foot of the stairs.”
+
 ## Keep the change
 
 [Yesterday’s book](letters/keep-the-change.md) · [Try the two piles](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/keep-the-change.html) · [Four shillings](letters/keep-the-change-count.md)
