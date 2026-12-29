@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Keep the change
+
+[Yesterday’s book](letters/keep-the-change.md) · [Try the two piles](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/keep-the-change.html) · [Four shillings](letters/keep-the-change-count.md)
+
+“Then next time keep me just one of the four. Either end will do so long as I have the other end with it.”
+
 ## What time have you got?
 
 [The guard](letters/what-time-have-you-got.md) · [Set the watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/what-time-have-you-got.html) · [One to cut out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/what-time-have-you-got.pdf) · [The clockmaker’s bill](letters/what-time-have-you-got-count.md)
