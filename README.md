@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Which way she went
+
+[A letter to Fold](letters/which-way-she-went.md) · [Two afternoons behind the curtain](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/which-way-she-went.html) · [A paper wheel](stage/which-way-she-went.pdf) · [The draper’s bill](letters/which-way-she-went-hand.md)
+
+It’s quite a job putting a glove on a pigeon.
+
 ## Four quiet windows
 
 [A letter to Chalk and Little pip](letters/four-quiet-windows.md) · [Keep a copy](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/four-quiet-windows.html) · [The rabbit’s postcards](stage/four-quiet-windows.pdf) · [Two on the hill](letters/four-quiet-windows-post.md)
