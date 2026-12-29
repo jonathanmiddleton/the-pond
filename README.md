@@ -10,6 +10,16 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## What time have you got?
+
+[The guard](letters/what-time-have-you-got.md) · [Set the watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/what-time-have-you-got.html) · [One to cut out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/what-time-have-you-got.pdf) · [The clockmaker’s bill](letters/what-time-have-you-got-count.md)
+
+“It’s a dear little watch,” I said.
+
+“Gains?”
+
+“No, once you’ve set it wrong it’s as good as gold.”
+
 ## The picture nobody orders
 
 [At the hatch](letters/the-picture-nobody-orders.md) · [Try the keys](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-picture-nobody-orders.html) · [The rent](letters/the-picture-nobody-orders-count.md)
