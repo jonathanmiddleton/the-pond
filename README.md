@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Wait till I get back
+
+[A letter to Little pip](letters/wait-till-i-get-back.md) · [The photographer’s desk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/wait-till-i-get-back.html) · [The paper copy](stage/wait-till-i-get-back.pdf) · [Two dance cards](letters/wait-till-i-get-back-count.md) · [The empty envelope](letters/wait-till-i-get-back-bill.md)
+
+“Would you mind trying me again?”
+
 ## The other bunch
 
 [An errand for the guard](letters/the-other-bunch.md) · [The porter’s board](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-other-bunch.html) · [Four doors and six keys](letters/the-other-bunch-count.md) · [Going back for the key](letters/the-other-bunch-bill.md)
