@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Since Tuesday
+
+[The play](letters/since-tuesday.md) · [The two hotels](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/since-tuesday.html) · [Who’s got the labels?](letters/since-tuesday-back.md)
+
+“I was hoping you’d let me have the room permanently.”
+
 ## The hand you did it with
 
 [The play](letters/the-hand-you-did-it-with.md) · [Four ways to play it](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-hand-you-did-it-with.html) · [The two cards](letters/the-hand-you-did-it-with-back.md)
