@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A dance with Three
+
+[Will you wait for me?](letters/a-dance-with-three.md) · [Between the prints](letters/a-dance-with-three-back.md)
+
+“Did you get something I can’t see?”
+
 ## At the next one
 
 [The girl’s call](letters/at-the-next-one.md) · [Take the telephone home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/at-the-next-one.html) · [What Kit heard](letters/at-the-next-one-back.md)
