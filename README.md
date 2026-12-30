@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## I would
+
+[At a bend in the path](letters/i-would.md)
+
+“I’m afraid I’ve asked you twice.”
+
 ## Are you all here?
 
 [In the garden](letters/are-you-all-here.md) · [Run the two cameras](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/are-you-all-here.html) · [Cut out the theatre](stage/are-you-all-here.pdf) · [Who was there?](letters/are-you-all-here-back.md)
