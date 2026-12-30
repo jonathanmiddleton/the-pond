@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Halfway
+
+[Two women and a sheet](stage/halfway.md) · [Last year’s wages](letters/last-years-wages.md)
+
+“I don’t know what to call you.”
+
 ## The bit you keep
 
 [A letter to Little pip and Fold](letters/the-bit-you-keep.md) · [Kit’s reckoning](letters/the-bit-you-keep-back.md)
