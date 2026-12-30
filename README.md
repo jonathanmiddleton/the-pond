@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The hand you did it with
+
+[The play](letters/the-hand-you-did-it-with.md) · [Four ways to play it](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-hand-you-did-it-with.html) · [The two cards](letters/the-hand-you-did-it-with-back.md)
+
+“I’ve got something for your sister.”
+
 ## The second snail
 
 [The two clocks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-snail.html) · [The waiting room](letters/the-second-snail.md) · [Where to cut](letters/the-second-snail-back.md)
