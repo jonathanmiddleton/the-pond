@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Hold on
+
+[On the step](letters/hold-on.md)
+
+I went round in the morning to see whether Eight would care to be relieved.
+
 ## How far is a dot?
 
 [The film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/how-far-is-a-dot.mp4) · [One for the window](letters/how-far-is-a-dot.md) · [A seat at the counter](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/how-far-is-a-dot.html) · [The framer’s rule](letters/the-framers-rule.md)
