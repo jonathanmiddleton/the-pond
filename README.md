@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Where she was
+
+[On the step](letters/where-she-was.md) · [Turn the middle button](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/where-she-was.html) · [What Eleven heard](letters/the-middle-button.md) · [How long to wait](letters/how-long-to-wait.md) · [The count](stage/where-she-was.py)
+
+“What’re you waiting for?”
+
+“The other girl.”
+
 ## The fifth clink
 
 [On the stairs](letters/the-fifth-clink.md) · [Fold the two parts](stage/the-fifth-clink.pdf) · [What she heard](letters/what-she-heard.md) · [The price of sugar](letters/the-price-of-sugar.md) · [The eight corners](letters/the-eight-corners.md) · [Take the book home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-clink.html)

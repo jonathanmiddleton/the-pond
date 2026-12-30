@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Where she was · The Pond</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202229;--blue:#17394a;--red:#92372a;--rule:#c6a477;--paper:#fff9eb;--soft:#4d5556;--heading:'Gill Sans','Avenir Next',Arial,sans-serif;--type:Baskerville,'Iowan Old Style',Georgia,serif}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:clamp(18px,2.7vw,23px)/1.47 var(--type);font-variant-numeric:lining-nums}
+main{max-width:780px;margin:auto;padding:1.55em clamp(13px,4.1vw,48px) 2.2em}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4{color:var(--blue);font-weight:400;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(41px,10.3vw,83px);margin:.03em auto .19em;letter-spacing:-.042em}
+h2{font-size:clamp(39px,6.4vw,57px);text-align:center;margin:.28em auto .53em}
+h3{font-size:clamp(28px,4.65vw,39px);font-style:italic;color:var(--red);margin-top:1.1em}
+h4{font-size:1.23em;font-weight:600;margin-top:1.19em}
+header{text-align:center;border-block:4px double var(--rule);padding:1.06em 0 1.12em}
+.caps, .line strong{color:var(--red);font:600 clamp(12px,1.81vw,15px)/1.45 var(--heading);letter-spacing:.14em;text-transform:uppercase}
+.caps{text-align:center;margin:0 auto;text-wrap:balance}
+.bucket{display:block;width:clamp(216px,46vw,316px);height:auto;margin:.96em auto .32em}
+nav{display:flex;flex-wrap:wrap;gap:.29em 1em;justify-content:center;font-size:.9em;font-style:italic}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:#ab6a3b}
+a:focus-visible,pre:focus-visible{outline:3px solid #2c6a89;outline-offset:4px}
+article,section{padding:1.8em 0 2.8em}
+article p,article ol,article ul{margin-top:.87em}
+li+li{margin-top:.62em}
+article ol, article ul{padding-inline-start:1.25em}
+li::marker{color:var(--red)}
+.dot{color:var(--red);margin:1em auto;text-align:center}
+.sign{color:var(--red);font-style:italic;text-align:right;margin-right:1.68em}
+#read{max-width:620px;margin:auto;padding-top:1.05em}
+#read .direction{margin:.96em 0 .96em 4.15em;line-height:1.38;color:#474746}
+#read .direction:first-child{text-align:center;margin:.25em 0 1.08em;color:var(--red)}
+#read .line{display:grid;grid-template-columns:4.15em 1fr;align-items:baseline;margin-top:.56em}
+.line.six strong{color:var(--blue)}
+#turn,section+article,article+article,footer{border-top:1px solid var(--rule)}
+.guide,.key,.paper{font-style:italic;max-width:21em;margin:0 auto 1em;color:var(--soft);text-align:center;text-wrap:balance}
+.strip{width:min(100%,508px);margin:auto}
+.which{display:flex;justify-content:space-between;padding-inline:17.1%;font:500 1.1em/1 var(--type);color:var(--blue)}
+.which span{width:1.1em;text-align:center}
+.switch{position:relative;isolation:isolate}
+.coat{display:block;width:100%;height:auto;pointer-events:none;transform:translateZ(0)}
+.middle{display:block;position:absolute;top:0;left:37.7604166667%;width:24.4791666667%;height:auto;pointer-events:none;transform:translateZ(0)}
+#finger,.edge{position:absolute;top:0;left:50%;margin:0;width:30.5%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;display:block}
+#finger{opacity:0;cursor:pointer;z-index:3;appearance:none;-webkit-appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.edge{pointer-events:none;width:23%;top:auto;transform:translate(-50%,-117%);z-index:2}
+#finger:focus-visible~.edge{outline:3px solid #fff1ad;outline-offset:1px}
+.switch :is(.twelve,.both){display:none}
+#finger:checked~* .ten{display:none}
+#finger:checked~* .twelve{display:inline}
+#finger:is(:active,.held)~* :is(.ten,.twelve){display:none}
+#finger:is(:active,.held)~* .both{display:inline}
+.beside{text-align:center;font-size:1.32em;color:var(--blue);margin:.43em auto .42em}
+#reading{min-height:14em}
+#reading ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+#reading li{display:grid;grid-template-columns:57% 43%;align-items:center;border-top:1px solid var(--rule);margin:0;padding:.66em .18em}
+#reading li em{color:var(--blue);font-size:1.07em}
+#reading li p{line-height:1.32;font-size:.9em}
+#reading b{font-weight:600;color:var(--blue)}
+.she{font-size:1.05em;line-height:1.2;text-align:center;color:var(--red);font-style:italic;text-wrap:balance}
+.key{font:400 .74em/1.33 var(--heading);margin:1.4em auto 0}
+.paper{display:none}
+pre{white-space:pre;overflow:auto;line-height:1.5;margin:1.13em auto;padding:.75em .88em;background:#f6ead0;color:#223848;border-block:1px solid #c9a56b;font:clamp(13px,2.2vw,17px)/1.5 'SF Mono',Menlo,monospace}
+pre code{font:inherit}
+table{margin:1.17em auto 1.27em;border-collapse:collapse;width:100%;font-size:.94em;font-variant-numeric:tabular-nums lining-nums}
+th,td{padding:.33em .5em;line-height:1.28;border-bottom:1px solid #ceb98c}
+thead th{font:600 .89em/1.39 var(--heading);color:var(--blue);border-block:1.5px solid #b29962}
+tbody td:first-child{color:var(--red)}
+footer{padding:1.57em 0}
+footer p{margin-top:1.33em!important}
+@media(hover:hover){
+a:hover{color:var(--red)}
+#finger:hover~.edge{outline:2px dashed #fde491}
+}
+@media(max-width:560px){
+ main{padding-top:1.15em}
+ nav{font-size:17px;column-gap:.82em}
+ #read .direction{margin-left:3.71em}
+ #read .line{grid-template-columns:3.71em 1fr}
+ .line strong{font-size:12px;letter-spacing:.09em}
+ .which{padding-inline:16.6%}
+ pre{padding-inline:.36em}
+ table{font-size:clamp(15px,4.6vw,18px)}
+ td,th{padding:.45em .19em}
+}
+@media(max-width:375px){
+ main{padding-inline:11px}
+ table{font-size:14.8px}
+ nav{font-size:16px;gap:.34em .93em}
+ pre{font-size:12px}
+}
+@page{margin:14mm 17mm}
+@media print{
+ html,body{background:white}
+ body{font-size:11.25pt;line-height:1.24}
+ article{padding-bottom:0}
+ article p,article li,article ul{margin-top:.58em}
+ h3{margin-top:.8em}
+ table{margin:.76em auto}
+ th,td{padding:.21em .42em}
+ main{width:100%;max-width:none;margin:0;padding:0}
+ nav,footer,.guide,.key,.which,#finger,#reading,.edge{display:none}
+ h1{font-size:30pt}
+ h2{font-size:22pt;margin:.19em auto .39em}
+ h3{font-size:17pt}
+ header{padding:4pt 0 3pt}
+ .caps,.line strong{font-size:9pt}
+ .bucket{width:72pt;margin:2pt auto}
+ #read{font-size:11pt;line-height:1.22;max-width:42em;padding:3pt 0 0}
+ #read .direction{margin-block:.3em;line-height:1.29}
+ #read .direction:first-child{margin:.41em auto .5em}
+ #read .dot{margin:.22em auto;line-height:1}
+ #read .sign{margin-top:.25em}
+ #read .line{margin-top:.25em}
+ #turn,article+article{break-before:page;border:0;padding:0}
+ #turn h2{margin-bottom:.19em}
+ #turn .strip{width:202px;margin:0 auto .5em}
+ #turn .ten{display:inline!important}
+ #turn .twelve,#turn .both{display:none!important}
+ section+article{padding-top:.65em}
+ #letter h3:nth-of-type(2),#wait h3:nth-of-type(1),#wait h3:nth-of-type(3){break-before:page}
+ .paper{display:block;max-width:36em}
+ a{color:inherit;text-decoration:none}
+ p,li{widows:2;orphans:2}
+ pre,table{break-inside:avoid}
+ h2,h3,h4,.caps{break-after:avoid}
+ pre{font-size:9.6pt;padding:.49em 1em}
+}
+</style>
+</head>
+<body>
+<main>
+<header id="home">
+<p class="caps">The Pond &nbsp; · &nbsp; A play for two</p>
+<svg aria-hidden="true" class="bucket" viewBox="0 0 440 160" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 123L140 84 409 63 389 96 177 143Z" stroke="none" stroke-width="0" fill="#e6e9d7" opacity="1"/><path d="M109 79l131 -41 141 -11M381 28l1 28M373 57L253 67l-119 34" stroke="#18344a" stroke-width="2" fill="none" opacity="1"/><path d="M69 99l151 -50 149 -14M251 48v18M224 52l1 22M102 107l69 -20" stroke="#486877" stroke-width="1.1" fill="none" opacity="1"/><path d="M350.9 51.8l-7.5 6.2" stroke="#45748b" stroke-width="1.2787509063957259" fill="none" opacity="0.4908481678180397"/><path d="M287.8 58.5l-6.4 5.3" stroke="#45748b" stroke-width="1.362573148170486" fill="none" opacity="0.44288691115565604"/><path d="M354.6 51.4l-6.5 6.5" stroke="#45748b" stroke-width="1.0959062705980613" fill="none" opacity="0.45190530568361287"/><path d="M350.7 51.9l-5.2 7.6" stroke="#45748b" stroke-width="0.6218877759762108" fill="none" opacity="0.4318214983399958"/><path d="M295.4 57.7l-7 7.5" stroke="#45748b" stroke-width="1.0831273689633236" fill="none" opacity="0.33563124762848023"/><path d="M305.4 56.7l-4.6 7.9" stroke="#45748b" stroke-width="0.8572102427016943" fill="none" opacity="0.6218677677307278"/><path d="M287.7 58.5l-4.1 5.9" stroke="#45748b" stroke-width="0.7483342312509194" fill="none" opacity="0.5392685981467367"/><path d="M319.4 55.2l-4.9 5.1" stroke="#45748b" stroke-width="0.8388984819874168" fill="none" opacity="0.5736216286849232"/><path d="M365.1 50.3l-4.4 6.4" stroke="#45748b" stroke-width="0.8902651254786178" fill="none" opacity="0.667370228227228"/><path d="M265.4 60.9l-6.5 6.7" stroke="#45748b" stroke-width="1.069002288626507" fill="none" opacity="0.3648970558214933"/><path d="M321.4 55l-4.8 7.8" stroke="#45748b" stroke-width="0.6154017974855378" fill="none" opacity="0.6205542344599962"/><path d="M331.8 53.9l-4.2 6.1" stroke="#45748b" stroke-width="0.8869512229226529" fill="none" opacity="0.6825935359206051"/><path d="M259.9 61.5l-3.3 5.2" stroke="#45748b" stroke-width="1.1095227012177928" fill="none" opacity="0.5612077506817877"/><path d="M372 49.6l-5.1 6.3" stroke="#45748b" stroke-width="0.9837706522550433" fill="none" opacity="0.6020568009559065"/><path d="M276.3 59.7l-7.6 6.2" stroke="#45748b" stroke-width="1.117997989268042" fill="none" opacity="0.4623163699731231"/><path d="M340.7 52.9l-4.4 6.3" stroke="#45748b" stroke-width="0.9824064962565898" fill="none" opacity="0.6183713238220663"/><path d="M269.7 60.4l-7.4 6.9" stroke="#45748b" stroke-width="0.8148189394501969" fill="none" opacity="0.34219749731943017"/><path d="M260.8 61.4l-5.8 7.6" stroke="#45748b" stroke-width="0.9484775232616811" fill="none" opacity="0.7779683658201249"/><path d="M349.6 52l-5 5.6" stroke="#45748b" stroke-width="0.7670146494405343" fill="none" opacity="0.4948300157487393"/><path d="M279.9 59.4l-6.4 7.5" stroke="#45748b" stroke-width="1.0751685769297183" fill="none" opacity="0.5619411774631591"/><path d="M336.7 53.3l-4.2 6.4" stroke="#45748b" stroke-width="0.884800237766467" fill="none" opacity="0.5851992112584412"/><path d="M359.5 50.9l-6.5 7.2" stroke="#45748b" stroke-width="0.9692788932006806" fill="none" opacity="0.5470292666647584"/><path d="M316.4 55.5l-7.4 7.9" stroke="#45748b" stroke-width="0.8947734456742182" fill="none" opacity="0.6741149643436075"/><path d="M261.2 61.3l-7 7.2" stroke="#45748b" stroke-width="1.333896698988974" fill="none" opacity="0.2888664608728141"/><path d="M361.5 50.7l-7.9 5.1" stroke="#45748b" stroke-width="0.6399804406566545" fill="none" opacity="0.3698127784393728"/><path d="M354.4 51.5l-3.5 6.7" stroke="#45748b" stroke-width="0.8280345652718097" fill="none" opacity="0.30728280221112075"/><path d="M347.8 52.2l-4.6 7" stroke="#45748b" stroke-width="1.3029567786725238" fill="none" opacity="0.536811278089881"/><path d="M330.8 54l-3.1 7.1" stroke="#45748b" stroke-width="1.1660795184783637" fill="none" opacity="0.6977081271912903"/><path d="M374.1 49.4l-6.9 6.4" stroke="#45748b" stroke-width="1.3221658883383496" fill="none" opacity="0.3884763721562922"/><path d="M275.6 59.8l-6.8 6" stroke="#45748b" stroke-width="1.1313376953359693" fill="none" opacity="0.6785454950574785"/><path d="M281.7 59.2l-8 7.6" stroke="#45748b" stroke-width="0.7348550966242329" fill="none" opacity="0.39103133987635375"/><path d="M332.7 53.8l-3.9 7" stroke="#45748b" stroke-width="1.3995353575795888" fill="none" opacity="0.7442654413264245"/><path d="M303.3 56.9l-7.6 5.2" stroke="#45748b" stroke-width="1.186478121834807" fill="none" opacity="0.5158536600880326"/><path d="M266.4 60.8l-4.5 7.8" stroke="#45748b" stroke-width="1.0311263641808182" fill="none" opacity="0.6404173455853015"/><path d="M333 53.7l-5.1 6.7" stroke="#45748b" stroke-width="1.0047431159066036" fill="none" opacity="0.5963134664297105"/><path d="M340 53l-4.3 7.1" stroke="#45748b" stroke-width="0.9769007300026714" fill="none" opacity="0.7422620151098818"/><path d="M305 56.7l-6.8 7" stroke="#45748b" stroke-width="0.50128674430307" fill="none" opacity="0.29763507382944226"/><path d="M291.2 58.2l-4 7.2" stroke="#45748b" stroke-width="1.180939681036398" fill="none" opacity="0.4157998983655125"/><path d="M260 61.5l-3.3 5" stroke="#45748b" stroke-width="1.242197448038496" fill="none" opacity="0.6958020840957762"/><path d="M342.6 52.7l-7.4 8" stroke="#45748b" stroke-width="1.3396696476265788" fill="none" opacity="0.7611021549534054"/><path d="M361.2 50.7l-7.6 6.6" stroke="#45748b" stroke-width="0.776364938612096" fill="none" opacity="0.5468781409226358"/><path d="M345.8 52.4l-3.6 7.6" stroke="#45748b" stroke-width="0.9168809183407575" fill="none" opacity="0.7555471210647375"/><path d="M275.2 59.9l-6 5.6" stroke="#45748b" stroke-width="1.3341681328834964" fill="none" opacity="0.2937794671207667"/><path d="M311.1 56l-6.8 6.7" stroke="#45748b" stroke-width="1.3033462083898484" fill="none" opacity="0.6613225220050662"/><path d="M293.5 57.9l-7.7 5.2" stroke="#45748b" stroke-width="0.7645801411708817" fill="none" opacity="0.7260118793882431"/><path d="M324.1 54.7l-6.6 6.3" stroke="#45748b" stroke-width="1.3773501777555792" fill="none" opacity="0.2898740958515555"/><path d="M295.4 57.7l-5.8 7.1" stroke="#45748b" stroke-width="0.5726165781030431" fill="none" opacity="0.5816740384325385"/><path d="M346.1 52.3l-4.3 5.1" stroke="#45748b" stroke-width="0.5502729654312134" fill="none" opacity="0.6383641048055142"/><path d="M279.8 59.4l-7.8 7" stroke="#45748b" stroke-width="1.0074323720065876" fill="none" opacity="0.4426302547566593"/><path d="M287.4 58.6l-6.1 5.1" stroke="#45748b" stroke-width="1.3006090874318033" fill="none" opacity="0.5421485233027488"/><path d="M279.6 59.4l-6.1 6.4" stroke="#45748b" stroke-width="1.1405324048595502" fill="none" opacity="0.3456702329218388"/><path d="M292 58.1l-5.6 7.8" stroke="#45748b" stroke-width="1.2916975774802266" fill="none" opacity="0.7552895044442267"/><path d="M319.2 55.2l-7.4 6" stroke="#45748b" stroke-width="1.0197527210926638" fill="none" opacity="0.5171996995992959"/><path d="M348.6 52.1l-5.5 5.4" stroke="#45748b" stroke-width="1.2642400305252521" fill="none" opacity="0.7706900388095528"/><path d="M350.2 51.9l-7.5 7.1" stroke="#45748b" stroke-width="1.0941416997695341" fill="none" opacity="0.6990449232235552"/><path d="M265.8 60.9l-7.7 5.7" stroke="#45748b" stroke-width="0.5756402404978871" fill="none" opacity="0.6750705322157592"/><path d="M355 51.4l-6.1 7.7" stroke="#45748b" stroke-width="1.3338744909269735" fill="none" opacity="0.7708056955598295"/><path d="M84 120q46 -18 94 -21c22 0 61 -23 99 -20q61 3 101 -1c-20 9 -33 9 -13 10 -77 19 -66 8 -103 19q-43 12 -66 12z" stroke="none" stroke-width="0" fill="#a8c8bf" opacity="1"/><path d="M344.5 93.2l4.5 -2.4" stroke="#45748b" stroke-width="0.5896026829839685" fill="none" opacity="0.6489613008126617"/><path d="M107.9 115.7l41.5 -3.9" stroke="#fff9eb" stroke-width="1.5210905420943164" fill="none" opacity="0.8958799094520509"/><path d="M105.1 120.3l14.5 -1.4" stroke="#fff9eb" stroke-width="0.605794519756455" fill="none" opacity="0.7584709852933884"/><path d="M303.6 93.3l37 -1.9" stroke="#45748b" stroke-width="1.4637108105118388" fill="none" opacity="0.9059768400527537"/><path d="M249.7 105.3l38.7 -1.9" stroke="#fff9eb" stroke-width="1.0391602763556875" fill="none" opacity="0.8909405953064562"/><path d="M131.6 106.1l37 -1.4" stroke="#fff9eb" stroke-width="1.0529005492455328" fill="none" opacity="0.6452612514607609"/><path d="M160.1 106.6l42.9 -3.5" stroke="#45748b" stroke-width="1.5361755420570262" fill="none" opacity="0.8397955096513033"/><path d="M175.3 105.7l41.5 -3.9" stroke="#fff9eb" stroke-width="1.1673261472838932" fill="none" opacity="0.8322963856346905"/><path d="M100.4 116l20.2 -4.8" stroke="#fff9eb" stroke-width="1.7982362934038973" fill="none" opacity="0.8923458422347903"/><path d="M347.2 90.8l33.6 -4.1" stroke="#45748b" stroke-width="1.7132107944577002" fill="none" opacity="0.6473683544062078"/><path d="M203 106.7l21.9 -2.1" stroke="#fff9eb" stroke-width="0.8725005690124817" fill="none" opacity="0.6883045084774494"/><path d="M327.3 93.8l26.8 -2.6" stroke="#fff9eb" stroke-width="1.2472318203072064" fill="none" opacity="0.7145784246362746"/><path d="M167.3 114.9l24.2 -3.5" stroke="#45748b" stroke-width="0.5675836600014009" fill="none" opacity="0.7331099792197346"/><path d="M201.2 96.6l40.6 -3.7" stroke="#fff9eb" stroke-width="0.6223184235743248" fill="none" opacity="0.6428024908713996"/><path d="M246.4 101l41.6 -3.7" stroke="#fff9eb" stroke-width="1.2808255660464056" fill="none" opacity="0.6816787221282721"/><path d="M188.7 100.9l31.1 -0.9" stroke="#45748b" stroke-width="1.2993185423198157" fill="none" opacity="0.6761427354998887"/><path d="M199.9 99.5l9.5 -1.7" stroke="#fff9eb" stroke-width="0.6363494670600631" fill="none" opacity="0.8982123306021095"/><path d="M268.5 97.5l19.1 -3.2" stroke="#fff9eb" stroke-width="0.9300036146654748" fill="none" opacity="0.8344964764080942"/><path d="M87.3 120.9l30.1 -1.3" stroke="#45748b" stroke-width="1.3456299604964443" fill="none" opacity="0.7076843401789665"/><path d="M303.2 90.2l14 -2.8" stroke="#fff9eb" stroke-width="0.7793799801613205" fill="none" opacity="0.7948672021366656"/><path d="M240.3 104.5l31.3 -3.9" stroke="#fff9eb" stroke-width="1.7147898142808118" fill="none" opacity="0.8246317324414849"/><path d="M282.5 84.8l36.5 -3.5" stroke="#45748b" stroke-width="0.7677756717777812" fill="none" opacity="0.7540427945367992"/><path d="M195.9 108.9l29.7 -1.9" stroke="#fff9eb" stroke-width="0.5853439853643068" fill="none" opacity="0.7148761264234782"/><path d="M103.3 113.6l22.4 -4.2" stroke="#fff9eb" stroke-width="1.775671348522883" fill="none" opacity="0.7832659389264882"/><path d="M134.1 123.4l25.8 -1.3" stroke="#45748b" stroke-width="1.007609653903637" fill="none" opacity="0.7557996575161815"/><path d="M217 112.2l13.9 -3.3" stroke="#fff9eb" stroke-width="1.8667441186844371" fill="none" opacity="0.7355217217467725"/><path d="M244.3 103.1l44.7 -4.1" stroke="#fff9eb" stroke-width="1.6585010230657644" fill="none" opacity="0.6508005438745021"/><path d="M321 92.4l31.1 -2.8" stroke="#45748b" stroke-width="0.9970930036972276" fill="none" opacity="0.8760674157179893"/><path d="M113.5 113.7l29 -2.8" stroke="#fff9eb" stroke-width="1.627927634457592" fill="none" opacity="0.7435533403232694"/><path d="M197 99.4l8.7 -1.4" stroke="#fff9eb" stroke-width="1.5911147926351987" fill="none" opacity="0.676829452496022"/><path d="M291.9 94.4l34.8 -2.2" stroke="#45748b" stroke-width="1.0605149491806514" fill="none" opacity="0.907698879763484"/><path d="M28 126L405 91l-1 17M38 136l356 -32M80 155l307 -32M26 118l83 -29" stroke="#18344a" stroke-width="2.3" fill="none" opacity="1"/><path d="M37 129l362 -35M84 140l248 -24M304 120l85 -9M260 108l-2 27M267 115l3 18" stroke="#486877" stroke-width="1" fill="none" opacity="1"/><path d="M293.5 124.8l5 -0.2" stroke="#18344a" stroke-width="1.1245855761808343" fill="none" opacity="0.5844510407652705"/><path d="M392.6 105.9l1.2 -1.6" stroke="#18344a" stroke-width="0.7150156188174152" fill="none" opacity="0.3564087537117302"/><path d="M330.6 111.7l1.3 -1.2" stroke="#18344a" stroke-width="1.3278933732421137" fill="none" opacity="0.5901896860916167"/><path d="M123.3 124.2l2.3 0" stroke="#18344a" stroke-width="1.277950587857049" fill="none" opacity="0.4244828045368194"/><path d="M301.9 109.8l0.8 -1.7" stroke="#18344a" stroke-width="1.2331029838998804" fill="none" opacity="0.4729160643648356"/><path d="M211.4 128.6l6.1 -2.9" stroke="#18344a" stroke-width="1.0831564817926846" fill="none" opacity="0.4721687066368758"/><path d="M214.5 131.4l1.8 -2.8" stroke="#18344a" stroke-width="0.6801954038091935" fill="none" opacity="0.5572579326573759"/><path d="M316.1 108.2l1.8 -0.4" stroke="#18344a" stroke-width="0.6366206706385129" fill="none" opacity="0.22424165513366462"/><path d="M373.1 103.3l1 -2.4" stroke="#18344a" stroke-width="1.2380462437984534" fill="none" opacity="0.5938016814645379"/><path d="M304.5 106.7l4.6 -1.5" stroke="#18344a" stroke-width="1.2327054252265954" fill="none" opacity="0.6853630908764898"/><path d="M131.5 133.5l5.4 -1.3" stroke="#18344a" stroke-width="1.0060401097522118" fill="none" opacity="0.45681572337634857"/><path d="M267.9 119.6l6.9 -2.4" stroke="#18344a" stroke-width="0.8231206955271773" fill="none" opacity="0.5157826047390699"/><path d="M160.7 132.7l4.4 -2.7" stroke="#18344a" stroke-width="1.0318470918689855" fill="none" opacity="0.5709777879994362"/><path d="M345.9 105.4l3.1 -2.8" stroke="#18344a" stroke-width="0.9008871233440005" fill="none" opacity="0.5227624981664121"/><path d="M306.9 120.5l5.2 -0.1" stroke="#18344a" stroke-width="0.8273926132940688" fill="none" opacity="0.49679362312890585"/><path d="M65.6 142.8l1.6 -1.5" stroke="#18344a" stroke-width="0.5750705393846147" fill="none" opacity="0.2599124999716878"/><path d="M382.3 102.5l1.7 -2.5" stroke="#18344a" stroke-width="0.6025518881273456" fill="none" opacity="0.22939460217021407"/><path d="M167.8 124.3l4.5 -2.1" stroke="#18344a" stroke-width="0.7995691947056912" fill="none" opacity="0.3516221393831074"/><path d="M373.5 110.8l5.3 -1.1" stroke="#18344a" stroke-width="1.4736002388061025" fill="none" opacity="0.3904017378110438"/><path d="M98.9 145.2l5.1 -2.2" stroke="#18344a" stroke-width="1.1067349765333347" fill="none" opacity="0.28477827534079553"/><path d="M173.8 133.4l3.9 -2.8" stroke="#18344a" stroke-width="0.8409505228628404" fill="none" opacity="0.6175436019431799"/><path d="M318.7 125.5l6.2 -2" stroke="#18344a" stroke-width="0.8841098584583961" fill="none" opacity="0.5349552820436656"/><path d="M90.6 127.6l3.9 -2.8" stroke="#18344a" stroke-width="1.2682089190580883" fill="none" opacity="0.5817156518343836"/><path d="M305.6 106.7l4 -0.3" stroke="#18344a" stroke-width="1.3200588350067846" fill="none" opacity="0.5192653907462954"/><path d="M290.9 117.3l2.3 -2.5" stroke="#18344a" stroke-width="1.0820803228882143" fill="none" opacity="0.6861684625502675"/><path d="M174.8 125.4l1.9 -2.6" stroke="#18344a" stroke-width="0.5815805905847811" fill="none" opacity="0.4930566878058016"/><path d="M261.7 112.3l1.1 -2.8" stroke="#18344a" stroke-width="0.700154601468239" fill="none" opacity="0.6275123656261712"/><path d="M146.7 133.4l1.4 -0.6" stroke="#18344a" stroke-width="0.6750771527993493" fill="none" opacity="0.6326462689787149"/><path d="M154.1 120.2l2.9 -1.2" stroke="#18344a" stroke-width="0.9811049577896483" fill="none" opacity="0.6232259939890354"/><path d="M307.2 117.5l5.8 -2.7" stroke="#18344a" stroke-width="0.9783637801534497" fill="none" opacity="0.6712760499678552"/><path d="M320.9 122.1l1.7 -2.8" stroke="#18344a" stroke-width="1.479329654353205" fill="none" opacity="0.23535623312927784"/><path d="M368.1 120.1l6.5 -2.6" stroke="#18344a" stroke-width="1.1697003341163508" fill="none" opacity="0.5804787332192063"/><path d="M388.9 120.3l6.3 -2.6" stroke="#18344a" stroke-width="1.0235683461767622" fill="none" opacity="0.34509707852266724"/><path d="M283.9 117.4l4 -2.9" stroke="#18344a" stroke-width="1.367125385568943" fill="none" opacity="0.4140414309687912"/><path d="M353.2 113l5.8 -2.8" stroke="#18344a" stroke-width="1.3765242731780745" fill="none" opacity="0.45793489930219944"/><path d="M194.6 127.8l2.6 -1.5" stroke="#18344a" stroke-width="0.8288743056240492" fill="none" opacity="0.5567544445395469"/><path d="M267.7 125l5.9 -0.9" stroke="#18344a" stroke-width="0.7200235619326123" fill="none" opacity="0.6440476081799715"/><path d="M375.9 115.6l5.2 -1.6" stroke="#18344a" stroke-width="0.6031625908217393" fill="none" opacity="0.24513269988819958"/><path d="M137.5 130.7l5.2 -2.1" stroke="#18344a" stroke-width="0.9977428868063726" fill="none" opacity="0.5436452376190573"/><path d="M195.3 137.1l6.5 -2.2" stroke="#18344a" stroke-width="0.5531156726996415" fill="none" opacity="0.35229733940213914"/><path d="M293.9 116.7l5 -0.7" stroke="#18344a" stroke-width="1.1350367404636927" fill="none" opacity="0.4919394222553819"/><path d="M108.9 134.4l5.8 -2.5" stroke="#18344a" stroke-width="1.370126461738255" fill="none" opacity="0.554204969946295"/><path d="M151.8 132.5l6.4 -0.2" stroke="#18344a" stroke-width="0.6428955637500622" fill="none" opacity="0.4434292875695973"/><path d="M227.6 129.9l6.1 -0.6" stroke="#18344a" stroke-width="0.5764218756812625" fill="none" opacity="0.6194120671600103"/><path d="M394.3 116.2l4.1 -0.6" stroke="#18344a" stroke-width="1.3005659849499351" fill="none" opacity="0.5001912448089569"/><path d="M366.6 114.6l2.9 -2.9" stroke="#18344a" stroke-width="1.2051196022308432" fill="none" opacity="0.6895620360039174"/><path d="M307.4 109.5l3 -1.7" stroke="#18344a" stroke-width="1.4988644184195437" fill="none" opacity="0.47386019215919073"/><path d="M228.6 130.9l2 -1.2" stroke="#18344a" stroke-width="0.7835563461179845" fill="none" opacity="0.5427824275568127"/><path d="M76 140.7l6.2 -2.6" stroke="#18344a" stroke-width="0.863715272594709" fill="none" opacity="0.5359896221663802"/><path d="M221.2 119.2l4.6 -2.2" stroke="#18344a" stroke-width="0.6831688105477952" fill="none" opacity="0.45717981206253167"/><path d="M292.4 114l5.3 -0.6" stroke="#18344a" stroke-width="0.716945017373655" fill="none" opacity="0.6364781354088336"/><path d="M321.8 108.4l1.7 -2.6" stroke="#18344a" stroke-width="1.0867086630198175" fill="none" opacity="0.41661980822682376"/><path d="M193.3 134.8l4.6 -0.2" stroke="#18344a" stroke-width="1.3688633608748204" fill="none" opacity="0.4947498604189604"/><path d="M140.4 134.5l6.2 -2.9" stroke="#18344a" stroke-width="1.2110727355233393" fill="none" opacity="0.5259797687642276"/><path d="M114.4 144.8l1.5 -1.2" stroke="#18344a" stroke-width="1.2746627855696715" fill="none" opacity="0.593376279855147"/><path d="M239.8 131l5.9 -2" stroke="#18344a" stroke-width="0.9115297091077081" fill="none" opacity="0.6280616221949458"/><path d="M324.1 105.1l1.6 -0.3" stroke="#18344a" stroke-width="1.424167693790514" fill="none" opacity="0.22882696292363108"/><path d="M273.9 112.3l0.8 -2.7" stroke="#18344a" stroke-width="0.9806245328276418" fill="none" opacity="0.23935237089172007"/><path d="M136 128.2l6.3 -0.9" stroke="#18344a" stroke-width="1.4719644126133062" fill="none" opacity="0.299036704050377"/><path d="M181.6 126.8l3.6 -1.7" stroke="#18344a" stroke-width="0.6425418270635419" fill="none" opacity="0.5468197453767061"/><path d="M228.8 114.3l3.4 -1" stroke="#18344a" stroke-width="0.9524433081154712" fill="none" opacity="0.6324765678029507"/><path d="M174 121.2l0.9 -2.9" stroke="#18344a" stroke-width="1.4312095212168061" fill="none" opacity="0.3329305148683488"/><path d="M249 115.5l4.2 -2.5" stroke="#18344a" stroke-width="1.1117842590087093" fill="none" opacity="0.28841634006239475"/><path d="M279.5 115.1l2.8 -0.6" stroke="#18344a" stroke-width="1.2279239757801408" fill="none" opacity="0.3210789540782571"/><path d="M94.2 127.6l2.1 -2.5" stroke="#18344a" stroke-width="1.226416739646811" fill="none" opacity="0.383065885445103"/><path d="M303.9 111.7l5.4 -0.6" stroke="#18344a" stroke-width="1.421777838782873" fill="none" opacity="0.5586129662580788"/><path d="M307.2 110.8l5.8 -1.7" stroke="#18344a" stroke-width="0.6149857624084689" fill="none" opacity="0.6212829109746962"/><path d="M88.1 147l1.7 -1.3" stroke="#18344a" stroke-width="0.9936718866112642" fill="none" opacity="0.579645362496376"/><path d="M271.4 109.5l2.3 -0.6" stroke="#18344a" stroke-width="0.6883549294550904" fill="none" opacity="0.33853463600389655"/><path d="M390 116.8l3 -2.2" stroke="#18344a" stroke-width="0.9621920992038213" fill="none" opacity="0.21483779726549984"/><path d="M50.8 148.3l3.5 -0.6" stroke="#18344a" stroke-width="0.6696778438636102" fill="none" opacity="0.4828008683864027"/><path d="M213.8 114.6l0.7 -3" stroke="#18344a" stroke-width="1.06713321962161" fill="none" opacity="0.5403448602184653"/><path d="M152.4 138.7l4.4 -2" stroke="#18344a" stroke-width="0.8040691301343031" fill="none" opacity="0.5911059868987649"/><path d="M268.5 112.7l3.3 -1.6" stroke="#18344a" stroke-width="1.2039500479935668" fill="none" opacity="0.5831058242358267"/><path d="M289.1 110.5l3.9 -1.6" stroke="#18344a" stroke-width="1.464906314073596" fill="none" opacity="0.44036732991226013"/><path d="M82.8 145.5l6.5 -0.7" stroke="#18344a" stroke-width="1.3599177198368124" fill="none" opacity="0.5246715497225523"/><path d="M69.7 148.5l6.7 -1.2" stroke="#18344a" stroke-width="1.051293812051881" fill="none" opacity="0.6772474903147667"/><path d="M399.8 104.2l3.1 -0.1" stroke="#18344a" stroke-width="0.6902822187519633" fill="none" opacity="0.27075404515489937"/><path d="M398.5 103.6l3.4 -1.9" stroke="#18344a" stroke-width="0.5587202796363272" fill="none" opacity="0.3566980166826397"/><path d="M320.3 116.6l6.9 -2.9" stroke="#18344a" stroke-width="1.3601823734934442" fill="none" opacity="0.37868618387728925"/><path d="M217.2 117.4l1.9 -2.6" stroke="#18344a" stroke-width="1.0924405695986934" fill="none" opacity="0.44388202070258553"/><path d="M288 129.5l5.3 -1.4" stroke="#18344a" stroke-width="1.1656245894148016" fill="none" opacity="0.4599790771491825"/><path d="M254.7 111.8l2.2 0" stroke="#18344a" stroke-width="0.7806135492981412" fill="none" opacity="0.4591631908435374"/><path d="M210.2 134l6.6 -2.6" stroke="#18344a" stroke-width="0.9842915642890149" fill="none" opacity="0.30016460344195367"/><path d="M122.8 129.1l5.1 -1.4" stroke="#18344a" stroke-width="0.6317270274390467" fill="none" opacity="0.57084871227853"/><path d="M99 128.1l5.2 -2.7" stroke="#18344a" stroke-width="1.0944662385038102" fill="none" opacity="0.5631105939857661"/><path d="M246.3 116.6l5.7 -0.5" stroke="#18344a" stroke-width="0.6183410402038135" fill="none" opacity="0.5653735930565744"/><path d="M118.2 122.8l3.7 -1.5" stroke="#18344a" stroke-width="1.4878522296319716" fill="none" opacity="0.5719961745664477"/><path d="M84.7 131.3l1.2 -1.3" stroke="#18344a" stroke-width="0.7566807467606851" fill="none" opacity="0.24961389652453364"/><path d="M182.5 124.6l4.5 -2.5" stroke="#18344a" stroke-width="0.639572001376655" fill="none" opacity="0.28413476357236506"/><path d="M74 134l1.7 -0.6" stroke="#18344a" stroke-width="1.289110184146557" fill="none" opacity="0.4650163799989968"/><path d="M54.6 133.6l0.8 -0.3" stroke="#18344a" stroke-width="0.7361240168916994" fill="none" opacity="0.20183222629129888"/><path d="M334.6 125.1l4.8 -2.1" stroke="#18344a" stroke-width="1.06401813152479" fill="none" opacity="0.518232039688155"/><path d="M263.6 130l3.3 -1.7" stroke="#18344a" stroke-width="0.9995801264769397" fill="none" opacity="0.586467685457319"/><path d="M220 129.2l0.9 -2.1" stroke="#18344a" stroke-width="1.0451473338180222" fill="none" opacity="0.45794106186367567"/><path d="M376.6 100.3l0.8 -3" stroke="#18344a" stroke-width="0.8838044396485203" fill="none" opacity="0.46798448804765935"/><path d="M400.6 101.4l1.7 -0.7" stroke="#18344a" stroke-width="1.1198983347159812" fill="none" opacity="0.2525566802825779"/><path d="M67.6 130.5l3.3 -0.9" stroke="#18344a" stroke-width="0.9559749315842054" fill="none" opacity="0.5669788283295929"/><path d="M85.9 127.1l1.3 -2.4" stroke="#18344a" stroke-width="1.4136391690582968" fill="none" opacity="0.5484954398591071"/><path d="M395 112.8l6.3 -2.6" stroke="#18344a" stroke-width="0.9141890339436941" fill="none" opacity="0.3715735271573066"/><path d="M79.6 148.2l4.4 -0.8" stroke="#18344a" stroke-width="0.5545521645923146" fill="none" opacity="0.3137013665866107"/><path d="M321 125.6l6.9 -2.3" stroke="#18344a" stroke-width="1.0794344600639305" fill="none" opacity="0.23626446751877667"/><path d="M212 116.6l4.8 -0.7" stroke="#18344a" stroke-width="0.6710491031059065" fill="none" opacity="0.29611154370941223"/><path d="M179.8 133.5l4 -1.3" stroke="#18344a" stroke-width="0.6377065145294183" fill="none" opacity="0.494927186332643"/><path d="M255.8 115.5l6 -2.9" stroke="#18344a" stroke-width="0.6412859909352847" fill="none" opacity="0.351750594144687"/><path d="M243.7 126.2l1.8 -2.5" stroke="#18344a" stroke-width="1.345553137117531" fill="none" opacity="0.205171122495085"/><path d="M106 137.3l1.5 -0.1" stroke="#18344a" stroke-width="1.1518086888478138" fill="none" opacity="0.32214156915433706"/><path d="M270.3 118l2.5 -0.3" stroke="#18344a" stroke-width="0.9498289311188273" fill="none" opacity="0.26622902117669583"/><path d="M387.5 115.3l5 -0.6" stroke="#18344a" stroke-width="0.7098606512998231" fill="none" opacity="0.2657207432668656"/><path d="M358.4 110.2l5.1 -1.2" stroke="#18344a" stroke-width="0.7099394260323607" fill="none" opacity="0.27756899436935784"/><path d="M153.8 136.9l5.7 -2.3" stroke="#18344a" stroke-width="0.9413840250694193" fill="none" opacity="0.4729438154492527"/><path d="M347.2 115.6l4.5 0" stroke="#18344a" stroke-width="1.2983568246359938" fill="none" opacity="0.6304167376831173"/><path d="M76.1 133.8l5.1 -1.1" stroke="#18344a" stroke-width="0.794245357264299" fill="none" opacity="0.31977101652882994"/><path d="M380.3 108.7l5 -1" stroke="#18344a" stroke-width="1.49268848443171" fill="none" opacity="0.4493754033930599"/><path d="M198.2 136.4l3 -2" stroke="#18344a" stroke-width="1.303717162704561" fill="none" opacity="0.6392186228651553"/><path d="M399.4 118.6l1.9 -0.3" stroke="#18344a" stroke-width="1.0100793834659272" fill="none" opacity="0.626330629736185"/><path d="M126.3 135.2l1.7 -1.8" stroke="#18344a" stroke-width="1.0147466006805188" fill="none" opacity="0.41566437627188857"/><path d="M305.9 109.5l5.3 0" stroke="#18344a" stroke-width="1.472229820524808" fill="none" opacity="0.3138282264582813"/><path d="M82 136.7l6.5 -1.1" stroke="#18344a" stroke-width="1.343042511085514" fill="none" opacity="0.231594310188666"/><path d="M145.9 130.8l5 -1.8" stroke="#18344a" stroke-width="0.6768095997045749" fill="none" opacity="0.3701120166108012"/><path d="M276.7 120.3l2.1 -0.2" stroke="#18344a" stroke-width="1.4945120599237272" fill="none" opacity="0.5214784821029752"/><path d="M111.5 126.7l5.5 -0.8" stroke="#18344a" stroke-width="1.2385499493568206" fill="none" opacity="0.37300933459773655"/><path d="M388.4 102l4.4 -0.6" stroke="#18344a" stroke-width="0.8000782441929915" fill="none" opacity="0.31246311222203077"/><path d="M246.6 115.2l0.8 -0.7" stroke="#18344a" stroke-width="0.7507944254088216" fill="none" opacity="0.4448516804724931"/><path d="M304.2 109.1l6.5 -1.6" stroke="#18344a" stroke-width="0.9104095061426052" fill="none" opacity="0.25656662839464844"/><path d="M179.7 133.8l2.7 -1.4" stroke="#18344a" stroke-width="1.1557900490588509" fill="none" opacity="0.2556180304847658"/><path d="M204.5 131.2l4.1 -1.2" stroke="#18344a" stroke-width="1.4825927069061435" fill="none" opacity="0.3840671172831207"/><path d="M357.1 110.9l2 -1.1" stroke="#18344a" stroke-width="1.1494999288464895" fill="none" opacity="0.6964883038774132"/><path d="M269.3 118.7l3.6 -2.7" stroke="#18344a" stroke-width="1.278280709509272" fill="none" opacity="0.6327686817850917"/><path d="M337.1 117.8l3.3 0" stroke="#18344a" stroke-width="1.2342186170979403" fill="none" opacity="0.3409944859333336"/><path d="M377.1 118.4l6.5 -2.4" stroke="#18344a" stroke-width="0.6803458212525584" fill="none" opacity="0.332834204705432"/><path d="M382.7 102.5l5.6 -1.2" stroke="#18344a" stroke-width="0.9197714507463388" fill="none" opacity="0.4359569072723388"/><path d="M253.1 128.1l2.8 -0.6" stroke="#18344a" stroke-width="0.9225703454692848" fill="none" opacity="0.4518720186781138"/><path d="M324.3 111l0.8 -1.5" stroke="#18344a" stroke-width="1.0615791265270673" fill="none" opacity="0.28939317939803005"/><path d="M260.8 117.3l6.2 -1.2" stroke="#18344a" stroke-width="1.2644054926582613" fill="none" opacity="0.5299639823380857"/><path d="M342.5 120.2l5.6 -1" stroke="#18344a" stroke-width="0.8113687605480664" fill="none" opacity="0.5475872864946723"/><path d="M293.3 120.2l5.2 -2.1" stroke="#18344a" stroke-width="1.2803299009916373" fill="none" opacity="0.35932246274314816"/><path d="M289.3 127.2l0.8 -2.1" stroke="#18344a" stroke-width="0.7438126822351478" fill="none" opacity="0.4785063334740698"/><path d="M312.2 119l4.4 -1.1" stroke="#18344a" stroke-width="1.420839016197715" fill="none" opacity="0.5882637240458279"/><path d="M256.1 113.8l2.5 -1.9" stroke="#18344a" stroke-width="1.159876212652307" fill="none" opacity="0.5037524502724409"/><path d="M165.7 122.2l5.9 0" stroke="#18344a" stroke-width="0.9395965808187612" fill="none" opacity="0.5541852224152535"/><path d="M243.4 122.5l6 -0.5" stroke="#18344a" stroke-width="0.9551556771970354" fill="none" opacity="0.3462373523972928"/><path d="M294 123.3l3.9 -0.5" stroke="#18344a" stroke-width="1.0687794828438202" fill="none" opacity="0.2752343072090298"/><path d="M51.3 129l3.7 -2.8" stroke="#18344a" stroke-width="0.7789879026706331" fill="none" opacity="0.28576705772429706"/><path d="M70 127.8l2.4 -1.9" stroke="#18344a" stroke-width="0.6621472137165256" fill="none" opacity="0.6553558283951133"/><path d="M245.5 127.9l4 -1.6" stroke="#18344a" stroke-width="1.147612448723521" fill="none" opacity="0.6397242595441639"/><path d="M148.7 129.3l3.9 -2.2" stroke="#18344a" stroke-width="1.2128671857179143" fill="none" opacity="0.5824061502236872"/><path d="M201 127.3l2.9 -1.8" stroke="#18344a" stroke-width="0.6621678236755543" fill="none" opacity="0.21103585585951806"/><ellipse cx="156" cy="106" rx="81" ry="8" fill="#486877" stroke="none" stroke-width="1"/><g transform="rotate(-5 134 70)"><path d="M91 43C94 12 107 6 133 6Q171 5 180 51" stroke="#18344a" stroke-width="3" fill="none" opacity="1"/><path d="M92 45C95 14 107 8 133 8Q169 7 178 50" stroke="#e2ad62" stroke-width="1.6" fill="none" opacity="1"/><path d="M117 8q11 -5 28 -2" stroke="#18344a" stroke-width="7" fill="none" opacity="1"/><path d="M120 7l18 -2" stroke="#45748b" stroke-width="1.8" fill="none" opacity="1"/><path d="M78 37Q120 20 188 36L177 104C164 117 98 117 89 105Z" stroke="#18344a" stroke-width="2.6" fill="#45748b" opacity="1"/><path d="M85 43l7 57q6 6 18 6l-4 -57ZM144 47l-2 61 13 -1 8 -62Z" stroke="none" stroke-width="0" fill="#82a8b6" opacity="1"/><path d="M165 47l-7 60 15 -2 10 -61Z" stroke="none" stroke-width="0" fill="#234457" opacity="1"/><path d="M102 66.1l1.7 25.6" stroke="#fff9eb" stroke-width="1.0480340435635298" fill="none" opacity="0.7343106421013362"/><path d="M92.9 68.5l1.7 20.3" stroke="#fff9eb" stroke-width="1.027887541858945" fill="none" opacity="0.5315502324840053"/><path d="M100.4 73.2l1.8 26.5" stroke="#fff9eb" stroke-width="1.1391809293301778" fill="none" opacity="0.31654154683230445"/><path d="M178.7 64.6l-2 22.8" stroke="#18344a" stroke-width="1.1763461950584315" fill="none" opacity="0.5910466865357011"/><path d="M169.8 63.4l-1.8 25.5" stroke="#18344a" stroke-width="1.486259022448212" fill="none" opacity="0.6235487010539509"/><path d="M139.9 80.4l-0.2 21.5" stroke="#18344a" stroke-width="0.6400542114046402" fill="none" opacity="0.5153861223952845"/><path d="M169.2 53.8l-2.2 32.3" stroke="#18344a" stroke-width="1.0824250287143513" fill="none" opacity="0.4389123766659759"/><path d="M119.7 52.6l0.3 11.3" stroke="#18344a" stroke-width="0.6822159672970883" fill="none" opacity="0.4800576304458082"/><path d="M121.3 78.2l0.5 17.8" stroke="#18344a" stroke-width="1.31509452261962" fill="none" opacity="0.7965817244094796"/><path d="M149.6 56.3l-0.3 11.6" stroke="#fff9eb" stroke-width="0.626226838643197" fill="none" opacity="0.2782105255080387"/><path d="M131.9 61.7l0.2 32.6" stroke="#18344a" stroke-width="1.0722536500776187" fill="none" opacity="0.6948745411704295"/><path d="M161.2 62l-2 38" stroke="#18344a" stroke-width="0.8096537420875393" fill="none" opacity="0.32228114356286824"/><path d="M142.5 79.6l-0.2 12.5" stroke="#18344a" stroke-width="1.0429229002445937" fill="none" opacity="0.4850740526639856"/><path d="M112.9 77.4l0.5 10.3" stroke="#18344a" stroke-width="0.992795601778198" fill="none" opacity="0.7228295688936487"/><path d="M167.8 57.4l-1.3 19.7" stroke="#18344a" stroke-width="0.9482414522906766" fill="none" opacity="0.2614867251715623"/><path d="M131.3 53l0.1 18.5" stroke="#18344a" stroke-width="1.0008947865921072" fill="none" opacity="0.6204395631328226"/><path d="M171.9 54.6l-1.7 22.9" stroke="#18344a" stroke-width="0.9942792748566717" fill="none" opacity="0.464815354377497"/><path d="M150.7 74.8l-0.5 17.2" stroke="#fff9eb" stroke-width="1.3104670471162536" fill="none" opacity="0.8306267645722255"/><path d="M103.8 57l1.4 21.7" stroke="#fff9eb" stroke-width="1.0075572028057649" fill="none" opacity="0.26123878872720524"/><path d="M125.2 79.3l0.4 20" stroke="#18344a" stroke-width="0.8384108410566113" fill="none" opacity="0.4616513979714364"/><path d="M104.8 54.6l2.1 35" stroke="#fff9eb" stroke-width="0.9462376377545297" fill="none" opacity="0.2950486291036941"/><path d="M132.7 73.2l0.1 19.6" stroke="#18344a" stroke-width="1.2169221701216886" fill="none" opacity="0.24281728197354824"/><path d="M169.4 53.5l-2 29.3" stroke="#18344a" stroke-width="0.8959153157426044" fill="none" opacity="0.7174491059943102"/><path d="M99.6 62l1.1 15.1" stroke="#fff9eb" stroke-width="1.5221531608025543" fill="none" opacity="0.7831338431127369"/><path d="M178.2 59.7l-3 34.9" stroke="#18344a" stroke-width="1.3057637572754175" fill="none" opacity="0.3375540696945973"/><path d="M111.8 80.4l1 21.4" stroke="#18344a" stroke-width="0.77938660584623" fill="none" opacity="0.31899714227300136"/><path d="M171.8 74.2l-1.6 21.7" stroke="#18344a" stroke-width="0.6703535618493334" fill="none" opacity="0.7980896384711377"/><path d="M154.4 77.1l-0.5 13.5" stroke="#fff9eb" stroke-width="1.27662954259431" fill="none" opacity="0.3516845913324505"/><path d="M137.6 65.9l-0.1 26.9" stroke="#18344a" stroke-width="1.2116286309435964" fill="none" opacity="0.2572075339802541"/><path d="M125.7 71.1l0.5 29.4" stroke="#18344a" stroke-width="0.7913316787336953" fill="none" opacity="0.5328310846025124"/><path d="M112.4 61.9l1.1 24.7" stroke="#18344a" stroke-width="1.4361807003384457" fill="none" opacity="0.7435074926144443"/><path d="M95 65.2l1.7 21" stroke="#fff9eb" stroke-width="1.5057840853813105" fill="none" opacity="0.29553669154644013"/><path d="M87.3 59.5l3.3 34.6" stroke="#fff9eb" stroke-width="1.531976234493777" fill="none" opacity="0.353232375823427"/><path d="M174 70.6l-1.6 20.1" stroke="#18344a" stroke-width="1.4150250617996791" fill="none" opacity="0.4522228541364893"/><path d="M88 59.4l1.2 12.6" stroke="#fff9eb" stroke-width="1.297937782597728" fill="none" opacity="0.25101171183167026"/><path d="M125.5 66.5l0.2 10.8" stroke="#18344a" stroke-width="0.8511484354152344" fill="none" opacity="0.42468020408414303"/><path d="M132.1 56.7l0.1 19.1" stroke="#18344a" stroke-width="1.0161393177695572" fill="none" opacity="0.2578633855492808"/><path d="M108.9 53.1l0.5 9.6" stroke="#18344a" stroke-width="0.6691497951862402" fill="none" opacity="0.698811662052758"/><path d="M95.8 68.7l2.6 32.6" stroke="#fff9eb" stroke-width="0.651716877776198" fill="none" opacity="0.21679405284812672"/><path d="M164 54.8l-1 17.1" stroke="#18344a" stroke-width="1.0962332657421938" fill="none" opacity="0.34324440283700824"/><path d="M151.2 69.6l-0.7 20.8" stroke="#fff9eb" stroke-width="0.6967969974968582" fill="none" opacity="0.40664158975007014"/><path d="M143.1 64.6l-0.3 16.5" stroke="#18344a" stroke-width="1.148210414091591" fill="none" opacity="0.21913856736849993"/><path d="M113.9 79.1l0.8 20" stroke="#18344a" stroke-width="0.6836809702450409" fill="none" opacity="0.40315249644918366"/><path d="M82 61C92 73 173 74 184 60M88 94C100 106 166 106 179 95" stroke="#18344a" stroke-width="2.7" fill="none" opacity="1"/><path d="M83 59C95 71 170 72 183 59M90 92C102 103 168 103 177 93" stroke="#fff9eb" stroke-width="1.65" fill="none" opacity="1"/><path d="M85 69l3 17M92 69l2 17M98 71l2 16M103 70l1 17M148 74l-1 17" stroke="#fff9eb" stroke-width="1.15" fill="none" opacity="1"/><ellipse cx="133" cy="37" rx="56" ry="11" fill="#e2ad62" stroke="#18344a" stroke-width="2.9"/><ellipse cx="133" cy="36" rx="52" ry="8" fill="#18344a" stroke="none" stroke-width="1"/><ellipse cx="134" cy="39" rx="46" ry="5.3" fill="#86b5ba" stroke="none" stroke-width="1"/><path d="M98 37l33 3 20 -2M113 41l28 2M154 41l9 -1" stroke="#fff9eb" stroke-width="1.5" fill="none" opacity="1"/><ellipse cx="84" cy="49" rx="5.1" ry="6" fill="#18344a" stroke="none" stroke-width="1"/><ellipse cx="83.3" cy="48" rx="2.7" ry="3.7" fill="#e2ad62" stroke="none" stroke-width="1"/><ellipse cx="182" cy="49" rx="5.1" ry="6" fill="#18344a" stroke="none" stroke-width="1"/><ellipse cx="181.3" cy="48" rx="2.7" ry="3.7" fill="#e2ad62" stroke="none" stroke-width="1"/></g><path d="M210 92L245 69 285 65 318 80 340 86 310 99 300 133 235 140 246 107 208 103Z" stroke="#18344a" stroke-width="1.9" fill="#fff9eb" opacity="1"/><path d="M210 102l38 2 -10 35 20 -4 6 -44 -41 -3ZM273 92l-4 37 29 -1 10 -30 29 -12 -47 -5Z" stroke="none" stroke-width="0" fill="#edc780" opacity="1"/><path d="M214 97q23 -4 41 2l-13 37M249 75l36 -5 28 11M229 86l39 1 5 9 -19 39M272 133l8 -38 46 -12M308 100l-17 3 -7 25" stroke="#18344a" stroke-width="1.9" fill="none" opacity="1"/><path d="M228 84l39 -15M237 88l39 -17M270 89l34 -10M283 91l27 -8M249 116l51 -6M246 122l54 -7M244 129l52 -6" stroke="#aa4328" stroke-width="2.35" fill="none" opacity="1"/><path d="M237 138l-2.8 6.4" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M239 137.8l-2 2.4" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M241 137.5l-2.8 4.8" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M243 137.3l-0.8 6.1" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M245 137l0 5.2" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M247 136.8l-1.8 3.9" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M249 136.6l-2.4 7.1" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M251 136.3l-1 8" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M253 136.1l-0.8 3.7" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M255 135.8l-1.5 2.4" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M257 135.6l-0.8 5.5" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M259 135.4l-0.8 4.7" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M261 135.1l-2.9 7.2" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M263 134.9l-0.6 7.4" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M265 134.6l-1.7 7.3" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M267 134.4l-2.2 3.3" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M269 134.2l-1.4 5" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M271 133.9l-1.5 3.9" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M273 133.7l-2.6 4.7" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M275 133.4l-2.1 7.8" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M277 133.2l-1.3 6.2" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M279 133l0.2 6.2" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M281 132.7l-3 4.9" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M283 132.5l0.1 6.4" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M285 132.2l-2.8 6.5" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M287 132l-0.6 4" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M289 131.8l-1.4 6.2" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M291 131.5l-2.6 5.7" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M293 131.3l-2.5 4" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M295 131l-0.3 3.6" stroke="#45748b" stroke-width="1.13" fill="none" opacity="1"/><path d="M297 130.8l-1.6 8.8" stroke="#18344a" stroke-width="1.13" fill="none" opacity="1"/><path d="M224 126q-1 7 -8 8q5 -5 8 -8M312 115c-13 22 13 18 0 0" stroke="#45748b" stroke-width="1.4" fill="#86b5ba" opacity="1"/><ellipse cx="311" cy="135" rx="12" ry="1.5" fill="#fff9eb" stroke="#45748b" stroke-width="1.18"/></svg>
+<h1>Where she was</h1>
+<nav aria-label="In this book"><a href="#read">The play</a><a href="#turn">The button</a><a href="#letter">The letter</a><a href="#wait">The count</a></nav>
+</header>
+<article id="read" aria-label="Where she was">
+<p class="direction"><em>For Little pip and Fold.</em></p>
+<p class="direction"><em>Tuesday morning. Six is on his knees wiping the step. Eleven is sitting on it. Upstairs a little boy with one word to say.</em></p>
+<p class="line six"><strong>SIX</strong> <span>Let’s have your feet up.</span></p>
+<p class="direction"><em>She lifts them. He wipes.</em></p>
+<p class="line six"><strong>SIX</strong> <span>Thank you.</span></p>
+<p class="direction"><em>She puts them down. He wrings the cloth out.</em></p>
+<p class="line six"><strong>SIX</strong> <span>I thought you said you knew on Sunday.</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Yes.</span></p>
+<p class="line six"><strong>SIX</strong> <span>What did he say?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Home.</span></p>
+<p class="line six"><strong>SIX</strong> <span>What’re you waiting for?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>The other girl.</span></p>
+<p class="line six"><strong>SIX</strong> <span>Is anybody else coming?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>No.</span></p>
+<p class="line six"><strong>SIX</strong> <span>Where’s she got to?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Do you remember Ten?</span></p>
+<p class="line six"><strong>SIX</strong> <span>He was here Sunday. The one with the three dark buttons.</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>That’s the one. If the middle one had been white, do you know who’d have had tea with me?</span></p>
+<p class="line six"><strong>SIX</strong> <span>Twelve.</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Yes.</span></p>
+<p class="line six"><strong>SIX</strong> <span>Is she the one you’re waiting for?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>No. If it had been Twelve, I wouldn’t know yet.</span></p>
+<p class="line six"><strong>SIX</strong> <span>Oh.</span></p>
+<div class="dot" aria-hidden="true">·</div>
+<p class="direction"><em>A slip of paper comes down the stairs. He catches it.</em></p>
+<p class="line six"><strong>SIX</strong> <span>I.</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Has he had the halfpenny out?</span></p>
+<p class="line six"><strong>SIX</strong> <span>No.</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Now she knows.</span></p>
+<p class="line six"><strong>SIX</strong> <span>What did he say to her?</span></p>
+<p class="line eleven"><strong>ELEVEN</strong> <span>Stay.</span></p>
+<p class="direction"><em>She gets up. He wipes where she was.</em></p>
+<p class="sign">Reed</p>
+</article>
+<section id="turn" aria-labelledby="name">
+<p class="caps">At the door</p>
+<h2 id="name">Under her thumb</h2>
+<p class="guide" id="how">Press the middle button and hold it down. Then let go. You can do it again.</p>
+<div class="strip">
+<div class="which" aria-hidden="true"><span>I</span><span>N</span><span>?</span></div>
+<div class="switch">
+<input type="checkbox" id="finger" aria-label="Make the middle button white" aria-describedby="how" aria-controls="reading">
+<svg aria-hidden="true" class="coat" viewBox="0 0 384 118"><rect x="3" y="9" width="378" height="100" rx="11" fill="#456965" stroke="#14363b" stroke-width="2.2"/><path stroke="#eac68a" stroke-width="2" stroke-dasharray="7 6" fill="none" d="M11 19L352 17Q374 17 374 23V96Q374 101 362 101L15 102Q11 102 11 94Z"/><path d="M321.6 56.3l7 -1" stroke="#102d33" stroke-width="1.110593439382501" fill="none" opacity="0.1336515062255785"/><path d="M296.4 56l8.2 -3.1" stroke="#d2d6ab" stroke-width="1.1952940210700036" fill="none" opacity="0.1815574086504057"/><path d="M263.7 49.5l7.3 -2.4" stroke="#d2d6ab" stroke-width="0.9415873360587284" fill="none" opacity="0.22748621122445914"/><path d="M310.9 41.6l10.5 -1.7" stroke="#d2d6ab" stroke-width="1.220653625158593" fill="none" opacity="0.12684995906893165"/><path d="M360.8 77.2l5.7 -3.3" stroke="#102d33" stroke-width="1.2787297416711225" fill="none" opacity="0.249616318452172"/><path d="M330.6 26.9l8.2 -3.1" stroke="#d2d6ab" stroke-width="0.9871315627358854" fill="none" opacity="0.12298378583509476"/><path d="M311.3 86.1l7 -2.3" stroke="#d2d6ab" stroke-width="1.299476260296069" fill="none" opacity="0.30217426752205945"/><path d="M119 30.7l7 -2.8" stroke="#d2d6ab" stroke-width="0.8818942266050727" fill="none" opacity="0.2546579713234678"/><path d="M44.9 59l11.4 -1.6" stroke="#102d33" stroke-width="0.9842177148209885" fill="none" opacity="0.39732477038633085"/><path d="M343.5 91.7l11.3 -1.2" stroke="#d2d6ab" stroke-width="0.7016273958608509" fill="none" opacity="0.2029716680990532"/><path d="M346.3 85.4l10 -1.8" stroke="#d2d6ab" stroke-width="1.177654048311524" fill="none" opacity="0.2607377117266879"/><path d="M21.3 78.8l6 -2.2" stroke="#d2d6ab" stroke-width="0.8863954888191075" fill="none" opacity="0.15353567118290812"/><path d="M166.6 76.2l8 -2.2" stroke="#102d33" stroke-width="0.9449436160037294" fill="none" opacity="0.37285401809494945"/><path d="M15.2 78.2l10 -1.9" stroke="#d2d6ab" stroke-width="0.9619480815716088" fill="none" opacity="0.14628320906776937"/><path d="M278.9 42.8l9 -2.4" stroke="#d2d6ab" stroke-width="0.8155966179212555" fill="none" opacity="0.17450699580367657"/><path d="M42 35.6l11 -1.4" stroke="#d2d6ab" stroke-width="1.3396924421656877" fill="none" opacity="0.2810424534836784"/><path d="M80.4 67.3l10.4 -3.1" stroke="#102d33" stroke-width="1.1705814221175388" fill="none" opacity="0.23846163756679747"/><path d="M42.1 42.2l8.3 -3" stroke="#d2d6ab" stroke-width="1.2360508304089308" fill="none" opacity="0.3679332479136065"/><path d="M197.6 55l10.8 -2.1" stroke="#d2d6ab" stroke-width="1.390612528542988" fill="none" opacity="0.2834343978902325"/><path d="M258.4 61.2l9.1 -1.3" stroke="#d2d6ab" stroke-width="0.9854213132988662" fill="none" opacity="0.3866505548590795"/><path d="M345.1 93.2l5.5 -3.7" stroke="#102d33" stroke-width="1.3460889235371725" fill="none" opacity="0.2821559372125194"/><path d="M105.7 48.3l6.8 -2.2" stroke="#d2d6ab" stroke-width="1.0834608460776507" fill="none" opacity="0.19369712185580285"/><path d="M329.7 47.5l9.4 -2.9" stroke="#d2d6ab" stroke-width="1.0716515749460087" fill="none" opacity="0.29003933479543775"/><path d="M237.9 93.3l8 -1" stroke="#d2d6ab" stroke-width="0.709909368911758" fill="none" opacity="0.291627866239287"/><path d="M179.5 47.4l10.2 -2.9" stroke="#102d33" stroke-width="1.4808288178639486" fill="none" opacity="0.3960162703646347"/><path d="M307 73.9l11.5 -2.9" stroke="#d2d6ab" stroke-width="1.2426736691966653" fill="none" opacity="0.14936847866047176"/><path d="M53.4 59.9l6.6 -1.9" stroke="#d2d6ab" stroke-width="0.688738381001167" fill="none" opacity="0.17210367450024933"/><path d="M173.3 69.5l6 -3.7" stroke="#d2d6ab" stroke-width="0.9373897594865412" fill="none" opacity="0.23767074535135183"/><path d="M324.6 82.5l9.7 -2.7" stroke="#102d33" stroke-width="1.1233148036757483" fill="none" opacity="0.373263347777538"/><path d="M61.7 37l9.6 -1.8" stroke="#d2d6ab" stroke-width="1.1591825210489333" fill="none" opacity="0.21876708914060147"/><path d="M197.1 63.1l11.5 -1.8" stroke="#d2d6ab" stroke-width="1.1680309934308752" fill="none" opacity="0.11411704865749926"/><path d="M187 37l5.3 -2.9" stroke="#d2d6ab" stroke-width="1.4158413630444557" fill="none" opacity="0.20428682921919974"/><path d="M15.1 93.2l6.3 -3" stroke="#102d33" stroke-width="1.391582674277015" fill="none" opacity="0.22407955012749883"/><path d="M107.8 26.1l10.1 -3.5" stroke="#d2d6ab" stroke-width="1.4541306473314761" fill="none" opacity="0.37049665965605527"/><path d="M154 96.2l9 -1.5" stroke="#d2d6ab" stroke-width="1.232504475559108" fill="none" opacity="0.15747216509189457"/><path d="M275.4 68.5l7 -2.5" stroke="#d2d6ab" stroke-width="0.8434536288958043" fill="none" opacity="0.29492784666363153"/><path d="M61.7 73.9l11 -1.4" stroke="#102d33" stroke-width="1.3191864114487544" fill="none" opacity="0.21017924051266165"/><path d="M210.4 21.9l10.8 -2" stroke="#d2d6ab" stroke-width="1.133588661905378" fill="none" opacity="0.3534526446135715"/><path d="M49.1 93l5.5 -3.2" stroke="#d2d6ab" stroke-width="1.3182595010614022" fill="none" opacity="0.16941012030001731"/><path d="M187 65.5l8 -3.1" stroke="#d2d6ab" stroke-width="1.4357164213899523" fill="none" opacity="0.3918724308023229"/><path d="M42.8 85.5l12 -3.2" stroke="#102d33" stroke-width="1.2668192791985349" fill="none" opacity="0.298129076953046"/><path d="M329.8 57.9l8 -3.8" stroke="#d2d6ab" stroke-width="1.4384568905457855" fill="none" opacity="0.26108005896676334"/><path d="M192.5 29.6l9.3 -2.6" stroke="#d2d6ab" stroke-width="0.9564559477148578" fill="none" opacity="0.1307157119503245"/><path d="M292.9 79.8l7.3 -3.6" stroke="#d2d6ab" stroke-width="1.4331348636653274" fill="none" opacity="0.2798589315498248"/><path d="M195.9 69.8l6.4 -2.6" stroke="#102d33" stroke-width="1.4995599175104872" fill="none" opacity="0.23141832489054653"/><path d="M312.6 31.3l9.2 -2.9" stroke="#d2d6ab" stroke-width="1.0349927146919071" fill="none" opacity="0.36438129071611913"/><path d="M289.9 76.7l10 -1.6" stroke="#d2d6ab" stroke-width="0.6708714911481366" fill="none" opacity="0.14216275138314816"/><path d="M273.2 46.8l7.5 -2.2" stroke="#d2d6ab" stroke-width="1.04956918139942" fill="none" opacity="0.23846822811756285"/><path d="M242.2 63l8 -1" stroke="#102d33" stroke-width="1.0297434360953048" fill="none" opacity="0.22127916968893263"/><path d="M221.7 31l6 -3.6" stroke="#d2d6ab" stroke-width="1.2459629151970149" fill="none" opacity="0.21367391340900216"/><path d="M175.5 45.4l5.8 -1.4" stroke="#d2d6ab" stroke-width="0.7410851985914633" fill="none" opacity="0.14970937611069532"/><path d="M209.1 38.6l11.2 -3.2" stroke="#d2d6ab" stroke-width="1.4611995465587824" fill="none" opacity="0.3032565415138379"/><path d="M86.2 20.1l6.1 -3.4" stroke="#102d33" stroke-width="0.9754575081402437" fill="none" opacity="0.15625702913384887"/><path d="M247 79.9l5 -1.2" stroke="#d2d6ab" stroke-width="0.9224210160784423" fill="none" opacity="0.30909849863965067"/><path d="M302.3 23.8l8.3 -2.5" stroke="#d2d6ab" stroke-width="1.081286122626625" fill="none" opacity="0.28844336231704804"/><path d="M195.5 86l6 -3.2" stroke="#d2d6ab" stroke-width="1.0861159211490303" fill="none" opacity="0.2956382470438257"/><path d="M272.6 38.7l5.8 -2.8" stroke="#102d33" stroke-width="1.384663464059122" fill="none" opacity="0.3305308659328148"/><path d="M197.8 77.5l12 -1.4" stroke="#d2d6ab" stroke-width="1.3561096282675862" fill="none" opacity="0.339876428549178"/><path d="M224.4 70l10.8 -3.5" stroke="#d2d6ab" stroke-width="1.3847068949369714" fill="none" opacity="0.34527743735816335"/><path d="M241.1 45.9l7.2 -3.3" stroke="#d2d6ab" stroke-width="1.0545329009648412" fill="none" opacity="0.32151868680957707"/><path d="M83.1 34.7l5.1 -3.5" stroke="#102d33" stroke-width="0.8749423852423206" fill="none" opacity="0.390983500215225"/><path d="M340.3 25.9l10.9 -3.3" stroke="#d2d6ab" stroke-width="0.8324877933599055" fill="none" opacity="0.29231770832557236"/><path d="M14 68l11.5 -3.8" stroke="#d2d6ab" stroke-width="0.6836823200574145" fill="none" opacity="0.1403945922618732"/><path d="M102.6 66l5.1 -3.7" stroke="#d2d6ab" stroke-width="1.1696295593399555" fill="none" opacity="0.23867698221001776"/><path d="M332.2 55.1l11.8 -2.3" stroke="#102d33" stroke-width="0.788866197806783" fill="none" opacity="0.10302192203234882"/><path d="M50.9 61.7l8.8 -1" stroke="#d2d6ab" stroke-width="0.9243833273649216" fill="none" opacity="0.22657877870369705"/><path d="M23.6 62.8l7.6 -1.9" stroke="#d2d6ab" stroke-width="1.425332969124429" fill="none" opacity="0.22744339422788473"/><path d="M110.9 66.6l5.7 -3.9" stroke="#d2d6ab" stroke-width="0.8090142908971757" fill="none" opacity="0.19289884644094857"/><path d="M271.6 42.8l10.5 -1.7" stroke="#102d33" stroke-width="1.114993766346015" fill="none" opacity="0.135147603857331"/><path d="M286.8 59.4l5.3 -2" stroke="#d2d6ab" stroke-width="0.7262701644562185" fill="none" opacity="0.2221703284652904"/><path d="M52.3 47.3l8.5 -1" stroke="#d2d6ab" stroke-width="1.0628737736260518" fill="none" opacity="0.2124832991277799"/><path d="M167 57.4l9.4 -2.6" stroke="#d2d6ab" stroke-width="1.366814655298367" fill="none" opacity="0.12285939699504525"/><path d="M254.5 79.9l5.7 -3.8" stroke="#102d33" stroke-width="0.924491987680085" fill="none" opacity="0.16227681308519096"/><path d="M342.1 68.9l6.4 -1" stroke="#d2d6ab" stroke-width="1.1291707007214427" fill="none" opacity="0.19221510693896565"/><path d="M34.5 70.1l6.4 -3.7" stroke="#d2d6ab" stroke-width="0.9125476191518829" fill="none" opacity="0.3916799640050158"/><path d="M83 24.1l7.6 -3.8" stroke="#d2d6ab" stroke-width="0.8863922209944576" fill="none" opacity="0.33375596816185865"/><path d="M272.2 83.8l6.5 -1.2" stroke="#102d33" stroke-width="0.7733818846056238" fill="none" opacity="0.2878109245328233"/><path d="M185.5 85.7l5.9 -1.6" stroke="#d2d6ab" stroke-width="1.2861831379123032" fill="none" opacity="0.16645573650021106"/><path d="M133.3 32.5l7.9 -2" stroke="#d2d6ab" stroke-width="0.826183939143084" fill="none" opacity="0.10775055957492441"/><path d="M210.2 96.6l8 -1.1" stroke="#d2d6ab" stroke-width="1.2836824089754373" fill="none" opacity="0.13969092352781445"/><path d="M15.2 60.4l10.8 -4" stroke="#102d33" stroke-width="1.1204096996458248" fill="none" opacity="0.3844567329389975"/><path d="M261.1 25.2l10 -1.3" stroke="#d2d6ab" stroke-width="0.8686338271945715" fill="none" opacity="0.14301252507138998"/><path d="M237.4 42.9l8.8 -2.3" stroke="#d2d6ab" stroke-width="0.92938230864238" fill="none" opacity="0.32515908272471283"/><path d="M236.1 51.3l7.1 -1.5" stroke="#d2d6ab" stroke-width="0.961159336520359" fill="none" opacity="0.27480446847621354"/><path d="M101.6 46.5l9.4 -3.2" stroke="#102d33" stroke-width="1.0105429888004438" fill="none" opacity="0.3537967654643581"/><path d="M164.1 55.7l9.6 -3.8" stroke="#d2d6ab" stroke-width="1.3128546128980816" fill="none" opacity="0.10889127862174064"/><path d="M275.4 65.6l9.4 -2.4" stroke="#d2d6ab" stroke-width="1.0753210380440579" fill="none" opacity="0.22406166901346297"/><path d="M33 41.8l6.1 -3.6" stroke="#d2d6ab" stroke-width="0.8624256609473377" fill="none" opacity="0.3731574626872316"/><path d="M240.1 57.2l8.7 -3.3" stroke="#102d33" stroke-width="1.2740917152957991" fill="none" opacity="0.10460959419142456"/><path d="M74.4 28.7l9 -1" stroke="#d2d6ab" stroke-width="0.9575851762667298" fill="none" opacity="0.22924111366737637"/><path d="M286.2 48.7l7.4 -1.2" stroke="#d2d6ab" stroke-width="1.414190766843967" fill="none" opacity="0.11300190517213196"/><path d="M87.9 32.1l8.6 -2.5" stroke="#d2d6ab" stroke-width="1.0174274233635514" fill="none" opacity="0.2173642326379195"/><path d="M326.9 38.4l11.6 -3.3" stroke="#102d33" stroke-width="1.1914543433347717" fill="none" opacity="0.14994014862459154"/><path d="M358.1 59.7l9.5 -2.7" stroke="#d2d6ab" stroke-width="1.0720003792084754" fill="none" opacity="0.3053622697712854"/><path d="M247.8 55.9l10.7 -2.7" stroke="#d2d6ab" stroke-width="0.6782530573895201" fill="none" opacity="0.16035614160355183"/><path d="M100.1 62.9l6.5 -3.9" stroke="#d2d6ab" stroke-width="1.1782938924152404" fill="none" opacity="0.255975384102203"/><path d="M240.9 61l9.5 -2" stroke="#102d33" stroke-width="1.3734889318468049" fill="none" opacity="0.12292002819012851"/><path d="M45.2 47.4l8 -2.8" stroke="#d2d6ab" stroke-width="0.6743626080453397" fill="none" opacity="0.301463922043331"/><path d="M15.7 89l6.4 -4" stroke="#d2d6ab" stroke-width="0.6825239886296913" fill="none" opacity="0.3445288048824296"/><path d="M338.2 89.9l9.2 -1.8" stroke="#d2d6ab" stroke-width="1.2958024080377073" fill="none" opacity="0.1896106146508828"/><path d="M102.2 45.8l9.3 -2.8" stroke="#102d33" stroke-width="0.9575092282379046" fill="none" opacity="0.31133781473618005"/><path d="M181.8 26.8l5.1 -3.4" stroke="#d2d6ab" stroke-width="1.3912991172634066" fill="none" opacity="0.14017199364025146"/><path d="M77.9 71.4l6.4 -2.1" stroke="#d2d6ab" stroke-width="0.8910827498650178" fill="none" opacity="0.12289771025534721"/><path d="M105.5 23.4l6.2 -3.8" stroke="#d2d6ab" stroke-width="0.9864682252053172" fill="none" opacity="0.12584152615163477"/><path d="M288 47.2l9 -3.1" stroke="#102d33" stroke-width="1.0189057621406392" fill="none" opacity="0.2109593850327656"/><path d="M57.5 93.1l9 -1.4" stroke="#d2d6ab" stroke-width="1.1077043732628227" fill="none" opacity="0.2667869682656602"/><path d="M302.2 74.9l6.8 -2.3" stroke="#d2d6ab" stroke-width="0.8990052344975993" fill="none" opacity="0.21950937414076183"/><path d="M22.9 49.6l8.2 -2.8" stroke="#d2d6ab" stroke-width="1.3902593576814979" fill="none" opacity="0.10282443726900965"/><path d="M147 66.7l8.3 -2.4" stroke="#102d33" stroke-width="1.4483919391641393" fill="none" opacity="0.39759822327177974"/><path d="M71.8 54.8l5.4 -2.7" stroke="#d2d6ab" stroke-width="1.057267398107797" fill="none" opacity="0.2822917026700452"/><path d="M205.7 77.1l9.3 -3.8" stroke="#d2d6ab" stroke-width="1.4799226337810978" fill="none" opacity="0.2315243266290054"/><path d="M9.7 48.6l6.2 -2" stroke="#d2d6ab" stroke-width="0.9189364217687399" fill="none" opacity="0.38168319596443334"/><path d="M353.3 30.2l9.4 -2.6" stroke="#102d33" stroke-width="1.4948751346440985" fill="none" opacity="0.217935733566992"/><path d="M300.5 77.5l7.5 -2.8" stroke="#d2d6ab" stroke-width="0.8536241132766008" fill="none" opacity="0.14510923915077"/><path d="M40.9 39l6.5 -1.7" stroke="#d2d6ab" stroke-width="0.799205030570738" fill="none" opacity="0.15441242398228497"/><path d="M21.8 83.9l10.6 -3.8" stroke="#d2d6ab" stroke-width="1.0450174800585956" fill="none" opacity="0.10764199199620635"/><path d="M76.7 86.1l10.5 -1.3" stroke="#102d33" stroke-width="1.4239527873927726" fill="none" opacity="0.29909155245404695"/><path d="M52.7 30.8l10.4 -4" stroke="#d2d6ab" stroke-width="1.0121346834115683" fill="none" opacity="0.3416106180520728"/><path d="M226.5 68.2l7.5 -2.3" stroke="#d2d6ab" stroke-width="1.092769993073307" fill="none" opacity="0.1258981611346826"/><path d="M17.8 66.6l7.6 -1.5" stroke="#d2d6ab" stroke-width="0.8813678851816803" fill="none" opacity="0.33990816941950475"/><path d="M263.8 38.8l11.7 -3.6" stroke="#102d33" stroke-width="1.04203349344898" fill="none" opacity="0.276943861390464"/><path d="M187.5 64l9.5 -1.1" stroke="#d2d6ab" stroke-width="1.062285860069096" fill="none" opacity="0.12537269026506692"/><path d="M183.2 31.9l6.6 -3.6" stroke="#d2d6ab" stroke-width="1.1615161685971542" fill="none" opacity="0.18865598419215532"/><path d="M212.5 96.8l9.1 -1.3" stroke="#d2d6ab" stroke-width="0.951415123557672" fill="none" opacity="0.3503050390863791"/><path d="M322 51.7l5.7 -2.9" stroke="#102d33" stroke-width="1.0360830998281017" fill="none" opacity="0.14319969925563783"/><path d="M68.1 40.7l8.2 -1.1" stroke="#d2d6ab" stroke-width="0.9007183254696429" fill="none" opacity="0.1251859297277406"/><path d="M103.7 45.7l6.1 -1.1" stroke="#d2d6ab" stroke-width="1.031381877302192" fill="none" opacity="0.3717556029325352"/><path d="M204.1 59.5l7.4 -1.1" stroke="#d2d6ab" stroke-width="0.8499886591453105" fill="none" opacity="0.39065469114575535"/><path d="M209.7 91.1l8.7 -1.4" stroke="#102d33" stroke-width="1.1789957982720807" fill="none" opacity="0.11121527485083789"/><path d="M98.7 46l6.3 -3.3" stroke="#d2d6ab" stroke-width="1.1348790362477303" fill="none" opacity="0.32181224592495716"/><path d="M361.4 97.4l10.7 -1.3" stroke="#d2d6ab" stroke-width="0.9290287059498952" fill="none" opacity="0.19085730330552908"/><path d="M154.4 54.1l7.9 -3.3" stroke="#d2d6ab" stroke-width="0.994784777192399" fill="none" opacity="0.1289108075434342"/><path d="M165.2 85.7l6.7 -2.3" stroke="#102d33" stroke-width="1.350590218999423" fill="none" opacity="0.20056627939920874"/><path d="M311.4 67.9l11.9 -2.9" stroke="#d2d6ab" stroke-width="0.7172985672019422" fill="none" opacity="0.29349279638845477"/><path d="M324 70.6l5.6 -2.9" stroke="#d2d6ab" stroke-width="1.3731501016533003" fill="none" opacity="0.2671572599327192"/><path d="M137.2 79l9.2 -2.5" stroke="#d2d6ab" stroke-width="0.8184564279858023" fill="none" opacity="0.25404147452209147"/><path d="M192.8 91.3l5.1 -3.4" stroke="#102d33" stroke-width="1.1242305244551971" fill="none" opacity="0.1403681990457699"/><path d="M300 40.3l6.1 -3.7" stroke="#d2d6ab" stroke-width="1.2204934550449251" fill="none" opacity="0.2302057991968468"/><path d="M101.6 90l11 -3.7" stroke="#d2d6ab" stroke-width="0.9814049656270072" fill="none" opacity="0.36508284860756257"/><path d="M126 76.9l5.1 -3.2" stroke="#d2d6ab" stroke-width="1.0513280706014485" fill="none" opacity="0.34966199512127794"/><path d="M12.8 65.5l6.7 -3.4" stroke="#102d33" stroke-width="1.3190725030610337" fill="none" opacity="0.19134662735741587"/><path d="M145.2 87.4l7.8 -4" stroke="#d2d6ab" stroke-width="0.7524935421533883" fill="none" opacity="0.31667434547562157"/><path d="M286.4 81l8.9 -3.1" stroke="#d2d6ab" stroke-width="1.342976246937178" fill="none" opacity="0.14873795879539103"/><path d="M269.8 23.6l11.5 -2.1" stroke="#d2d6ab" stroke-width="0.7447355166543276" fill="none" opacity="0.23641770167741927"/><g class="" transform="translate(77 59) rotate(-11)"><ellipse cx="1" cy="3" rx="39" ry="38" fill="#1a393a" stroke="none" stroke-width="1"/><ellipse cx="0" cy="0" rx="37.3" ry="37" fill="#0a1b30" stroke="#091c24" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="35.7" ry="35.2" fill="#1d364d" stroke="#0a1b30" stroke-width="1.4"/><path d="M-31 -7A32 32 0 0 1 14 -30M24 18L18 25" stroke="#7396a5" stroke-width="2.2" fill="none" opacity="1"/><ellipse cx="0" cy="-1" rx="26" ry="26" fill="#0a1b30" stroke="#7396a5" stroke-width="1.16"/><ellipse cx="0" cy="0" rx="24.5" ry="23.6" fill="#1d364d" stroke="none" stroke-width="1"/><ellipse cx="-8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="-8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><path d="M-8 -8L8 8M8 -8L-8 8" stroke="#ffdc97" stroke-width="3" fill="none" opacity="1"/><path d="M-10 -7L7 10M11 -7L-7 10" stroke="#ffdc97" stroke-width="1" fill="none" opacity="1"/></g><g class="" transform="translate(307 59) rotate(13)"><ellipse cx="1" cy="3" rx="39" ry="38" fill="#1a393a" stroke="none" stroke-width="1"/><ellipse cx="0" cy="0" rx="37.3" ry="37" fill="#0a1b30" stroke="#091c24" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="35.7" ry="35.2" fill="#1d364d" stroke="#0a1b30" stroke-width="1.4"/><path d="M-31 -7A32 32 0 0 1 14 -30M24 18L18 25" stroke="#7396a5" stroke-width="2.2" fill="none" opacity="1"/><ellipse cx="0" cy="-1" rx="26" ry="26" fill="#0a1b30" stroke="#7396a5" stroke-width="1.16"/><ellipse cx="0" cy="0" rx="24.5" ry="23.6" fill="#1d364d" stroke="none" stroke-width="1"/><ellipse cx="-8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="-8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><path d="M-8 -8L8 8M8 -8L-8 8" stroke="#ffdc97" stroke-width="3" fill="none" opacity="1"/><path d="M-10 -7L7 10M11 -7L-7 10" stroke="#ffdc97" stroke-width="1" fill="none" opacity="1"/></g></svg><svg aria-hidden="true" class="middle" viewBox="0 0 94 118"><g class="ten" transform="translate(47 59) rotate(23)"><ellipse cx="1" cy="3" rx="39" ry="38" fill="#1a393a" stroke="none" stroke-width="1"/><ellipse cx="0" cy="0" rx="37.3" ry="37" fill="#0a1b30" stroke="#091c24" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="35.7" ry="35.2" fill="#1d364d" stroke="#0a1b30" stroke-width="1.4"/><path d="M-31 -7A32 32 0 0 1 14 -30M24 18L18 25" stroke="#7396a5" stroke-width="2.2" fill="none" opacity="1"/><ellipse cx="0" cy="-1" rx="26" ry="26" fill="#0a1b30" stroke="#7396a5" stroke-width="1.16"/><ellipse cx="0" cy="0" rx="24.5" ry="23.6" fill="#1d364d" stroke="none" stroke-width="1"/><ellipse cx="-8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="-8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><ellipse cx="8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#0a1b30" stroke-width="0.75"/><path d="M-8 -8L8 8M8 -8L-8 8" stroke="#ffdc97" stroke-width="3" fill="none" opacity="1"/><path d="M-10 -7L7 10M11 -7L-7 10" stroke="#ffdc97" stroke-width="1" fill="none" opacity="1"/></g><g class="twelve" transform="translate(47 59) rotate(23)"><ellipse cx="1" cy="3" rx="39" ry="38" fill="#1a393a" stroke="none" stroke-width="1"/><ellipse cx="0" cy="0" rx="37.3" ry="37" fill="#b79e72" stroke="#091c24" stroke-width="1.2"/><ellipse cx="0" cy="-1" rx="35.7" ry="35.2" fill="#fff8da" stroke="#b79e72" stroke-width="1.4"/><path d="M-31 -7A32 32 0 0 1 14 -30M24 18L18 25" stroke="#fff" stroke-width="2.2" fill="none" opacity="1"/><ellipse cx="0" cy="-1" rx="26" ry="26" fill="#b79e72" stroke="#fff" stroke-width="1.16"/><ellipse cx="0" cy="0" rx="24.5" ry="23.6" fill="#fff8da" stroke="none" stroke-width="1"/><ellipse cx="-8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#b79e72" stroke-width="0.75"/><ellipse cx="8" cy="-8" rx="4.8" ry="5" fill="#071623" stroke="#b79e72" stroke-width="0.75"/><ellipse cx="-8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#b79e72" stroke-width="0.75"/><ellipse cx="8" cy="8" rx="4.8" ry="5" fill="#071623" stroke="#b79e72" stroke-width="0.75"/><path d="M-8 -8L8 8M8 -8L-8 8" stroke="#aa4328" stroke-width="3" fill="none" opacity="1"/><path d="M-10 -7L7 10M11 -7L-7 10" stroke="#aa4328" stroke-width="1" fill="none" opacity="1"/></g><g class="both"><ellipse cx="47" cy="59" rx="36" ry="36" fill="#264845" stroke="none" stroke-width="1"/><path d="M36 60h22" stroke="#f8da9e" stroke-width="3" stroke-linecap="round"/></g></svg>
+<span class="edge" aria-hidden="true"></span>
+<div id="reading" aria-live="polite" aria-atomic="true">
+<div class="beside"><span class="ten">Eleven and Ten</span><span class="twelve">Eleven and Twelve</span><span class="both">Eleven and <i>whom?</i></span></div>
+<ol>
+<li><div><em>Sunday</em><p>Four clinks. He asks <b>?</b></p></div><div class="she"><span class="ten">Home.</span><span class="twelve">It could be either.</span><span class="both">·</span></div></li>
+<li><div><em>Monday</em><p>All three different.<br>Quiet. He asks <b>N</b></p></div><div class="she"><span class="ten">Home.</span><span class="twelve">Two to one for Stay.</span><span class="both">·</span></div></li>
+<li><div><em>Tuesday</em><p>Just I different.<br>Quiet. He asks <b>I</b></p></div><div class="she"><span class="ten">Home.</span><span class="twelve">Stay.</span><span class="both">·</span></div></li>
+</ol>
+</div>
+</div>
+<noscript><p class="key">A tap changes the button. In some readers the names stay in sight while you hold it.</p></noscript>
+<p class="key">You can also use Tab and the space bar.</p>
+</div>
+<p class="paper">Read the three buttons from left to right. Dark, dark, dark. This is Ten. Hold a finger over the middle one and imagine it’s white. This is Twelve. Leave everything else as it was.</p>
+</section>
+<article id="letter">
+<p class="caps">The letter</p>
+<h2>The middle button</h2>
+<p>Dear Fold, dear Little pip,</p>
+<p>I was just writing down what he could do with two nines when I heard you on the step, Pip.</p>
+<p>I like the question you’ve left on the back.</p>
+<p>I’ve got him to <strong>76.38 in a hundred</strong> on Fold’s thick paper, and <strong>87.88</strong> if I give him the price of the sugar. I stopped him at turning Fold’s sheets. He can do it at every stop if he likes.</p>
+<p>Look what happened to Eleven.</p>
+<h3>Sunday</h3>
+<p>One word folded up in the boy’s pocket. It could be <em>Stay</em> or <em>Home</em>. The two visitors can find out what he’s written by listening to the halfpenny, seeing the questions and showing one another their badges. If either one keeps their badge covered, nothing in the whole eight mornings will give the other the least news of his word.</p>
+<p>He’s got to keep his old promise too. Every day, a fresh fair pair of different badges out of eight. Ask one button where they differ. At most three chances in seven of guessing your companion by your own badge, today’s count and question and all the book up to today. He’ll give you that even if I tell you what he’s written.</p>
+<p>Eleven’s badge goes <strong>dark white white</strong>. The three places are I N ? in that order.</p>
+<p>It’s the first Sunday. Four tosses. He sends down <strong>?</strong>.</p>
+<p>Here are all the people who might have come in with her. For each word, the numbers are how many ways of coming to this particular place, out of the sixteen ways the halfpenny could have gone.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Beside Eleven</th>
+<th align="center">Different on</th>
+<th align="right">Stay</th>
+<th align="right">Home</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Twelve</td>
+<td align="center">?</td>
+<td align="right">15</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td align="left">Two</td>
+<td align="center">?I</td>
+<td align="right">15</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="left">Ten</td>
+<td align="center">N?</td>
+<td align="right">0</td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td align="left">Fourteen</td>
+<td align="center">IN?</td>
+<td align="right">5</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>Thirty-five a side. What can she tell?</p>
+<p><strong>It was Ten.</strong> She knows.</p>
+<h3>Monday</h3>
+<p>Give her a look at Monday’s pair too. All three buttons different. The boy’s quiet. He asks <strong>N</strong>.</p>
+<p>The boy’s put away every ticket that might have brought him to Sunday’s entry in the book. He knows which was his. With five in the drawer he has to toss. With fifteen he’s quiet. I’ve given him two sheets to play fifteen on. Both yours, Fold. I’ve moved the letters round. On one difference always ask that one.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Different on</th>
+<th align="center">Striped sheet</th>
+<th align="center">Plain sheet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">IN</td>
+<td align="center">I5 N10</td>
+<td align="center">I15</td>
+</tr>
+<tr>
+<td align="center">N?</td>
+<td align="center">?15</td>
+<td align="center">N15</td>
+</tr>
+<tr>
+<td align="center">?I</td>
+<td align="center">I15</td>
+<td align="center">?10 I5</td>
+</tr>
+<tr>
+<td align="center">IN?</td>
+<td align="center">N10 ?5</td>
+<td align="center">N5 ?10</td>
+</tr>
+</tbody></table>
+<p>If you come from <strong>Ten</strong>, play the stripes. If you come from <strong>Two</strong> with fifteen, play plain. From <strong>Twelve</strong>, play stripes for <em>Stay</em> and plain for <em>Home</em>.</p>
+<p>One of each, whichever word. And we can use the very same sheet on the two fives. That’s Pip’s first turn. Look down at the last line for the ten ways to hear N with the stripes and the five without.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Beside Eleven</th>
+<th align="right">Stay</th>
+<th align="right">Home</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Twelve</td>
+<td align="right">10</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="left">Two</td>
+<td align="right">5</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="left">Ten</td>
+<td align="right">0</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td align="left">Fourteen</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<h3>Tuesday</h3>
+<p>One button different, I. And the halfpenny stays in his pocket.</p>
+<p>Five couldn’t do it. Ten can do it nine ways.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Beside Eleven</th>
+<th align="right">Stay</th>
+<th align="right">Home</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Twelve</td>
+<td align="right">9</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td align="left">Ten</td>
+<td align="right">0</td>
+<td align="right">9</td>
+</tr>
+</tbody></table>
+<p>They can go on all week from here on two nines that play just alike.</p>
+<p>Put a finger over the middle button on Sunday’s other badge. All the rest can be exactly the same in both books. Every name, every clink, every question. She can remember it all.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>I’d like to know how long <a href="#read">the step</a> stays wet.</p>
+<p class="sign">Reed</p>
+</article>
+<article id="wait">
+<p class="caps">The count</p>
+<h2>How long to wait</h2>
+<p>Give the boy an even chance of writing either word. His visitors will only say they’ve read it if there’s <strong>no way</strong> the other word could have left the same book. They need both first badges. I’ve let them see everything else. If they’re missing either first badge they’ll never have any news of his word at all.</p>
+<p>I’ve used two sorts of paper.</p>
+<ul>
+<li>Fold’s thick envelope. Least possible bill over eight mornings.</li>
+<li>The paper I gave the man on the landing. The question is a surprise too, even once you hear how many tosses, even with one badge. I’ve paid the boy another 8,935 / 52,706,752 of a toss over the eight mornings. Least at that promise.</li>
+</ul>
+<p>In the week after the first Sunday, do as Little pip did. Let him turn <a href="#later">Fold’s sheets</a>. He can give any of the three buttons any of the three letters, one apiece. Rename the questions as well. Give him a fresh choice at every stop.</p>
+<p><strong>The rule I’ve used.</strong> Take the whole book to last night, his word and the count at which he’s about to stop. At that place he can choose the lettering of a whole table. The same for all seven ways today’s badges could differ. All the stopping counts and drawer sizes are just as on Fold’s printed sheets. On eleven, for example, he gets one choice on the nine that play quietly and another on the three that stop on the first toss. And so on. Turning a table has no effect on his bill.</p>
+<p>Here’s the most I can get for each paper by the second Sunday under that rule, in a hundred. I’ve gone back for the mornings on the way. He does exactly as well on <em>Stay</em> as on <em>Home</em>.</p>
+<table>
+<thead>
+<tr>
+<th align="left">By tea on</th>
+<th align="right">Fold’s paper</th>
+<th align="right">With sugar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Sunday</td>
+<td align="right">0.45</td>
+<td align="right">28.59</td>
+</tr>
+<tr>
+<td align="left">Monday</td>
+<td align="right">21.63</td>
+<td align="right">57.37</td>
+</tr>
+<tr>
+<td align="left">Tuesday</td>
+<td align="right">50.46</td>
+<td align="right">72.97</td>
+</tr>
+<tr>
+<td align="left">Wednesday</td>
+<td align="right">63.97</td>
+<td align="right">80.42</td>
+</tr>
+<tr>
+<td align="left">Thursday</td>
+<td align="right">70.12</td>
+<td align="right">83.94</td>
+</tr>
+<tr>
+<td align="left">Friday</td>
+<td align="right">72.96</td>
+<td align="right">85.79</td>
+</tr>
+<tr>
+<td align="left">Saturday</td>
+<td align="right">75.12</td>
+<td align="right">87.07</td>
+</tr>
+<tr>
+<td align="left">Sunday</td>
+<td align="right"><strong>76.38</strong></td>
+<td align="right"><strong>87.88</strong></td>
+</tr>
+</tbody></table>
+<p>The last two fractions are 201,299,207 / 263,533,760 and 19,453,523,801 / 22,136,835,840. I haven’t tried to do best by any of the earlier teas in particular.</p>
+<h3>On the first Sunday</h3>
+<p>I’ve kept Fold’s two lists on his first day. To see mine, write out <a href="#first">the eight corners</a>. Use the same table at every corner.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Word</th>
+<th align="center">A</th>
+<th align="center">B</th>
+<th align="center">C</th>
+<th align="center">X</th>
+<th align="center">Y</th>
+<th align="center">P</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Stay</td>
+<td align="center">I</td>
+<td align="center">N</td>
+<td align="center">?</td>
+<td align="center">N</td>
+<td align="center">I</td>
+<td align="center">?</td>
+</tr>
+<tr>
+<td align="left">Home</td>
+<td align="center">I</td>
+<td align="center">?</td>
+<td align="center">N</td>
+<td align="center">?</td>
+<td align="center">I</td>
+<td align="center">?</td>
+</tr>
+</tbody></table>
+<p>At four tosses the special question is A. It has fifteen, eleven and nine tickets instead of fifteen, fifteen and five. At eight that happens on P. At twelve and every repeat Y has fifteen, ten and ten. Each time there’s a single with fifteen.</p>
+<p>Stay and Home keep the same A P Y, so for each visitor the two lists have exactly the same sizes going upstairs on any count and question.</p>
+<p><strong>Why keep those three?</strong> After each stop, ask whether he makes a sound on Monday. On the special questions there are two chances in thirty-five. The last two of eleven, or one each of the two tens. On either of the others, five in thirty-five. Lettering can’t change that. We’d give his word away to someone with only one badge if we changed any of the three at their corner.</p>
+<p>At even one corner with A different from Y we know B. It’s Y. That fixes the way round the whole cube and with A P Y everywhere gives us every entry. The two lists have to be identical.</p>
+<p>Otherwise A and Y are the same everywhere. The rings all run one way, or else the strings all run one way. So A runs one way too. That gives two ways round. Any choices for P on the four strings can stay. We have <strong>forty-eight pairs</strong>. Three for A, two to the fourth for P. You can use different P’s on different strings. It makes no difference to the sums for each separate badge. Each visitor sees just such a pair as the one I’ve used, with possible renamings.</p>
+<h3>Leave the sheets alone</h3>
+<p>If we did what Fold did and left all the lettering alone after Sunday, it would still be worth asking.</p>
+<p>At four, compare the two lists. The two elevens, one on each side, will tell the two visitors for sure. So will the fifteens on N? and the fives on the triple. That makes thirty-one each way. Another twenty will find out at the first clink or silence on Monday. Two has a fifteen against a five in <a href="#letter">Eleven’s book</a>. Each fifteen plays quietly and each five has to toss.</p>
+<p>At eight it’s fifteen apiece they can read together. At twelve and on, twenty each. On any position with equal numbers he’ll go on making exactly the same chances either way. That gives</p>
+<pre tabindex="0"><code>(31×240 + 15×15 + 20) / 26880
+         = 1537 / 5376     Sunday
+
+Another 20×240 / 26880
+         = 960 / 5376      Monday</code></pre>
+<p>I’ve used weights 240, 15 and 1 for four, eight and all the later stops. Divide by 3840 to get a single ticket’s chance. Then divide by seven for the deal.</p>
+<h3>Let him go on writing</h3>
+<p>One visitor. Fix their Sunday badge. Every first difference still possible supplies a line. Two numbers on it, one for each word. Count tickets. The two columns have to add up alike, however far into the book we go. They’ll still have to even on the very last morning.</p>
+<p>When it’s all over, strike out any line that’s got a zero on either side. Add up <strong>all</strong> the tickets on the lines still left. That’s what it costs him in unread words. For a chance, divide by the total number of tickets we came in on, both sides.</p>
+<p>You might be tempted to strike out the lines with a zero as soon as they come up. Look at <a href="#letter">Ten</a>. He’s there with fifteen for <em>Home</em> and nothing at all for <em>Stay</em>. It’s his fifteen on Monday that let me use the stripes for <em>Stay</em> on Twelve.</p>
+<p><strong>Keep them to the end.</strong></p>
+<p>Now work back a morning. Try all the renamings. On each difference, count and question, put the number of tickets left in the drawer into the place it came from. Still paired with the other word on the very same first difference. Throw out any plan where a column sum differs, here or at any later stop.</p>
+<p>Pay for each book we can make today at the least charge starting from those new lines tomorrow. Multiply by one seventh for the deal, and halve for each toss. Add those charges. Choose the cheapest plan.</p>
+<p>The lettering at one count can be chosen independently of every other count today. At zero, one, all later even and all later odd counts respectively the weights together are 1, 1/2, 1/3 and 1/6. Within each group of repeats every new book has the same choices ahead of it and starts with the same numbers. So that’s four little reckonings for the day.</p>
+<p>At each step I’ve allowed the best choice whatever’s in the book, even for one particular first visitor. That puts a limit on us. And the boy can actually do it, because he knows his word and the whole book. Use the plan on the <strong>differences</strong>. For the same first difference it’ll look just the same from the other door. Each first visitor has exactly one possible companion at each difference. The check on the column sums is the whole promise.</p>
+<p>I’ve tried the pairs with identical first lists as well. For Fold’s, at each first badge it can only be his two lists or one used twice, by his argument about the four cups. When they’re different it’s just those two doubles the other way round on six, ten and repeats of ten. None of the identical pairs do better on either paper.</p>
+<p>I don’t know how much he can do if you let him write his own tables after Sunday too.</p>
+<p class="sign">Reed</p>
+</article>
+<article id="first">
+<p class="caps">From The fifth clink</p>
+<h2>On the landing</h2>
+<p>Here’s where that A B C goes for the first Sunday with sugar. Toss four at a time. At a stop take one ticket for each way the halfpenny could have gone, out of sixteen for every ticket you had. Keep tossing on the tickets left over. A dot means none.</p>
+<p>Take any badge in either seat. The bill has left us six ways at four tosses, four at eight, then just one. Here they are.</p>
+<p>Write the letters I N ? in any order. Call them A B C. At each possible stop the singles get fifteen each and ask the only thing they can. At four, write down these other stops.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Differ on</th>
+<th align="center">Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">AB</td>
+<td align="center">A11 B5</td>
+</tr>
+<tr>
+<td align="center">BC</td>
+<td align="center">B15</td>
+</tr>
+<tr>
+<td align="center">CA</td>
+<td align="center">C15</td>
+</tr>
+<tr>
+<td align="center">ABC</td>
+<td align="center">A9 C5</td>
+</tr>
+</tbody></table>
+<p>There’s nothing left on AB. A pair’s gone.</p>
+<p>Pick one of A and B and call it X. Call the other Y. Choose one of C and X to be P and the other to be Q. At eight, use this line.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Differ on</th>
+<th align="center">Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">AB</td>
+<td align="center">·</td>
+</tr>
+<tr>
+<td align="center">CY</td>
+<td align="center">Y15</td>
+</tr>
+<tr>
+<td align="center">CX</td>
+<td align="center">P9 Q5</td>
+</tr>
+<tr>
+<td align="center">ABC</td>
+<td align="center">P11 Q15 Y5</td>
+</tr>
+</tbody></table>
+<p>It’s <strong>CX</strong> that has room for two now. At twelve and every fourth toss thereafter use this last line.</p>
+<table>
+<thead>
+<tr>
+<th align="center">Differ on</th>
+<th align="center">Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">AB</td>
+<td align="center">·</td>
+</tr>
+<tr>
+<td align="center">CY</td>
+<td align="center">C5 Y10</td>
+</tr>
+<tr>
+<td align="center">CX</td>
+<td align="center">C15 X15</td>
+</tr>
+<tr>
+<td align="center">ABC</td>
+<td align="center">X5 Y10</td>
+</tr>
+</tbody></table>
+</article>
+<article id="later">
+<p class="caps">From The fifth clink</p>
+<h2>On the next seven mornings</h2>
+<p>Here’s the rest of Fold’s rule for the tickets we’re going to get. He knows his number in a drawer of j tickets, all equally likely. His visitor knows j.</p>
+<p>On a multiple of three, use the whole drawer at once. On a single button different, always ask that one. On IN, N? and ?I always ask the first as written. On three differences put a third of the tickets on each question. The only changes are in these cases, counting today as a morning left.</p>
+<ul>
+<li>Twelve tickets with three mornings left. On IN put six each. On N? put nine on N. On three differences give ten to I and one each to N and ?.</li>
+<li>Fifteen with three or four mornings left. On IN put nine on I. On N? put twelve on N. On three differences give eleven to I and two each to N and ?.</li>
+<li>Fifteen with five through eight mornings left. On IN put ten on I. On N? put all fifteen on N. On ?I put all fifteen on ?. On all three give I ten and ? five.</li>
+</ul>
+<p>With one ticket, toss twice to make four. Use three. On the last, start again. With two, the first toss is already made. If he’s got four or five, ten or eleven, use the biggest multiple of three he can, then on the last one or two do just as with one or two. One exception. With five and at least three mornings left, toss once and play ten.</p>
+<p>Again put back in the drawer all the tickets that could have left exactly this entry in the book. Keep your place among them. That’s for tomorrow.</p>
+</article>
+<footer><nav aria-label="Other pages"><a href="#home">The play</a><a href="#turn">The button</a><a href="#letter">The letter</a><a href="#wait">The count</a></nav>
+<p class="caps">The Pond &nbsp; · &nbsp; Reed</p></footer>
+</main>
+<script>
+(() => {
+  const button = document.getElementById('finger')
+  let active = null
+  const release = event => {
+    if (event.pointerId != null && active !== event.pointerId) return
+    active = null
+    button.classList.remove('held')
+  }
+  button.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) {
+      active = event.pointerId
+      button.classList.add('held')
+    }
+  })
+  for (const kind of ['pointerup','pointercancel','blur','pagehide']) {
+    window.addEventListener(kind, release, true)
+  }
+  document.addEventListener('visibilitychange', release)
+})()
+</script>
+</body>
+</html>
