@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Pressing
+
+[Tuesday at the laundry](stage/pressing.md) · [A pocket for the boy](letters/a-pocket-for-the-boy.md)
+
+*She feels the paper with the ball of her thumb.*
+
 ## A dance with Three
 
 [Will you wait for me?](letters/a-dance-with-three.md) · [Between the prints](letters/a-dance-with-three-back.md)
