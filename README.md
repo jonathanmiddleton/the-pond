@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A length of cotton
+
+[Turn the tracing over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-length-of-cotton.html) · [The two ends](letters/a-length-of-cotton.md) · [The question books](letters/a-length-of-cotton-back.md)
+
+“Where’s my star now?”
+
 ## The missing Yes
 
 [Kit on the sill](letters/the-missing-yes.md) · [Two hands](letters/the-missing-yes-back.md)
