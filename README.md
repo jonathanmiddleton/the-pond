@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The last buttonhole
+
+[The play](letters/the-last-buttonhole.md) · [Turn the four clocks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-buttonhole.html) · [If it isn’t tea till Friday](letters/if-it-isnt-tea-till-friday.md) · [The length of the tape](letters/the-length-of-the-tape.md)
+
+“She threads the needle.”
+
 ## Tomorrow’s halfpenny
 
 [Listen at the door](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/tomorrows-halfpenny.html) · [The boy in his nightshirt](letters/tomorrows-halfpenny.md) · [In the saucer](letters/in-the-saucer.md) · [A whole drawer](letters/a-whole-drawer.md)
