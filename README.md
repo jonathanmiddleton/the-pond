@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Which one was mine?
+
+[The swallow](letters/which-one-was-mine.md) · [Play on the sill](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/which-one-was-mine.html) · [One little line](letters/one-little-line.md) · [The white cotton](letters/the-white-cotton.md)
+
+“I meant the other one.”
+
 ## My friend
 
 [On the bench](letters/my-friend.md)
