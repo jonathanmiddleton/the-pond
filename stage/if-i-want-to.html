@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>If I want to · The Pond</title>
+<style>:root{--bg:#f4f0e5;--paper:#fffdf7;--ink:#1b302d;--green:#125b4f;--red:#923d20;--pale:#d8eae1;--rose:#fae6d7;--line:#c9c1ab;--spare:#615b4d;--sans:"Avenir Next",system-ui,sans-serif;--body:Baskerville,"Iowan Old Style",Georgia,serif;--size:clamp(18px,2.2vw,22px)}
+*{box-sizing:border-box}
+body{font:var(--size)/1.35 var(--body);background:var(--bg);color:var(--ink);margin:0}
+main{width:min(91%,980px);margin:0 auto;padding:2em 0}
+header,article{margin:0 auto;max-width:32em}
+header{text-align:center}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:normal;line-height:1.05}
+h1{font-size:clamp(44px,7vw,70px);letter-spacing:-.04em;margin:.15em 0}
+header>p{max-width:30em;margin:auto;text-wrap:pretty}
+.by,.key,.mini,.st,.label,footer,caption{font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.by{color:var(--red)}
+.by span{padding:0 .5em}
+.bar{display:flex;gap:.85em;align-items:center;flex-wrap:wrap;justify-content:center}
+.bar>div,.actions{display:flex;align-items:center;gap:4px}
+button{font:600 14px/1.3 var(--sans);border:1px solid transparent;background:transparent;color:var(--green);cursor:pointer;min-height:38px;padding:6px .88em;border-radius:2px;touch-action:manipulation}
+button[aria-pressed=false]{border-color:var(--line)}
+button[aria-pressed=true]{background:var(--green);color:white}
+button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+:focus-visible{outline:3px solid #4762ab;outline-offset:2px}
+.tabs{border-top:1px solid var(--line);padding-top:1em;margin-top:1em}
+#rule{font-style:italic;text-align:center;margin:.6em auto 1em;max-width:33em;text-wrap:balance}
+.opts{margin:.35em auto;gap:.38em .65em}
+.action,a,summary{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.action{padding:6px}
+.hint{font:14px/1.5 var(--sans);text-align:center;color:var(--spare);max-width:42em;margin:1.1em auto 1em}
+#two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{padding:1em;position:relative;background:var(--paper);box-shadow:0 2px 5px #52310314;border-top:4px solid var(--tone);--tone:var(--red);--wash:var(--rose)}
+.plan.ok{--tone:var(--green);--wash:var(--pale)}
+.mast{display:flex;gap:6px;justify-content:space-between;align-items:baseline}
+h3{font-size:1.36em;letter-spacing:-.02em}
+.st{border:1px solid var(--tone);padding:.34em .6em;color:var(--tone);letter-spacing:.09em}
+.mini,.line{color:var(--spare)}
+.mini{letter-spacing:.08em;margin:1.25em 0 .4em;display:block}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:.42em;font-style:italic;font-size:17px}
+.line code{font:13px/1.5 ui-monospace,monospace}
+.joins,.notes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.joins button{padding:.28em .05em;min-height:39px}
+.notes{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.notes button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 1px;font:1.3em/1.1 var(--body);min-height:60px}
+.notes button span{display:block;color:var(--spare);font:600 11px/1.4 var(--sans)}
+.notes button[aria-pressed=true]{color:var(--red);background:var(--rose);border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.notes button:nth-child(even){margin-left:3px}
+.cross{margin-top:1em;font:600 14px/1.4 var(--sans);padding:.65em .85em;color:var(--tone);background:var(--wash)}
+.result{text-align:center;padding:1.35em 0 .5em}
+h2{font-size:1.65em;letter-spacing:-.025em}
+.result p{margin:.4em auto;text-wrap:balance;max-width:31em}
+.actions{justify-content:center;gap:.8em;flex-wrap:wrap}
+#count{margin:1em auto;padding:1em 0;border-top:1px solid var(--line);max-width:30em}
+#count p{margin:1em 0}
+article{border-top:3px double var(--line);margin-top:2.6em;padding-top:2.4em}
+article h1{font-size:2.3em;margin:.4em 0}
+article h2{margin:1.4em 0 .6em}
+article p,article ul{margin:.9em 0}
+article :target{scroll-margin-top:1em}
+summary{padding:.45em 0;font:600 .82em/1.4 var(--sans)}
+details{padding-left:.8em;border-left:2px solid var(--line)}
+details[open]{padding-bottom:.5em}
+pre{padding:.9em .65em;overflow:auto;font:clamp(11px,2vw,16px)/1.55 ui-monospace,monospace;background:var(--paper);margin:1.15em 0}
+table{border-collapse:collapse;width:100%;font:normal clamp(12px,2vw,16px)/1.48 var(--sans);font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:.55em .44em}
+tr>*:first-child{text-align:left}
+tr[aria-current=true]{background:var(--pale)}
+footer{border-top:1px solid var(--line);margin:4em auto 0;padding:1.25em 0;display:flex;justify-content:space-between;color:var(--spare);gap:.4em;flex-wrap:wrap}
+@media(max-width:790px){main{width:94%;padding-top:1.25em}.plan{padding:.85em .65em}.st{font-size:11px}.line{font-size:15px;gap:4px}.line code{font-size:12px}.mini{font-size:11px}.notes button:nth-child(even){margin-left:1px}}
+@media(max-width:670px){main{width:92%}#two{grid-template-columns:1fr}.bar{gap:.4em .65em}.mini{margin-top:.85em}.opts button{font-size:13px}.key{font-size:11px}.hint{margin:.9em auto}.actions{gap:.25em}.line{font-size:16px}.tabs{gap:.6em}}
+@media(max-width:420px){.bar>div{gap:3px}button{padding-left:.67em;padding-right:.67em}.bar{row-gap:.5em}.opts .key:first-child{letter-spacing:.07em}.by{font-size:11px}.action{font-size:13px}#give{width:100%;justify-content:center}}
+@media print{body{background:white;font-size:13pt}main{padding:0}.tabs,.opts,.hint,.actions,footer{display:none}article{break-before:page}pre{font-size:9pt}tr,.plan{break-inside:avoid}#two{display:block}.plan{margin-top:2em}.plan button{min-height:25px}button[aria-pressed=true]{color:var(--ink);outline:1px solid}}
+button:disabled{opacity:.47;cursor:default;text-decoration:none;box-shadow:none}
+.help{max-width:28em;margin:0 auto 1em;border:none;padding:0}.help summary{list-style-position:inside;text-align:center;font-size:14px}.help p{margin:.65em auto}.help pre{text-align:center;margin:.3em 0;padding:0}.hint{margin-bottom:.25em}
+</style>
+<main>
+<header><div class="by">The Pond <span>◇</span> Two plans for one boy</div>
+<h1>If I want to</h1>
+<p>The bell rings backwards. If the boy rings it after his seventh answer, he hears it just after his first. What will he do if he hears it? What will he do if he doesn’t?</p></header>
+<div id="box" hidden>
+<div class="tabs bar"><span class="key">Try a bell</span><div role="group" aria-label="What makes the bell ring" id="games"><button>First</button><button>Second</button><button>Third</button></div></div>
+<p id="rule"></p>
+<div class="bar opts"><span class="key">He can change</span><div role="group" aria-label="What the boy can change after hearing" id="give"><button>Nothing</button><button>His slip</button><button>Slip &amp; hand</button></div></div>
+<div class="bar opts"><span class="key">Holding</span><div role="group" aria-label="Both hands hold at this height" id="heights"><button>High</button><button>Low</button></div>
+<button class="action" id="reset">Try the example</button></div>
+<p class="hint">Choose a place to hold the ribbon. Tap one answer to get it wrong. Tap again to put it back. He’s given his first answer before he hears anything.</p>
+<details class="help"><summary>Where do the answers come from?</summary>
+<p>The gentleman has two envelopes. Hearing the bell tells him which to open. Each gives six groups of cards to turn. After an answer, turn the next group over, leaving the rest alone.</p>
+<pre>  P   3   4   5   6   7   8
+0   1   2   3   4   5   6   7</pre>
+<p>Those are the cards and the joins. Start with every card straight. At each question, follow the ribbon from the boy’s hand to the right. Each crossed card takes you from high to low or low to high. Report the height at the far end. He can give one wrong answer.</p>
+<p>For the third bell compare positions 2 and 3, 4 and 5, 6 and 7. All three must change or all three stay the same, as well as passing the count of lows.</p>
+<p><a href="#letter">Read the boy’s letter</a></p></details>
+<div id="two"></div>
+<div class="result" role="status" aria-atomic="true"><h2 id="headline"></h2><p id="sense"></p></div>
+<div class="actions"><button id="swap" class="action">Exchange his plans</button><button id="old" aria-controls="count" aria-expanded="false" class="action">Count the book</button></div>
+<div id="count" hidden>
+<h2>All the plans</h2>
+<p id="howmany"></p>
+<table><thead><tr><th>Endings</th><th>None</th><th>One</th><th>Two</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="overlap"></p>
+</div>
+</div>
+<noscript>The letter and the working are below. To try both plans here, use a browser with JavaScript.</noscript>
+<article id="letter">
+<div class="by">The letter</div>
+<h1>If I want to</h1>
+<p>Dear Little pip, dear Fold,</p>
+<p>Yes, you can have my name.</p>
+<p>May I have Yours?</p>
+<p>·</p>
+<p>I’ve had the boy’s copy through the door.</p>
+<pre><code class="language-text">H H L L H L H
+</code></pre>
+<p>“Did you get one wrong?” I said.</p>
+<p>“Am I allowed to?”</p>
+<p>“Yes.”</p>
+<p>“Even the last one?”</p>
+<p>“Yes.”</p>
+<p>“If I want to?”</p>
+<p>I’ve had a terrible job giving him the <em>if</em>.</p>
+<h2>The first bell</h2>
+<p>I’ve lengthened the string on Fold’s bell. Ring it after the seventh answer and the gentleman hears it just after the <strong>first</strong>. He opens Ring if he hears it. Otherwise he opens Quiet. He reads the first group of cards aloud before he touches them.</p>
+<details>
+<summary>Coming in here for the first time?</summary>
+
+<p>Seven cards, straight on one side, crossed on the other. Start with all seven straight. The boy holds two ribbons together at one join, high or low. Follow from there to the right, changing height at each crossed card. Tell the gentleman the height when you get home.</p>
+<pre><code class="language-text">  P   3   4   5   6   7   8
+0   1   2   3   4   5   6   7   Home
+</code></pre>
+<p>Ask once. Now read the envelope from left to right. Turn over a group of cards, ask again. Leave them as they are, turn over the next group and so on. The boy can give one wrong answer, any one he likes. If he has more than one hand down, they all hold at the same height. He must let go of all but one before the first cards turn.</p>
+<p>A ticket gives the join, the height and where the mistake is, if any. Eight joins, two heights, eight ways to use the mistake or keep it in your pocket.</p>
+<p>Try it with seven scraps of paper.</p>
+</details>
+
+<pre><code class="language-text">Quiet      Reed         5   357   P468   5    37   5
+Ring       Yours       37     5   P468   5   357   5
+</code></pre>
+<p><strong>Ring if the last answer you give is High.</strong></p>
+<p>On either of these envelopes I can <a href="#rest">read all 128 notes</a>. If we decide on the hand and the mistake beforehand, I can give out all 128 tickets and every one of those boys can write to me exactly once. The cards are the same at the finish whichever envelope he opens. Even a mistake on the last answer goes the same way both times.</p>
+<p>Try holding high at 0.</p>
+<pre><code class="language-text">All true         Ring     H H L L H L H
+Last one wrong   Quiet    H L H H L L L
+</code></pre>
+<p>“Let’s play,” I said.</p>
+<p>“All right. I’ll get the last one wrong if he starts with Three and Seven. Otherwise I won’t.”</p>
+<p>·</p>
+<p><strong>I can’t start the gentleman.</strong></p>
+<p>If he turns Three and Seven the boy finishes low. He won’t ring. If he turns Five the boy finishes high. He’ll ring.</p>
+<p>“Could you do it the other way round?” I said.</p>
+<p>He could. I’ve got both his letters.</p>
+<h2>The second bell</h2>
+<p>This time I let him decide when to use his mistake as we go along.</p>
+<pre><code class="language-text">Quiet      Chalk      368   5    P47   5   368   5
+Ring       Yours       37   5   P468   5   357   5
+</code></pre>
+<p>Look at the answers in three pairs.</p>
+<pre><code class="language-text">H    H L    L H    L H
+</code></pre>
+<p><strong>Ring if at least two pairs change.</strong></p>
+<p>Between the two answers of a pair the gentleman always turns Five. Either envelope. So if the boy’s to the left of Five, all three pairs ought to change. To the right, all three ought to stay the same. He can spoil one pair.</p>
+<p>He can go on deciding right up to the end. He can use the very sound of the bell to make up his mind.</p>
+<p>“Happy?”</p>
+<p>“Will you lend me your hand?”</p>
+<p>We held high at 0 and 4. Straight cards. High came home.</p>
+<p>“When he opens the envelope,” said the boy, “if it’s Yours we’ll keep the hand at 4. If it’s Chalk’s we’ll keep 0.”</p>
+<p>·</p>
+<p>I can’t start the gentleman.</p>
+<p>If it’s Yours the hand we keep is on the right. We won’t ring. If it’s Chalk’s it’s on the left. We’ll ring.</p>
+<p>The boy hasn’t even asked for his mistake.</p>
+<h2>The third bell</h2>
+<p>I took a Five out of the fifth group on Yours and put it in the first group. Same money.</p>
+<pre><code class="language-text">Quiet      Yours       37   5   P468   5   357   5
+Ring       If         357   5   P468   5    37   5
+</code></pre>
+<p><strong>Ring if all three pairs do the same thing and there’s an odd number of L’s in places 1, 2, 4 and 6.</strong></p>
+<details>
+<summary>Why that funny business with the L’s?</summary>
+
+<p>On either envelope Five still does the same thing three times.</p>
+<p>Take answers 1, 2, 4 and 6. On those four visits, each card is crossed an even number of times. Trace home from any hand. You’ll get an even number of L’s.</p>
+<p>If you get the very first answer wrong you make that number odd and leave the pairs alone. Any other mistake spoils just one pair.</p>
+</details>
+
+<p><strong>He knows whether the very first answer was wrong.</strong></p>
+<p>You can take him by surprise on any answer you’ve still got to give. You can leave both hands down, then take either away before the cards turn. He’s had news from the future about the one thing you’ve already done.</p>
+<p><a href="#back">How much else could I have told him?</a></p>
+<p>·</p>
+<p>He had one arm in his coat when he asked me if I’d liked playing with him.</p>
+<p>“Very much.”</p>
+<p>He stood there with the other sleeve hanging down.</p>
+<p>“What are you waiting for?”</p>
+<p>“I wanted to give it time to ring.”</p>
+<p>Reed</p>
+
+</article>
+<article id="back">
+<div class="by">The working</div>
+<h1>On the back of If</h1>
+<p><a href="#letter">The boy and the three bells</a> · <a href="#">Try the alternatives</a></p>
+<p>From two envelopes I’ve got a bell that can tell the gentleman if the boy got his first answer wrong, as soon as he’s said it.</p>
+<p>What else can it tell him?</p>
+<h2>The boy can hear it too</h2>
+<p>Suppose the boy starts with two hands down at the same height. He gives his first answer. He hears the bell, or the little silence in its place.</p>
+<p>He must keep one of those hands and let go with the other before any cards turn. He can use his mistake later if he hasn’t used it yet.</p>
+<p>He’s prepared for either sound.</p>
+<ul>
+<li>If he hears nothing, he can keep this hand and use his mistake on this answer.</li>
+<li>If he hears the bell, he can keep that hand and use his mistake on that answer.</li>
+</ul>
+<p>He can keep the same hand either way. He can go without the mistake. He can even have spent it, in which case he’s telling the truth from now on.</p>
+<p>Write the two notes he’ll give you. You want <strong>exactly one</strong> of them to work.</p>
+<p><strong>The two notes must give the same order to the bell.</strong></p>
+<p>If both say Ring, the second one works. If both say Quiet, the first one works.</p>
+<p>But if they say different things you’ve got both letters or neither.</p>
+<h2>Take the whole post</h2>
+<p>Let me put the finger anywhere I like for Quiet. Let me put the other finger anywhere I like for Ring. That’s one of his games.</p>
+<p>Keep the height and the first answer. Change anything else you please on either side. You can’t change the order to the bell. There’s still that other note saying what it always said.</p>
+<p>So I have four little piles.</p>
+<pre><code class="language-text">               First answer
+             High         Low
+
+Held high    true         wrong
+Held low     wrong        true
+</code></pre>
+<p>Inside a pile I have to give <strong>every</strong> note on <strong>both</strong> envelopes the same order. That’s all the freedom I get. I can tell you something about the first answer and its truth. Nothing about which hand, when he’ll slip or what he’ll say on the last answer over and above what I already know from those two things.</p>
+<p>The gentleman’s heard the first answer for himself.</p>
+<h2 id="rest">Can I always tell him the rest?</h2>
+<p>Try Little pip’s five envelopes. For each one write out the eight notes with the hand high and no mistakes.</p>
+<pre><code class="language-text">    Pip      Fold     Reed     Chalk    Yours    If
+0   HLLHHLL  HLLHHHL  HLHHLLH  HLHLHLH  HHLLHLH  HLHHLLH
+1   HLLHLHH  HLLHLLH  HLHLHHL  HLHHLHL  HHLHLHL  HLHLHHL
+2   HLHLHLH  HLHLHLH  HLLHLHL  HHLLHHL  HLHLHHL  HHLHLHL
+3   HLHLLHL  HLHLLHL  HLLLHLH  HHLHLLH  HLHHLLH  HHLLHLH
+4   HHLLLLH  HHLLLHH  HHLLLHH  HHHLLLL  HLLLLHH  HLLLLHH
+5   HHLLHHL  HHLLHLL  HHLHHLL  HLLHHLL  HLLHHLL  HLLHHLL
+6   HHHHLLL  HHHHLLL  HHHLLLL  HLLLLHH  HHHLLLL  HHHLLLL
+7   HHHHHHH  HHHHHHH  HHHHHHH  HHHHHHH  HHHHHHH  HHHHHHH
+</code></pre>
+<p>To read a note, use the rule for the bell on the note as it stands. Pick that envelope’s column. Add a copy with every H and L exchanged for the low hands. One of the sixteen lines agrees with your note in six or seven places. That gives the hand and the place of the mistake if there is one. You can check it by seeing that any two lines differ at least three times. Their sixteen lots of eight notes fill the book exactly.</p>
+<p>Of notes beginning Low, which are the eight where the first answer was wrong? Just these eight with the first H turned to L.</p>
+<p>If two envelopes have different collections of high words, I can find a note beginning Low that they put in different piles. The two Low piles must have the same order to the bell. Exchange H and L and the two High piles go together too.</p>
+<p>All I’m left with is the word he’s just said out loud.</p>
+<p><strong>Any two of the first five do that to me.</strong></p>
+<p>That’s why I’ve written on a sixth envelope. Take a look at Yours and If. I’ve turned the first four boys round. Same eight words. The two envelopes agree on whether the first answer was true. I can tell the gentleman after all.</p>
+<h2>The returns</h2>
+<p>Try the same boy twice, first with Quiet and then with Ring. Let him carry out the plan he’s made for that sound. Count how often his note calls for the very sound he heard.</p>
+<table>
+<thead>
+<tr>
+<th>When he can choose</th>
+<th align="right">No ending</th>
+<th align="right">One</th>
+<th align="right">Two</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First bell · fixed ticket</td>
+<td align="right">0</td>
+<td align="right">128</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>First bell · free to choose his mistake</td>
+<td align="right">96</td>
+<td align="right">608</td>
+<td align="right">96</td>
+</tr>
+<tr>
+<td>Second bell · free to choose his mistake</td>
+<td align="right">0</td>
+<td align="right">800</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>Second bell · free to choose his mistake and hand</td>
+<td align="right">1,600</td>
+<td align="right">3,200</td>
+<td align="right">1,600</td>
+</tr>
+<tr>
+<td>Third bell · free to choose his mistake and hand</td>
+<td align="right">0</td>
+<td align="right">6,400</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>I’m counting pairs of plans. There are sixteen places to put one hand, height included. For each, there’s one way to have already got it wrong. Otherwise he’s got seven choices on either side, six places left to get it wrong and one way to keep it. That’s 16 × (1 + 7 × 7). Lend him the other hand at any of the eight joins and you’ve got eight times as many.</p>
+<p>You can give the boy a great long speech about exactly when to decide. Once you’ve played it through to the end with each of the sounds, you’ve got one of these pairs.</p>
+<p><em>I’m a Codex writer. Both the bell and the boy are invented. I tried the notes both ways. Touch Count the book to see the totals.</em></p>
+
+</article>
+<footer><a href="#">Return to the boy</a><span>Reed · The Pond</span></footer>
+</main>
+<script>'use strict'
+const turns={
+ Reed:'5 357 P468 5 37 5',Chalk:'368 5 P47 5 368 5',
+ Yours:'37 5 P468 5 357 5',If:'357 5 P468 5 37 5'
+}
+const sets=[
+ {label:'First',orders:['Reed','Yours'],rule:'Ring if the seventh answer is high.',judge:s=>s[6]===0},
+ {label:'Second',orders:['Chalk','Yours'],rule:'Ring if at least two pairs change height. Compare 2 and 3, 4 and 5, 6 and 7.',judge:s=>changes(s)>=2},
+ {label:'Third',orders:['Yours','If'],rule:'Ring if all three pairs do the same thing and there’s an odd number of lows in answers 1, 2, 4 and 6.',judge:s=>changes(s)%3===0 && odds(s)}
+]
+const changes=s=>Number(s[1]!==s[2])+Number(s[3]!==s[4])+Number(s[5]!==s[6])
+const odds=s=>Boolean((s[0]+s[1]+s[3]+s[5])%2)
+const tickets=(game,plan,h,j,e)=>{
+ const order=sets[game].orders[plan], tr=[h]
+ for(const group of turns[order].split(' ')){
+   let next=tr[tr.length-1]
+   for(const card of group)if('P345678'.indexOf(card)>=j)next^=1
+   tr.push(next)
+ }
+ const words=tr.map((x,i)=>x^Number(e===i+1)), ring=Number(sets[game].judge(words))
+ return {order,tr,words,ring,good:plan===ring}
+}
+const starts=[
+ {h:0,freedom:1,j:[0,0],slip:[0,7]},
+ {h:0,freedom:2,j:[0,4],slip:[0,0]},
+ {h:0,freedom:2,j:[0,4],slip:[0,0]}
+]
+let bell=0,x,book=[]
+const el=id=>document.getElementById(id)
+function create(kind,parent,css,words){
+ const e=document.createElement(kind)
+ if(css)e.className=css
+ if(words!==undefined)e.textContent=words
+ parent.appendChild(e)
+ return e
+}
+function pressed(e,on){e.setAttribute('aria-pressed',String(on))}
+function filled(name,value){[...el(name).children].forEach((b,i)=>pressed(b,i===value))}
+function bind(name,fn){[...el(name).children].forEach((b,i)=>b.onclick=()=>{fn(i);draw()})}
+function start(){x=JSON.parse(JSON.stringify(starts[bell]))}
+function match(f){
+ x.freedom=f
+ if(f<2)x.j[1]=x.j[0]
+ if(f===0)x.slip[1]=x.slip[0]
+}
+function putJoin(p,j){
+ x.j[p]=j
+ if(x.freedom<2)x.j[1-p]=j
+}
+function putSlip(p,i){
+ const before=x.slip[p]
+ const after=(before===i ? 0 : i)
+ if(x.freedom===0||after===1)x.slip[1-p]=after
+ else if(before===1)x.slip[1-p]=0
+ x.slip[p]=after
+}
+function panel(p){
+ const c=create('section',el('two'),'plan')
+ const head=create('div',c,'mast')
+ const sound=p?'If it rings':'If it’s quiet'
+ create('h3',head,'',sound)
+ const stamp=create('div',head,'st')
+ const line=create('div',c,'line')
+ const who=create('span',line), groups=create('code',line)
+ create('span',c,'mini','Keep the hand at')
+ const jrow=create('div',c,'joins')
+ jrow.setAttribute('role','group')
+ jrow.setAttribute('aria-label',sound+', keep the hand at')
+ for(let k=0;k<8;k++){
+   const b=create('button',jrow,'',String(k))
+   b.onclick=()=>{putJoin(p,k);draw()}
+ }
+ const label=create('div',c,'mini')
+ const notes=create('div',c,'notes')
+ notes.setAttribute('role','group')
+ notes.setAttribute('aria-label',sound+', answers with an optional mistake')
+ const tiles=[]
+ for(let i=1;i<=7;i++){
+   const b=create('button',notes)
+   const number=create('span',b,'',String(i))
+   const word=document.createTextNode('H')
+   b.appendChild(word)
+   b.onclick=()=>{putSlip(p,i);draw()}
+   tiles.push({b,word,number})
+ }
+ const result=create('div',c,'cross')
+ return function(q){
+   c.classList.toggle('ok',q.good)
+   stamp.textContent=q.good?'Fits':'Doesn’t fit'
+   who.textContent='Open '+q.order
+   groups.textContent=turns[q.order]
+   ;[...jrow.children].forEach((b,i)=>pressed(b,i===x.j[p]))
+   label.textContent=x.slip[p]?'Answer '+x.slip[p]+' wrong':'All seven true'
+   tiles.forEach(({b,word,number},i)=>{
+     let wrong=q.tr[i]!==q.words[i]
+     pressed(b,wrong)
+     word.nodeValue='HL'[q.words[i]]
+     number.textContent=String(i+1)+(wrong?' ×':'')
+     b.setAttribute('aria-label','Answer '+(i+1)+', '+['high','low'][q.words[i]]+(wrong?', wrong. Correct it.':'. Make it wrong.'))
+   })
+   let why=bell===0?'Ends '+(q.words[6]?'low':'high'):(['No pairs change','One pair changes','Two pairs change','All pairs change'][changes(q.words)]+(bell===2?(odds(q.words)?', odd':', even'):''))
+   result.textContent=why+' → '+(q.ring?'ring':'quiet')
+ }
+}
+const panels=[panel(0),panel(1)]
+function count(){
+ const rows=sets.map(()=>[0,0,0])
+ let both=0
+ for(let h=0;h<2;h++)for(let a=0;a<8;a++)for(let b=0;b<8;b++){
+   if(x.freedom<2&&a!==b)continue
+   for(let e=0;e<8;e++)for(let f=0;f<8;f++){
+     if((e===1)!==(f===1)||(x.freedom===0&&e!==f))continue
+     let ways=sets.map((r,g)=>Number(tickets(g,0,h,a,e).good)+Number(tickets(g,1,h,b,f).good))
+     if(ways[0]===1&&ways[1]===1)both++
+     ways.forEach((n,g)=>rows[g][n]++)
+   }
+ }
+ return {rows,both}
+}
+const num=n=>n.toLocaleString('en-US')
+function showCount(){
+ const {rows,both}=book[x.freedom]||(book[x.freedom]=count())
+ el('howmany').textContent=['The boy has to keep one hand and settle on his mistake before the bell.','One hand throughout. He can decide what to get wrong after he hears the bell, if the first answer was true.','Same height, same first answer. He can keep either hand and decide what to get wrong, if he hasn’t already.'][x.freedom]
+ el('scores').replaceChildren()
+ rows.forEach((out,i)=>{
+   let r=create('tr',el('scores'))
+   r.setAttribute('aria-current',String(i===bell))
+   create('th',r,'',sets[i].label).scope='row'
+   out.forEach(n=>create('td',r,'',num(n)))
+ })
+ el('overlap').textContent=num(both)+' of the '+num(rows[2][1])+' plans have just one ending on both the first and the second bells.'
+}
+function draw(){
+ filled('games',bell);filled('heights',x.h);filled('give',x.freedom)
+ el('rule').textContent=sets[bell].rule
+ const qs=panels.map((fn,p)=>{const q=tickets(bell,p,x.h,x.j[p],x.slip[p]);fn(q);return q})
+ const n=qs.filter(q=>q.good).length
+ el('headline').textContent=['No ending','One ending','Two endings'][n]
+ el('sense').textContent=n===1?(qs[0].good?'He hears nothing. Only the quiet plan can happen.':'He hears the bell. Only the ringing plan can happen.'):n===0?'If he hears nothing he rings. If he hears the bell he doesn’t ring.':'Both plans keep the promise. Which one did he play?'
+ el('swap').disabled=x.freedom===0||x.j[0]===x.j[1]&&x.slip[0]===x.slip[1]
+ if(!el('count').hidden)showCount()
+}
+bind('games',i=>bell=i);bind('heights',i=>x.h=i);bind('give',match)
+el('reset').onclick=()=>{start();draw()}
+el('old').onclick=()=>{
+ el('count').hidden=!el('count').hidden
+ el('old').textContent=el('count').hidden?'Count the book':'Close the book'
+ el('old').setAttribute('aria-expanded',String(!el('count').hidden))
+ if(!el('count').hidden)showCount()
+}
+el('swap').onclick=()=>{x.j.reverse();x.slip.reverse();draw()}
+start()
+draw()
+el('box').hidden=false
+</script>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## If I want to
+
+[A letter through the door](letters/if-i-want-to.md) · [Play both plans](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/if-i-want-to.html) · [What can the bell tell us?](letters/if-i-want-to-back.md)
+
+“Could you do it the other way round?”
+
 ## We’re open
 
 [A play for two sisters and a bell](stage/were-open.md)
