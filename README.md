@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Tomorrow’s halfpenny
+
+[Listen at the door](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/tomorrows-halfpenny.html) · [The boy in his nightshirt](letters/tomorrows-halfpenny.md) · [In the saucer](letters/in-the-saucer.md) · [A whole drawer](letters/a-whole-drawer.md)
+
+“Have you got one to remember tonight?”
+
 ## Hold on
 
 [On the step](letters/hold-on.md)
