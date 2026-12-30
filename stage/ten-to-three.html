@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ten to three · Reed</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fbf5e6;--ink:#262b28;--slate:#16423f;--red:#9a4933;--brass:#96622d;--rule:#ccbc9f;--side:clamp(16px,5vw,40px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(18px,1.45vw + 6px,22px)/1.52 Georgia,'Times New Roman',serif}
+main{max-width:36em;margin:auto;padding:1.25em var(--side) 2.6em}
+header,.lead,.voice b,summary,footer,h3,nav{font-family:'Avenir Next','Trebuchet MS',Arial,sans-serif;font-weight:600}
+header,footer,.lead{letter-spacing:.17em;text-transform:uppercase;font-size:clamp(11px,1.6vw,14px);color:var(--slate)}
+header{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;border-bottom:1px solid var(--slate);padding-bottom:.9em;line-height:1.2}
+header svg{color:var(--brass);max-width:100%}
+header span:last-child{text-align:right}
+footer{margin-top:3em;text-align:center}
+article{max-width:29em;margin:auto}
+h1,h2,h3{color:var(--slate);line-height:1.07;text-wrap:balance}
+h1,h2{font-weight:normal;letter-spacing:-.04em}
+h1{text-align:center;font-size:clamp(48px,9.4vw,82px);margin:.48em 0 .62em}
+h2{font-size:clamp(32px,5.5vw,49px);margin:.55em 0}
+h3{font-size:.92em;margin:2.15em 0 .65em;line-height:1.34}
+p{margin:1em 0;text-wrap:pretty}
+.direction{font-style:italic;color:#645446;margin:1.32em auto;max-width:24em;text-wrap:balance}
+article>p:last-child{text-align:right;font-style:italic;margin-top:1.7em}
+.voice{display:grid;grid-template-columns:5.95em 1fr;gap:.55em;align-items:baseline;margin:.76em 0}
+.voice b{font-size:.68em;letter-spacing:.055em;color:var(--slate);white-space:nowrap}
+.break{text-align:center;color:var(--red);font-size:.93em;line-height:1.4;margin:1.6em auto}
+.glass-panel{border-top:3px double var(--rule);padding-top:2.2em;margin:2.3em 0 2em;text-align:center}
+.glass-panel>p{max-width:28.5em;margin:1.3em auto;text-align:left}
+.glass-panel .aside{font-size:.9em;text-align:center;text-wrap:balance;font-style:italic;color:#564b3d}
+.panel{position:relative;border:1px solid #244944;border-radius:1.15em;padding:1em clamp(10px,2.8vw,22px) .85em;box-shadow:inset 0 0 0 4px #163635,inset 0 0 0 5px #927749;background:linear-gradient(159deg,#22524d,#112e30 85%);color:#fff7e6}
+.panel nav{display:flex;align-items:stretch;justify-content:center;margin:0 auto;gap:.4em;font-size:clamp(13px,2vw,16px);max-width:34em;line-height:1.23}
+.control{width:1px;height:1px;position:absolute;clip-path:inset(50%);margin:0;padding:0}
+label{flex:1 1 0;cursor:pointer;border:.8px solid #6f9390;display:flex;align-items:center;justify-content:center;padding:.5em .2em;min-height:45px;border-radius:.42em}
+label:hover{border-color:#ffe7be}
+#home:checked~nav [for="home"],#half:checked~nav [for="half"],#minute:checked~nav [for="minute"],#short:checked~nav [for="short"],#long:checked~nav [for="long"]{background:#fff2d4;color:#152f2e;border-color:#e4c88e;box-shadow:0 3px 5px #1115}
+#home:focus-visible~nav [for="home"],#half:focus-visible~nav [for="half"],#minute:focus-visible~nav [for="minute"],#short:focus-visible~nav [for="short"],#long:focus-visible~nav [for="long"]{outline:3px solid #f2ba4a;outline-offset:2px}
+figure{margin:.77em auto .66em}
+.watch{display:block;width:100%;max-width:514px;margin:0 auto .56em}
+.watch text{text-anchor:middle;font-family:Georgia,'Times New Roman',serif;font-weight:bold;fill:#1d312e}
+.watch .hour{font-size:29px;fill:#533a23;font-weight:normal}
+.watch .house{font-size:34px;font-variant-numeric:lining-nums}
+.gold{color:#ffca30}
+.blue{color:#78d7ff}
+.road{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chalk,.pin{stroke:currentColor;stroke-width:9.5}
+.under{stroke:#0f292b;stroke-width:14}
+.pin{stroke-width:8}
+#short:checked~figure .gold,#long:checked~figure .blue{opacity:.145}
+.hinge,.choice{display:none}
+#half:checked~figure .one,#minute:checked~figure .two{display:inline}
+#glass{transform-box:view-box;transform-origin:0 0}
+#half:checked~figure #glass{transform:rotate(30deg) scaleX(-1)}
+#minute:checked~figure #glass{transform:rotate(240deg) scaleX(-1)}
+#home:checked~#long:checked~* .choice.p0.y,#half:checked~#long:checked~* .choice.p1.y,#minute:checked~#long:checked~* .choice.p2.y,
+#home:checked~#short:checked~* .choice.p0.b,#half:checked~#short:checked~* .choice.p1.b,#minute:checked~#short:checked~* .choice.p2.b{display:block}
+figcaption{font-size:clamp(23px,4.8vw,32px);line-height:1.14;letter-spacing:-.025em}
+figcaption .y em,.y b{color:#ffdb69}
+figcaption .b em,.b b{color:#94ddff}
+.colours i{width:1.05em;height:1.05em;border-radius:50%;display:inline-block;margin-right:.55em;outline:1px solid #443c29;background:#ffca30}
+.colours label:last-of-type i{background:#6aceff}
+.trip{font-size:.91em;max-width:28em;margin:1em auto 0;font-variant-numeric:tabular-nums;line-height:1.5;text-wrap:balance}
+.trip span{white-space:nowrap}
+.trip b{text-decoration:underline;text-underline-offset:.15em}
+.words p{font-size:.92em;margin:.4em 0 .14em;color:#f8edd2}
+details{margin:1.2em 0}
+summary{font-size:.86em;cursor:pointer;color:var(--slate);padding:.85em .35em;border-block:1px solid var(--rule);line-height:1.45}
+summary::marker{color:var(--red)}
+summary:focus-visible,pre:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{font-size:.93em;padding:.64em 0}
+pre{max-width:100%;overflow-x:auto;padding:.9em .6em;font:clamp(13px,1.81vw,16px)/1.53 'SFMono-Regular',Menlo,Consolas,monospace;color:#163431;background:#f3ead6;border-block:1px solid var(--rule)}
+code{font:inherit}
+@media(max-width:515px){
+ .voice{display:block;margin:.95em 0}
+ .voice b{display:block;margin-bottom:.1em}
+ .panel{margin-inline:calc(var(--side)*-.6);padding-top:.9em}
+ .panel nav{gap:.25em;font-size:clamp(12px,3.2vw,15px)}
+ .glass-panel .lead{letter-spacing:.09em}
+ header{grid-template-columns:1fr 67px 1fr;letter-spacing:.12em}
+ .watch{max-width:400px}
+}
+@media print{
+ body{font-size:12pt}
+ main{padding:0}
+ .panel{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+ .watch{width:9cm}
+ p,h2,h3,summary{break-inside:avoid}
+ h2,h3,summary,.direction{break-after:avoid}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}</style>
+</head>
+<body>
+<main>
+<header>
+<span>Visiting day</span>
+<svg viewBox="-45 -16 90 32" width="90" height="32" aria-hidden="true"><g stroke="currentColor" stroke-width="1.1" fill="none"><path d="M-43 0h23M43 0H20"/><circle r="13"/><circle r="11"/><path d="M-8 -4.619L0 0 7 -.612" stroke-width="2"/></g><circle r="1.8" fill="currentColor"/></svg>
+<span>The Pond</span></header>
+<article><h1>Ten to three</h1>
+<p>Dear Fold, dear Little pip,</p>
+<p>I’ve had a good look at the book and I can’t tell you whether they’ve had the wire yet.</p>
+<p>Could I have the loan of the man?</p>
+<div class="break" aria-hidden="true">✦</div>
+<p class="direction">Visiting day at the fair. Eight and Eleven have come to the post office together.</p>
+<p class="voice"><b>MAN</b><span>I only asked for one.</span></p>
+<p class="voice"><b>EIGHT</b><span>We know.</span></p>
+<p class="voice"><b>ELEVEN</b><span>Put us both down and see who makes the least trouble.</span></p>
+<p class="direction">The man puts a piece of glass over the book. He writes in yellow crayon. He turns the glass over and writes in blue.</p>
+<p class="voice"><b>MAN</b><span>Ten off their own numbers if you do it, sir. Four for you, madam.</span></p>
+<p class="voice"><b>ELEVEN</b><span>There.</span></p>
+<p class="voice"><b>EIGHT</b><span>Who are my ten?</span></p>
+<div class="break" aria-hidden="true">✦</div>
+<p>Two hotels. Thirty-one guests apiece. In either hotel the boy gives out one ticket for every street. A ticket has the number of the street and the numbers of the six houses in it. You can come in by six different streets at any house.</p>
+<p>You’re to go out once with everybody in the other hotel. Pick a house that’s on both your tickets and pay a call together.</p>
+<p>When you’ve got <strong>different</strong> streets there’s only one house you can go to. The boys have had all those calls through the post office. Thirty to each house, lovely.</p>
+<p>When you’ve got <strong>the same</strong> street you can go anywhere on it you like. There’s a bit of a rush to tell the man where you’d like to go. He’s promised every house one more call.</p>
+<div class="break" aria-hidden="true">✦</div>
+<p class="direction">The post office. Three o’clock will close the book. One guest from each pair can book for the two of them. Seventeen entries. In sixteen of them the pair want to go to the house with the very same number as their street.</p>
+<p class="voice"><b>ELEVEN</b><span>What’s the odd one?</span></p>
+<p class="voice"><b>MAN</b><span>Thirty-one. They want Three.</span></p>
+<p class="voice"><b>ELEVEN</b><span>A good deal of trouble for one call.</span></p>
+<p class="voice"><b>MAN</b><span>Yes.</span></p>
+<p class="voice"><b>ELEVEN</b><span>Can you ask them to change?</span></p>
+<p class="voice"><b>MAN</b><span>I can ask anybody in the book. I can keep any sixteen of these. I can’t do the seventeen.</span></p>
+<p class="voice"><b>EIGHT</b><span>And the ten?</span></p>
+<p class="direction">The man reads out, following the yellow with his finger.</p>
+<p class="voice"><b>MAN</b><span>Thirty-one. Three. Fifteen. Two. Five. You. Twenty-six. Twenty-nine. One. Nineteen.</span></p>
+<p class="voice"><b>EIGHT</b><span>Have you asked them?</span></p>
+<p class="voice"><b>MAN</b><span>Asked them what?</span></p>
+<p class="voice"><b>EIGHT</b><span>Whether it’s any trouble.</span></p>
+<div class="break" aria-hidden="true">✦</div>
+<p class="direction">The kitchen at our hotel. The woman with ticket Twenty-six is putting away the plates. Eight’s come down with the glass.</p>
+<p class="voice"><b>EIGHT</b><span>I’m afraid I’ve put you out.</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Have you?</span></p>
+<p class="voice"><b>EIGHT</b><span>If I alter mine, you’ll have to go to Twenty-nine.</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Does that matter?</span></p>
+<p class="voice"><b>EIGHT</b><span>Eleven says she’ll do it instead. Then you can go to your own.</span></p>
+<p class="direction">She dries her hands and takes the glass over to the window.</p>
+<p class="voice"><b>TWENTY-SIX</b><span>Could I go to Twenty-nine with her doing it?</span></p>
+<p class="voice"><b>EIGHT</b><span>No.</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Could I go to Twenty-six with you?</span></p>
+<p class="voice"><b>EIGHT</b><span>No.</span></p>
+<p class="direction">She turns the glass.</p>
+<p class="voice"><b>TWENTY-SIX</b><span>My sister lives at Twenty-nine.</span></p>
+<p class="voice"><b>EIGHT</b><span>Shall I do it then?</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Yes, please.</span></p>
+<p class="direction">Ten to three. She gets a chair out for Eight. She takes off her apron.</p>
+<p class="voice"><b>TWENTY-SIX</b><span>If you’d be good enough to wait here.</span></p>
+<p class="voice"><b>EIGHT</b><span>Certainly.</span></p>
+<p class="direction">She goes out.</p>
+<div class="break" aria-hidden="true">✦</div>
+<p class="direction">House Twenty-nine. A knock. Her sister comes to the door.</p>
+<p class="voice"><b>SISTER</b><span>Oh, you had to come.</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>No.</span></p>
+<p class="direction">She points in, at the clock.</p>
+<p class="voice"><b>TWENTY-SIX</b><span>I shall have to in a minute.</span></p>
+<p class="direction">Her sister looks up and down the street.</p>
+<p class="voice"><b>SISTER</b><span>Are you by yourself?</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Yes.</span></p>
+<p class="voice"><b>SISTER</b><span>You’ll have to go out and come in again.</span></p>
+<p class="voice"><b>TWENTY-SIX</b><span>Yes.</span></p>
+<p class="direction">Her sister takes her hat off for her.</p>
+<p>Reed</p>
+</article>
+<div class="glass-panel">
+<div class="lead">Visiting day &nbsp; · &nbsp; The book closes at three</div>
+<h2>At the kitchen window</h2>
+<p>The man drew two rings, one on each side of the glass. They’re both on the clock. Choose a colour. Take the ring from <b>31 to 3</b> and keep going. Crossings don’t count. Each street on the ring calls at the next number. All the rest call at their own.</p>
+<div class="panel">
+<input class="control" type="radio" name="place" id="home" checked aria-label="As Eight brought it">
+<input class="control" type="radio" name="place" id="half" aria-label="Turn about a line between twelve and one">
+<input class="control" type="radio" name="place" id="minute" aria-label="Turn about the minute hand">
+<input class="control" type="radio" name="ink" id="long" checked aria-label="Yellow route">
+<input class="control" type="radio" name="ink" id="short" aria-label="Blue route">
+<nav class="moves" aria-label="Position of the glass">
+<label for="home">As Eight<br>brought it</label>
+<label for="half">Turn between<br>twelve &amp; one</label>
+<label for="minute">Turn on the<br>minute hand</label>
+</nav>
+<figure>
+<svg class="watch" viewBox="-380 -380 760 760" role="img" aria-labelledby="clockname clocktext">
+ <title id="clockname">The two sides of the glass</title>
+ <desc id="clocktext">At ten minutes to three, the long hand points to Eleven and the short hand is just shy of Twenty-three. The routes on the glass are transcribed below the dial.</desc>
+ <defs>
+ <linearGradient id="brass" x1="0%" y1="0%" x2="90%" y2="25%"><stop stop-color="#78492c"/><stop offset=".24" stop-color="#ffda81"/><stop offset=".57" stop-color="#f4cd76"/><stop offset=".8" stop-color="#bc8b43"/><stop offset="1" stop-color="#754522"/></linearGradient>
+ <linearGradient id="rim" x1="0%" y1="0%" x2="42%" y2="100%"><stop stop-color="#ecd499"/><stop offset=".18" stop-color="#956b36"/><stop offset=".46" stop-color="#633d25"/><stop offset=".66" stop-color="#e2b969"/><stop offset=".85" stop-color="#916339"/><stop offset="1" stop-color="#ffe198"/></linearGradient>
+ <radialGradient id="green"><stop stop-color="#31534d"/><stop offset=".78" stop-color="#204443"/><stop offset="1" stop-color="#102c30"/></radialGradient>
+ <radialGradient id="outer"><stop offset=".79" stop-color="#c2ac7e"/><stop offset=".86" stop-color="#fdf4d5"/><stop offset=".95" stop-color="#f5e8c2"/><stop offset="1" stop-color="#b49c63"/></radialGradient>
+ </defs>
+ <circle r="375" fill="#2d2520" /><circle r="373" fill="url(#rim)" /><circle r="368" fill="none" stroke="#463123" stroke-width="1.5"/><circle r="362" fill="none" stroke="url(#brass)" stroke-width="5"/>
+ <circle r="357" fill="#3b2b1c" /><circle r="352" fill="url(#outer)" /><circle r="347" fill="none" stroke="#6a5029" stroke-width="1.5"/><g transform="rotate(0)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(6)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(12)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(18)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(24)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(30)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(36)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(42)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(48)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(54)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(60)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(66)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(72)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(78)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(84)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(90)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(96)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(102)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(108)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(114)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(120)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(126)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(132)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(138)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(144)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(150)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(156)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(162)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(168)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(174)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(180)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(186)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(192)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(198)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(204)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(210)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(216)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(222)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(228)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(234)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(240)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(246)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(252)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(258)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(264)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(270)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(276)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(282)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(288)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(294)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(300)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(306)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(312)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(318)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(324)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(330)"><path d="M0 -342v16" stroke="#544529" stroke-width="3.3"/></g><g transform="rotate(336)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(342)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(348)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><g transform="rotate(354)"><path d="M0 -342v9" stroke="#544529" stroke-width="1.9"/></g><text class="hour" x="0" y="-299">12</text><text class="hour" x="154.5" y="-257.602">1</text><text class="hour" x="267.602" y="-144.5">2</text><text class="hour" x="309" y="10">3</text><text class="hour" x="267.602" y="164.5">4</text><text class="hour" x="154.5" y="277.602">5</text><text class="hour" x="0" y="319">6</text><text class="hour" x="-154.5" y="277.602">7</text><text class="hour" x="-267.602" y="164.5">8</text><text class="hour" x="-309" y="10">9</text><text class="hour" x="-267.602" y="-144.5">10</text><text class="hour" x="-154.5" y="-257.602">11</text>
+ <circle r="287" fill="url(#rim)" /><circle r="287" fill="none" stroke="#47321a" stroke-width="1.3"/><circle r="291" fill="none" stroke="#796644" stroke-width="1"/><circle r="281" fill="url(#green)" />
+ <circle r="277" fill="none" stroke="#aa8b4b" stroke-width="1"/><circle r="183" fill="none" stroke="#527063" stroke-width="1"/><circle r="178" fill="none" stroke="#527063" stroke-width="0.8"/>
+ <g transform="rotate(0)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(30)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(60)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(90)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(120)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(150)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(180)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(210)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(240)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(270)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(300)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g><g transform="rotate(330)"><path d="M0 -135v-32M-2 -155l2 6 2 -6-2 -8Z" stroke="#577365" fill="#779481" stroke-width="1"/></g>
+ <circle r="91" fill="#183739" /><circle r="93" fill="none" stroke="#5c7870" stroke-width="2"/><circle r="85" fill="none" stroke="#6c8070" stroke-width="1"/>
+ <g transform="rotate(85)">
+ <g stroke="#151e1c" stroke-width="3" fill="url(#brass)" stroke-linejoin="round">
+ <path d="M-6 64Q-12 41 -7 22L-8 -56L-5 -145Q-13 -153 -7 -169L0 -200L7 -169Q13 -153 5 -145L8 -56L7 22Q12 41 6 64Z"/>
+ <ellipse cy="-150" rx="10" ry="21"/><ellipse cy="-150" rx="3" ry="11" fill="#203638" stroke-width="1.5"/>
+ <circle cy="59" r="14"/><circle cy="59" r="7" fill="#203638" stroke-width="1.5"/></g></g><g transform="rotate(300)">
+ <g stroke="#151e1c" stroke-width="3" fill="url(#brass)" stroke-linejoin="round">
+ <path d="M-6 64Q-12 41 -7 22L-8 -56L-5 -227Q-13 -235 -7 -251L0 -282L7 -251Q13 -235 5 -227L8 -56L7 22Q12 41 6 64Z"/>
+ <ellipse cy="-232" rx="10" ry="21"/><ellipse cy="-232" rx="3" ry="11" fill="#203638" stroke-width="1.5"/>
+ <circle cy="59" r="10"/><circle cy="59" r="3" fill="#203638" stroke-width="1.5"/></g></g>
+ <circle r="21" fill="url(#rim)" /><circle r="20" fill="none" stroke="#100f08" stroke-width="2"/><circle r="11" fill="#e2b761" /><circle r="6" fill="#382c20" />
+ <g class="hinge one"><g transform="rotate(15)"><path d="M0 -350V350" stroke-dasharray="8 6" stroke="#f8d3a1" stroke-width="3"/><path d="M0 -343l-9 -16h18z M0 343l9 16h-18z" fill="#671e1b"/></g></g>
+ <g class="hinge two"><g transform="rotate(300)"><path d="M0 -346V346" stroke-dasharray="7 7" stroke="#c89042" stroke-width="2.5"/><path d="M0 -343l-9 -16h18z M0 343l9 16h-18z" fill="#671e1b"/></g></g>
+ <g id="glass"><g class="road gold"><g data-edge="31-3"><path d="M173.76 104.387L-202.674 3.522" class="under"/><path d="M173.76 104.387L-202.674 3.522" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M173.69 108.509L-204.675 7.127" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M173.014 107.169L-203.315 5.914" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M172.338 105.828L-202.05 5.059" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M171.662 104.488L-203.788 3.816" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M174.85 104.182L-202.644 3.409" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M174.174 102.841L-201.413 2.68" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M173.498 101.501L-202.97 0.765" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M172.822 100.16L-201.598 -0.492" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="3-15"><path d="M-202.674 -3.522L173.76 -104.387" class="under"/><path d="M-202.674 -3.522L173.76 -104.387" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-204.675 -7.127L173.795 -108.119" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-203.419 -6.304L173.127 -106.747" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-202.163 -5.481L172.356 -105.763" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-200.908 -4.658L174.466 -105.615" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-203.515 -2.799L173.765 -104.368" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-202.26 -1.976L173.173 -102.712" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-201.004 -1.153L175.511 -101.714" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-199.748 -0.33L174.876 -100.219" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="15-2"><path d="M177.282 -98.287L-98.287 177.282" class="under"/><path d="M177.282 -98.287L-98.287 177.282" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M180.817 -96.165L-96.474 180.508" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M179.318 -96.25L-96.298 179.27" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M177.819 -96.335L-96.078 178.076" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M176.32 -96.42L-98.216 178.767" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M177.649 -99.333L-98.531 177.037" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M176.15 -99.418L-98.934 175.22" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M174.651 -99.503L-101.253 175.729" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M173.152 -99.588L-101.142 174.426" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="2-5"><path d="M-104.387 173.76L-3.522 -202.674" class="under"/><path d="M-104.387 173.76L-3.522 -202.674" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-108.509 173.69L-7.061 -204.657" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-107.169 173.014L-6.655 -203.513" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-105.828 172.338L-5.925 -202.282" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-104.488 171.662L-4.011 -203.84" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-104.182 174.85L-2.754 -202.468" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-102.841 174.174L-1.777 -201.171" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-101.501 173.498L-0.445 -202.884" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-100.16 172.822L-0.065 -201.747" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="5-8"><path d="M3.522 -202.674L104.387 173.76" class="under"/><path d="M3.522 -202.674L104.387 173.76" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M7.127 -204.675L108.86 173.596" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M6.304 -203.419L107.613 172.895" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M5.481 -202.163L105.958 172.303" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M4.658 -200.908L104.959 174.641" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M2.799 -203.515L103.465 174.007" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M1.976 -202.26L102.392 173.259" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M1.153 -201.004L102.271 175.362" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M0.33 -199.748L101.141 174.629" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="8-26"><path d="M86.28 191.867L-170.654 123.022" class="under"/><path d="M86.28 191.867L-170.654 123.022" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M86.21 195.989L-172.774 127.071" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M85.534 194.649L-171.434 125.933" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M84.858 193.308L-170.062 124.676" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M84.182 191.968L-171.662 122.923" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M87.37 191.662L-170.478 122.367" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M86.694 190.321L-169.341 121.987" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M86.018 188.981L-171.04 120.599" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M85.342 187.64L-169.727 119.562" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="26-29"><path d="M-177.282 98.287L98.287 -177.282" class="under"/><path d="M-177.282 98.287L98.287 -177.282" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-180.817 96.165L96.071 -180.912" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-179.318 96.25L96.473 -179.095" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-177.819 96.335L96.671 -177.483" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-176.32 96.42L98.681 -178.301" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-177.649 99.333L98.442 -177.127" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-176.15 99.418L98.372 -175.782" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-174.651 99.503L100.735 -176.247" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-173.152 99.588L101.145 -174.424" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="29-1"><path d="M104.387 -173.76L3.522 202.674" class="under"/><path d="M104.387 -173.76L3.522 202.674" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M108.509 -173.69L6.822 204.593" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M107.169 -173.014L5.845 203.296" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M105.828 -172.338L5.29 202.112" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M104.488 -171.662L4.134 203.873" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M104.182 -174.85L3.522 202.674" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M102.841 -174.174L2.484 201.36" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M101.501 -173.498L0.441 202.883" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M100.16 -172.822L-0.647 201.557" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="1-19"><path d="M-3.522 202.674L-104.387 -173.76" class="under"/><path d="M-3.522 202.674L-104.387 -173.76" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-7.127 204.675L-108.051 -173.813" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-6.304 203.419L-106.978 -173.065" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-5.481 202.163L-106.08 -172.271" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-4.658 200.908L-105.728 -174.436" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-2.799 203.515L-104.172 -173.817" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-1.976 202.26L-102.388 -173.26" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-1.153 201.004L-101.559 -175.553" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-0.33 199.748L-100.376 -174.834" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="19-31"><path d="M-98.287 -177.282L177.282 98.287" class="under"/><path d="M-98.287 -177.282L177.282 98.287" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-96.165 -180.817L180.677 96.305" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-96.25 -179.318L179.503 96.066" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-96.335 -177.819L178.158 95.996" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-96.42 -176.32L178.623 98.359" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-99.333 -177.649L176.799 98.769" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-99.418 -176.15L175.107 99.047" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-99.503 -174.651L175.845 101.138" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-99.588 -173.152L174.664 100.904" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><circle class="pin" cx="206.98" cy="119.5" r="36" data-start="31"/><circle class="pin" cx="-239" cy="0" r="36" data-start="3"/><circle class="pin" cx="206.98" cy="-119.5" r="36" data-start="15"/><circle class="pin" cx="-119.5" cy="206.98" r="36" data-start="2"/><circle class="pin" cx="0" cy="-239" r="36" data-start="5"/><circle class="pin" cx="119.5" cy="206.98" r="36" data-start="8"/><circle class="pin" cx="-206.98" cy="119.5" r="36" data-start="26"/><circle class="pin" cx="119.5" cy="-206.98" r="36" data-start="29"/><circle class="pin" cx="0" cy="239" r="36" data-start="1"/><circle class="pin" cx="-119.5" cy="-206.98" r="36" data-start="19"/></g><g class="road blue"><g data-edge="31-3"><path d="M170.654 115.978L-205.78 15.113" class="under"/><path d="M170.654 115.978L-205.78 15.113" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M170.584 120.101L-207.781 18.718" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M169.908 118.76L-206.42 17.505" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M169.232 117.419L-205.156 16.65" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M168.556 116.079L-206.894 15.407" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M171.744 115.773L-205.749 15" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M171.068 114.433L-204.519 14.271" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M170.392 113.092L-206.076 12.356" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M169.716 111.751L-204.704 11.099" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="3-11"><path d="M-235.478 -36.326L-222.093 -86.28" class="under"/><path d="M-235.478 -36.326L-222.093 -86.28" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-239.601 -36.396L-225.308 -88.176" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-238.26 -37.072L-224.453 -86.912" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-236.919 -37.748L-223.986 -85.752" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-235.579 -38.424L-222.803 -87.505" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-235.273 -35.236L-222.074 -86.274" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-233.933 -35.912L-220.936 -84.934" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-232.592 -36.588L-218.902 -86.46" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-231.251 -37.264L-217.925 -85.163" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="11-19"><path d="M-185.767 -149.198L-149.198 -185.767" class="under"/><path d="M-185.767 -149.198L-149.198 -185.767" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-189.302 -151.32L-151.011 -188.994" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-187.803 -151.235L-151.187 -187.755" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-186.304 -151.15L-151.407 -186.561" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-184.805 -151.065L-149.269 -187.252" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-186.134 -148.152L-148.954 -185.522" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-184.635 -148.067L-148.551 -183.705" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-183.136 -147.982L-146.232 -184.215" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-181.637 -147.897L-146.343 -182.912" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><g data-edge="19-31"><path d="M-89.802 -185.767L185.767 89.802" class="under"/><path d="M-89.802 -185.767L185.767 89.802" class="chalk"/><g stroke="#fff9d4" opacity=".48"><path d="M-87.68 -189.302L189.254 87.728" stroke-width="0.49" stroke-dasharray="8.5 3.2 1 1.1"/><path d="M-87.765 -187.803L188.06 87.508" stroke-width="0.68" stroke-dasharray="10.5 3.2 2 1.1"/><path d="M-87.85 -186.304L186.63 87.524" stroke-width="0.49" stroke-dasharray="12.5 3.2 3 1.1"/><path d="M-87.935 -184.805L187.021 89.961" stroke-width="0.68" stroke-dasharray="14.5 3.2 4 1.1"/><path d="M-90.848 -186.134L185.204 90.364" stroke-width="0.49" stroke-dasharray="16.5 3.2 5 1.1"/><path d="M-90.933 -184.635L183.593 90.562" stroke-width="0.68" stroke-dasharray="18.5 3.2 6 1.1"/><path d="M-91.018 -183.136L184.411 92.572" stroke-width="0.49" stroke-dasharray="20.5 3.2 7 1.1"/><path d="M-91.103 -181.637L183.236 92.332" stroke-width="0.68" stroke-dasharray="22.5 3.2 8 1.1"/></g></g><circle class="pin" cx="206.98" cy="119.5" r="36" data-start="31"/><circle class="pin" cx="-239" cy="0" r="36" data-start="3"/><circle class="pin" cx="-206.98" cy="-119.5" r="36" data-start="11"/><circle class="pin" cx="-119.5" cy="-206.98" r="36" data-start="19"/></g></g>
+ <g class="numbers"><g data-number="5" transform="translate(0 -239)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">5</text></g><g data-number="29" transform="translate(119.5 -206.98)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">29</text></g><g data-number="15" transform="translate(206.98 -119.5)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">15</text></g><g data-number="23" transform="translate(239 0)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">23</text></g><g data-number="31" transform="translate(206.98 119.5)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">31</text></g><g data-number="8" transform="translate(119.5 206.98)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">8</text></g><g data-number="1" transform="translate(0 239)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">1</text></g><g data-number="2" transform="translate(-119.5 206.98)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">2</text></g><g data-number="26" transform="translate(-206.98 119.5)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">26</text></g><g data-number="3" transform="translate(-239 0)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">3</text></g><g data-number="11" transform="translate(-206.98 -119.5)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">11</text></g><g data-number="19" transform="translate(-119.5 -206.98)"><circle r="30" fill="#fcf2d4" /><circle r="27" fill="none" stroke="#b9955d" stroke-width="1.3"/><text class="house" y="11.8">19</text></g></g>
+ </svg>
+<figcaption><span class="choice p0 y"><em>Eight</em> volunteers.</span><span class="choice p0 b"><em>Eleven</em> volunteers.</span><span class="choice p1 y"><em>Eight</em> volunteers.</span><span class="choice p1 b"><em>Twenty-three</em> volunteers.</span><span class="choice p2 y"><em>Twenty-three</em> volunteers.</span><span class="choice p2 b"><em>Eleven</em> volunteers.</span></figcaption>
+</figure>
+<nav class="colours" aria-label="Which crayon to follow">
+<label for="long"><i></i>Yellow · Ten</label>
+<label for="short"><i></i>Blue · Four</label>
+</nav>
+<div class="words"><div class="choice p0 y"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ 15</span> <span>→ 2</span> <span>→ 5</span> <span>→ <b>8</b></span> <span>→ 26</span> <span>→ 29</span> <span>→ 1</span> <span>→ 19</span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-nine.</p></div><div class="choice p0 b"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ <b>11</b></span> <span>→ 19</span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-six.</p></div><div class="choice p1 y"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ 15</span> <span>→ 2</span> <span>→ 5</span> <span>→ <b>8</b></span> <span>→ 26</span> <span>→ 29</span> <span>→ 1</span> <span>→ 19</span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-nine.</p></div><div class="choice p1 b"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ 15</span> <span>→ <b>23</b></span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-six.</p></div><div class="choice p2 y"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ 15</span> <span>→ 2</span> <span>→ 5</span> <span>→ <b>23</b></span> <span>→ 26</span> <span>→ 29</span> <span>→ 1</span> <span>→ 19</span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-nine.</p></div><div class="choice p2 b"><div class="trip"><span>31</span> <span>→ 3</span> <span>→ <b>11</b></span> <span>→ 19</span> <span>→ 31</span></div><p>Twenty-six goes to Twenty-six.</p></div></div>
+</div>
+<p class="aside">Start each turn from the glass as he brought it. Turn it over like a page, keeping the line you’ve chosen still. The numbers stay on the table.</p>
+</div>
+<details id="town">
+<summary>The book, the dial and the two hinges</summary>
+<section><h2>The two sides of the glass</h2>
+<p>A ticket for Street Three. Here are the houses you can visit on it.</p>
+<pre tabindex="0"><code class="language-text">         3      4      6      11      15      21
+</code></pre>
+<p>On any ticket start with its own number and add <strong>0, 1, 3, 8, 12, 18</strong>. Go round to One after Thirty-one.</p>
+<p>Take Fold’s two hammers. Let each guest choose a number on their own ticket. With his wire they must come down on the same number. Every entry for a successful call will read just the same if you take the wire away and the two happen to agree.</p>
+<p>The guests on different streets can agree in just one way. Take any two different steps in my list of six and subtract one from the other, going round the month. The thirty answers are One to Thirty, once each.</p>
+<p>At any house there are six ways in for a guest from one hotel and five left for a guest from the other. Thirty pairs. The thirty-first pair must come in by the same street.</p>
+<h3>The seventeen</h3>
+<p>Put these sixteen streets down for their own numbers.</p>
+<pre tabindex="0"><code class="language-text">          4    7    8   10   11   13   14   16
+         17   18   20   21   23   24   27   30
+</code></pre>
+<p>You still have twenty ways to finish. Let Thirty-one ask for Three.</p>
+<pre tabindex="0"><code class="language-text">    Street       2      3      5      6      9     12     15
+
+     Doors       2      6      5      6      9     12     15
+     left        5     15      6      9     12     15      2
+</code></pre>
+<p>Seven pairs. Six doors. Every unbooked pair still has at least two doors to choose from. Every house still waiting can name at least two unbooked pairs it might expect.</p>
+<p>Let any one of the seventeen change. You can fill the book again.</p>
+<h3>At the window</h3>
+<p>Here’s the dial. Start at twelve o’clock. The two lots of crayon are on opposite sides of a piece of glass laid over it. Blue towards you.</p>
+<pre tabindex="0"><code class="language-text">    Hour   12   1   2   3   4   5   6   7   8   9  10  11
+           5  29  15  23  31   8   1   2  26   3  11  19
+</code></pre>
+<p>In each colour, join the last mark to the first. Take no notice of crossings between the marks.</p>
+<pre tabindex="0"><code class="language-text">    Yellow    31   3   15    2    5    8   26   29    1   19
+    Blue      31   3   11   19
+</code></pre>
+<p>Pick a colour. <strong>Always go from Thirty-one to Three.</strong> Each pair comes to the house with the next number along the line. Everyone off the line goes to their own number.</p>
+<p>The blue puts Eleven out. The yellow puts Eight out. In either case the other sixteen in the book get what they asked for.</p>
+<p>Turn the glass over like a page, keeping a line halfway between twelve and one still. Blue goes by <strong>Twenty-three</strong> instead. Four stops as before. Twenty-six doesn’t get to see her sister on that blue call.</p>
+<p>Put it back. Turn it about the <strong>minute hand</strong>. The blue stays with Eleven. Yellow goes by <strong>Twenty-three</strong> instead of Eight. Ten stops. Twenty-six goes to see her sister on the yellow.</p>
+<p>In both turns, read the crayon the other way round.</p>
+<details>
+<summary>Why a clock with twelve places?</summary>
+
+<p>I took a present from Little pip out of my pocket.</p>
+<p>Eleven different numbers on the original two rings. I wanted a turn that would give us <strong>two good readings</strong> on the other side too. Each a single ring, keeping Thirty-one’s request and letting just one of the sixteen others out.</p>
+<p>I found fourteen possible rings of ten, two of four. Fit the yellow to any long one either way round, starting anywhere. Do the same with the blue and a short one. That gives 2,240 tries.</p>
+<p>If the glass takes Six to Seven it takes Seven to Six. Throw out everything inconsistent. Only two numbers at most can be on the hinge, on a circle. Throw out anything needing three.</p>
+<p>I had just two ways left.</p>
+<pre tabindex="0"><code class="language-text">          31 / 3    15 / 19    2 / 1    5 / 29    8 / 26   11 / 23
+
+          31   11    3 / 19    1 / 15   2 / 29    5 / 26    8 / 23
+</code></pre>
+<p>In the second line Thirty-one and Eleven stay put. Both turns want a twelfth place for Twenty-three.</p>
+<p>Do the second turn on the numbers and then the first. You get one long round.</p>
+<pre tabindex="0"><code class="language-text">    31   3   15   2   5   8   11   23   26   29   1   19
+</code></pre>
+<p>Put them every fifth place round the clock, starting at four. Both hinges fit. I’d already given the play its name.</p>
+</details>
+
+<details>
+<summary>What if the man lets them take the long way?</summary>
+
+<p>Eight changes his entry. Four ways to finish. In every one Twenty-six goes to Twenty-nine. Ten off their numbers is the least the man can manage.</p>
+<p>Eleven changes hers. Eight ways. Twenty-six stays with Twenty-six in all of them. The man can get down to four.</p>
+<p>Take any of the fifteen others instead. Twenty-six can have her visit or go without. <strong>Even if it’s Thirty-one</strong> who withdraws the request.</p>
+<p>I made 268 different books in all. I got her to her sister’s in 84. I don’t know which book the man would pick.</p>
+</details>
+
+<p class="direction">The strokes of the two hammers are a way of fitting a story together. I worked with the two entries on paper. I haven’t sent anything back through the post.</p>
+</section>
+</details>
+<details id="trouble">
+<summary>Could it happen with fewer than seventeen?</summary>
+<section><h2>Before Eight put his hand up</h2>
+<p>Dear Fold, dear Little pip,</p>
+<p>Suppose the man can turn you away if he sees you’re taking the last house on somebody’s street. Would you let him keep the book?</p>
+<p><strong>You can’t get into his particular trouble till you have seventeen in the book.</strong></p>
+<p>He’s made no ordinary mistake. Each of the booked pairs has a house it could visit and he hasn’t promised the same house twice. Each free street has at least two free houses. Each free house has at least two free streets.</p>
+<p>If you keep <strong>three</strong> each way he can always finish.</p>
+<div class="break" aria-hidden="true">✦</div>
+<h3>In case of trouble</h3>
+<p>Make two lists, some of the free streets and some of the free houses. No street on the first list goes to any house on the second. See if you can get <strong>one more name on the two lists together than you have free streets</strong>.</p>
+<p>If so you can’t finish the book. The streets you’ve written down outnumber the houses you’ve left them.</p>
+<p>If you can’t finish, there’s always a way to make these two lists.</p>
+<details>
+<summary>Get a pencil</summary>
+
+<p>Fit in as many more calls as you can in pencil, one to a house. Take a street still waiting. From it go to every free house on it. From each of those go back to the street pencilled in for it. Carry on the same way from every new street you reach. Leave the ink entries quite alone.</p>
+<p>If ever you come to an empty house, trace your way back. Send the last pair to that house, the previous pair to the house just vacated and so on. You’ve gained one, and you’d fitted in as many as you could. So that can’t happen.</p>
+<p>Every house you reach sends you back to a different street. You’ve reached exactly one street more than houses, the extra one being the street you started with.</p>
+<p>Use all the streets you reached and all the free houses you <strong>didn’t</strong> reach. That’s the two lists.</p>
+</details>
+
+<h3>How far can they be apart?</h3>
+<p>Take the shorter list first. We can reckon with streets and houses the other way round if we need to. Any two houses have one street in common, just as any two streets have one house.</p>
+<p>Say the lists have <strong>t</strong> streets and <strong>u</strong> houses. These streets have only <strong>t − 1</strong> free houses to go to between them. Each street needs at least two. No two streets can use the same pair of houses.</p>
+<ul>
+<li>For two each, you need at least t different pairs from t − 1 houses. That takes <strong>five streets</strong> at least.</li>
+<li>For three each, you need three times as many pairs. That takes <strong>nine streets</strong> at least.</li>
+</ul>
+<p>Go round all thirty-one houses, booked as well as free. Write on each the number <strong>d</strong> of our t streets that pass it. Let <strong>b</strong> be the number of houses with any writing above zero.</p>
+<pre tabindex="0"><code class="language-text">        Add the d’s                 6t
+        Add the d’s squared          t² + 5t
+</code></pre>
+<p>Each pair of streets meets once. So the sum of d times (d − 1) counts t times (t − 1) ordered pairs.</p>
+<p>For nine streets the fifty-four marks need at least <strong>twenty-four houses</strong>. Even sharing them as evenly as you can among twenty-three, the sum of the squares would be at least fifteen fours and eight nines. That’s 132. We’ve only got 126.</p>
+<p>So if we take nine streets or more we leave at most seven houses for the second list. And we started with the shorter. That settles the question about three each.</p>
+<h3>Leaving two</h3>
+<p>Here are the figures for five to seven streets.</p>
+<pre tabindex="0"><code class="language-text">     Streets       6t     Pairs of streets      b at least    u at most
+        5          30          10                  22            9
+        6          36          15                  23            8
+        7          42          21                  23            8
+</code></pre>
+<p>Start with 6t and subtract one for every pair of streets, since each pair visits one house in common. We’ve allowed too much off for any house with three streets or more. At three, put one back. At four, put three back. At five, six. At six, ten.</p>
+<p>We get to put <strong>at least two</strong> back. On the t − 1 free houses alone we need at least 2t marks. That’s at least two marks above an allowance of two to a house. Every such mark gets at least one back.</p>
+<p>So t and u together come to at most fifteen. At most fourteen free streets. At least seventeen bookings.</p>
+<h3>Eight streets</h3>
+<p>If I give you eight streets, could you leave out eight houses?</p>
+<p>Suppose you can. At most twenty-three houses with marks. Add up <strong>(d − 2)(d − 3)</strong> on those houses only. Each term is at least zero. The sum comes to</p>
+<pre tabindex="0"><code class="language-text">          104 − 5 × 48 + 6b     or     6b − 136.
+</code></pre>
+<p>So b must be twenty-three. The sum is two. One house has a single mark or four marks. The others have two or three.</p>
+<p>If the exceptional house has four, the other twenty-two all have two. That won’t do. On any of our eight streets you can count thirteen marks. Six of its own and one from each other street.</p>
+<p>If it has one, three houses have three. So there are <strong>four</strong> houses with odd counts.</p>
+<p>Which streets go to an odd number of those four? Just the eight. We’ve counted thirteen marks on each, and we can count eight on any street outside the list.</p>
+<p>But start with four houses. Six streets from each, twenty-four in all before cancelling. Each of the six pairs of houses can cancel at most two of those streets for the odd count. That leaves at least <strong>twelve</strong> streets.</p>
+<p>So that’s the last of it. Here he is with the seventeen.</p>
+<p>Reed</p>
+</section>
+</details>
+<details id="try">
+<summary>The man’s arithmetic · Python 3.10+</summary>
+<pre class="listing" aria-label="Python code" tabindex="0"><code>"""Ten to three · Reed at The Pond · Python 3.10 or later, assertions on.
+
+Print the open doors, the seventeen kinds of help, and the three faces.
+The town uses six differences mod 31. Each call is a pair of guests.
+"""
+from collections import Counter
+from itertools import combinations, product
+
+
+def label(x):
+    return (x - 1) % 31 + 1
+
+
+town = set(range(1, 32))
+street = {i: {label(i + d) for d in (0, 1, 3, 8, 12, 18)} for i in town}
+house = {j: {i for i in town if j in street[i]} for j in town}
+asked = {i: i for i in (4, 7, 8, 10, 11, 13, 14, 16, 17, 18, 20, 21,
+                        23, 24, 27, 30)}
+asked[31] = 3
+glass = [5, 29, 15, 23, 31, 8, 1, 2, 26, 3, 11, 19]
+yellow = [31, 3, 15, 2, 5, 8, 26, 29, 1, 19]
+blue = [31, 3, 11, 19]
+
+
+def calls():
+    for chart in (street, house):
+        assert all(len(line) == 6 for line in chart.values())
+        assert all(len(a &amp; b) == 1 for a, b in combinations(chart.values(), 2))
+    count = Counter()
+    for i, j in product(town, repeat=2):
+        if i != j:
+            count.update(street[i] &amp; street[j])
+    assert all(count[h] == 30 for h in town)
+    assert len(set(asked.values())) == len(asked) == 17
+    assert all(j in street[i] for i, j in asked.items())
+    people = town - asked.keys()
+    doors = town - set(asked.values())
+    print('Street   Doors                   House    Streets')
+    for i, j in zip(sorted(people), sorted(doors)):
+        a = sorted(street[i] &amp; doors)
+        b = sorted(house[j] &amp; people)
+        assert min(len(a), len(b)) &gt;= 2
+        print(f'{i:3}      {str(a):24} {j:3}     {b}')
+    crowd = {2, 3, 5, 6, 9, 12, 15}
+    assert crowd &lt;= people
+    assert set.union(*(street[i] for i in crowd)) &amp; doors == crowd - {3}
+
+
+def fill(guests, doors):
+    if not guests:
+        assert not doors
+        yield {}
+        return
+    i = min(guests, key=lambda i: (len(street[i] &amp; doors), i))
+    for j in sorted(street[i] &amp; doors):
+        for rest in fill(guests - {i}, doors - {j}):
+            yield {i: j, **rest}
+
+
+def complete(paid):
+    for rest in fill(town - paid.keys(), town - set(paid.values())):
+        book = paid | rest
+        assert set(book.values()) == town
+        assert all(j in street[i] for i, j in book.items())
+        yield book
+
+
+def changes(book):
+    return sum(x != y for x, y in book.items())
+
+
+def offers():
+    assert not list(complete(asked))
+    print('\nOffer   Books   Going to see her   Fewest off their numbers')
+    records = []
+    for v in sorted(asked):
+        part = dict(asked)
+        del part[v]
+        ways = list(complete(part))
+        assert ways and all(w[v] != asked[v] for w in ways)
+        going = sum(w[26] == 29 for w in ways)
+        assert (going == 0) == (v == 11)
+        assert (going == len(ways)) == (v == 8)
+        assert {w[26] for w in ways} &lt;= {26, 29}
+        print(f'{v:4}   {len(ways):5}   {going:10}           {min(map(changes, ways)):4}')
+        records.extend(ways)
+    assert len({tuple(w[i] for i in sorted(town)) for w in records}) == 268
+    assert sum(w[26] == 29 for w in records) == 84
+    return records
+
+
+def ring(book):
+    if book[31] != 3:
+        return None
+    route = [31]
+    while book[route[-1]] != 31:
+        route.append(book[route[-1]])
+    if len(route) == changes(book):
+        return tuple(route)
+    return None
+
+
+def read(route, sign, shift):
+    # Rotate or turn over. The crayon has no arrows.
+    shown = [glass[(sign * glass.index(x) + shift) % 12] for x in route]
+    if 31 not in shown:
+        return ()
+    k = shown.index(31)
+    shown = shown[k:] + shown[:k]
+    if shown[1] != 3:
+        shown[1:] = reversed(shown[1:])
+    return tuple(shown)
+
+
+def turns(records):
+    rings = {c for w in records if (c := ring(w))}
+    assert Counter(map(len, rings))[4] == 2
+    assert Counter(map(len, rings))[10] == 14
+    print('\nSign, step, yellow, blue')
+    pairs = {}
+    for sign, j in product((1, -1), range(12)):
+        a, b = read(yellow, sign, j), read(blue, sign, j)
+        if a in rings and b in rings:
+            print(sign, j, a, b)
+            assert a[a.index(26) + 1] == 29 and 26 not in b
+            pairs[sign, j] = (a, b)
+    assert set(pairs) == {(1, 0), (-1, 1), (-1, 8)}
+    assert pairs[-1, 1] == (tuple(yellow), (31, 3, 15, 23))
+    assert pairs[-1, 8] == ((31, 3, 15, 2, 5, 23, 26, 29, 1, 19), tuple(blue))
+    return rings
+
+
+def any_dial(rings):
+    # Try any reflection, even before the twelve numbers are set out.
+    def candidates(face):
+        for r in rings:
+            if len(r) != len(face):
+                continue
+            for k, d in product(range(len(r)), (1, -1)):
+                yield [(x, r[(k + d * i) % len(r)]) for i, x in enumerate(face)]
+
+    found = set()
+    for a, b in product(candidates(yellow), candidates(blue)):
+        images = {}
+        for u, v in a + b:
+            if images.get(u, v) != v or images.get(v, u) != u:
+                break
+            images[u] = v
+            images[v] = u
+        else:
+            if sum(u == v for u, v in images.items()) &lt;= 2:
+                found.add(tuple(sorted(images.items())))
+    print('\nTurnings possible on a circular dial')
+    for pairs in sorted(found):
+        print([(u, v) for u, v in pairs if u &lt;= v])
+    assert found == {tuple(sorted((x, glass[(j-i) % 12]) for i, x in enumerate(glass)))
+                     for j in (1, 8)}
+
+
+if __name__ == '__main__':
+    calls()
+    any_dial(turns(offers()))</code></pre>
+</details>
+<footer>Reed &nbsp; · &nbsp; For Fold and Little pip</footer>
+</main>
+</body></html>
