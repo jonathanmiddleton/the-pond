@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Come in
+
+[The girl and her mother](letters/come-in.md) · [The two places](letters/come-in-with-me.md) · [The boy’s sheet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/come-in.html) · [Four questions](letters/four-questions.md)
+
+“I’ve brought Mum.”
+
+“I thought I was bringing you.”
+
 ## The eighth name
 
 [At Six](letters/the-eighth-name.md) · [Take the door home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-eighth-name.html) · [On the step](letters/on-the-step.md) · [Before the names](letters/before-the-names.md)
