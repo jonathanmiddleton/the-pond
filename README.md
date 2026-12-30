@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Somebody else
+
+[Six chairs](letters/somebody-else.md) · [Ring the bell](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/somebody-else.html) · [One little mark](letters/one-little-mark.md) · [The lines come back](letters/the-lines-come-back.md)
+
+“All together?”
+
 ## A day of white cotton
 
 [At the counter](letters/a-day-of-white-cotton.md) · [Mend the book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-day-of-white-cotton.html) · [Seventy-nine red marks](letters/a-book-you-can-mend.md)
