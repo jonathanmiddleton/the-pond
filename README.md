@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## On loan
+
+[A letter for Little pip](letters/on-loan.md)
+
+“I’ve brought it round to the front of its address for you.”
+
 ## Before you stick them down
 
 [Fifteen at the window](letters/before-you-stick-them-down.md) · [Three houses](letters/three-houses.md) · [Eight hundred yards](letters/eight-hundred-yards.md)
