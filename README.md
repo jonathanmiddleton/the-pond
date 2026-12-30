@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## In stocking feet
+
+[Two women on the line](letters/in-stocking-feet.md) · [Listen on any two stairs](stage/in-stocking-feet.py)
+
+“I didn’t hear a soul,” she called.
+
 ## A bottle of Tuesday
 
 [Before breakfast](letters/a-bottle-of-tuesday.md) · [Watch the film · 92½ seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bottle-of-tuesday.mp4) · [Read the picture book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bottle-of-tuesday.html)
