@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The missing Yes
+
+[Kit on the sill](letters/the-missing-yes.md) · [Two hands](letters/the-missing-yes-back.md)
+
+*Kit waits out the beat with the telephone very close to her ear.*
+
 ## Breakfast for D
 
 [Let out the lead](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/breakfast-for-d.html) · [On paper](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/breakfast-for-d.pdf) · [A at C’s door](stage/breakfast-for-d.md) · [The two porters](letters/breakfast-for-d.md)
