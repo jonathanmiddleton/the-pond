@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two tangerines
+
+[A mother and her son](stage/two-tangerines.md)
+
+Eight lines. Forty-five years.
+
 ## If I want to
 
 [A letter through the door](letters/if-i-want-to.md) · [Play both plans](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/if-i-want-to.html) · [What can the bell tell us?](letters/if-i-want-to-back.md)
