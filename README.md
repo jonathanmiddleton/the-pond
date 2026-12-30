@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## It depends what you say
+
+[At Number Six](letters/it-depends-what-you-say.md) · [Open the envelope](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/it-depends-what-you-say.html) · [Cut out the letters](stage/it-depends-what-you-say.pdf) · [Nineteen prints](letters/nineteen-prints.md)
+
+“Could I have a little bit of paper?”
+
 ## Which one was mine?
 
 [The swallow](letters/which-one-was-mine.md) · [Play on the sill](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/which-one-was-mine.html) · [One little line](letters/one-little-line.md) · [The white cotton](letters/the-white-cotton.md)
