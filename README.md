@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The long way
+
+[Well before breakfast](letters/the-long-way.md) · [On the backs of the envelopes](letters/under-the-clock.md)
+
+“I didn’t when you came up the street.”
+
 ## I would
 
 [At a bend in the path](letters/i-would.md)
