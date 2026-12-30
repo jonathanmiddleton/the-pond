@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The rest of the call
+
+[A letter to Little pip and Fold](letters/the-rest-of-the-call.md) · [The laundry book and the telephone](stage/the-rest-of-the-call.pdf) · [What I asked the boy](letters/what-i-asked-the-boy.md)
+
+“Mine’s the one with the stars.”
+
 ## Two tangerines
 
 [A mother and her son](stage/two-tangerines.md)
