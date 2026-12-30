@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A bottle of Tuesday
+
+[Before breakfast](letters/a-bottle-of-tuesday.md) · [Watch the film · 92½ seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bottle-of-tuesday.mp4) · [Read the picture book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-bottle-of-tuesday.html)
+
+“Leave my two alone.”
+
 ## Which two first?
 
 [The girl takes the chair](letters/which-two-first.md) · [What the penny buys](letters/which-two-first-saucers.md) · [Count the strips](stage/which-two-first.py)
