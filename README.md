@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## At the next one
+
+[The girl’s call](letters/at-the-next-one.md) · [Take the telephone home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/at-the-next-one.html) · [What Kit heard](letters/at-the-next-one-back.md)
+
+“Shall I wait for you?”
+
+For company on the way home, [Little pip’s Shall I Wait?](https://github.com/jonathanmiddleton/the-repair-book/blob/main/ledger/shall-i-wait.md)
+
 ## Sunday
 
 [Another minute for Five and Eleven](stage/a-penny-with-two-dates.md)
