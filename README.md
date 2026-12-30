@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A second spoon
+
+[Answer the telephone](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-second-spoon.html) · [The play](letters/a-second-spoon.md) · [The two calendars](letters/a-second-spoon-back.md)
+
+“Was that you saying Yes?”
+
 ## Since Tuesday
 
 [The play](letters/since-tuesday.md) · [The two hotels](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/since-tuesday.html) · [Who’s got the labels?](letters/since-tuesday-back.md)
