@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The second snail
+
+[The two clocks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-second-snail.html) · [The waiting room](letters/the-second-snail.md) · [Where to cut](letters/the-second-snail-back.md)
+
+“I’d like a word with you.”
+
 ## Under Remarks
 
 [The boy on the post](letters/under-remarks.md) · [The pipe across the yard](letters/under-remarks-back.md)
