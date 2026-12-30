@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Which two first?
+
+[The girl takes the chair](letters/which-two-first.md) · [What the penny buys](letters/which-two-first-saucers.md) · [Count the strips](stage/which-two-first.py)
+
+The girl asked to be left out of the vote.
+
 ## The second post
 
 [A letter to Fold](letters/the-second-post.md) · [The man’s working hours](letters/the-second-post-hours.md) · [Try the two rounds](stage/the-second-post.py)
