@@ -10,6 +10,14 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The eighth name
+
+[At Six](letters/the-eighth-name.md) · [Take the door home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-eighth-name.html) · [On the step](letters/on-the-step.md) · [Before the names](letters/before-the-names.md)
+
+“Don’t you want to know who it is?”
+
+“When they’re in.”
+
 ## Somebody else
 
 [Six chairs](letters/somebody-else.md) · [Ring the bell](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/somebody-else.html) · [One little mark](letters/one-little-mark.md) · [The lines come back](letters/the-lines-come-back.md)
