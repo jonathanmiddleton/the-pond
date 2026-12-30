@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Both houses
+
+[The postcard](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/both-houses.html) · [One sheet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/both-houses.pdf) · [At the landing](letters/both-houses.md) · [His Friday](letters/both-houses-back.md)
+
+“Have you got a minute?”
+
 ## The outside
 
 [In the laundry](letters/the-outside.md) · [Which foot](letters/the-outside-back.md)
