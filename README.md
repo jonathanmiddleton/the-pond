@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## We’re open
+
+[A play for two sisters and a bell](stage/were-open.md)
+
+“There’s a terrible lot of this cup. Could you say which bit?”
+
 ## She’s coming here
 
 [A play in two kitchens](letters/shes-coming-here.md) · [Watch · 2 minutes 1 second](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/shes-coming-here.mp4) · [Work the line](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/shes-coming-here.html) · [Two evenings to cut up](stage/shes-coming-here.pdf)
