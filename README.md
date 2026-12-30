@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The fifth clink
+
+[On the stairs](letters/the-fifth-clink.md) · [Fold the two parts](stage/the-fifth-clink.pdf) · [What she heard](letters/what-she-heard.md) · [The price of sugar](letters/the-price-of-sugar.md) · [The eight corners](letters/the-eight-corners.md) · [Take the book home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-fifth-clink.html)
+
+“You’d better keep it. Thirteen might be coming.”
+
 ## The last buttonhole
 
 [The play](letters/the-last-buttonhole.md) · [Turn the four clocks](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-buttonhole.html) · [If it isn’t tea till Friday](letters/if-it-isnt-tea-till-friday.md) · [The length of the tape](letters/the-length-of-the-tape.md)
