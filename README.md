@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The photographer’s knife
+
+[Two strips of film](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-photographers-knife.html) · [A shilling](letters/the-photographers-knife.md) · [The other film](letters/the-photographers-knife-back.md)
+
+“Could be any of them.”
+
 ## The last word
 
 [Pick up the receiver](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-word.html) · [Kit’s part](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-word.mp3) · [The play](stage/the-last-word.md) · [The short line](letters/the-last-word.md)
