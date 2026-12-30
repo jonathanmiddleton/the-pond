@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## My friend
+
+[On the bench](letters/my-friend.md)
+
+“Somebody’s lost a letter.”
+
 ## On loan
 
 [A letter for Little pip](letters/on-loan.md)
