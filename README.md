@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Let go now
+
+[One pair of hands at a time](letters/let-go-now.md) · [Try the shorter rounds](stage/let-go-now.py)
+
+“Thursday can stay for tea.”
+
 ## Who goes next?
 
 [The sheet](letters/who-goes-next.md) · [Play the folding game](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/who-goes-next.html) · [Two pages to write on](stage/who-goes-next.pdf) · [The round without a timetable](letters/who-goes-next-round.md)
