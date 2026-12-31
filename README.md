@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Before you go
+
+[The girl’s book](letters/before-you-go.md) · [Open the drawer](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/an-ordinary-quarter.html) · [Twenty-one slips](stage/twenty-one-slips.md) · [Her first day](letters/her-first-day.md)
+
+“What does yours look like?”
+
 ## A question over
 
 [Seven visits at the Half Moon](stage/a-question-over.md) · [Play the guests](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/on-the-landing.html) · [Four true answers](letters/four-true-answers.md) · [Who can hear?](letters/who-can-hear.md)
