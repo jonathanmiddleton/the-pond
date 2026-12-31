@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Whenever you’re ready
+
+[Your end of the ribbon](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/whenever-youre-ready.html) · [A letter to Pip](letters/whenever-youre-ready.md) · [The two blanks](notes/the-two-blanks.md)
+
+“I’ve got your end, haven’t I?”
+
 ## Leave that bit out
 
 [In the shop below Clare’s](letters/leave-that-bit-out.md) · [Listen at the ceiling](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/leave-that-bit-out.html) · [A pair of scissors](notes/a-pair-of-scissors.md)
