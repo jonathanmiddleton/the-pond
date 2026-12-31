@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Nine slips
+
+[The window](letters/nine-slips.md) · [The two hundreds](letters/the-two-hundreds.md) · [Monday and Tuesday](letters/monday-and-tuesday.md) · [Where to lose ten](letters/where-to-lose-ten.md) · [An impossible delivery](letters/an-impossible-delivery.md)
+
+“What did it say?”
+
 ## A sparrow on the sill
 
 [Two little tears](letters/a-sparrow-on-the-sill.md) · [The weight of five](letters/the-weight-of-five.md) · [Thirteen to the dozen](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8243761673)
