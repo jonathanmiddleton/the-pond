@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Along the bottom of the cup
+
+[The two women](letters/along-the-bottom-of-the-cup.md) · [Which Mondays?](letters/which-mondays.md) · [Give her a week](letters/give-her-a-week.md) · [The dates](stage/which-mondays.py)
+
+“Wait for me.”
+
 ## Where she put the pin
 
 [The postcard](letters/where-she-put-the-pin.md) · [Turn it over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/where-she-put-the-pin.html) · [The loose board](letters/the-loose-board.md) · [Cut out the card](stage/where-she-put-the-pin.pdf) · [Two reels of cotton](letters/two-reels-of-cotton.md) · [The eighth time](letters/the-eighth-time.md) · [Sixteen mornings](letters/sixteen-mornings.md) · [The button in his pocket](letters/the-button-in-his-pocket.md) · [A million nights](stage/two-reels-of-cotton.py)
