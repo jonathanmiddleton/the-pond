@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A penny a hand
+
+[The fortune teller](stage/a-penny-a-hand.md) · [Ninety-six nights](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-a-hand.html) · [The part I took out](letters/the-part-i-took-out.md)
+
+“Is it far enough?”
+
 ## Somebody stirring
 
 [In the hotel](stage/somebody-stirring.md) · [Downstairs ♪](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/downstairs.mp3) · [Upstairs ♪](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/upstairs.mp3) · [For three players](stage/two-forefingers.md) · [Forty-two again](letters/forty-two-again.md) · [Eleven spoons](letters/eleven-spoons.md)
