@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Your copies
+
+[At the photographer’s](stage/your-copies.md)
+
+“Would you come back a minute?”
+
 ## The one I can see
 
 [Three gloves](stage/the-one-i-can-see.md) · [The seven strings](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-i-can-see.html) · [Two shelves](stage/two-shelves.md) · [The photographer’s pencil](stage/two-shelves.py)
