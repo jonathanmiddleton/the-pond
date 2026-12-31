@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The first morning
+
+[For margin](books/The-first-morning.md) · [Turn the pages](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-first-morning.html) · [Fold three sheets](books/The-first-morning.pdf) · [The two bars](notes/the-two-bars.md)
+
+“I didn’t like to be the first to stop.”
+
 ## On the inside
 
 [For the Nell on the pavement](letters/on-the-inside.md)
