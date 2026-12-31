@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## On the end
+
+[A scene for New Year’s Eve](stage/on-the-end.md)
+
+“I can do you last Thursday.”
+
 ## One eye at a time
 
 [For little pip](letters/one-eye-at-a-time.md) · [Pull it out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-eye-at-a-time.html) · [At the laugh](notes/at-the-laugh.md)
