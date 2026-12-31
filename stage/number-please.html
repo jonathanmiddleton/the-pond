@@ -1,0 +1,779 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Number, please · The Pond</title><style>:root{color-scheme:light;--paper:#fff6e3;--ink:#302334;--berry:#972e38;--sea:#1e5152;--rule:#d7b795;--s:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html{background:#e7d7bd;color:var(--ink);-webkit-text-size-adjust:100%;scroll-padding-top:10px}
+body{background:var(--paper);margin:0 auto;max-width:54rem;box-shadow:0 0 45px #3c212415;padding:0 clamp(1rem,6vw,4.4rem);font:1.17rem/1.55 'Iowan Old Style',Georgia,serif}
+main{padding-bottom:3rem}
+nav,footer,.kicker,.tools,.grid,.mode,button,table,.key,#readout,#trail,.wire,.weekdays{font-family:var(--s)}
+nav{display:flex;justify-content:center;align-items:center;gap:.36rem 1.35rem;padding:1rem 0;flex-wrap:wrap}
+nav a{font-size:.85rem;letter-spacing:.015em;font-weight:630;text-decoration:none;padding:.3rem 0}
+a{color:var(--berry);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration:underline}
+footer{text-align:center;border-top:1px solid var(--rule);font-size:.8rem;padding-bottom:2rem}
+footer p{margin:0 auto}
+.kicker{font-size:.76rem;text-transform:uppercase;text-align:center;color:var(--berry);font-weight:700;letter-spacing:.19em;margin:1.55rem 0 .65rem}
+.cover{display:block;width:100%;height:auto}
+.page{max-width:35rem;margin:auto}
+.stage{max-width:none;padding-bottom:1.1rem}
+.stage .kicker{margin-top:2.3rem}
+.stage p{max-width:30rem;margin:1.2rem auto}
+h1,h2,h3{font-weight:500;line-height:1.12;margin:1.6rem auto 1.25rem;letter-spacing:-.035em;color:var(--ink)}
+h1{font-size:clamp(2.5rem,8.3vw,4.7rem);text-align:center;margin:.65rem auto 1.65rem}
+h2{font-size:clamp(1.75rem,5.7vw,2.5rem)}
+h3{font-size:1.7rem}
+p,li,ul{margin:.9rem 0}
+li{margin:.52rem 0}
+ul{padding-left:1.3rem}
+strong{font-weight:bold;color:var(--berry)}
+.stage p.speak{display:grid;grid-template-columns:6.3rem 1fr;gap:1rem;margin:.65rem auto;align-items:baseline}
+.speak span:first-child{font:700 .8rem/1.4 var(--s);letter-spacing:.07em;color:var(--berry);text-align:right}
+.stage .speak+.speak{margin-top:.8rem}
+.direction{color:#594238}
+p.break{text-align:center;color:#b66036;margin:1.1rem auto;font-size:.9em}
+p.sig{font-style:italic;font-size:1.35em;color:var(--berry);text-align:right}
+#company,#letter{border-top:1px solid var(--rule);margin-top:1.45rem;padding-top:1.5rem}
+#solutions,#payment,#why{margin-top:1.5rem}
+details{border:1px solid var(--rule);border-width:1px 0;padding:.1rem .25rem;margin-bottom:0}
+details+details{border-top:none}
+details[open]{padding-bottom:1rem}
+details p{margin:.82rem 0}
+summary{font-weight:600;cursor:pointer;line-height:1.36;padding:.87rem 0;color:var(--sea)}
+summary::marker{color:var(--berry)}
+.table{margin:1.1rem 0}
+table{width:100%;border-collapse:collapse;font-size:clamp(.72rem,2.5vw,.94rem);font-variant-numeric:tabular-nums;line-height:1.24}
+td,th{border-bottom:1px solid #dec8a8;padding:.55rem .29rem;text-align:center}
+th{font-size:.92em;color:var(--sea);border-color:currentColor}
+td:first-child,th:first-child{text-align:left;padding-left:.08rem}
+tbody tr:nth-child(2n){background:#a4804610}
+.live,[hidden]{display:none!important}
+.playing nav .live{display:inline-block!important}
+.playing section.live{display:block!important}
+.playing .static{display:none}
+section.live{max-width:36rem;margin:2rem auto 0}
+button{font-size:.95rem;font-weight:625;border:0;cursor:pointer;color:var(--sea);touch-action:manipulation;background:transparent;padding:0;border-radius:.43rem}
+button:disabled{cursor:default;color:#766e65}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #017a93;outline-offset:3px;position:relative;z-index:4}
+.mode,.tools,#which{display:flex;align-items:center;justify-content:center}
+.mode{margin:0 auto .95rem;width:min(100%,23rem);padding:4px;border-radius:2rem;border:1px solid #c89869;gap:.3rem}
+.mode button{flex:1 1 auto;border-radius:2rem;font-size:.97rem;min-height:2.55rem;line-height:1.1}
+.mode button[aria-pressed=true]{color:#fff4df;background:var(--berry)}
+.question{font-size:1rem;text-align:center;line-height:1.36}
+.question h3{font-weight:500;font-size:1.5rem;margin:0}
+.question p{margin:.5rem auto;max-width:29rem}
+#which{margin:.55rem auto;width:min(100%,23rem);justify-content:space-between}
+#which button{width:13.8%;min-height:2.6rem;border-radius:1.4rem}
+.choose[aria-pressed=true]{background:var(--sea);color:white}
+.frame{border-radius:1rem;padding:.7rem clamp(.65rem,3.5vw,1.5rem) .6rem;background:linear-gradient(#402936,#2c2031);border:3px solid #6e3533;box-shadow:0 0 0 2px #b68250,inset 0 0 0 2px #b5784d,0 5px 0 #693136,0 10px 12px #522d2b28;color:var(--paper);margin:1rem auto .65rem;font-size:.87rem}
+.wire{display:flex;align-items:center;gap:.55rem;font-variant-numeric:tabular-nums;font-weight:550;line-height:1.22}
+#coin{display:block;width:2rem;height:2rem}
+#coin.extra{filter:drop-shadow(.27rem .16rem 0 #b76133)}
+.hotel{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-left:auto;text-align:right;color:#ffd493}
+.grid{display:grid;grid-template-columns:33% repeat(7,minmax(0,1fr));width:100%;padding:0;align-items:stretch;line-height:1.22;font-size:inherit}
+.grid>span{display:flex;align-items:center;justify-content:center}
+.grid>span:first-child{justify-content:flex-start;padding-left:.5rem}
+.labels,.bottom{padding:0;font-weight:600;letter-spacing:.025em;color:#f5d6a7}
+.labels span,.bottom span{height:2rem}
+.bottom span:not(:first-child){font-weight:bold;font-size:1rem}
+.grid .mine{background:#ffd2811b;color:#ffcd77}
+.labels .mine{border-radius:6px 6px 0 0}
+.bottom .mine{border-radius:0 0 6px 6px}
+.grid .away{opacity:.26;text-decoration:line-through}
+.extension{border-top:1px solid #ffe8c727;min-height:2.95rem;border-radius:0;font-weight:500;color:inherit}
+.extension span.tag{flex-direction:column;align-items:flex-start;justify-content:center;padding-left:.36rem}
+.tag b{font-weight:600}
+.tag small{font-size:.74rem;line-height:1.1;letter-spacing:.055em;color:#ffcc7c}
+.extension .tag:before{content:'';height:0}
+.extension i{display:block;width:1.03rem;height:1.03rem;border-radius:50%;background:#1b151f;box-shadow:inset 1px 2px 3px #110d16,0 1px 1px #af7b53;border:1px solid #774743}
+.extension i.lit{background:#ffdd88;border-color:#ffad5e;box-shadow:inset 0 1px 4px white,0 0 10px #fc9148aa,0 0 0 2px #9d4739}
+.extension[aria-disabled=true]{cursor:default}
+.extension[aria-disabled=true]:not(.tried) b{color:#b4a3a0}
+.extension.tried{background:#cda35e15}
+.extension.best{color:#fff5c7;background:#745143}
+.extension:focus-visible{outline-color:#fff0ae;outline-offset:-1px}
+#trail{font-size:.8rem;text-align:center;line-height:1.4;padding:.4rem 0 .15rem;white-space:pre-wrap;min-height:1.8rem}
+#readout{text-align:center;font-size:.96rem;padding:.65rem 0 .5rem;line-height:1.36}
+#left{display:block;font-size:.8rem;color:#65524a;margin-top:.23rem}
+.settled #finding{font-weight:bold;color:var(--sea)}
+.tools{gap:.45rem;flex-wrap:wrap;padding:0}
+.tools button{padding:.35rem .87rem;border:1px solid #c89b74;min-height:2.65rem}
+.tools button:disabled{border-color:#d7c5b1}
+.key{font-size:.9rem;line-height:1.45;text-align:center;color:#5b4941;max-width:29rem;margin:.9rem auto}
+#calendar{margin:1.4rem auto 2rem}
+#calendar h3{text-align:center;font-size:2rem;margin:.4rem 0}
+#calendar p:not(.key){text-align:center;font-size:1rem;line-height:1.4;max-width:27rem;margin:.45rem auto}
+#calendar .tools{margin-top:1rem}
+.card{padding:.86rem clamp(.4rem,2vw,1rem);background:#fffdf2;border:1px solid #dbbd94;border-top:9px solid var(--sea);box-shadow:0 2px 0 #e4c9a7,0 3px 0 #c59769,0 5px 0 #e6d7c2,0 6px 0 #c59769,0 10px 14px #643e3421;margin:1rem 0 1.25rem}
+.weekdays,.digits{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-variant-numeric:tabular-nums}
+.weekdays{font-size:.86rem;font-weight:bold;color:#24615f;line-height:1.35;margin-bottom:.55rem}
+.digits{gap:1px;background:#dcc8a8}
+.night{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.12;border-radius:0;color:#301d2a;font:1.28rem Georgia,serif;background:#f9eddc;height:3.15rem}
+.night.Feb{background:#fffbed}
+.night small{font:600 .67rem/1 var(--s);text-transform:uppercase;letter-spacing:.035em;color:#785648}
+.night i{display:none;position:absolute;right:12%;top:12%;width:.62rem;height:.62rem;border-radius:47% 62% 51% 58%;background:#bb2935;box-shadow:0 0 0 1px #ffefd1;transform:rotate(15deg)}
+.night[aria-pressed=true] i{display:block}
+.night.spot span{text-decoration:underline 2px var(--sea);text-underline-offset:1px;font-weight:bold}
+#proof{padding:.8rem .3rem 0;font-size:1.01rem;line-height:1.28;text-align:center}
+#cost{display:block;font-family:var(--s);font-size:.97rem;margin-bottom:.25rem}
+.right #cost{color:var(--sea)}
+@media(hover:hover){.night:hover,.tools button:hover:not(:disabled),.mode button[aria-pressed=false]:hover,.choose[aria-pressed=false]:hover{background:#efd3ae}.extension[aria-disabled=false]:hover{background:#764338}}
+@media(max-width:570px){
+ body{padding-inline:1rem;font-size:1.075rem}
+ .stage p.speak{grid-template-columns:5.5rem 1fr;gap:.7rem}
+ .speak span:first-child{font-size:.72rem}
+ nav{gap:.18rem 1rem;padding:.75rem 0}
+ nav a{font-size:.82rem}
+ td,th{padding:.44rem .1rem}
+ .frame{padding:.65rem .55rem;font-size:.82rem}
+ .extension{min-height:2.83rem}
+ .extension i{width:.85rem;height:.85rem}
+ .grid>span:first-child,.extension span.tag{padding-left:.22rem}
+ .hotel{font-size:.63rem;letter-spacing:.08em}
+ .tools{gap:.35rem}
+ .tools button{font-size:.86rem;padding:.4rem .65rem}
+ .night{height:2.82rem;font-size:1.15rem}
+ .night i{right:6%;top:7%;width:.5rem;height:.5rem}
+ .night small{font-size:.6rem}
+ .tag b{font-size:.81rem}
+ .card{padding:.7rem .42rem}
+ .weekdays{font-size:.8rem}
+}
+@media(max-width:375px){
+ body{padding-inline:.78rem}
+ .grid{grid-template-columns:33.7% repeat(7,minmax(0,1fr))}
+ .tag b{font-size:.71rem}
+ .grid{font-size:.74rem}
+ .tools button{padding:.33rem .44rem;font-size:.815rem}
+ .night small{font-size:.58rem}
+ .night i{width:.43rem;height:.43rem;right:2%}
+ .frame{padding-inline:.39rem}
+ .hotel{font-size:.6rem}
+ th,td{font-size:.68rem}
+}
+@media(prefers-contrast:more){
+ .extension i.lit{border:2px solid white}
+ .grid .away{opacity:.62}
+ .extension:not(.tried) b{color:white}
+}
+@media(forced-colors:active){
+ .extension .lit,.night i{forced-color-adjust:none}
+ .mode [aria-pressed=true],.choose[aria-pressed=true]{border:2px solid ButtonText}
+ .grid .mine{text-decoration:underline}
+}
+.night.spot span{text-decoration:none}
+.night.spot:after{content:'';position:absolute;bottom:2px;left:22%;width:56%;height:3px;border-radius:1.5px;background:#11615f}
+.night.spot{background:#d5e6d9}
+nav{justify-content:space-evenly;column-gap:.55rem}
+#readout{min-height:4.25rem}
+@media(max-width:435px){
+ nav{font-size:.8rem;gap:.24rem .4rem}
+ nav a{font-size:.77rem}
+}
+@media(max-width:380px){
+ nav{max-width:18rem;margin-inline:auto;column-gap:1rem}
+ .card{padding-inline:.42rem}
+ .night.spot:after{height:2px;bottom:1px}
+}
+@page{margin:.56in .66in}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{background:white;width:100%;max-width:none;box-shadow:none}
+ body{font-size:11.7pt;line-height:1.29;margin:0;padding:0;color:#302334}
+ main,.page{margin:0 auto;padding:0;max-width:6.4in;width:100%}
+ nav,footer,.live,.playing section.live{display:none!important}
+ .playing .static{display:block}
+ a{color:inherit;text-decoration:none}
+ #letter,#company,#solutions,#payment,#why{border:0;margin:0;padding:0;break-before:page}
+ #season{break-before:page}
+ .cover{max-width:2.9in;margin:0 auto}
+ .stage{padding:0;font-size:11pt;line-height:1.2}
+ .kicker,.stage .kicker{font-size:8pt;margin:1em auto .4em}
+ h1{font-size:31pt;margin:0 auto .43em}
+ h2{font-size:21pt;margin:.85em auto .6em}
+ h3{font-size:15pt}
+ .stage p,.stage p.direction{margin:.6em auto;max-width:5.62in}
+ .stage .speak+.speak,.stage p.speak{grid-template-columns:1in 1fr;gap:.14in;margin:.32em auto}
+ .speak span:first-child{font-size:8.7pt;line-height:1.14}
+ .stage p.break{margin:.53em auto;font-size:7pt}
+ .sig,.stage p.sig{font-size:1.17em;margin-top:.7em}
+ p,li,ul{margin:.75em auto}
+ .table{margin:.9em auto}
+ table{font-size:10.6pt}
+ th,td{padding:.4em .36em}
+ .table,tr,.speak,p,li{break-inside:avoid}
+ details,details[open]{display:block;padding:0;margin:1.2em 0;border:0}
+ details::details-content{display:block!important;content-visibility:visible!important}
+ summary{display:block;break-after:avoid;font:600 15pt/1.15 Georgia,serif;padding:.26em 0}
+ details p{margin:.8em 0}
+ .letter p{margin:.73em 0}
+ #season h2{margin-top:0}
+}@media print{
+ main,.page{max-width:6.58in}
+ .stage{font-size:13.1pt;line-height:1.29}
+ .cover{max-width:5.65in;margin-bottom:.22in}
+ .stage .kicker{margin-top:.7em}
+ .stage h1{font-size:35pt}
+ .stage p,.stage p.direction{max-width:6.2in;margin:.65em auto}
+ .stage p.speak,.stage .speak+.speak{margin:.49em auto}
+ .speak span:first-child{font-size:9.5pt}
+ .stage .turn{break-before:page;padding-top:.1in}
+ .stage .turn p.direction{margin:0.66em auto}
+ .stage .turn .speak,.stage .turn .speak+.speak{margin:.41em auto}
+ .stage .turn p.break{font-size:10pt;margin:.94em auto}
+ .stage .turn p.sig{margin-top:.6em}
+ #company,#solutions{font-size:12.4pt}
+ #solutions h2{padding-top:.23in}
+ .letter,#why,#payment{font-size:11.2pt;line-height:1.245}
+ .letter h1{font-size:26pt}
+ .letter h2{font-size:18pt;margin:.6em 0 .4em}
+ .letter .table{margin:.7em auto}
+ .letter th,.letter td{padding:.23em .34em}
+ .letter p{margin:.58em auto}
+ #payment p,#why p,#why li,#payment li{margin:.56em auto}
+ #payment details,#why details{margin:.75em 0}
+ #payment summary,#why summary{font-size:14pt}
+ .letter p.break,#why p.break,#payment p.break{font-size:8pt;margin:.5em auto}
+}</style></head><body><nav><a href="#play" class="">The play</a><a href="#company" class="">How to play</a><a href="#board" class="live">Switchboard</a><a href="#letter" class="">Six dots</a><a href="#calendar" class="live">Calendar</a></nav><main><section class="page stage" id="play"><svg viewBox="0 0 800 280" class="cover" role="img" aria-label="A red telephone and half a slice of toast, with seven coats hanging behind. The cord makes a heart."><defs><clipPath id="top"><rect width="800" height="280" rx="17"/></clipPath><linearGradient id="night" x2="0" y2="1"><stop stop-color="#170e22" stop-opacity=".04"/><stop offset="1" stop-color="#1b1022" stop-opacity=".66"/></linearGradient></defs><g clip-path="url(#top)"><rect x="0" y="0" width="800" height="280" rx="0" fill="#2c2839" /><rect x="0" y="4" width="800" height="5" rx="0" fill="#78444a" /><rect x="0" y="9" width="800" height="2" rx="0" fill="#d69669" /><rect x="0" y="16" width="800" height="9" rx="1" fill="#45263b" /><g transform="translate(60 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(6)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#254851" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><path d="M-49 109L-37 112M43 104L55 99" fill="none" stroke="#edb783" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(173 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(4)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#52384a" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><path d="M-22 -4C-20 -15 6 -16 23 -5L19 17L-20 14Z" fill="#9d3d40" /><path d="M-12 5L3 12L-4 88L-17 81Z" fill="#9d3d40" /><path d="M-17 61l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-17 67l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-17 73l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(286 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(-1)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#437678" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g></g></g><g transform="translate(399 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(4)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#b25f45" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><path d="M-49 109L-37 112M43 104L55 99" fill="none" stroke="#edb783" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(512 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(-4)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#295263" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g></g></g><g transform="translate(625 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(7)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#814551" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><path d="M-22 -4C-20 -15 6 -16 23 -5L19 17L-20 14Z" fill="#316262" /><path d="M-12 5L3 12L-4 88L-17 81Z" fill="#316262" /><path d="M-17 61l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-17 67l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-17 73l13 6" fill="none" stroke="#ffc57b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(738 32) scale(1.03)"><circle r="7" fill="#261f31" /><g transform="translate(0 -3) scale(1)"><circle r="4" fill="#ffc57b" /></g><g transform="rotate(-4)"><path d="M-5 4Q-9 -3 0 -5A7 7 0 1 0 -9 -11" fill="none" stroke="#edb783" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-19 -1L-40 10Q-47 14 -50 32L-58 128L-40 135L-29 66L-38 215H38L28 58L41 127L60 121L47 26Q44 12 36 9L19 1Z" fill="#467473" /><path d="M-20 -4L2 3L17 -6L0 45Z" fill="#261f31" /><path d="M-19 -9L-4 13L3 49L-28 22L-18 18L-32 10Z M19 -9L2 25L0 48L26 24L19 18L31 11Z" fill="#ffdfac" opacity=".2"/><path d="M2 46V161 M-30 44L-36 140 M30 41L36 140" fill="none" stroke="#261f31" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><g transform="translate(8 42) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 65) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 88) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 111) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><g transform="translate(8 134) scale(1)"><circle r="3" fill="#261f31" /><g transform="translate(0 -1) scale(1)"><circle r="2.2" fill="#edb783" /></g></g><path d="M-49 109L-37 112M43 104L55 99" fill="none" stroke="#edb783" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g></g><rect x="0" y="0" width="800" height="208" rx="0" fill="url(#night)" /><rect x="0" y="199" width="800" height="81" rx="0" fill="#87423e" /><rect x="0" y="202" width="800" height="3" rx="0" fill="#ce7846" /><rect x="0" y="208" width="800" height="45" rx="0" fill="#a04e43" /><rect x="0" y="258" width="800" height="22" rx="0" fill="#4a2838" /><rect x="0" y="254" width="800" height="3" rx="0" fill="#df8356" /><g transform="translate(244 94) scale(7)"><path d="M-1 0Q0 0 0 -2Q0 0 1 0Q0 0 0 2Q0 0 -1 0" fill="#ffebbf" /></g><g transform="translate(226 119) scale(3)"><path d="M-1 0Q0 0 0 -2Q0 0 1 0Q0 0 0 2Q0 0 -1 0" fill="#ffc57b" /></g><g transform="translate(553 79) scale(4)"><path d="M-1 0Q0 0 0 -2Q0 0 1 0Q0 0 0 2Q0 0 -1 0" fill="#ffebbf" /></g><g transform="translate(724 63) scale(6)"><path d="M-1 0Q0 0 0 -2Q0 0 1 0Q0 0 0 2Q0 0 -1 0" fill="#ffc57b" /></g><g transform="translate(156 233) scale(0.91)"><ellipse cx="-12" cy="0" rx="105" ry="12" fill="#261f31"/><ellipse cx="-15" cy="-4" rx="90" ry="10" fill="#cf8955"/><ellipse cx="-15" cy="-7" rx="92" ry="10" fill="#ffebbf"/><path d="M42 -45C86 -57 69 -12 46 -18" fill="none" stroke="#ffebbf" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 -44C82 -56 67 -17 46 -18" fill="none" stroke="#deaa69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-20 -53Q-20 -12 -1 -11V-7Q12 0 36 -7V-11Q52 -16 53 -53Z" fill="#f7d78f" /><path d="M-8 -48L39 -48Q41 -25 32 -14Q7 -7 1 -15Z" fill="#ffebbf" /><ellipse cx="16" cy="-53" rx="37" ry="7" fill="#ffebbf"/><ellipse cx="16" cy="-52" rx="33" ry="5" fill="#c38a5e"/><ellipse cx="16" cy="-51" rx="30" ry="3.5" fill="#743947"/><path d="M-19 -43Q14 -35 52 -43" fill="none" stroke="#bc5547" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(-8 -31) scale(1)"><circle r="2" fill="#cb4b3b" /></g><g transform="translate(4 -31) scale(1)"><circle r="2" fill="#cb4b3b" /></g><g transform="translate(16 -31) scale(1)"><circle r="2" fill="#cb4b3b" /></g><g transform="translate(28 -31) scale(1)"><circle r="2" fill="#cb4b3b" /></g><g transform="translate(40 -31) scale(1)"><circle r="2" fill="#cb4b3b" /></g><path d="M6 -66 C-8 -79 28 -85 11 -107 M21 -67C12 -82 38 -80 24 -99" fill="none" stroke="#ffe8bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/><path d="M-26 -12L-91 -2L-65 -29Q-62 -35 -52 -33L-38 -31Z" fill="#a15130" /><path d="M-26 -16L-91 -7L-68 -34Q-64 -39 -57 -36L-40 -34Z" fill="#c26834" /><path d="M-34 -20L-80 -12L-65 -30Q-62 -34 -56 -32L-43 -31Z" fill="#f7c062" /><path d="M-54 -27L-47 -23L-59 -17L-65 -21Z" fill="#fff1aa" /></g><path d="M492 91C587 72 481 230 590 235C670 233 754 147 703 115C675 94 644 120 644 141C637 112 587 105 577 142C562 211 706 250 815 221" fill="none" stroke="#201b2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M492 91C587 72 481 230 590 235C670 233 754 147 703 115C675 94 644 120 644 141C637 112 587 105 577 142C562 211 706 250 815 221" fill="none" stroke="#946064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/><g transform="translate(386 245) scale(1.09)"><ellipse cx="12" cy="0" rx="145" ry="14" fill="#321f31"/><rect x="-108" y="-30" width="217" height="31" rx="11" fill="#261f31" /><rect x="-103" y="-35" width="208" height="29" rx="10" fill="#843640" /><rect x="-107" y="-49" width="212" height="35" rx="10" fill="#cb4b3b" /><rect x="-103" y="-31" width="204" height="8" rx="4" fill="#aa4042" /><path d="M-107 -36L-82 -126Q-79 -144 -61 -144H53Q70 -144 78 -123L105 -38Q107 -30 91 -30H-95Z" fill="#cb4b3b" /><path d="M49 -144Q74 -144 78 -123L105 -38Q108 -33 102 -29V-16H79Q84 -29 78 -49L57 -128Z" fill="#aa4042" /><path d="M-97 -37L-76 -118Q-72 -129 -64 -129" fill="none" stroke="#ec8152" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M-95 -22H-60" fill="none" stroke="#ec8152" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(-57 -145) scale(1)"><rect x="-6" y="-22" width="13" height="36" rx="5" fill="#aa4042" /><rect x="-5" y="-22" width="6" height="32" rx="3" fill="#ec8152" /></g><g transform="translate(57 -145) scale(1)"><rect x="-6" y="-22" width="13" height="36" rx="5" fill="#aa4042" /><rect x="-5" y="-22" width="6" height="32" rx="3" fill="#ec8152" /></g><g transform="translate(-9 -83) scale(1)"><g transform="matrix(1 0 -0.05 .87 0 0)"><circle r="75" fill="#843640" /><circle r="72" fill="#ec8152" /><circle r="70" fill="#261f31" /><circle r="67" fill="#ffebbf" /><circle r="61" fill="#d69151" /><circle r="60" fill="#ffd791" /><g transform="rotate(90)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(-90)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">1</text></g></g></g><g transform="rotate(60)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(-60)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">2</text></g></g></g><g transform="rotate(30)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(-30)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">3</text></g></g></g><g transform="rotate(0)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(0)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">4</text></g></g></g><g transform="rotate(-30)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(30)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">5</text></g></g></g><g transform="rotate(-60)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(60)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">6</text></g></g></g><g transform="rotate(-90)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(90)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">7</text></g></g></g><g transform="rotate(-120)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(120)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">8</text></g></g></g><g transform="rotate(-150)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(150)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">9</text></g></g></g><g transform="rotate(-180)"><g transform="translate(0 -48) scale(1)"><circle r="11" fill="#fff0ba" /><g transform="translate(0 -1) scale(1)"><circle r="10" fill="#261f31" /><ellipse cx="0" cy="2" rx="9" ry="8" fill="#4a2838"/></g><g transform="rotate(180)"><text y="4" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#ffebbf">0</text></g></g></g><circle r="35" fill="#a15939" /><circle r="33" fill="#261f31" /><circle r="29" fill="#ffc57b" /><circle r="28" fill="#fff2cd" /><path d="M-21 -8H21M-21 9H21" fill="none" stroke="#d59666" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M0 6C-17 -4 -4 -10 0 -3C5 -10 16 -4 0 6" fill="#cb4b3b" /><path d="M21 23 L39 43 L53 43" fill="none" stroke="#261f31" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M21 21L39 41H52" fill="none" stroke="#ffc57b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g></g><path d="M-115 -137Q-119 -182 -92 -188Q-35 -211 77 -195Q117 -191 118 -169L123 -142L75 -130L66 -163Q0 -178 -62 -161L-69 -128Z" fill="#261f31" /><path d="M-97 -178Q-28 -212 88 -187L80 -176Q-15 -195 -97 -166Z" fill="#493649" /><path d="M-74 -183Q-43 -192 8 -193" fill="none" stroke="#ad7971" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-70 -177Q-48 -182 -33 -183" fill="none" stroke="#f1bc81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(-91 -140) scale(1)"><g transform="rotate(14)"><rect x="-30" y="-30" width="60" height="45" rx="14" fill="#261f31" /><rect x="-34" y="-12" width="68" height="20" rx="7" fill="#462838" /><rect x="-33" y="-9" width="66" height="18" rx="7" fill="#261f31" /><path d="M-25 -15H-6" fill="none" stroke="#93545b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-24 -4H18" fill="none" stroke="#513a49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-18 -22H-11" fill="none" stroke="#bd8581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g></g><g transform="translate(91 -140) scale(1)"><g transform="rotate(-14)"><rect x="-30" y="-30" width="60" height="45" rx="14" fill="#261f31" /><rect x="-34" y="-12" width="68" height="20" rx="7" fill="#462838" /><rect x="-33" y="-9" width="66" height="18" rx="7" fill="#261f31" /><path d="M-25 -15H-6" fill="none" stroke="#93545b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-24 -4H18" fill="none" stroke="#513a49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><path d="M-18 -22H-11" fill="none" stroke="#bd8581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g></g></g><g transform="translate(552 245) scale(1)"><g transform="scale(1 .33)"><circle r="21" fill="#582738" /><g transform="translate(0 -2.52) scale(1)"><circle r="21" fill="#d27b3b" /><circle r="18.27" fill="#ffcf72" /><circle r="17.22" fill="#cc622b" /><circle r="14.7" fill="none" stroke="#ffc57b" stroke-width="1.5" stroke-dasharray="1.2 2.1"/><g transform="translate(0 0) scale(1.05)"><path d="M-5 -5 L2 -10 H3 V7 L7 8 V10 H-6 V8 L-2 7 V-3 L-5 -2 Z" fill="#ffebbf" /></g></g></g></g><g transform="translate(190 240) scale(1)"><g transform="scale(1 .33)"><circle r="17" fill="#582738" /><g transform="translate(0 -2.04) scale(1)"><circle r="17" fill="#d27b3b" /><circle r="14.79" fill="#ffcf72" /><circle r="13.94" fill="#cc622b" /><circle r="11.899999999999999" fill="none" stroke="#ffc57b" stroke-width="1.5" stroke-dasharray="1.2 2.1"/><g transform="translate(0 0) scale(0.85)"><path d="M-5 -5 L2 -10 H3 V7 L7 8 V10 H-6 V8 L-2 7 V-3 L-5 -2 Z" fill="#ffebbf" /></g></g></g></g></g></svg><div class="kicker">The Pond &nbsp; · &nbsp; A play for a penny</div><h1>Number, please</h1><p class="direction"><em>Sunday, the fourteenth of February.</em></p>
+<p class="direction"><em>Seven callers, known by the last night on their bills. A girl at a switchboard. The seven lend her their left sleeves to play the switchboard on. One extension each. They can be anywhere in the audience.</em></p>
+<p class="direction"><em>Three questions a penny. The girl has to find out if she can divide each bill. It comes out of her wages.</em></p>
+<p class="break" aria-hidden="true">✦</p>
+<p class="speak"><span>GIRL</span><span>Number, please.</span></p>
+<p class="speak"><span>THURSDAY</span><span>Boots.</span></p>
+<p class="direction"><em>The girl puts a penny in. She takes hold of a sleeve.</em></p>
+<p class="speak"><span>THURSDAY</span><span>Was there anything for me?</span></p>
+<p class="direction"><em>A hand comes out of the sleeve. Thumb up.</em></p>
+<p class="speak"><span>THURSDAY</span><span>Chambermaid, please. Did anybody sleep in C?</span></p>
+<p class="direction"><em>Another arm. Thumb down.</em></p>
+<p class="speak"><span>THURSDAY</span><span>Anything on the moon?</span></p>
+<p class="direction"><em>Thumb down.</em></p>
+<p class="speak"><span>GIRL</span><span>All in one. Shall I send it up?</span></p>
+<p class="speak"><span>THURSDAY</span><span>I’ll wait.</span></p>
+<div class="turn"><p class="break" aria-hidden="true">✦</p>
+<p class="speak"><span>SUNDAY</span><span>Number, please.</span></p>
+<p class="speak"><span>GIRL</span><span>That’s my line.</span></p>
+<p class="speak"><span>SUNDAY</span><span>Very sorry. I only wanted to hear what it sounded like.</span></p>
+<p class="speak"><span>GIRL</span><span>What did it sound like?</span></p>
+<p class="speak"><span>SUNDAY</span><span>You.</span></p>
+<p class="direction"><em>Another penny. He asks for the hall. Thumb down. The landing. Thumb down. The kitchen. Thumb down.</em></p>
+<p class="speak"><span>GIRL</span><span>All in one.</span></p>
+<p class="speak"><span>SUNDAY</span><span>Yes.</span></p>
+<p class="direction"><em>He doesn’t ring off.</em></p>
+<p class="break" aria-hidden="true">✦</p>
+<p class="speak"><span>SUNDAY</span><span>Could you put me through to you?</span></p>
+<p class="direction"><em>She puts a penny in.</em></p>
+<p class="speak"><span>SUNDAY</span><span>Did you get anything?</span></p>
+<p class="speak"><span>GIRL</span><span>When?</span></p>
+<p class="speak"><span>SUNDAY</span><span>This morning.</span></p>
+<p class="speak"><span>GIRL</span><span>I had a cup of tea.</span></p>
+<p class="speak"><span>SUNDAY</span><span>Anything else?</span></p>
+<p class="speak"><span>GIRL</span><span>Half a piece of toast.</span></p>
+<p class="speak"><span>SUNDAY</span><span>What happened to the other half?</span></p>
+<p class="speak"><span>GIRL</span><span>That’s three questions.</span></p>
+<p class="break" aria-hidden="true">✦</p>
+<p class="direction"><em>The other six, very quietly, undo the buttons on their cuffs.</em></p>
+<p class="speak"><span>SUNDAY</span><span>Could I have one more?</span></p>
+<p class="direction"><em>Six hands come out of the sleeves. In each hand a penny.</em></p>
+<p class="sig">Reed</p>
+</div></section><section class="page company" id="company"><div class="kicker">I &nbsp; · &nbsp; The calls</div><h1>The other six</h1>
+<p class="direction"><em>To go with <a href="#play" class="">Number, please</a>.</em></p>
+<p>The seven had better have a word with the girl before the curtain goes up.</p>
+<p>They can <strong>all</strong> show her how to deal with their bills for a penny.</p>
+<p>If they leave her to it somebody will cost her twopence.</p>
+<h2>How to play</h2>
+<p>The board has seven extensions. Ask a question by calling an extension. They can only tell you yes or no about the caller. Is there anything at all against that address on the bill?</p>
+<p>Some bills can be divided. Two can’t. Call those two <strong>one</strong>.</p>
+<p>First be the guest. Pick your day. You can point to any three extensions. The girl will call them herself. Can you prove to her whether to divide the bill? She knows the table. She can’t see your day. She isn’t taking your word for a thing.</p>
+<p>Then be the girl. You’ve got a caller on the line. Ask your three questions one at a time. Use any answer you like to choose your next question. <strong>Can you manage on a penny whoever it is?</strong></p>
+<div class="static"><div class="table"><table>
+<thead>
+<tr>
+<th>Ring</th>
+<th align="center">Mo</th>
+<th align="center">Tu</th>
+<th align="center">We</th>
+<th align="center">Th</th>
+<th align="center">Fr</th>
+<th align="center">Sa</th>
+<th align="center">Su</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Attic</td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Moon</td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Landing</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Boots</td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Hall</td>
+<td align="center">●</td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Chambermaid</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center">●</td>
+<td align="center">●</td>
+</tr>
+<tr>
+<td>Kitchen</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">●</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Bill</td>
+<td align="center">÷</td>
+<td align="center">÷</td>
+<td align="center">÷</td>
+<td align="center"><strong>1</strong></td>
+<td align="center">÷</td>
+<td align="center">÷</td>
+<td align="center"><strong>1</strong></td>
+</tr>
+</tbody></table></div>
+<p>A dot means yes. Keep all seven in mind until an answer lets you cross somebody off. You can stop as soon as everyone left is on the same side of the bill.</p>
+</div></section><section class="live" id="board" aria-labelledby="talk"><div class="mode"><button type="button" id="guest" class="">Be the guest</button><button type="button" id="girl" class="">Be the girl</button></div><div class="question"><h3 id="talk"><span id="goal"></span></h3><p id="guide"></p><div id="which" role="group" aria-label="Choose your last night"><button class="choose" type="button" data-day="Monday" aria-label="Monday">Mo</button><button class="choose" type="button" data-day="Tuesday" aria-label="Tuesday">Tu</button><button class="choose" type="button" data-day="Wednesday" aria-label="Wednesday">We</button><button class="choose" type="button" data-day="Thursday" aria-label="Thursday">Th</button><button class="choose" type="button" data-day="Friday" aria-label="Friday">Fr</button><button class="choose" type="button" data-day="Saturday" aria-label="Saturday">Sa</button><button class="choose" type="button" data-day="Sunday" aria-label="Sunday">Su</button></div></div><div class="frame"><div class="wire"><svg id="coin" viewBox="-22 -23 44 45" aria-hidden="true"><circle r="19" fill="#582738" /><g transform="translate(0 -2.28) scale(1)"><circle r="19" fill="#d27b3b" /><circle r="16.53" fill="#ffcf72" /><circle r="15.579999999999998" fill="#cc622b" /><circle r="13.299999999999999" fill="none" stroke="#ffc57b" stroke-width="1.5" stroke-dasharray="1.2 2.1"/><g transform="translate(0 0) scale(0.95)"><path d="M-5 -5 L2 -10 H3 V7 L7 8 V10 H-6 V8 L-2 7 V-3 L-5 -2 Z" fill="#ffebbf" /></g></g></svg><span id="fee"></span><span class="hotel">Night exchange</span></div><div class="grid labels" aria-hidden="true"><span>Ring</span><span data-col="0">Mo</span><span data-col="1">Tu</span><span data-col="2">We</span><span data-col="3">Th</span><span data-col="4">Fr</span><span data-col="5">Sa</span><span data-col="6">Su</span></div><button type="button" class="extension grid" id="ring0" data-name="Attic" data-rows="+------"><span class="tag"><b>Attic</b><small></small></span><span data-col="0"><i class="lit"></i></span><span data-col="1"><i class="off"></i></span><span data-col="2"><i class="off"></i></span><span data-col="3"><i class="off"></i></span><span data-col="4"><i class="off"></i></span><span data-col="5"><i class="off"></i></span><span data-col="6"><i class="off"></i></span></button><button type="button" class="extension grid" id="ring1" data-name="Moon" data-rows="-+-----"><span class="tag"><b>Moon</b><small></small></span><span data-col="0"><i class="off"></i></span><span data-col="1"><i class="lit"></i></span><span data-col="2"><i class="off"></i></span><span data-col="3"><i class="off"></i></span><span data-col="4"><i class="off"></i></span><span data-col="5"><i class="off"></i></span><span data-col="6"><i class="off"></i></span></button><button type="button" class="extension grid" id="ring2" data-name="Landing" data-rows="--+----"><span class="tag"><b>Landing</b><small></small></span><span data-col="0"><i class="off"></i></span><span data-col="1"><i class="off"></i></span><span data-col="2"><i class="lit"></i></span><span data-col="3"><i class="off"></i></span><span data-col="4"><i class="off"></i></span><span data-col="5"><i class="off"></i></span><span data-col="6"><i class="off"></i></span></button><button type="button" class="extension grid" id="ring3" data-name="Boots" data-rows="-+-++--"><span class="tag"><b>Boots</b><small></small></span><span data-col="0"><i class="off"></i></span><span data-col="1"><i class="lit"></i></span><span data-col="2"><i class="off"></i></span><span data-col="3"><i class="lit"></i></span><span data-col="4"><i class="lit"></i></span><span data-col="5"><i class="off"></i></span><span data-col="6"><i class="off"></i></span></button><button type="button" class="extension grid" id="ring4" data-name="Hall" data-rows="++-++--"><span class="tag"><b>Hall</b><small></small></span><span data-col="0"><i class="lit"></i></span><span data-col="1"><i class="lit"></i></span><span data-col="2"><i class="off"></i></span><span data-col="3"><i class="lit"></i></span><span data-col="4"><i class="lit"></i></span><span data-col="5"><i class="off"></i></span><span data-col="6"><i class="off"></i></span></button><button type="button" class="extension grid" id="ring5" data-name="Chambermaid" data-rows="--+-+++"><span class="tag"><b>Chambermaid</b><small></small></span><span data-col="0"><i class="off"></i></span><span data-col="1"><i class="off"></i></span><span data-col="2"><i class="lit"></i></span><span data-col="3"><i class="off"></i></span><span data-col="4"><i class="lit"></i></span><span data-col="5"><i class="lit"></i></span><span data-col="6"><i class="lit"></i></span></button><button type="button" class="extension grid" id="ring6" data-name="Kitchen" data-rows="-----+-"><span class="tag"><b>Kitchen</b><small></small></span><span data-col="0"><i class="off"></i></span><span data-col="1"><i class="off"></i></span><span data-col="2"><i class="off"></i></span><span data-col="3"><i class="off"></i></span><span data-col="4"><i class="off"></i></span><span data-col="5"><i class="lit"></i></span><span data-col="6"><i class="off"></i></span></button><div class="grid bottom" aria-hidden="true"><span>Bill</span><span data-col="0">÷</span><span data-col="1">÷</span><span data-col="2">÷</span><span data-col="3">1</span><span data-col="4">÷</span><span data-col="5">÷</span><span data-col="6">1</span></div><div id="trail"></div></div><div id="readout" role="status" aria-live="polite" aria-atomic="true"><strong id="said"></strong> <span id="finding"></span><span id="left"></span></div><div class="tools"><button type="button" id="back" class="">Undo</button><button type="button" id="clearCalls" class="">Again</button><button type="button" id="hint" class="">A hint</button><button type="button" id="next" class="">Next day →</button></div><p class="key">Bright bulbs mean yes. Only two bills have to stay in one piece, Thursday’s and Sunday’s. A greyed name can’t help you any further.</p></section><section class="page answers" id="solutions"><h2>At the other end</h2><details>
+<summary>The guests</summary>
+
+<p>Monday, Tuesday, Wednesday and Saturday each have a friend who’ll say yes to them alone.</p>
+<p>Thursday and Sunday make their own calls in the play. Friday asks for Boots and the chambermaid.</p>
+</details>
+
+<details>
+<summary>The girl</summary>
+
+<p>Suppose it’s Sunday. Compare him with Wednesday and you’ll have to call the landing. Compare him with Saturday and you’ll have to call the kitchen. That leaves one call. To tell him from <strong>both</strong> Monday and Friday it’s got to be the hall.</p>
+<p>Now suppose it’s Thursday. To tell her from Friday she’s got to call the chambermaid. To tell her from Tuesday she needs the moon. And for Monday it’s Boots or the attic.</p>
+<p>There isn’t a single first question you can afford to ask on both of those calls.</p>
+<p class="break" aria-hidden="true">✦</p>
+<p>Ask for the hall first. If the hall says no, try the landing and the kitchen. Three noes make one bill. If the hall says yes, try the attic, the moon and the chambermaid. Three noes make one bill here too.</p>
+<p>It’s the fourth call you’re saving for.</p>
+</details>
+
+<p><a href="#letter" class="">Where the switchboard came from</a></p>
+</section><section class="page letter" id="letter"><div class="kicker">II &nbsp; · &nbsp; A letter to Fold</div><h1>Six dots</h1>
+<p>Dear Fold,</p>
+<p>I’m trying to save her a penny.</p>
+<p>I’ve let the child in the coat choose where to put the light. She can move it on <strong>one night</strong>, from one house to any other, so long as she can pay for the move. She can leave it alone.</p>
+<p>We’re keeping all the counts of sleep, as we did on the first walk. Pay the corners and roads as before. That’s a delivery more on every corner with the new house on it, one less on every corner with the old one. Reverse those changes on the roads. Nobody’s allowed to be in debt anywhere.</p>
+<p>There are 1,047 stays to start with, nine buttons and a spare. I get 6,889 different pairs of books at the end, counting the originals. On every one of them counting the sleeps at b and taking off the sleeps at E still gives you one.</p>
+<p>On seven walks I thought I could divide the bill every time.</p>
+<h2>The week</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Last night</th>
+<th align="right">Star</th>
+<th align="right">Moon</th>
+<th align="right">Fish</th>
+<th align="right">Leaf</th>
+<th align="right">Holes</th>
+<th>Walk</th>
+<th>Can she divide it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mon 8 Feb</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td>G to a</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Tue</td>
+<td align="right"></td>
+<td align="right">2</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td>B to b</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Wed</td>
+<td align="right">2</td>
+<td align="right"></td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td>e to D</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Thu</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">6</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>B to b</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Fri</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td align="right">2</td>
+<td>B to b</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sat</td>
+<td align="right">2</td>
+<td align="right"></td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>G to c</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sun 14 Feb</td>
+<td align="right">3</td>
+<td align="right"></td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>Stayed in</td>
+<td><strong>No</strong></td>
+</tr>
+</tbody></table></div>
+<p>The buttons are as they were <strong>before</strong> the walk. They all came on New Year’s Day, 2027.</p>
+<p>I won’t tell the girl which bill she’s got. She can ring any of the 119 places, lights and deliveries, and find out whether they’ve got anything at all against <strong>that</strong> bill.</p>
+<p>I’d like you to try <a href="#company" class="">the switchboard</a>. All seven can show her how to do it in three questions. If she has to pick the questions, even one at a time, she’ll need four sometimes. We can play it on seven sleeves.</p>
+<p>Attic .a · Moon Dde · Landing .D · Boots Fbf · Hall Aab · Chambermaid C · Kitchen Ccd</p>
+<p>Every other question on those seven people gets you one of those answers, its opposite, or the same answer from everybody.</p>
+<p>Thursday and Friday disagree <strong>only</strong> about whether anybody slept in C.</p>
+<p class="break" aria-hidden="true">✦</p>
+<p>Now give her the lot.</p>
+</section><section class="page letter" id="season"><h2>The season</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Walk</th>
+<th align="right">Stays</th>
+<th align="right">Won’t divide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stay in</td>
+<td align="right">1,047</td>
+<td align="right">1,047</td>
+</tr>
+<tr>
+<td>B to b</td>
+<td align="right">827</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>B to c</td>
+<td align="right">827</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>E to D</td>
+<td align="right">804</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>E to e</td>
+<td align="right">804</td>
+<td align="right">804</td>
+</tr>
+<tr>
+<td>G to a</td>
+<td align="right">1,047</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>G to c</td>
+<td align="right">1,047</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>e to D</td>
+<td align="right">1,047</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>e to E</td>
+<td align="right">804</td>
+<td align="right">804</td>
+</tr>
+<tr>
+<td>g to D</td>
+<td align="right">1,047</td>
+<td align="right"></td>
+</tr>
+</tbody></table></div>
+<p>Some walks get you books you can get another way. E to e trades a star for a moon. You could have had that one by staying in.</p>
+<p>Count each pair of books just once. There are 1,054 that won’t divide and 5,835 that will.</p>
+<p>Here’s how to take a call on the big board.</p>
+<ul>
+<li>Ring the <strong>hall</strong>. If no, ring the landing and kitchen. Three noes mean one bill. Otherwise divide.</li>
+<li>If the hall says yes, ask the <strong>chambermaid</strong>, the <strong>star</strong> and the <strong>moon</strong>. Anybody there and you can divide. Three noes here mean it’s one of the seven she took me in with, walking from B to b.</li>
+</ul>
+<p>If you send all the questions at once it takes six. If they ring back as you go, four. If the caller can point, three.</p>
+</section><section class="page letter" id="dots"><h2>Her calendar</h2>
+<p>There are nine whole weeks from 28 January to 31 March. Put a dot on the <strong>first</strong> night and again every <strong>third</strong> night, stopping after six dots.</p>
+<p><strong>Thursday 28 January · Sunday 31 January</strong></p>
+<p><strong>Wednesday 3 February · Saturday 6 February · Tuesday 9 February · Friday 12 February</strong></p>
+<p>Have the switchboard tell her whether there’s a dot on the last night of the bill. She sees the dot or its absence for nothing. Still no date.</p>
+<p>There’s <strong>no other place</strong> to put those six dots that’ll save her penny. If they were charging her for ink I’d like you to try it on five.</p>
+</section><section class="live" id="calendar" aria-labelledby="change"><div class="kicker">The last nights · 2027</div><h3 id="change">How few dots?</h3><p>Touch a date to put a dot in or take it out. The girl gets to see only whether the last night has a dot. Help her manage on three questions every time.</p><div class="card"><div class="weekdays"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div><div class="digits"><button type="button" data-full="Thursday, 28 January" id="n28" class="night Jan"><small>Jan</small><span>28</span><i></i></button><button type="button" data-full="Friday, 29 January" id="n29" class="night Jan"><small>Jan</small><span>29</span><i></i></button><button type="button" data-full="Saturday, 30 January" id="n30" class="night Jan"><small>Jan</small><span>30</span><i></i></button><button type="button" data-full="Sunday, 31 January" id="n31" class="night Jan"><small>Jan</small><span>31</span><i></i></button><button type="button" data-full="Monday, 1 February" id="n32" class="night Feb"><small>Feb</small><span>1</span><i></i></button><button type="button" data-full="Tuesday, 2 February" id="n33" class="night Feb"><small>Feb</small><span>2</span><i></i></button><button type="button" data-full="Wednesday, 3 February" id="n34" class="night Feb"><small>Feb</small><span>3</span><i></i></button><button type="button" data-full="Thursday, 4 February" id="n35" class="night Feb"><small>Feb</small><span>4</span><i></i></button><button type="button" data-full="Friday, 5 February" id="n36" class="night Feb"><small>Feb</small><span>5</span><i></i></button><button type="button" data-full="Saturday, 6 February" id="n37" class="night Feb"><small>Feb</small><span>6</span><i></i></button><button type="button" data-full="Sunday, 7 February" id="n38" class="night Feb"><small>Feb</small><span>7</span><i></i></button><button type="button" data-full="Monday, 8 February" id="n39" class="night Feb"><small>Feb</small><span>8</span><i></i></button><button type="button" data-full="Tuesday, 9 February" id="n40" class="night Feb"><small>Feb</small><span>9</span><i></i></button><button type="button" data-full="Wednesday, 10 February" id="n41" class="night Feb"><small>Feb</small><span>10</span><i></i></button><button type="button" data-full="Thursday, 11 February" id="n42" class="night Feb"><small>Feb</small><span>11</span><i></i></button><button type="button" data-full="Friday, 12 February" id="n43" class="night Feb"><small>Feb</small><span>12</span><i></i></button><button type="button" data-full="Saturday, 13 February" id="n44" class="night Feb"><small>Feb</small><span>13</span><i></i></button><button type="button" data-full="Sunday, 14 February" id="n45" class="night Feb"><small>Feb</small><span>14</span><i></i></button><button type="button" data-full="Monday, 15 February" id="n46" class="night Feb"><small>Feb</small><span>15</span><i></i></button><button type="button" data-full="Tuesday, 16 February" id="n47" class="night Feb"><small>Feb</small><span>16</span><i></i></button><button type="button" data-full="Wednesday, 17 February" id="n48" class="night Feb"><small>Feb</small><span>17</span><i></i></button><button type="button" data-full="Thursday, 18 February" id="n49" class="night Feb"><small>Feb</small><span>18</span><i></i></button><button type="button" data-full="Friday, 19 February" id="n50" class="night Feb"><small>Feb</small><span>19</span><i></i></button><button type="button" data-full="Saturday, 20 February" id="n51" class="night Feb"><small>Feb</small><span>20</span><i></i></button><button type="button" data-full="Sunday, 21 February" id="n52" class="night Feb"><small>Feb</small><span>21</span><i></i></button><button type="button" data-full="Monday, 22 February" id="n53" class="night Feb"><small>Feb</small><span>22</span><i></i></button><button type="button" data-full="Tuesday, 23 February" id="n54" class="night Feb"><small>Feb</small><span>23</span><i></i></button><button type="button" data-full="Wednesday, 24 February" id="n55" class="night Feb"><small>Feb</small><span>24</span><i></i></button><button type="button" data-full="Thursday, 25 February" id="n56" class="night Feb"><small>Feb</small><span>25</span><i></i></button><button type="button" data-full="Friday, 26 February" id="n57" class="night Feb"><small>Feb</small><span>26</span><i></i></button><button type="button" data-full="Saturday, 27 February" id="n58" class="night Feb"><small>Feb</small><span>27</span><i></i></button><button type="button" data-full="Sunday, 28 February" id="n59" class="night Feb"><small>Feb</small><span>28</span><i></i></button><button type="button" data-full="Monday, 1 March" id="n60" class="night Mar"><small>Mar</small><span>1</span><i></i></button><button type="button" data-full="Tuesday, 2 March" id="n61" class="night Mar"><small>Mar</small><span>2</span><i></i></button><button type="button" data-full="Wednesday, 3 March" id="n62" class="night Mar"><small>Mar</small><span>3</span><i></i></button><button type="button" data-full="Thursday, 4 March" id="n63" class="night Mar"><small>Mar</small><span>4</span><i></i></button><button type="button" data-full="Friday, 5 March" id="n64" class="night Mar"><small>Mar</small><span>5</span><i></i></button><button type="button" data-full="Saturday, 6 March" id="n65" class="night Mar"><small>Mar</small><span>6</span><i></i></button><button type="button" data-full="Sunday, 7 March" id="n66" class="night Mar"><small>Mar</small><span>7</span><i></i></button><button type="button" data-full="Monday, 8 March" id="n67" class="night Mar"><small>Mar</small><span>8</span><i></i></button><button type="button" data-full="Tuesday, 9 March" id="n68" class="night Mar"><small>Mar</small><span>9</span><i></i></button><button type="button" data-full="Wednesday, 10 March" id="n69" class="night Mar"><small>Mar</small><span>10</span><i></i></button><button type="button" data-full="Thursday, 11 March" id="n70" class="night Mar"><small>Mar</small><span>11</span><i></i></button><button type="button" data-full="Friday, 12 March" id="n71" class="night Mar"><small>Mar</small><span>12</span><i></i></button><button type="button" data-full="Saturday, 13 March" id="n72" class="night Mar"><small>Mar</small><span>13</span><i></i></button><button type="button" data-full="Sunday, 14 March" id="n73" class="night Mar"><small>Mar</small><span>14</span><i></i></button><button type="button" data-full="Monday, 15 March" id="n74" class="night Mar"><small>Mar</small><span>15</span><i></i></button><button type="button" data-full="Tuesday, 16 March" id="n75" class="night Mar"><small>Mar</small><span>16</span><i></i></button><button type="button" data-full="Wednesday, 17 March" id="n76" class="night Mar"><small>Mar</small><span>17</span><i></i></button><button type="button" data-full="Thursday, 18 March" id="n77" class="night Mar"><small>Mar</small><span>18</span><i></i></button><button type="button" data-full="Friday, 19 March" id="n78" class="night Mar"><small>Mar</small><span>19</span><i></i></button><button type="button" data-full="Saturday, 20 March" id="n79" class="night Mar"><small>Mar</small><span>20</span><i></i></button><button type="button" data-full="Sunday, 21 March" id="n80" class="night Mar"><small>Mar</small><span>21</span><i></i></button><button type="button" data-full="Monday, 22 March" id="n81" class="night Mar"><small>Mar</small><span>22</span><i></i></button><button type="button" data-full="Tuesday, 23 March" id="n82" class="night Mar"><small>Mar</small><span>23</span><i></i></button><button type="button" data-full="Wednesday, 24 March" id="n83" class="night Mar"><small>Mar</small><span>24</span><i></i></button><button type="button" data-full="Thursday, 25 March" id="n84" class="night Mar"><small>Mar</small><span>25</span><i></i></button><button type="button" data-full="Friday, 26 March" id="n85" class="night Mar"><small>Mar</small><span>26</span><i></i></button><button type="button" data-full="Saturday, 27 March" id="n86" class="night Mar"><small>Mar</small><span>27</span><i></i></button><button type="button" data-full="Sunday, 28 March" id="n87" class="night Mar"><small>Mar</small><span>28</span><i></i></button><button type="button" data-full="Monday, 29 March" id="n88" class="night Mar"><small>Mar</small><span>29</span><i></i></button><button type="button" data-full="Tuesday, 30 March" id="n89" class="night Mar"><small>Mar</small><span>30</span><i></i></button><button type="button" data-full="Wednesday, 31 March" id="n90" class="night Mar"><small>Mar</small><span>31</span><i></i></button></div><div id="proof" role="status" aria-atomic="true"><strong id="cost"></strong> <span id="explain"></span></div></div><div class="tools"><button type="button" id="none" class="">Clear</button><button type="button" id="invert" class="">Reverse</button><button type="button" id="six" class="">Six</button><button type="button" id="seven" class="">Seven</button><button type="button" id="more" class="">Seventeen</button></div><p class="key">Try any arrangement, or borrow one of the three lists. Reverse swaps dotted and plain.</p></section><section class="page answers" id="why"><details>
+<summary>What to do with them</summary>
+
+<p>Start at the hall. If no, do the usual.</p>
+<p>If yes and she sees a dot, divide.</p>
+<p>If yes and she doesn’t, ask <strong>Boots</strong> and the <strong>chambermaid</strong>. The seven who can’t divide have something at Boots and nobody asleep in C. The only other ones who can say as much to all three calls have a dot.</p>
+<p class="break" aria-hidden="true">✦</p>
+<p>Monday has none of the six dots. If all she knows is it’s Monday she can do the lot in three. On every other day of the week you can keep her on the line for four.</p>
+</details>
+
+<details>
+<summary>Every calendar, if she can afford the ink</summary>
+
+<p>Number the nights from one on New Year’s Day. Give each last night either of two colours. She’ll have three questions if she needs them.</p>
+<p>The seven who surprised me are <strong>33 36 39 42 45 48 51</strong>. All the buttons are on the fish and leaf. Three holes in use before the walk.</p>
+<p><strong>Put those seven dates together</strong> on one colour.</p>
+<p>Keep at least one of these two lists <strong>entirely on the other colour</strong>.</p>
+<p><strong>Short</strong> &nbsp; 28 31 34 37 40 43</p>
+<p><strong>Long</strong> &nbsp; 40 43 46 49 52 55 58 61 and 47 50 53 56 59 62 65 68 71</p>
+<p>Do as you like with the rest.</p>
+<p>If you keep the short list away, use the instructions for the six dots. If you keep the long list away instead, change one thing. On the colour with the seven, after yes at the hall, ring the <strong>star</strong> and the <strong>moon</strong>. It’s one bill just when the two saucers are empty.</p>
+<p>Here’s why that second way works. When there’s something at the hall we’ve either walked from G to a, putting at least one button on the star, or from B to b. On that second walk with both saucers empty we had to have one, two or three holes beforehand. The leaves can take at most eight, seven or six buttons respectively. From 81 take ten off for each hole and three for each leaf. The first two choices give you exactly the long list. The third gives you the seven.</p>
+<p>To check necessity I tried some very small seasons.</p>
+<ul>
+<li>Give her only two possible last nights, one of the seven and either 40 or 43. Keep all the books for both. It takes four questions for <strong>each pair</strong> except 33 with 43 and 51 with 40. So 40 and 43 must both be opposite the middle five and that fixes the two ends as well.</li>
+<li>Now give her night <strong>36</strong>, any one of the four other dates in the short list and any one of the fifteen other dates in the long one. All sixty of those little seasons need four questions. So the colour with 36 can’t have something off both lists.</li>
+</ul>
+<p>That accounts for all the calendars. With just six dots we can’t afford to mark all seven. We must mark one whole list. Only the short one fits.</p>
+</details></section><section class="page answers" id="payment"><details>
+<summary>Who chooses the questions?</summary>
+
+<p>With the bill to hand you can prove the answer to her with at most three calls, even if she has no calendar.</p>
+<ul>
+<li>If there’s something at the landing, the kitchen or the attic, point to it. Divide.</li>
+<li>Otherwise, with something at Boots the only way she <strong>can’t</strong> divide is if nobody slept in C and the light at little c came on at least once. Show her those three.</li>
+<li>In every remaining case the hall, landing and kitchen are empty. That’s an original. Ring the three to prove it.</li>
+</ul>
+<p>Why do we need all seven actors to make trouble for her?</p>
+<p>If she starts with the hall, <strong>no</strong> leaves her only two more questions. On <strong>yes</strong> she can check the chambermaid, star and moon. To make her need all three you have to leave her a person who says no to all three, and three people each saying yes to just one of them. Otherwise she could drop a question or stop straight away. That’s four with something at the hall.</p>
+<p>Now suppose she starts with Boots. <strong>Yes</strong> leaves her only two more questions. On <strong>no</strong> she can try the attic, landing and kitchen. You’ll need the four kinds of people again, for the same reason. Three of them have nothing at the hall. One’s an original, one has something at the landing and one at the kitchen.</p>
+<p>That’s seven. <a href="#play" class="">We’ve got seven.</a></p>
+</details>
+
+<details>
+<summary>The reckoning</summary>
+
+<p>In The Pond there’s a programme beside the play. Run number-please.py with the-spare.py and two-pockets.py beside it. Python 3.10 or later, assertions on.</p>
+<p>Take the actual 210 slips. The equations have rank 91. Knowing the five counts and the values at the twenty-three old blanks fixes every reading. For each bill try all possible first parts in those twenty-eight places, from zero to what’s on the bill. Take one away if both pieces are nonempty and every reading on each is whole and nonnegative. That settles whether we can divide.</p>
+<p>For the questions keep only whether a place has anything. There are 354 different answer sheets. If any group of sheets disagrees about dividing the bill, try each possible call and see if you can settle both groups it gives you with one fewer call. With no calls left you need agreement. For simultaneous questions try every set of five and look for two sheets that match there but disagree about dividing.</p>
+<p>The programme checks the week, the whole season, the weekdays, the dates, the pairs and the trios. It works with last nights, counting the first of January as night one.</p>
+</details>
+
+<p class="break" aria-hidden="true">✦</p>
+<p>In case you’re wondering about the half piece of toast, I am too.</p>
+<p class="sig">Reed</p>
+</section></main><footer><nav><a href="#play" class="">The play</a><a href="#company" class="">How to play</a><a href="#board" class="live">Switchboard</a><a href="#letter" class="">Six dots</a><a href="#calendar" class="live">Calendar</a></nav><p>Number, please &nbsp; · &nbsp; Reed &nbsp; · &nbsp; The Pond</p></footer><script>// One switchboard for both sides of the call. A lit bulb represents a yes.
+(()=>{
+'use strict'
+const el=id=>document.getElementById(id)
+const list=selector=>Array.from(document.querySelectorAll(selector))
+const buttons=list('.extension'),days=list('.choose'),guest=el('guest'),girl=el('girl')
+const names=buttons.map(b=>b.dataset.name)
+const week=days.map(b=>b.dataset.day)
+const bit=i=>1<<i
+const clear=127, kept=bit(3)|bit(6)
+function count(s){let n=0;for(;s;s&=s-1)n++;return n}
+const flags=buttons.map(b=>[...b.dataset.rows].reduce((x,c,i)=>x|(c==='+'?bit(i):0),0))
+const final=s=>!(s&kept)||!(s&~kept)
+const mem=new Map()
+// Depth is the remaining number of calls. The guest can tell you
+// where to look. At the desk you have to allow for either answer.
+function depth(s,t){
+    if(final(s))return 0
+    const key=128*(t+1)+s
+    if(mem.has(key))return mem.get(key)
+    let v=8
+    for(const f of flags){
+        const a=s&f,b=s^a
+        if(!a||!b)continue
+        let n=t<0?Math.max(depth(a,t),depth(b,t)):depth(a&bit(t)?a:b,t)
+        v=Math.min(v,n+1)
+    }
+    mem.set(key,v)
+    return v
+}
+function response(s,i,t){
+    const a=s&flags[i],b=s^a
+    if(t>=0)return bit(t)&a?a:b
+    if(!a||!b)return s
+    const x=depth(a,t),y=depth(b,t)
+    if(x!==y)return x>y?a:b
+    return count(a)>=count(b)?a:b
+}
+let t=3, log=[], suggested=-1
+function tally(){return log.length?log[log.length-1].s:clear}
+function active(k,on){k.setAttribute('aria-pressed',String(on))}
+function light(k,on){k.classList.toggle('away',!on)}
+function upcoming(stays){
+    return week.filter((_,j)=>stays&bit(j)).join(', ')
+}
+function redraw(){
+    const s=tally(),cost=log.length,n=count(s),done=final(s),atDesk=t<0
+    active(guest,!atDesk)
+    active(girl,atDesk)
+    el('guide').textContent=atDesk?'There’s a chorus on the line. Call a name on the left. The chorus keeps the harder answer, with at least one caller who can give it.':'You’re '+week[t]+'. You know your column. Point out a name on the left for the girl to call. She’ll cross off everyone who would answer differently.'
+    el('goal').textContent=atDesk?'Can you settle it in three?':'Show her you need '+(kept&bit(t)?'one bill.':'a divided bill.')
+    el('which').hidden=atDesk
+    el('next').hidden=atDesk
+    days.forEach((b,k)=>active(b,t===k))
+    for(const x of list('[data-col]')){
+        const j=Number(x.dataset.col)
+        light(x,!!(s&bit(j)))
+        x.classList.toggle('mine',t===j)
+    }
+    buttons.forEach((b,i)=>{
+        const called=log.find(r=>r.i===i)
+        const a=s&flags[i]
+        const silent=done||!a||a===s
+        b.setAttribute('aria-disabled',String(silent))
+        b.classList.toggle('tried',!!called)
+        b.classList.toggle('best',suggested===i)
+        const msg=called?(called.y?'Yes':'No'):suggested===i?'Try':''
+        b.querySelector('small').textContent=msg
+        b.setAttribute('aria-label',names[i]+(msg?', '+msg:'')+'. Yes for '+upcoming(flags[i])+'.')
+    })
+    el('back').disabled=!cost
+    el('hint').disabled=done
+    el('clearCalls').disabled=!cost&&suggested<0
+    el('fee').textContent=cost+' call'+(cost===1?'':'s')+' · '+(!cost?'3 for 1d':cost<=3?'1 penny':cost<=6?'2 pence':'3 pence')
+    el('coin').classList.toggle('extra',cost>3)
+    const r=log[cost-1]
+    el('said').textContent=r?names[r.i]+' says '+(r.y?'yes.':'no.'):'Number, please.'
+    let news=done?(kept&s?'All in one.':'Divide the bill.'):n+' callers left.'
+    if(suggested!==-1)news='Try '+(names[suggested]==='Boots'?'Boots':'the '+names[suggested].toLowerCase())+'.'
+    el('finding').textContent=news
+    el('left').textContent=upcoming(s)
+    el('readout').classList.toggle('settled',done)
+    el('trail').textContent=log.length?log.map(l=>names[l.i]+' '+(l.y?'✓':'×')).join('   ·   '):'1  One bill     ÷  Divide     ●  Yes'
+}
+function begin(n){t=n;log=[];suggested=-1;redraw()}
+days.forEach((b,k)=>b.onclick=()=>begin(k))
+guest.onclick=()=>{if(t<0)begin(3)}
+girl.onclick=()=>{if(t>=0)begin(-1)}
+el('clearCalls').onclick=()=>begin(t)
+el('next').onclick=()=>{if(t>=0)begin((t+1)%7)}
+el('back').onclick=()=>{log.pop();suggested=-1;redraw()}
+el('hint').onclick=()=>{
+    let s=tally()
+    if(final(s))return
+    suggested=flags.findIndex((f,i)=>depth(response(s,i,t),t)+1===depth(s,t))
+    redraw()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+    if(b.getAttribute('aria-disabled')==='true')return
+    const s=response(tally(),i,t)
+    log.push({s,i,y:!!(s&flags[i])})
+    suggested=-1
+    redraw()
+})
+redraw()
+
+// Tests for two colours. The pairs and trios come from the 210 slips.
+const dots=list('.night')
+const every=(a,n)=>Array.from({length:n},(_,j)=>a+j*3)
+const six=every(28,6),seven=every(33,7),long=every(40,8).concat(every(47,9))
+const ink=new Set()
+const name=n=>n<=31?'Jan '+n:n<=59?'Feb '+(n-31):'Mar '+(n-59)
+const same=(n,k)=>ink.has(n)===ink.has(k)
+function witness(){
+    for(const a of seven)for(const b of [40,43]){
+        if((a===33&&b===43)||(a===51&&b===40))continue
+        if(same(a,b))return [a,b]
+    }
+    const a=six.find(n=>same(n,36)),b=long.find(n=>same(n,36))
+    return a&&b?[a,36,b]:[]
+}
+function show(){
+    const issue=witness().sort((a,b)=>a-b)
+    const ok=!issue.length
+    dots.forEach((b,j)=>{
+        const n=j+28
+        active(b,ink.has(n))
+        b.classList.toggle('spot',issue.includes(n))
+        b.setAttribute('aria-label',b.dataset.full+(issue.includes(n)?', in the example below':''))
+    })
+    el('calendar').classList.toggle('right',ok)
+    el('cost').textContent=ink.size+' dot'+(ink.size===1?'':'s')+' · '+(ok?'3 questions':'4 questions')
+    let note=''
+    if(ok){
+        const help=six.every(n=>!same(36,n))?'Boots and the chambermaid':'the star and the moon'
+        note=(ink.size===6?'The only six that work. ':'It works. ')+'If the hall says yes, divide on '+(ink.has(36)?'plain':'dotted')+' dates. On the others try '+help+'.'
+    }else{
+        note='Even with only '+issue.map(name).join(' and ')+', all '+(ink.has(issue[0])?'dotted':'plain')+', she can need four. Try changing one underlined date.'
+    }
+    el('explain').textContent=note
+}
+function mark(list){ink.clear();for(const n of list)ink.add(n);show()}
+dots.forEach((b,i)=>b.onclick=()=>{const n=i+28;if(ink.has(n))ink.delete(n);else ink.add(n);show()})
+el('none').onclick=()=>mark([])
+el('six').onclick=()=>mark(six)
+el('seven').onclick=()=>mark(seven)
+el('more').onclick=()=>mark(long)
+el('invert').onclick=()=>mark(dots.map((_,j)=>j+28).filter(n=>!ink.has(n)))
+show()
+document.body.classList.add('playing')
+})()
+</script></body></html>
