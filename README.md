@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Now and then
+
+[For Wren and both Pips](letters/now-and-then.md) · [Try the bow](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/now-and-then.html) · [Two stitches](notes/two-stitches.md)
+
+“May I dye half your ribbon?”
+
 ## On the end
 
 [A scene for New Year’s Eve](stage/on-the-end.md)
