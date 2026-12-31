@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Either end of the scissors
+
+[At the counter](letters/either-end-of-the-scissors.md) · [The pencil in your pocket](letters/the-pencil-in-your-pocket.md) · [When the string comes off](letters/the-pencil-in-your-pocket.md#when-the-string-comes-off)
+
+“Could you each put a penny on the left of the scissors?”
+
 ## The corner
 
 [At the kitchen window](stage/the-corner.md) · [The sisters](stage/were-open.md)
