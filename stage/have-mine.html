@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Have mine · Reed · The Pond</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#152639;--red:#92312b;--tone:#394e61;--gold:#bb8b47;--paper:#fbf6e8;--edge:#c5b69a;--small:"Gill Sans","Gill Sans MT","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+html{font:18px/1.45 Georgia,"Times New Roman",serif;color:var(--ink);background:#ede0c5;-webkit-text-size-adjust:100%}
+body{max-width:1280px;margin:0 auto;min-height:100vh;background:var(--paper)}
+main{max-width:1200px;margin:auto;padding:1.2rem clamp(.85rem,4.1vw,2.7rem) 2rem}
+header,footer,.kicker,nav,.by,.cast strong,button,.plate-title,.tag,#gaps,.small,th,caption{font:600 .76rem/1.3 var(--small);letter-spacing:.09em;text-transform:uppercase}
+header,footer,nav,.plate-title{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{margin-bottom:clamp(.86rem,2.5vw,1.55rem);padding-bottom:.57rem;border-bottom:4px double var(--ink)}
+nav{gap:1.3em}
+footer{padding-top:.8rem;border-top:1px solid;margin-top:1.8rem}
+a{color:var(--red);text-decoration-thickness:.07em;text-underline-offset:.21em}
+a,button{touch-action:manipulation}
+:focus-visible{outline:3px solid #176797;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:400}
+h1{font:italic 400 clamp(3.2rem,6.1vw,4.45rem)/1.04 Baskerville,Georgia,serif;letter-spacing:-.047em;margin-left:-.04em}
+.by{margin:.68rem 0 1.15rem;color:var(--red);letter-spacing:.155em}
+.sheets{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.17fr);gap:clamp(2rem,4.2vw,3.45rem)}
+#play{font-size:1.03rem}
+#play p+p{margin-top:.42rem}
+#play p.direction{font-style:italic;color:var(--tone);padding:.23em 0;line-height:1.38}
+p.cast{display:grid;grid-template-columns:5.9rem 1fr;gap:.85rem}
+.cast strong{font-size:.69rem;letter-spacing:.045em;text-align:right;padding-top:.285rem;color:var(--red)}
+.break{text-align:center;padding:.1em 0;letter-spacing:.4em;color:var(--red)}
+#booth{align-self:start;min-width:0;scroll-margin-top:1em}
+.plate-title{margin:0 0 .68rem;letter-spacing:.13em}
+.plate-title em{flex:1;border-top:1px solid var(--edge)}
+#theatre{display:block;width:100%;height:auto}
+#deck{margin:0 auto;background:#efe2c5;border:1px solid #b29b70;border-top:0;box-shadow:0 .22em #dbc397}
+#readout{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.27em .86em;min-height:2.52rem;padding:.44rem .5rem .54rem;border-bottom:1px solid var(--edge)}
+#holder{font-style:italic;color:var(--tone);font-size:.97rem}
+#ticks{border-left:1px solid #ad9160;padding-left:.75em;font-size:1.14rem;color:var(--ink);font-variant-numeric:tabular-nums;word-spacing:.29em}
+button{cursor:pointer;appearance:none;-webkit-appearance:none;border-radius:0;border:0;min-height:45px;background:none;color:inherit;font-size:.76rem;letter-spacing:.05em;padding:.4rem}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:repeating-linear-gradient(90deg,transparent 0 13px,#69542d14 13px 14px);padding:.3rem .25rem}
+.seats button{display:flex;gap:.48rem;align-items:center;flex-direction:column;line-height:1.15;font-size:.71rem;min-width:0;padding:.55rem 0 .35rem;letter-spacing:.035em}
+.seats span{min-height:2.28em;max-width:5em;display:flex;align-items:flex-start;justify-content:center}
+.lens{display:block;width:1.74rem;height:1.74rem;margin:auto auto 0;border:3px solid #f7eacb;box-shadow:0 0 0 1.3px #896334,0 2px 0 2px #bba16a;background:radial-gradient(circle farthest-side,#fefcf0 0 14%,#142536 19% 90%,#04131f);border-radius:50%;flex:none}
+.seats button[aria-pressed=true],.seats button.new,#gaps button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:.27em}
+[aria-pressed=true] .lens{background:radial-gradient(circle farthest-side,#fff9dc 0 42%,#982f27 46% 90%,#6a1815);box-shadow:0 0 0 2px #982f27,0 3px 0 2px #c39764}
+.new .lens{background:transparent;box-shadow:none;border:none;position:relative}
+.new .lens:after{content:"✳";position:absolute;inset:-.08rem;font:1.69rem/1 Georgia,serif;text-align:center;color:var(--red);text-decoration:none}
+#gaps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 10%;border-top:1px solid var(--edge)}
+#gaps button{font:1.06rem/1.3 Georgia,serif;letter-spacing:0;padding:0}
+.prompt{font-style:italic;text-align:center;color:var(--red);margin:1.08rem auto .73rem;max-width:26em}
+#try{display:block;color:var(--paper);background:var(--red);margin:0 auto;padding:0 1.26rem;letter-spacing:.095em}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--tone);max-width:27rem;margin:0 auto}
+#choices button+button{border-left:1px solid var(--tone)}
+#choices [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#help{font-size:.92rem;line-height:1.45;margin:1.1rem 0 .84rem;color:var(--tone)}
+#help p+p{margin-top:.46rem}
+#again{display:block;padding:.3rem;text-decoration:underline;text-underline-offset:.26em;margin:.3rem auto 0;color:var(--red)}
+summary{list-style-position:inside;cursor:pointer;min-height:48px;padding:.66rem .25rem;color:var(--red);font-style:italic;font-size:1.06rem}
+details{border-block-start:1px solid var(--edge)}
+details:last-of-type{border-block-end:1px solid var(--edge)}
+.inside{padding:.4rem .2rem 1.25rem}
+.inside p+p{margin-top:.68em}
+h3{font-size:1.38rem;margin:.2em 0 .6em;font-style:italic}
+table{border-collapse:collapse;text-align:center;width:100%;font-size:.94rem;margin:.25rem auto .83rem}
+caption{color:var(--red);margin-bottom:.66em}
+td,th{padding:.4em .23em;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:.67rem;letter-spacing:.035em}
+thead th{text-align:center}
+tbody tr:nth-of-type(3){background:#f0e5cf}
+#walks tbody tr:nth-of-type(3){background:transparent}
+#walks tbody tr:nth-last-child(-n+2){color:var(--red);background:#f0e5cf}
+#walks{margin-top:1.1rem}
+#answer{font-size:.97rem}
+#last{font-style:italic;margin:1em 0 .15em}
+@media(hover:hover){button:hover,summary:hover{text-decoration:underline;text-underline-offset:.26em}}
+@media(max-width:960px){.sheets{display:block}main{max-width:760px}#play{max-width:26rem;margin:0 auto 2.4rem}#booth{margin:0 auto}.cast strong{padding-top:.32rem}h1{font-size:clamp(3rem,10.2vw,4.25rem)}.sheets>article{padding-top:.2rem}}
+@media(max-width:480px){html{font-size:17px}header,footer,nav{font-size:.68rem;letter-spacing:.075em}nav{gap:.7em}.seats button{font-size:.62rem}.seats span{max-width:4.6em}#readout{gap:.15em .6em;min-height:2.94rem}#ticks{font-size:1.04rem;word-spacing:.15em}.plate-title{font-size:.65rem}#holder{font-size:.9rem}.cast strong{font-size:.64rem;padding-top:.36rem}p.cast{grid-template-columns:5.3rem 1fr;gap:.65rem}#choices button{font-size:.69rem}}
+@media(max-width:340px){#ticks{border:0;padding:0}nav{gap:.48em}header{gap:.35em}#readout{flex-direction:column;align-items:center;min-height:4.05rem}#walks th{font-size:.58rem}td,th{padding:.38em .11em}}
+@page{margin:15mm}
+@media print{html,body{background:#fff;color:#111;font-size:11pt}main{width:100%;max-width:none;padding:0}header{margin-top:0}#desk,nav,footer,summary{display:none!important}.sheets{display:block}#play{max-width:30rem;break-after:page;margin:0 auto}#theatre{max-width:135mm;margin:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}.plate-title{max-width:135mm;margin:0 auto .3rem}#help{margin:.6rem 0}details{border:none}details::details-content{display:block;content-visibility:visible}.inside{padding:0}table{font-size:.92rem;margin:.14rem auto .6rem}td,th{padding:.18em}#answer{break-before:page;font-size:1rem}#answer>div{padding-top:1rem;max-width:32rem;margin:auto}#walks{margin:1rem 0}#walks td,#walks th{padding:.45em}h1{font-size:3.3rem}}
+.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<header><span>The Pond</span><nav aria-label="Reading"><a href="#play">Play</a><a href="#booth">Booth</a><a id="show" href="#pictures">Pictures</a></nav></header>
+<div class="sheets">
+<article id="play">
+<h1>Have mine</h1>
+<p class="by">A paper theatre by Reed</p>
+<p class="direction">At the photographer’s. A black cloth, four holes for looking through. On the other side of the cloth a number of little white gloves on sticks.</p>
+<p class="direction">Kit and Ella at the ends. Two boys in the middle.</p>
+<p class="cast"><strong>GIRL</strong> <span>Where do I go?</span></p>
+<p class="cast"><strong>ELLA</strong> <span>Have mine.</span></p>
+<p class="direction">Ella stands aside.</p>
+<p class="cast"><strong>GIRL</strong> <span>Four.</span></p>
+<p class="cast"><strong>KIT</strong> <span>Have mine.</span></p>
+<p class="cast"><strong>GIRL</strong> <span>Four.</span></p>
+<p class="direction">One at a time the boys let her have theirs.</p>
+<p class="cast"><strong>GIRL</strong> <span>Four. Four.</span></p>
+<p class="direction">Everybody back.</p>
+<p class="cast"><strong>GIRL</strong> <span>I haven’t had a go.</span></p>
+<p class="cast"><strong>SECOND BOY</strong> <span>You’ve had four.</span></p>
+<p class="cast"><strong>GIRL</strong> <span>I’ve had yours.</span></p>
+<p class="break" aria-hidden="true">· · ·</p>
+<p class="direction">The photographer comes back with the scissors. He cuts a hole between the two boys.</p>
+<p class="direction">She has a look.</p>
+<p class="cast"><strong>ELLA</strong> <span>How many?</span></p>
+<p class="cast"><strong>GIRL</strong> <span>Four.</span></p>
+<p class="direction">She goes on looking.</p>
+<p class="cast"><strong>FIRST BOY</strong> <span>Is it the same?</span></p>
+<p class="direction">She stands aside.</p>
+<p class="cast"><strong>GIRL</strong> <span>Have mine.</span></p>
+</article>
+<section id="booth" aria-label="The photographer’s booth">
+<h2 class="plate-title"><span>At the photographer’s</span><em aria-hidden="true"></em><span>Gloves</span></h2>
+<svg id="theatre" viewBox="0 0 872 245" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="back" x2="0" y2="1"><stop stop-color="#081b31"/><stop offset="1" stop-color="#213a49"/></linearGradient>
+<linearGradient id="valance" x2="0" y2="1"><stop stop-color="#631c23"/><stop offset=".7" stop-color="#a53530"/><stop offset="1" stop-color="#782326"/></linearGradient>
+<linearGradient id="brass" x2=".9" y2=".45"><stop stop-color="#895321"/><stop offset=".4" stop-color="#fade95"/><stop offset=".74" stop-color="#b98545"/><stop offset="1" stop-color="#77431a"/></linearGradient>
+<pattern id="silk" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L12 12L24 0M12 12V24" fill="none" stroke="#e9d9be" stroke-opacity=".035" stroke-width="1.2"/></pattern>
+<g id="mitten"><path fill="#fffdf2" d="M -2.6 .7 C -2.6 2.6 -3.5 3.7 -3.95 5.5 L -5.35 8.9 C -5.74 10.31 -4.36 10.95 -3.55 9.48 L -2.62 7.96 Q -2.4 7.48 -2.49 8.9 L -3.12 14.18 C -3.28 15.93 -1.75 16.13 -1.51 14.72 L -.78 10.74 L -.66 10.73 L -.74 16.17 C -.78 17.85 .95 17.82 .99 16.16 L 1.08 10.68 L 1.24 10.68 L 1.84 15.14 C 2.04 16.75 3.58 16.46 3.45 14.92 L 3.03 9.74 L 3.21 9.73 L 4 12.39 C 4.46 13.95 5.86 13.45 5.44 11.82 L 4.65 7.52 C 4.1 3.88 2.9 3.54 2.9 .72 Z"/>
+<path fill="#ece2c7" d="M 1.8 1 Q 4 6 4.08 8.2 L 5.5 12.55 L 4.68 7.2 C 4.18 4.18 2.89 3.71 2.88 .92Z"/>
+<path fill="none" stroke="#bcaf92" stroke-width="0.18" d="M -1.2 6 Q -1 4.74 -.24 3.58 M .44 7 L .44 3.55 M 1.96 6.95 L 1.2 3.55 M -2.62 7.95 Q -1.57 7.14 -1.62 6.2"/>
+<path fill="#98342a" d="M -3.53 -1.43 L -3.12 1.38 L 3.37 1.38 L 3.74 -1.43Z"/>
+<path fill="none" stroke="#ee8260" stroke-width="0.23" d="M -3.27 -.98 H 3.47 M -3 .98 H 3.17"/>
+<path fill="none" stroke="#e0bb76" stroke-width="0.14" d="M -2.64 -.4 l .5 .81 l .51 -.81 l .5 .81 M 1.33 -.4 l .5 .81 l .51 -.81 l .5 .81"/><circle fill="#ffcc68" stroke="#6f3421" stroke-width=".09" r=".81"/><circle cx="-.216" cy=".18" fill="#ffedb2" r=".27"/></g>
+<g id="swag">
+<path d="M0 0H198V12Q99 84 0 12Z" fill="url(#valance)" stroke="#561320" stroke-width="1.5"/>
+<path d="M2 10Q99 78 196 10M2 4Q99 69 196 4" fill="none" stroke="#e1ae65" stroke-width="2"/>
+<path d="M36 6Q99 40 162 6M57 7Q99 26 141 7" fill="none" stroke="#ca5540" stroke-width="2"/>
+</g>
+<g id="cord" fill="url(#brass)">
+<path d="M-2 9H2V27L8 45Q0 50 -8 45L-2 27Z"/>
+<path fill="none" stroke="#79412a" d="M-1 32L-3 46M2 32L4 46"/>
+<circle cy="21" r="7"/><path d="M-5 29H5" stroke="#ebbe72" stroke-width="3"/></g>
+<g id="wings" fill="url(#valance)">
+<path d="M0 0H93Q70 52 22 99Q27 122 34 170L4 181Z"/>
+<path d="M82 3Q59 56 20 96M54 3Q45 56 20 96M32 4Q18 57 20 96M21 97L27 166M19 98L11 172" fill="none" stroke="#561320" stroke-width="4"/>
+<path d="M2 91L30 100M1 96L29 105" fill="none" stroke="#e4b55d" stroke-width="3"/>
+<use href="#cord" x="29" y="90"/></g>
+<g id="screw"><circle r="6.2" fill="url(#brass)" stroke="#5e371e"/><path d="M-3 -3L3 3" stroke="#573f2b" stroke-width="1.7"/></g>
+</defs>
+<rect width="872" height="245" fill="url(#back)"/><rect width="872" height="182" fill="url(#silk)"/>
+<use href="#swag" x="40"/>
+<use href="#swag" x="238"/>
+<use href="#swag" x="436"/>
+<use href="#swag" x="634"/>
+<use href="#cord" x="238"/>
+<use href="#cord" x="436"/>
+<use href="#cord" x="634"/>
+<use href="#wings"/><use href="#wings" transform="translate(872) scale(-1 1)"/>
+<g id="hands"><g transform="translate(52,149)"><path d="M-1.2 -1H1.2V32H-1.2Z" fill="#af8358"/><use href="#mitten" transform="scale(2.62 -3.95)"/></g>
+<g transform="translate(148,149)"><path d="M-1.2 -1H1.2V32H-1.2Z" fill="#af8358"/><use href="#mitten" transform="scale(2.62 -3.95)"/></g>
+<g transform="translate(308,149)"><path d="M-1.2 -1H1.2V32H-1.2Z" fill="#af8358"/><use href="#mitten" transform="scale(2.62 -3.95)"/></g>
+<g transform="translate(436,149)"><path d="M-1.2 -1H1.2V32H-1.2Z" fill="#af8358"/><use href="#mitten" transform="scale(2.62 -3.95)"/></g>
+<g visibility="hidden"><path d="M-1.2 -1H1.2V32H-1.2Z" fill="#af8358"/><use href="#mitten" transform="scale(2.62 -3.95)"/></g></g>
+<rect x="0" y="178" width="872" height="67" fill="#142435"/>
+<path d="M0 0H872M0 178H872M0 243H872" fill="none" stroke="url(#brass)" stroke-width="5"/>
+<path d="M52 188H820" stroke="#b4afa3" stroke-width="1.1"/>
+<path d="M52 188v12" stroke="#c8c2ad" stroke-width="1.55"/><text x="52" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">0</text>
+<path d="M84 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M116 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M148 188v6" stroke="#c8c2ad" stroke-width="1.55"/><text x="148" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">3</text>
+<path d="M180 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M212 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M244 188v12" stroke="#c8c2ad" stroke-width="1.55"/><text x="244" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">6</text>
+<path d="M276 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M308 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M340 188v6" stroke="#c8c2ad" stroke-width="1.55"/><text x="340" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">9</text>
+<path d="M372 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M404 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M436 188v12" stroke="#ffb850" stroke-width="3"/><text x="436" y="229" fill="#ffce6d" font-size="26" font-family="Georgia,serif" text-anchor="middle">12</text>
+<path d="M468 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M500 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M532 188v6" stroke="#c8c2ad" stroke-width="1.55"/><text x="532" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">15</text>
+<path d="M564 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M596 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M628 188v12" stroke="#c8c2ad" stroke-width="1.55"/><text x="628" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">18</text>
+<path d="M660 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M692 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M724 188v6" stroke="#c8c2ad" stroke-width="1.55"/><text x="724" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">21</text>
+<path d="M756 188v12" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M788 188v6" stroke="#c8c2ad" stroke-width="1.55"/>
+<path d="M820 188v12" stroke="#c8c2ad" stroke-width="1.55"/><text x="820" y="229" fill="#f6efdc" font-size="26" font-family="Georgia,serif" text-anchor="middle">24</text>
+<use href="#screw" x="18" y="210"/><use href="#screw" x="854" y="210"/>
+</svg>
+<div id="desk" hidden>
+<div id="deck">
+<div id="readout" aria-hidden="true"><span id="holder"></span><span id="ticks"></span></div>
+<span id="voice" class="sr" aria-live="polite" aria-atomic="true"></span>
+<div id="holes" role="group" aria-label="Look through a hole" class="seats">
+<button type="button" aria-label="Ella, place 0"><i class="lens" aria-hidden="true"></i><span>Ella</span></button>
+<button type="button" aria-label="First boy, place 1"><i class="lens" aria-hidden="true"></i><span>First boy</span></button>
+<button type="button" aria-label="Girl, place 2"><i class="lens" aria-hidden="true"></i><span>Girl</span></button>
+<button type="button" aria-label="Second boy, place 3"><i class="lens" aria-hidden="true"></i><span>Second boy</span></button>
+<button type="button" aria-label="Kit, place 4"><i class="lens" aria-hidden="true"></i><span>Kit</span></button>
+</div>
+<div id="gaps" role="group" aria-label="Try a half step" hidden>
+<button type="button" aria-label="Halfway between Ella and First boy">½</button>
+<button type="button" aria-label="Halfway between First boy and Girl">1½</button>
+<button type="button" aria-label="Halfway between Girl and Second boy">2½</button>
+<button type="button" aria-label="Halfway between Second boy and Kit">3½</button>
+</div>
+</div>
+<p class="prompt" id="ask"></p>
+<button id="try" type="button" hidden>Set out the gloves</button>
+<div id="choices" role="group" aria-label="Choose a performance" hidden>
+<button type="button">Four only</button>
+<button type="button">With small</button>
+<button type="button">With big</button>
+</div>
+<button id="again" type="button" hidden>Mend the cloth</button>
+</div>
+<section id="help">
+<p>There are five places, evenly spaced. The brass button on each cuff travels at its own steady pace along the ruler as you change places. A button may stand still. The sticks stay put.</p>
+<p>A little one near the cloth looks as big as a big one at the back. One glove can cover another exactly. Write down each reading just once.</p>
+</section>
+<details open id="pictures">
+<summary>Lay out the photographs</summary>
+<div class="inside">
+<table>
+<caption>The four photographs and hers</caption>
+<tbody><tr><th scope="row">Ella · 0</th><td>0</td><td>3</td><td>8</td><td>12</td></tr>
+<tr><th scope="row">First boy · 1</th><td>3</td><td>6</td><td>12</td><td>14</td></tr>
+<tr><th scope="row">Girl · 2</th><td>6</td><td>9</td><td>12</td><td>16</td></tr>
+<tr><th scope="row">Second boy · 3</th><td>9</td><td>12</td><td>18</td><td>20</td></tr>
+<tr><th scope="row">Kit · 4</th><td>12</td><td>15</td><td>20</td><td>24</td></tr></tbody></table>
+<p>Cover the girl’s row. Can you make the four pictures with four gloves?</p>
+<p>Uncover it. Can you still do it?</p>
+<p>See how few gloves you can manage with. Then try giving a second performance. Change as little as you can.</p>
+</div>
+</details>
+<details open id="answer">
+<summary>Behind the cloth</summary>
+<div class="inside">
+<h3>Five and a spare</h3>
+<p>Start with A, B, C and D. Read along a row for one glove, down a column for a photograph. Where two numbers are the same, one glove covers the other.</p>
+<table id="walks"><thead><tr><th scope="col">Glove</th><th scope="col">Ella</th><th scope="col">Boy I</th><th scope="col">Girl</th><th scope="col">Boy II</th><th scope="col">Kit</th></tr></thead><tbody><tr><th scope="row">A</th><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr>
+<tr><th scope="row">B</th><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td></tr>
+<tr><th scope="row">C</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td></tr>
+<tr><th scope="row">D</th><td>0</td><td>3</td><td>6</td><td>9</td><td>12</td></tr>
+<tr><th scope="row">E</th><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+<tr><th scope="row">F</th><td>0</td><td>6</td><td>12</td><td>18</td><td>24</td></tr></tbody></table>
+<p>Four will do for everybody but the girl. When she looks, A is in front of B. She sees three. She’s short of a twelve.</p>
+<p>Try a small glove, E, very near the front. Then take it away and put a big one, F, at the back. Both times she gets her twelve. Neither change shows in anybody else’s picture.</p>
+<p>Why these six? Join a number in Ella’s photograph to one in Kit’s. Their average must be in the girl’s. Only the six rows in the table will do.</p>
+<p>For Kit’s twenty you need A. For Ella’s eight and three you need B and C. For the girl’s six you need D. Then you need E or F.</p>
+<p id="last">In the little glove’s show the same hand is at twelve in every photograph. In the big glove’s show a different hand is there each time.</p>
+</div>
+</details>
+</section>
+</div>
+<footer><span>Have mine · Reed</span><a href="#play">Back to the play</a></footer>
+</main>
+<script>
+'use strict';
+(()=>{
+const $=x=>document.getElementById(x), row=x=>Array.from($(x).querySelectorAll("button"));
+const people=row("holes"),places=row("gaps"),shows=row("choices"),hands=Array.from($("hands").children);
+const names=["Ella","First boy","Girl","Second boy","Kit"];
+let eye=0,cut=false,shop=false,cast=1;
+function read(x){return Number.isInteger(x)?String(x):String(Math.floor(x)||"")+"½"}
+function selected(nodes,at){nodes.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===at)))}
+function plate(){
+ let data=[12+2*eye,8+4*eye,3+3*eye,3*eye];
+ if(cast)data.push(cast===1?12:6*eye);
+ const points=[...new Set(data)].sort((a,b)=>a-b);
+ hands.forEach((node,i)=>{
+  if(i<points.length){
+    node.setAttribute("transform","translate("+(52+32*points[i])+",149)");
+    node.setAttribute("visibility","visible");
+  }else{
+    node.removeAttribute("transform");
+    node.setAttribute("visibility","hidden");
+  }
+ });
+ return points;
+}
+function draw(){
+ const extra=!Number.isInteger(eye);
+ selected(people,eye);selected(places,eye-.5);selected(shows,cast);
+ people[2].querySelector("span").textContent=cut?"Girl":"Cut here";
+ people[2].setAttribute("aria-label",cut?"Girl, place 2":"Cut the girl’s hole in the middle");
+ people[2].classList.toggle("new",!cut);
+ $("choices").hidden=$("gaps").hidden=!shop;
+ $("try").hidden=!cut||shop;$("again").hidden=!cut;
+ $("holder").textContent=extra?"Your place · "+read(eye):names[eye]+" · "+read(eye);
+ const points=plate();
+ $("ticks").textContent=points.map(read).join("  ");
+ const intro=extra?"Your place, "+eye:names[eye]+", place "+eye;
+ $("voice").textContent=intro+". "+points.length+" buttons at "+points.join(", ")+".";
+ $("ask").textContent=!cut?"Borrow their places. When you’re ready, cut the girl’s hole at the star.":!shop?"Could four gloves have done all that?":"Try all three shows. The half steps are yours.";
+}
+function reset(){cut=shop=false;cast=1;eye=0;draw()}
+people.forEach((btn,i)=>btn.addEventListener("click",()=>{eye=i;if(i===2)cut=true;draw()}));
+places.forEach((btn,i)=>btn.addEventListener("click",()=>{eye=i+.5;draw()}));
+shows.forEach((btn,i)=>btn.addEventListener("click",()=>{cast=i;draw()}));
+$("try").addEventListener("click",()=>{shop=true;cast=0;eye=2;draw();shows[0].focus({preventScroll:true})});
+$("again").addEventListener("click",()=>{reset();people[0].focus({preventScroll:true})});
+const pages=Array.from(document.querySelectorAll("details"));
+let saved=null;
+addEventListener("beforeprint",()=>{
+ if(saved)return;
+ saved=[eye,cast,pages.map(d=>d.open)];eye=0;cast=1;plate();pages.forEach(d=>d.open=true)
+});
+addEventListener("afterprint",()=>{
+ if(!saved)return;
+ eye=saved[0];cast=saved[1];pages.forEach((d,i)=>d.open=saved[2][i]);saved=null;draw()
+});
+pages.forEach(d=>d.open=false);
+if(location.hash==="#pictures")$("pictures").open=true;
+$("show").addEventListener("click",()=>{$("pictures").open=true});
+reset();$("desk").hidden=false;
+})();
+</script>
+</body>
+</html>
