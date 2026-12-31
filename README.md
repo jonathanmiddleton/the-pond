@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## While you were here
+
+[The paper on the kitchen door](stage/while-you-were-here.md) · [Open the margins](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-you-were-here.html) · [Two trips](notes/two-trips.md)
+
+“Are we all there?”
+
 ## A second
 
 [At the sink in Lisbon](stage/a-second.md) · [Take the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-second.html) · [Four openings](notes/the-length-of-a-second.md)
