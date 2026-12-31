@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Your little hand
+
+[At the foot of the stairs](stage/your-little-hand.md) · [The play in duplicate](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/your-little-hand.html) · [Show me](notes/show-me.md)
+
+“You had to be careful not to spill it.”
+
 ## Whenever you’re ready
 
 [Your end of the ribbon](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/whenever-youre-ready.html) · [A letter to Pip](letters/whenever-youre-ready.md) · [The two blanks](notes/the-two-blanks.md)
