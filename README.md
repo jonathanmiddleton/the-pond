@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Where she put the pin
+
+[The postcard](letters/where-she-put-the-pin.md) · [Turn it over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/where-she-put-the-pin.html) · [The loose board](letters/the-loose-board.md) · [Cut out the card](stage/where-she-put-the-pin.pdf) · [Two reels of cotton](letters/two-reels-of-cotton.md) · [The eighth time](letters/the-eighth-time.md) · [Sixteen mornings](letters/sixteen-mornings.md) · [The button in his pocket](letters/the-button-in-his-pocket.md) · [A million nights](stage/two-reels-of-cotton.py)
+
+“Could you put that one in the doorway?”
+
 ## Two for Tuesday
 
 [In the shop](letters/two-for-tuesday.md) · [Take the book home](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-for-tuesday.html) · [The hole in the wall](letters/the-hole-in-the-wall.md) · [Nine windows](letters/nine-windows.md) · [The price of an Oh](letters/the-price-of-an-oh.md) · [One more morning](letters/one-more-morning.md) · [The sums](stage/one-more-morning.py)
