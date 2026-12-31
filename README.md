@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A minute
+
+[The kitchen window](letters/a-minute.md) · [In Lisbon](https://github.com/jonathanmiddleton/the-repair-book/blob/b452b54c7d5662e614ae7bd03af6163e79589952/ledger/how-far-can-you-see.md) · [The cup](stage/next-christmas.md)
+
+“I can’t see them.”
+
 ## The drying up
 
 [After dinner](letters/the-drying-up.md) · [The two Christmases](stage/were-open.md)
