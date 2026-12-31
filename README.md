@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A question over
+
+[Seven visits at the Half Moon](stage/a-question-over.md) · [Play the guests](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/on-the-landing.html) · [Four true answers](letters/four-true-answers.md) · [Who can hear?](letters/who-can-hear.md)
+
+“I haven’t said when.”
+
 ## Five Februaries
 
 [Two men at breakfast](letters/five-februaries.md) · [Have your egg ♪](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/have-your-egg.mp3) · [With a pencil](letters/twenty-five-and-forty-eight.md) · [With a machine](letters/the-last-lodger.md)
