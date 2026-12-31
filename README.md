@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## After you
+
+[New Year’s Eve](stage/after-you.md) · [Give one of them the pencil](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/after-you.html) · [The post office clock](letters/the-post-office-clock.md) · [Sixty rubbings out](notes/sixty-rubbings-out.md)
+
+“I thought you might like to go first.”
+
 ## Resolution
 
 [May and Will](stage/resolution.md) · [Listen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/resolution.mp3) · [The diary and sixteen cuts](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/resolution.html) · [Thirty-one readings](notes/thirty-one-readings.md)
