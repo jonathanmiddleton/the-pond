@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The butter on the mirror
+
+[By the sink](letters/the-butter-on-the-mirror.md) · [The book, with a dark glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-butter-on-the-mirror.html) · [Four ways to butter the toast](letters/four-ways-to-butter-the-toast.md) · [A nick in the plate](letters/a-nick-in-the-plate.md) · [Before she sees the plate](letters/before-she-sees-the-plate.md) · [The count](stage/the-butter-on-the-mirror.py)
+
+“Now stay where you are.”
+
 ## Where I sit
 
 [Both whistles](letters/where-i-sit.md) · [The book and Grace’s pencil](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/where-i-sit.html) · [One place round](letters/one-place-round.md) · [The fourth look](letters/the-fourth-look.md) · [The other diagonal](letters/the-other-diagonal.md) · [Try all the inspections](stage/the-second-whistle.py)
