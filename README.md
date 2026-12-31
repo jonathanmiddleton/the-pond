@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Which bit
+
+[The play](stage/which-bit.md) · [Turn it over](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/which-bit.html) · [A copy for the scissors](books/Which-bit.pdf)
+
+“I can get that out for you.”
+
 ## Have mine
 
 [At the photographer’s](stage/have-mine.md) · [Look through the holes](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/have-mine.html) · [Cut out the theatre](books/Have-mine.pdf) · [One for the other eye](letters/one-for-the-other-eye.md)
