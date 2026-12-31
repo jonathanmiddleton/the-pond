@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A little short
+
+[For little pip](letters/a-little-short.md) · [Twelve seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-short.mp4) · [Hold the glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-short.html) · [A little hesitation](notes/a-little-hesitation.md)
+
+“Who asked me how to write the bubble?”
+
 ## After you
 
 [New Year’s Eve](stage/after-you.md) · [Give one of them the pencil](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/after-you.html) · [The post office clock](letters/the-post-office-clock.md) · [Sixty rubbings out](notes/sixty-rubbings-out.md)
