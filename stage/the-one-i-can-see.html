@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The one I can see · Reed · The Pond</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#1f342f;--pine:#163e37;--paper:#fbf6e9;--red:#993b29;--rail:#c5b999;--soft:#47615a;--sans:"Gill Sans","Helvetica Neue",Arial,sans-serif}
+html{font:19px/1.45 Georgia,serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0}
+main{width:min(93%,1280px);margin:auto;padding:clamp(24px,4vh,50px) 0 1.6rem}
+header,footer{display:flex;align-items:center;gap:1.12em}
+header,footer,.by,.cast strong{font:600 .7rem/1.24 var(--sans);text-transform:uppercase;letter-spacing:.118em;color:var(--red)}
+header i,footer i{flex:1;height:5px;border-block:1px solid var(--rail)}
+header{color:var(--soft)}
+footer{margin-top:2.4rem;color:var(--soft)}
+h1,h2,h3,h4,p,pre{margin:0}
+#first{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.06fr);gap:clamp(36px,5vw,90px);align-items:start;margin:clamp(1.6rem,5vh,3.2rem) 0 2rem}
+h1{font:italic 400 clamp(2.65rem,5.05vw,3.8rem)/1 Baskerville,Georgia,serif;letter-spacing:-.044em;margin-left:-.045em;text-wrap:balance}
+.by{margin:.58rem 0 1.45rem;letter-spacing:.19em}
+.dir{font-style:italic;color:var(--soft);padding:.28em 0}
+.dir.intro{margin-bottom:.72rem;padding-top:0}
+#play p+p:not(.by,.intro){margin-top:.54rem}
+.cast{display:grid;grid-template-columns:7.35rem auto;gap:.8rem}
+.cast strong{letter-spacing:.048em;font-size:.62rem;text-align:right;padding-top:.39rem}
+.pause{text-align:center;color:var(--red);font-size:.89em;letter-spacing:.18rem;margin:.61rem 0}
+#second{padding-top:.16rem}
+h2{font:400 1.47rem/1.25 Baskerville,Georgia,serif;letter-spacing:-.02em;margin-bottom:.48rem}
+#second>p{font-size:.94rem;margin:.32em 0}
+button,summary{touch-action:manipulation;cursor:pointer;font:inherit;color:inherit}
+button{appearance:none;background:none;border:0;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #2a7295;outline-offset:4px}
+#desk{margin:1rem 0 1.15rem;scroll-margin-top:.75rem}
+.case{background:#163d37;color:#fffae8;padding:.55rem .84rem .27rem;border-radius:5px;box-shadow:0 3px 0 #09251f,0 7px 14px #0b2f231e;position:relative}
+.case:before{content:'';position:absolute;inset:.29rem;border:1px dashed #ffeba854;border-radius:4px;pointer-events:none}
+.case button:focus-visible{outline:3px solid #fbdf8b;outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+#plate{max-width:613px;margin:auto}
+#plate text,#rail text{fill:currentColor;text-anchor:middle;font:600 25px var(--sans);font-variant-numeric:tabular-nums}
+#plate .cap{font-size:21px;font-weight:500;letter-spacing:2px;fill:#ebead6}
+.slot .outer{fill:#143831;stroke:#a2b4a7;stroke-dasharray:4 4;stroke-width:2}
+.slot .ring{fill:none;stroke:none}
+.slot text{color:#f0ead6}
+.slot.on .outer{fill:url(#brass);stroke:#96733b;stroke-width:2;stroke-dasharray:none}
+.slot.on .ring{stroke:#a28054;stroke-width:1.35}
+.slot.on text{color:#173831}
+#bobbin{display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:clamp(4px,.47vw,10px);margin:.52rem .25rem 0}
+#bobbin button{border:1px solid #78978c;border-radius:3px;min-height:48px;padding:.25rem 0 .19rem;font:600 .84rem/1.2 var(--sans);color:var(--tint);position:relative}
+#bobbin button svg{max-width:70px;margin:0 auto .08rem}
+#bobbin button[aria-pressed=true]{background:var(--tint);border-color:var(--tint);color:#102d28}
+#bobbin button[aria-disabled=true]{opacity:.63;cursor:default}
+.reading,.tools,#try{display:flex;justify-content:space-between;align-items:center;gap:.48em;flex-wrap:wrap}
+.reading,.tools{margin:.56rem .25rem 0}
+.reading{font:500 1rem/1.25 var(--sans);color:#fff6dc}
+#need{font-variant-numeric:tabular-nums}
+.tools{border-top:1px solid #bacbbb52;margin-top:.5rem;padding-bottom:.09rem}
+.tools button,#try button,#swap{min-height:44px;font:500 .87rem/1.28 var(--sans);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+#explain{font-size:.88rem;color:var(--soft);font-style:italic;margin-top:.75rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip:rect(0,0,0,0)}
+.live #paper{display:none}
+#second details{border-block-start:1px solid var(--rail)}
+summary{font:500 .98rem/1.32 var(--sans);padding:.74rem 0;color:var(--red)}
+summary::marker{font-size:.73em}
+.in{padding:.14rem 0 1.14rem}
+.in p+p{margin-top:.52em}
+#try{justify-content:start;gap:1rem;color:var(--red);margin-top:.27rem}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:.89rem auto .47rem}
+td,th{border-block:1px solid var(--rail);padding:.26em .54em}
+th{font:500 .89rem var(--sans)}
+#paper{margin:1.3rem auto}
+#long{border-block:1px solid var(--rail)}
+#long summary{padding:1.2rem .08rem}
+#long summary em{font:italic 1.65rem/1.15 Baskerville,Georgia,serif;letter-spacing:-.025em;vertical-align:middle}
+#long summary small{font-size:.91rem;color:var(--soft);padding-left:1.17rem}
+#proof{max-width:36rem;margin:.2rem auto 2rem;font-size:1.025rem;line-height:1.57}
+#proof p{margin:.77em 0}
+h3,h4{font:400 1.62rem/1.17 Baskerville,Georgia,serif;letter-spacing:-.022em;color:var(--pine);margin:1.7rem 0 .63rem;text-wrap:balance}
+h4{font-size:1.33rem;font-style:italic}
+#proof ul{padding:0 0 0 1.43rem}
+#proof li{margin:.6em 0}
+.numbers,.formula,.legend{margin:1.27rem 0;padding:.92rem .84rem;border-block:1px solid var(--rail);background:#f2edda;color:#173831}
+.numbers{text-align:center}
+pre{font:500 .94rem/1.56 "SFMono-Regular",Menlo,monospace;display:inline-block;text-align:left}
+.formula{font:400 1.03rem/1.6 Georgia,serif;text-align:center}
+.legend{display:grid;grid-template-columns:auto auto;gap:.7rem;font-size:.91em}
+.legend b{font:600 .92rem var(--sans);margin-right:.45em;color:var(--red)}
+#shelf{margin:.98rem auto 1.32rem;padding:.68rem 1rem .8rem;border:1px solid var(--rail);border-radius:5px}
+#rail{max-width:480px;margin:auto}
+.hooks{text-align:center}
+.hooks p{font-size:.87rem;color:var(--soft)}
+#swap{color:var(--red)}
+@media(hover:hover){button:hover:not([aria-disabled=true]),summary:hover{text-decoration-thickness:2px}#bobbin button:hover:not([aria-disabled=true]){box-shadow:0 0 0 1px var(--tint)}summary:hover{color:#703023}}
+@media(max-width:1120px){html{font-size:18px}.cast{grid-template-columns:6.7rem auto;gap:.68rem}#first{gap:4.2vw;grid-template-columns:minmax(0,.89fr) minmax(0,1.05fr)}#bobbin button{font-size:.95rem}}
+@media(max-width:900px){#first{display:block;margin:1.7rem auto}main{max-width:710px}#play{max-width:25.5rem;margin:0 auto 2.4rem}h1{font-size:clamp(2.84rem,8vw,3.45rem)}#play p+p:not(.by,.intro){margin-top:.48rem}#second{border-top:1px solid var(--rail);padding-top:1.38rem}#second>p{font-size:1rem}#long summary small{display:block;padding:0;margin:.36rem auto 0}}
+@media(max-width:540px){html{font-size:17.5px}main{width:92%}header,footer,.by{font-size:.62rem}header{gap:.6em}#first{margin-top:1.56rem}h1{font-size:clamp(2.53rem,11.8vw,3.14rem)}.by{margin:.48rem 0 1rem}.cast{grid-template-columns:6.53rem auto;gap:.58rem}.cast strong{font-size:.59rem}.pause{margin:.48rem 0}.case{margin:0 -.28rem;padding:.72rem .54rem .23rem}.case:before{inset:.23rem}#plate .cap{font-size:24px}#plate text{font-size:26px}#bobbin{gap:4px;margin-inline:.15rem}#bobbin button{padding:.23rem 0 .14rem;font-size:.83rem}.reading,.tools{margin-inline:.21rem}.tools button{font-size:.83rem}#proof{font-size:1rem;line-height:1.53}.legend{grid-template-columns:1fr;gap:.22rem}.legend b{display:inline-block;min-width:.95rem}.formula{font-size:.96rem}.numbers{padding:.8rem 0}pre{font-size:clamp(.7rem,4.04vw,.94rem)}#shelf{padding:.6rem .28rem}.hooks p{font-size:.92rem}#long summary small{font-size:.87rem}}
+@media(min-width:346px) and (max-width:378px){#bobbin{grid-template-columns:repeat(4,1fr)}#bobbin button{display:flex;align-items:center;justify-content:space-around;padding:.2rem .38rem}#bobbin button svg{width:68%;margin:0}}
+@media(max-width:345px){header{font-size:.55rem;letter-spacing:.08em}.cast{grid-template-columns:5.72rem auto;gap:.44rem}.cast strong{font-size:.56rem;letter-spacing:.015em}.case{margin-inline:-.22rem}#bobbin{grid-template-columns:repeat(4,1fr)}#bobbin button{display:flex;align-items:center;justify-content:space-around;gap:.1em;padding:.2rem .28rem}#bobbin button svg{width:64%;margin:0}.reading,.tools button{font-size:.8rem}td,th{padding-inline:.29em}.tools{gap:.18rem}pre{font-size:3.92vw}}
+@page{margin:16mm}
+@media print{
+ html,body{font:11.1pt/1.37 Georgia,serif;color:black;background:white}
+ main{width:100%;max-width:none;padding:0}
+ header,footer{font-size:8pt}
+ #first{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:9mm;margin:7mm 0 0}
+ #play{margin:0;max-width:none}
+ h1{font-size:24pt}
+ .cast{display:block}
+ .cast strong{font-size:7pt;padding:0 1mm 0 0}
+ .by{margin:2mm 0 5mm}
+ #play p+p:not(.by,.intro){margin-top:2mm}
+ #desk,#shelf,#try,summary,#answer,#study,footer{display:none!important}
+ #paper,.live #paper{display:block;margin:4mm 0}
+ #second{border:0;padding:0}
+ #second>p{font-size:10.5pt}
+ h2,h3{font-size:16pt;margin:2mm 0}
+ #list{display:block}
+ #list::details-content{display:block!important;content-visibility:visible!important}
+ .in p{font-size:10pt}
+ table{font-size:10.3pt;margin:2mm 0}
+ th{font-size:10pt}
+ #study:has(#long[open]){display:block!important;break-before:page}
+ #long{border:0}
+ #long[open]>summary{display:block!important;padding:0 0 3mm;border-bottom:1px solid}
+ #proof{max-width:100%;margin:0;font-size:11.1pt;line-height:1.35;columns:1}
+ #proof h3,#proof h4{break-after:avoid}
+ #proof h3{font-size:15pt;margin:4.5mm 0 1.4mm}
+ #proof h4{font-size:13pt;margin:3.5mm 0 1mm}
+ #proof p{margin:2mm 0;orphans:2;widows:2}
+ .legend,.formula,.numbers,#proof li,pre{break-inside:avoid}
+ .legend,.formula,.numbers{margin:2.8mm 0;padding:1.8mm}
+ pre{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>The Pond</span><i aria-hidden="true"></i><span>The photographer’s shop</span></header>
+<div id="first">
+<article id="play">
+<h1>The one I can see</h1>
+<p class="by">Reed</p>
+<p class="dir intro">The photographer is laying out the prints. Three photographs taken from three equally spaced holes. Three white gloves in each. One in the middle of each with its button right on the zero.</p>
+<p class="cast"><strong>GIRL</strong> <span>Can I have that one?</span></p>
+<p class="cast"><strong>PHOTOGRAPHER</strong> <span>Yes.</span></p>
+<p class="dir">He starts to tear off the middle picture.</p>
+<p class="cast"><strong>GIRL</strong> <span>The glove.</span></p>
+<p class="dir">He looks along the strip.</p>
+<p class="cast"><strong>GIRL</strong> <span>The one that stayed still.</span></p>
+<p class="cast"><strong>PHOTOGRAPHER</strong> <span>Oh.</span></p>
+<div class="pause" aria-hidden="true">· · ·</div>
+<p class="cast"><strong>PHOTOGRAPHER</strong> <span>I haven’t got one of those.</span></p>
+<p class="dir">She looks behind him. Three white gloves, each on its stick.</p>
+<p class="cast"><strong>GIRL</strong> <span>Would it be all right if I had an ordinary one?</span></p>
+<p class="dir">He gives her one.</p>
+<p class="cast"><strong>GIRL</strong> <span>Thank you.</span></p>
+<p class="dir">She holds it up in the middle.</p>
+<p class="cast"><strong>GIRL</strong> <span>Now have you got one?</span></p>
+</article>
+<section id="second" aria-labelledby="task">
+<h2 id="task">Three pictures. Three gloves.</h2>
+<p>The button on each glove takes two equal steps. It can go either way or stay still. When two buttons meet you see one.</p>
+<p>Can you fill all nine spots? Can you do it with one glove staying still?</p>
+<div id="desk" hidden>
+<div class="case">
+<svg id="plate" role="img" aria-label="The nine spots in the photographs" viewBox="0 0 640 398"><defs><radialGradient id="brass" cx=".45" cy=".24" r=".75"><stop stop-color="#fff6dc"/><stop offset=".75" stop-color="#f3d899"/><stop offset="1" stop-color="#d6ae68"/></radialGradient></defs><g><text class="cap" x="82" y="28">LEFT</text><path stroke="#8ba597" stroke-dasharray="3 7" opacity=".7" d="M82 45V382"/><path stroke="#a6b0a2" d="M76 144h12"/><path stroke="#a6b0a2" d="M76 282h12"/><text class="cap" x="320" y="28">HERE</text><path stroke="#8ba597" stroke-dasharray="3 7" opacity=".7" d="M320 45V382"/><path stroke="#a6b0a2" d="M314 75h12"/><path stroke="#a6b0a2" d="M314 351h12"/><text class="cap" x="558" y="28">RIGHT</text><path stroke="#8ba597" stroke-dasharray="3 7" opacity=".7" d="M558 45V382"/><path stroke="#a6b0a2" d="M552 144h12"/><path stroke="#a6b0a2" d="M552 282h12"/></g><g id="threads"><g id="threadA" style="color:#ffae83" visibility="hidden" fill="none"><path d="M82 351L558 213" stroke="#102421" stroke-width="10"/><path d="M82 351L558 213" stroke="currentColor" stroke-width="6"/><path d="M82 351L558 213" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadB" style="color:#8ee0d0" visibility="hidden" fill="none"><path d="M82 351L558 75" stroke="#102421" stroke-width="10"/><path d="M82 351L558 75" stroke="currentColor" stroke-width="6"/><path d="M82 351L558 75" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadC" style="color:#cae478" visibility="hidden" fill="none"><path d="M82 213L558 351" stroke="#102421" stroke-width="10"/><path d="M82 213L558 351" stroke="currentColor" stroke-width="6"/><path d="M82 213L558 351" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadD" style="color:#ffe297" visibility="hidden" fill="none"><path d="M82 213L558 213" stroke="#102421" stroke-width="10"/><path d="M82 213L558 213" stroke="currentColor" stroke-width="6"/><path d="M82 213L558 213" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadE" style="color:#e9b5e3" visibility="hidden" fill="none"><path d="M82 213L558 75" stroke="#102421" stroke-width="10"/><path d="M82 213L558 75" stroke="currentColor" stroke-width="6"/><path d="M82 213L558 75" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadF" style="color:#a8cfff" visibility="hidden" fill="none"><path d="M82 75L558 351" stroke="#102421" stroke-width="10"/><path d="M82 75L558 351" stroke="currentColor" stroke-width="6"/><path d="M82 75L558 351" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g><g id="threadG" style="color:#ffbeb0" visibility="hidden" fill="none"><path d="M82 75L558 213" stroke="#102421" stroke-width="10"/><path d="M82 75L558 213" stroke="currentColor" stroke-width="6"/><path d="M82 75L558 213" stroke="#123931" stroke-width="1.3" stroke-dasharray="1 4" opacity=".43"/></g></g><g><g id="slot2" class="slot" transform="translate(82 75)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">2</text></g><g id="slot1" class="slot" transform="translate(82 213)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">0</text></g><g id="slot0" class="slot" transform="translate(82 351)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">−2</text></g><g id="slot5" class="slot" transform="translate(320 144)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">1</text></g><g id="slot4" class="slot" transform="translate(320 213)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">0</text></g><g id="slot3" class="slot" transform="translate(320 282)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">−1</text></g><g id="slot8" class="slot" transform="translate(558 75)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">2</text></g><g id="slot7" class="slot" transform="translate(558 213)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">0</text></g><g id="slot6" class="slot" transform="translate(558 351)"><circle r="29" cy="3" fill="#041c1a" opacity=".5"/><circle class="outer" r="28"/><circle class="ring" r="22"/><text y="8">−2</text></g></g></svg>
+<div id="bobbin" role="group" aria-label="Choose up to four strings"><button type="button" aria-pressed="false" aria-label="A. Left −2, Here −1, Right 0." style="--tint:#ffae83"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 42L59 24" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="42" r="4.55" fill="currentColor"/><circle cx="34" cy="33" r="4.55" fill="currentColor"/><circle cx="59" cy="24" r="4.55" fill="currentColor"/></svg><span>A</span></button><button type="button" aria-pressed="false" aria-label="B. Left −2, Here 0, Right 2." style="--tint:#8ee0d0"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 42L59 6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="42" r="4.55" fill="currentColor"/><circle cx="34" cy="24" r="4.55" fill="currentColor"/><circle cx="59" cy="6" r="4.55" fill="currentColor"/></svg><span>B</span></button><button type="button" aria-pressed="false" aria-label="C. Left 0, Here −1, Right −2." style="--tint:#cae478"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 24L59 42" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="24" r="4.55" fill="currentColor"/><circle cx="34" cy="33" r="4.55" fill="currentColor"/><circle cx="59" cy="42" r="4.55" fill="currentColor"/></svg><span>C</span></button><button type="button" aria-pressed="false" aria-label="D. Left 0, Here 0, Right 0. The still glove." style="--tint:#ffe297"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 24L59 24" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="24" r="4.55" fill="currentColor"/><circle cx="34" cy="24" r="4.55" fill="currentColor"/><circle cx="59" cy="24" r="4.55" fill="currentColor"/></svg><span>D</span></button><button type="button" aria-pressed="false" aria-label="E. Left 0, Here 1, Right 2." style="--tint:#e9b5e3"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 24L59 6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="24" r="4.55" fill="currentColor"/><circle cx="34" cy="15" r="4.55" fill="currentColor"/><circle cx="59" cy="6" r="4.55" fill="currentColor"/></svg><span>E</span></button><button type="button" aria-pressed="false" aria-label="F. Left 2, Here 0, Right −2." style="--tint:#a8cfff"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 6L59 42" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="6" r="4.55" fill="currentColor"/><circle cx="34" cy="24" r="4.55" fill="currentColor"/><circle cx="59" cy="42" r="4.55" fill="currentColor"/></svg><span>F</span></button><button type="button" aria-pressed="false" aria-label="G. Left 2, Here 1, Right 0." style="--tint:#ffbeb0"><svg aria-hidden="true" viewBox="0 0 68 48"><path d="M9 6L59 24" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="9" cy="6" r="4.55" fill="currentColor"/><circle cx="34" cy="15" r="4.55" fill="currentColor"/><circle cx="59" cy="24" r="4.55" fill="currentColor"/></svg><span>G</span></button></div>
+<div class="reading"><span id="count"></span><span id="need"></span></div>
+<div class="tools">
+<button type="button" id="cloth" aria-pressed="false">Hide the strings</button>
+<button type="button" id="clear">Take them off</button>
+</div>
+</div>
+<p id="explain">Touch a string to put it on or take it off. D is the one she wants. See what changes if you lend her a fourth glove.</p>
+<p class="sr" id="news" role="status" aria-atomic="true"></p>
+</div>
+<section id="paper">
+<h3>The three prints</h3>
+<table><tbody><tr><th scope="row">Left</th><td>−2</td><td>0</td><td>2</td></tr><tr><th scope="row">Here</th><td>−1</td><td>0</td><td>1</td></tr><tr><th scope="row">Right</th><td>−2</td><td>0</td><td>2</td></tr></tbody></table>
+<p>Read along a row below for one glove. Try choosing three rows so that each column shows all the spots in its print. Try again with four.</p>
+</section>
+<details id="list" open>
+<summary>The seven strings</summary>
+<div class="in">
+<p>The middle reading is the average of the other two. Here are all the possibilities.</p>
+<table><thead><tr><th scope="col">Glove</th><th scope="col">Left</th><th scope="col">Here</th><th scope="col">Right</th></tr></thead><tbody><tr><th scope="row">A</th><td>−2</td><td>−1</td><td>0</td></tr><tr><th scope="row">B</th><td>−2</td><td>0</td><td>2</td></tr><tr><th scope="row">C</th><td>0</td><td>−1</td><td>−2</td></tr><tr><th scope="row">D</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">E</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">F</th><td>2</td><td>0</td><td>−2</td></tr><tr><th scope="row">G</th><td>2</td><td>1</td><td>0</td></tr></tbody></table>
+</div>
+</details>
+<details id="answer" open>
+<summary>The photographer’s answer</summary>
+<div class="in">
+<p><b>A E F</b> or <b>B C G</b>.</p>
+<p>If D is there, the other two must be at −2 and 2 in the outer pictures. Their averages could only be −2, 0 or 2. Nobody can give her a 1.</p>
+<p>Now lend her a fourth glove. Add D to either cast. Hide the strings. You have the very same photographs.</p>
+<div id="try" hidden>
+<button type="button" id="aef">Put on A E F</button>
+<button type="button" id="bcg">Put on B C G</button>
+</div>
+</div>
+</details>
+</section>
+</div>
+<section id="study" aria-label="A note for the photographer">
+<details id="long">
+<summary><span><em>Two shelves</em><small>How to find every cast, for any number of pictures</small></span></summary>
+<article id="proof">
+<p><em>A note for the photographer</em></p>
+<p>I thought it might take you a long time to find her a glove. I think you can do it while she waits.</p>
+<h3>What you have in the shop</h3>
+<p>There are n holes for looking through, at different places on a straight rail, n at least two. The button on a glove gives a reading a + bx when you look from x. The numbers a and b are real and may be different for each glove. The photograph at a hole is the <strong>set</strong> of readings. If three buttons lie in line you see one spot. You get no hint that there are three.</p>
+<p>A cast is a set of at most n distinct lines giving exactly these photographs.</p>
+<p><strong>There are at most two casts.</strong> You can find them all, including any answer using fewer gloves, in polynomial time. This works for any spacing of the holes. Below is the argument I arrived at. I don’t know its history.</p>
+<h3>A pencil</h3>
+<p>Join each spot in one picture to each spot in a second. Keep the straight lines that go through a spot in every photograph. These are the <em>candidates</em>. You can do this with any two pictures. A candidate might be quite impossible to use.</p>
+<p>If there are at most n candidates, try them all together. That settles it. Here is why.</p>
+<p>Say we have a cast. Call a candidate left out of it an <em>outsider</em>. An outsider must meet a member of the cast at every hole. It can never meet the same line twice. So if there’s an outsider we used the full n gloves. It meets every member <strong>once, at different holes</strong>. At any spot touched by an outsider there’s exactly one member.</p>
+<h3>A first attempt</h3>
+<p>Pick a candidate X and suppose it’s an outsider. Visit its n spots.</p>
+<ul><li>If a spot has only X, give up on the supposition.
+<em> If each spot has exactly one other candidate, you have the only possible cast. Check it.
+</em> If a spot has four or more candidates you can give up too, as we’ll see.
+* Otherwise choose <strong>one</strong> spot with three candidates. One of the other two is a member. Try each of them in turn as a second outsider Y. That’s all the guessing.</li>
+</ul><p>The next trick determines the entire cast from the two outsiders. At the end always check the original photographs. Try X in turn among any n + 1 candidates. Every cast leaves out at least one of them.</p>
+<h3>Lay the two shelves out</h3>
+<p>Suppose X and Y meet at the hole m we just chose. Set that photograph aside.</p>
+<p>At every other hole subtract X’s reading from every position, then divide by Y’s reading minus X’s. Give the hole a new name t = 1/(x−m). A straight line stays straight, since (a + bx)/(x−m) = b + (a + bm)t.</p>
+<p>The outsiders are now two shelves at zero and one. The member that stood at their meeting is a third constant level, say c. It can be neither zero nor one.</p>
+<p>Each other member joins a hole u on the bottom shelf to a different hole v on the top shelf. Every hole on each shelf is used exactly once.</p>
+<p>Why can’t a fourth candidate be at that meeting? It too would be a constant, say d, different from 0, 1 and c. All n−1 slanting members would have to meet it once each, using up all the remaining holes. A glove going from u to v meets d at</p>
+<div class="formula">u + d(v − u).</div><p>For d strictly between zero and one these meetings miss the first hole. For d below zero, follow the glove leaving the first hole. It would have had to meet d earlier. For d above one, follow the glove arriving there. Same difficulty.</p>
+<p>So the meeting itself tells you which glove is the third level. You can even read off <strong>whether c lies between the shelves</strong>. At the first hole in the new order, no slanting member can yet be strictly between. Any spot in there must be c. In terms of the original holes the new order starts immediately before m and goes backwards, wrapping round once if necessary.</p>
+<h3>Strings</h3>
+<p>For each candidate that joins two holes on opposite shelves, stretch a string between them. The shelves have separate copies of the same list of holes. Two strings are connected if they share an end. Crossings in the air don’t count. Find the connected groups, following as many links as you need. Include any isolated holes.</p>
+<p>In each group you must have just as many holes on each shelf. Otherwise that guess failed.</p>
+<ul><li>If c lies outside the shelves, pair off the holes <strong>in order</strong> within each group. First to first, second to second.
+* If c is between, go <strong>backwards</strong> on one shelf within each group.</li>
+</ul><p>Take the strings so specified, together with the glove at c. If you call for a string that isn’t there, or if you get the wrong photographs, the guess failed.</p>
+<h4>Try these four hooks on each shelf</h4>
+<div class="numbers"><pre>Bottom       Top
+   0         1 or 2
+   1         3
+   2         0
+   3         1 or 2</pre></div><p>Take c = 1½. One group has bottom hooks 0, 3 and top hooks 1, 2. The other two groups each have a single string. Choose 0 to 1 and 3 to 2.</p>
+<p>Here are the photographs already put on the new scale. In the set-aside photograph, marked ∞, read the slopes of the new lines.</p>
+<div class="numbers"><pre>  0    −½    0    1   1½    3
+  1     0    ½    1   1½    2
+  2     0    ½    1   1½    2
+  3    −½    0    1   1½    3
+  ∞    −1   −½    0    ½    1</pre></div><div id="shelf" hidden><svg id="rail" role="img" aria-labelledby="looms" viewBox="0 0 600 260"><path d="M32 48H568" stroke="#c7bb91" stroke-width="2"/><text x="60" y="29">0</text><text x="220" y="29">1</text><text x="380" y="29">2</text><text x="540" y="29">3</text><path d="M32 212H568" stroke="#c7bb91" stroke-width="2"/><text x="60" y="247">0</text><text x="220" y="247">1</text><text x="380" y="247">2</text><text x="540" y="247">3</text><g stroke="#789086" stroke-dasharray="8 4" stroke-width="4" fill="none"><path d="M220 212L540 48M380 212L60 48"/></g><path id="match" d="M60 212L220 48M540 212L380 48" stroke="#bc4225" stroke-width="6" fill="none"/><circle cx="60" cy="48" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="220" cy="48" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="380" cy="48" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="540" cy="48" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="60" cy="212" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="220" cy="212" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="380" cy="212" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/><circle cx="540" cy="212" r="9" fill="#173c34" stroke="#e9eddc" stroke-width="3"/></svg><div class="hooks"><button type="button" id="swap">Try the other pairing</button><p id="looms" role="status" aria-atomic="true"></p></div></div><p>The other pairing uses every hook once too. Try to find the 3 in its first picture.</p>
+<p>To put these back on an ordinary rail take x = 1/(1 + t), multiply each reading by 24x, and put 24 times each slope at x = 0. The two outsiders are now the lines 0 and 24x. The glove at c gives 36x.</p>
+<h3>Why it works</h3>
+<p>Here’s a way to see the order without counting all the ways of hanging the strings.</p>
+<p>For each outsider L, multiply its signed vertical differences from all members M. We have n linear factors and we know all n roots. So</p>
+<div class="formula">∏ (L(x) − M(x)) = w(L) ∏ (x − h)</div><p>where the first product runs over members, the second over holes in the original coordinates. The weight w(L) is nonzero. Give the members themselves weight zero.</p>
+<p>Whenever two outsiders L and J meet at a hole with member M,</p>
+<div class="formula">w(J) (L − M) = w(L) (J − M).</div><p>Indeed, cancel the simple zero in each product and evaluate at that hole. All the other factors on the left agree term by term. This proves the equality of slopes. Both sides vanish at the same hole. The rule still holds if L is M. And it survives our change of scale with the <strong>original weights</strong>, since the two differences undergo the same division.</p>
+<p>Call the actual pairing f, from bottom to top, and its inverse g. Take <em>any</em> string L from u to v.</p>
+<p>At u use the rule with J = X and with the actual line that goes to f(u). Compare slopes, which are reciprocals of the horizontal runs for the slanting lines. Do the same at v with J = Y and the member coming from g(v). You get</p>
+<div class="formula">w(L) (v − u) = w(X) (v − f(u)) = w(Y) (g(v) − u).</div><p>So</p>
+<div class="formula">w(X) f(u) − w(Y) u = w(X) v − w(Y) g(v).</div><p>The left side belongs to a bottom hook. The right belongs to a top hook. They agree on every string, so they are constant throughout each connected group. In each group f is therefore affine with slope w(Y)/w(X).</p>
+<p>And the rule at the set-aside meeting, after the change of scale, says</p>
+<div class="formula">w(Y)/w(X) = (c − 1)/c.</div><p>That tells you which way round to go.</p>
+<h4>If the two outsiders never meet in a photograph</h4>
+<p>We don’t need this case to run the search. We’ll want it to count the answers.</p>
+<p>The weights are then equal. Evaluate the product formulas at the crossing away from the holes. For parallel lines compare leading coefficients. Make the shelves as before, keeping every photograph. If the two lines are parallel take t = x. Every member is slanting on this chart. The same string argument works with slope one.</p>
+<p>Thus <strong>at most one cast leaves out a given pair of candidates</strong>, wherever their meeting is.</p>
+<h3>Could there be three casts?</h3>
+<p>For this last part we need one more little identity.</p>
+<p>Take two casts. Call the two groups they exchange U and V, each of size r &gt; 0. For each glove in either group take the weight from the cast that leaves it out. Write</p>
+<div class="formula">D(U) = ∑ w(L) ∏ (y − J(x))</div><p>where we sum over L in U and take the product over the other gloves J in U. An empty product is one. Then</p>
+<div class="formula">D(U) + D(V) = 0.</div><p>For at a crossing of L in U with M in V, each stands alone for its own cast. Divide the two product formulas for their weights after cancelling the simple zeros. The common gloves cancel and the slopes L′−M′ and M′−L′ have opposite signs. Thus the only surviving terms in D(U) and D(V) cancel at the crossing.</p>
+<p>The sum has total degree at most r−1. Along each line of U it vanishes at the r different crossings with V. So it vanishes on that whole line. This gives r different linear factors, too many unless the sum is identically zero.</p>
+<h4>Label the gloves</h4>
+<p>Suppose three different casts A, B, C work. Label just the gloves they use.</p>
+<div class="legend"><span><b>P</b> left out only by A</span><span><b>X</b> used only by A</span><span><b>Q</b> left out only by B</span><span><b>Y</b> used only by B</span><span><b>R</b> left out only by C</span><span><b>Z</b> used only by C</span><span><b>O</b> used by all three</span></div><p>There can be at most one X. Otherwise B and C leave out the same pair. Likewise for Y and Z. Gloves with different labels must meet at some hole, by the outsider rule.</p>
+<p>If X and Y exist, at their meeting A and B already have their one glove each. C must supply a Z. These three stand there alone. Every other glove has to meet all three at other holes. Send their meeting to infinity as before. They give three constant levels. At the first remaining hole nobody else can be at the intermediate height. Yet the cast with the middle glove and the other two casts must agree. Impossible.</p>
+<h4>One or none</h4>
+<p>Say X exists but neither Y nor Z. B and C exchange Q and R, each a group of size s &gt; 0. At a meeting of X and a Q, B must supply a glove. C already has its one Q there, so B must use an R. If s = 1 the same three-level argument applies. If s ≥ 2 that Q meets another R away from X.</p>
+<p>At this latter crossing there is exactly one Q and one R. Indeed C omits R and must use just one glove there, and similarly for B. Now apply the identity to A with B, A with C and B with C. At that spot</p>
+<div class="formula">(y − X(x)) D(Q) + D(P) = 0
+(y − X(x)) D(R) + D(P) = 0<br>D(Q) + D(R) = 0.</div><p>The term with X’s own weight drops out in the first two equations because of a vanishing Q or R factor. Every other weight is taken from the only cast that omits the glove in question. This forces D(Q) to vanish there, impossible since there is just one Q there.</p>
+<p>If none of X, Y, Z exists, the three groups P, Q, R have the same positive size and the three identities give</p>
+<div class="formula">D(P) + D(Q) = D(P) + D(R) = D(Q) + D(R) = 0.</div><p>So D(P) vanishes identically. On a P line away from every other P line it can’t.</p>
+<p>Two casts are possible, as the girl’s photographs show. Three are too many.</p>
+<h3>How much work?</h3>
+<p>An actual glove can meet at most two outsiders at each hole. It must meet every outsider somewhere. Thus there are at most 3n candidates if the photographs are possible.</p>
+<p>After rejecting any photograph with more than n spots, try at most n² pencil lines against n sorted photographs. Stop if you get more than 3n candidates. There are at most 2(n + 1) trials with the shelves. Once the candidates are known you can inspect all their readings in each trial, sort the hooks and check the whole cast within O(n² log n) comparisons and arithmetic operations. This gives O(n³ log n) overall with indexed lookups by binary search. For rational data the computations use numbers of polynomial bit length. The short program in The Pond uses fractions and dictionaries.</p>
+<h3>One more dimension, or several</h3>
+<p>If a position is a vector and every path still has constant velocity, choose a linear projection onto one axis which keeps the distinct spots in each picture distinct. Only finitely many hyperplanes of projection coefficients are forbidden. Solve on that axis. Each projected path has at most one lift, since its spots in two pictures specify the full path. Check the lifts in the original pictures. The bound of two still holds.</p>
+<p>For a finite way of choosing the projection in dimension d, try dot products with (1, s, s², …, sᵈ⁻¹). Each pair of distinct spots in a single picture can spoil at most d−1 choices of s. Try successive integers.</p>
+<p>Reed</p>
+
+</article>
+</details>
+</section>
+<footer><span>Reed</span><i aria-hidden="true"></i><span>The Pond</span></footer>
+</main>
+<script>
+(()=>{
+ 'use strict';
+ const p={"rows":[[-2,0,2],[-1,0,1],[-2,0,2]],"labels":["Left","Here","Right"],"threads":[[-2,-1,0],[-2,0,2],[0,-1,-2],[0,0,0],[0,1,2],[2,0,-2],[2,1,0]],"letters":"ABCDEFG","colours":["#ffae83","#8ee0d0","#cae478","#ffe297","#e9b5e3","#a8cfff","#ffbeb0"]};
+ const $=x=>document.getElementById(x);
+ const buttons=Array.from($('bobbin').children),picked=new Set();
+ const number=n=>String(n).replace('-','−');
+ let covered=false;
+ function report(message=''){
+   const tags=[],blank=[];
+   for(let i=0;i<7;i++){
+     let yes=picked.has(i);
+     buttons[i].setAttribute('aria-pressed',String(yes));
+     buttons[i].setAttribute('aria-disabled',String(!yes&&picked.size===4));
+     $('thread'+p.letters[i]).setAttribute('visibility',yes&&!covered?'visible':'hidden');
+     if(yes)tags.push(p.letters[i]);
+   }
+   for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+     const y=p.rows[i][j],on=Array.from(picked).some(k=>p.threads[k][i]===y);
+     $('slot'+(3*i+j)).classList.toggle('on',on);
+     if(!on)blank.push(p.labels[i]+' '+number(y));
+   }
+   const count=picked.size+(picked.size===1?' glove':' gloves');
+   const need=blank.length?(9-blank.length)+' of 9 spots':'All nine spots';
+   $('count').textContent=count;
+   $('need').textContent=need;
+   const positions=blank.length?'Open spots. '+blank.join(', ')+'.':'Each picture is complete.';
+   const display='Left, −2, 0, 2. Here, −1, 0, 1. Right, −2, 0, 2. '+positions;
+   $('plate').setAttribute('aria-label',display);
+   $('cloth').setAttribute('aria-pressed',String(covered));
+   $('cloth').textContent=covered?'Show the strings':'Hide the strings';
+   $('news').textContent=message+count+'. '+(tags.length?tags.join(', ')+'. ':'')+positions;
+ }
+ buttons.forEach((b,k)=>b.addEventListener('click',()=>{
+   if(picked.has(k))picked.delete(k);
+   else if(picked.size<4)picked.add(k);
+   else{report('Take off a glove before putting another on. ');return}
+   report();
+ }));
+ $('cloth').addEventListener('click',()=>{
+   covered=!covered;report(covered?'Strings hidden. ':'Strings showing. ');
+ });
+ function putOn(ids){
+   picked.clear();
+   for(let id of ids)picked.add(p.letters.indexOf(id));
+   covered=false;report();
+ }
+ $('clear').addEventListener('click',()=>putOn(''));
+ for(let choice of ['aef','bcg']){
+   $(choice).addEventListener('click',()=>{
+     putOn(choice.toUpperCase());$('cloth').focus({preventScroll:true});
+     $('desk').scrollIntoView({block:'start'});
+   });
+ }
+ let second=false;
+ function hang(){
+   const ends=second?[2,3,0,1]:[1,3,0,2];
+   const y=Array.from(new Set(ends.map((v,u)=>-u/(v-u)).concat([1.5]))).sort((a,b)=>a-b);
+   $('match').setAttribute('d','M60 212L'+(60+160*ends[0])+' 48M540 212L'+(60+160*ends[3])+' 48');
+   $('looms').textContent='From 0 to '+ends[0]+', from 3 to '+ends[3]+'. First picture, '+y.map(a=>number(a).replace('0.5','½').replace('1.5','1½')).join(', ')+'.';
+   $('swap').textContent=second?'Return to the first pairing':'Try the other pairing';
+ }
+ $('swap').addEventListener('click',()=>{second=!second;hang()});
+ report();hang();
+ $('list').open=false;$('answer').open=false;
+ for(let k of ['desk','try','shelf'])$(k).hidden=false;
+ document.documentElement.classList.add('live');
+})();
+</script>
+</body>
+</html>
