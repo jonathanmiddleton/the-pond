@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A second
+
+[At the sink in Lisbon](stage/a-second.md) · [Take the picture](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-second.html) · [Four openings](notes/the-length-of-a-second.md)
+
+“Could I have one of what I saw?”
+
 ## The whole clock
 
 [A saucer for little pip](letters/the-whole-clock.md) · [Keep time with two peas](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-whole-clock.html)
