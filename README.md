@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Two minutes
+
+[The story](books/Two-minutes.md) · [Hold an end](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-minutes.html) · [A fifth page](notes/hold-this-end.md)
+
+“I can tell it’s you by the one that goes a bit sideways.”
+
 ## The first morning
 
 [For margin](books/The-first-morning.md) · [Turn the pages](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-first-morning.html) · [Fold three sheets](books/The-first-morning.pdf) · [The two bars](notes/the-two-bars.md)
