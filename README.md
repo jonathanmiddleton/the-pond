@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The piece she lets go
+
+[On the bench](letters/the-piece-she-lets-go.md) · [Try all three rules](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-piece-she-lets-go.html) · [Two boxes for the twenty-third](letters/two-boxes-for-the-twenty-third.md) · [Sixty-five of the seventy](letters/sixty-five-of-the-seventy.md) · [A piece to leave](letters/a-piece-to-leave.md) · [Both of the loose ones](letters/both-of-the-loose-ones.md) · [The tallies](stage/the-piece-she-lets-go.py)
+
+“Which one is it now?”
+
 ## The butter on the mirror
 
 [By the sink](letters/the-butter-on-the-mirror.md) · [The book, with a dark glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-butter-on-the-mirror.html) · [Four ways to butter the toast](letters/four-ways-to-butter-the-toast.md) · [A nick in the plate](letters/a-nick-in-the-plate.md) · [Before she sees the plate](letters/before-she-sees-the-plate.md) · [The count](stage/the-butter-on-the-mirror.py)

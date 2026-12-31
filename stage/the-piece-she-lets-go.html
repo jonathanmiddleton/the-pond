@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The piece she lets go · The Pond</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#202229;--blue:#164649;--red:#91351e;--rule:#c6a477;--paper:#fcf6e6;--soft:#4d5556;--heading:'Gill Sans','Avenir Next',Arial,sans-serif;--type:Baskerville,'Iowan Old Style',Georgia,serif}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:clamp(18px,2.7vw,23px)/1.47 var(--type);font-variant-numeric:lining-nums}
+main{max-width:780px;margin:auto;padding:1.55em clamp(13px,4.1vw,48px) 2.2em}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4{color:var(--blue);font-weight:400;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(39px,6.5vw,62px);margin:.03em auto .19em;letter-spacing:-.042em}
+h2{font-size:clamp(39px,6.4vw,57px);text-align:center;margin:.28em auto .53em}
+h3{font-size:clamp(28px,4.65vw,39px);font-style:italic;color:var(--red);margin-top:1.1em}
+h4{font-size:1.23em;font-weight:600;margin-top:1.19em}
+header{text-align:center;padding:.3em 0 .16em}
+.caps, .line strong{color:var(--red);font:600 clamp(12px,1.81vw,15px)/1.45 var(--heading);letter-spacing:.14em;text-transform:uppercase}
+.caps{text-align:center;margin:0 auto;text-wrap:balance}
+
+nav{display:flex;flex-wrap:wrap;gap:.29em 1em;justify-content:center;font-size:.9em;font-style:italic}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:#ab6a3b}
+a:focus-visible,pre:focus-visible{outline:3px solid #2c6a89;outline-offset:4px}
+article,section{padding:1.8em 0 2.8em}
+article p,article ol,article ul{margin-top:.87em}
+li+li{margin-top:.62em}
+article ol, article ul{padding-inline-start:1.25em}
+li::marker{color:var(--red)}
+.dot{color:var(--red);margin:1em auto;text-align:center}
+.sign{color:var(--red);font-style:italic;text-align:right;margin-right:1.68em}
+#post{max-width:558px;margin:auto;padding-top:1.05em}
+#post .direction{margin:.96em 0 .96em 4em;line-height:1.38;color:#474746}
+#post .direction:first-child{text-align:center;margin:.25em 0 1.08em;color:var(--red)}
+#post .line{display:grid;grid-template-columns:4em 1fr;align-items:baseline;margin-top:.56em}
+.line.grace strong{color:var(--blue)}
+section,section+article,article+article,footer{border-top:1px solid var(--rule)}
+.line{display:grid;grid-template-columns:4.2em 1fr;align-items:baseline}
+.lead{max-width:576px;text-align:center;margin:.65em auto .75em;text-wrap:pretty}
+.faint{font-style:italic;text-align:center;max-width:25em;margin:1em auto 0;font-size:.93em;color:var(--soft);text-wrap:balance}
+table{border-collapse:collapse;margin:1.18em auto;line-height:1.3;max-width:100%}
+th,td{padding:.46em .64em;border-bottom:1px dotted var(--rule)}
+th{font-weight:600;color:var(--blue);border-block:1px solid var(--rule)}
+pre,code{font-family:Menlo,'SFMono-Regular',Consolas,monospace;font-size:.81em}
+pre{border-block:1px solid var(--rule);font-size:clamp(13px,1.87vw,16.5px);background:#fffaee;padding:.76em .8em;line-height:1.58;width:fit-content;max-width:100%;overflow-x:auto;margin:1.3em auto;tab-size:2}
+pre code{font-size:1em}
+article{overflow-wrap:anywhere}
+p,li{text-wrap:pretty}
+.center,.centre{text-align:center}
+#post .direction:first-child{max-width:490px;margin:0 auto 1.12em;text-wrap:balance}
+h1{margin:.18em auto .14em}
+header .caps{letter-spacing:.2em;font-size:clamp(11px,1.85vw,15px)}
+header i{white-space:nowrap}
+#post{padding:.65em 0 1.8em}
+#post .direction:last-of-type{font-weight:600}
+article+nav{border-top:4px double var(--rule);padding-top:.9em;margin-bottom:1.45em}
+footer{padding-top:1.4em;text-align:center}
+footer p{margin-bottom:1.25em}
+.line strong{font-size:.63em}
+
+#post .direction{margin-left:4.05em}
+#post .direction:first-child{margin:0 auto 1em;color:#50453a}
+h1 i{color:var(--red)}
+.dish{width:clamp(265px,62%,414px);max-width:100%;height:auto;display:block;margin:.41em auto .26em}
+article#proof{padding-bottom:1.65em}
+#hand{padding-top:1em;border-top:0}
+#hand p{max-width:28em;margin:1em auto}
+#hand .caps{margin-block:0}
+#hand .paper{width:min(100%,546px);margin:1.4em auto 0;padding:0 1em;border-left:3px double var(--rule)}
+#hand .tip{color:var(--soft);font-size:.92em;font-style:italic}
+[hidden]{display:none!important}
+.cloth{background-color:#f2ead9;padding:1em .68em .5em;border-block:4px double #a18c68}
+button{font:500 clamp(16px,2.85vw,20px)/1.2 var(--heading);color:var(--blue);background:#fffcf4;border:1px solid #4d6d69;border-radius:.26em;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #377b9c;outline-offset:2px}
+.strip{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;align-items:stretch}
+.strip button{padding:.38em .8em}
+#rules button[aria-pressed=true]{background:var(--blue);color:white}
+#faces{margin-top:.33em}
+#faces [aria-pressed=true]{background:#fed36c;color:#442614;border-color:#994d20}
+#faces [aria-pressed=true]:nth-child(2){background:#893a18;color:white}
+#faces #clear{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#places{margin:.58em auto .82em;display:grid;grid-template-columns:repeat(4,1fr);gap:.15em .18em;max-width:432px}
+#places button{display:block;position:relative;min-width:0;padding:0 .12em .19em;border:none;background:none}
+#places svg{width:100%;height:auto;display:block;overflow:visible}
+#places circle{fill:#ffefbb;stroke:#a96030;stroke-width:1.2}
+#places text{text-anchor:middle;font:27px Georgia,serif;fill:#513119;font-variant-numeric:lining-nums}
+#places use:nth-child(2){display:none}
+#places .head use:nth-child(2){display:block}
+#places .head circle{fill:none;stroke:none}
+#places .tail circle{fill:#733318;stroke:#fac572}
+#places .tail text{fill:white}
+#places button span{display:block;font-size:clamp(13px,2.4vw,17px);padding:.16em 0 .25em}
+#places button.up{background-color:#184d51;color:white}
+#places button.down{outline:1px dashed #78552b;outline-offset:-3px}
+#places button.down svg{transform:scale(.8)}
+#places button.down span{color:#84391b}
+#bill{border-top:1px solid var(--rule);padding:0 0 .3em;text-align:center}
+#bill table{table-layout:fixed;width:min(96%,408px);border-collapse:collapse;margin:1em auto .45em;font-family:var(--heading);font-size:clamp(16px,3vw,21px);font-variant-numeric:tabular-nums lining-nums}
+#bill th,#bill td{padding:.33em 0;text-align:center;border:none}
+#bill tr>*:first-child{text-align:left;width:38%}
+#bill tr{border-bottom:1px solid #bfab87}
+#bill thead th{color:#684022}
+#bill caption{margin-bottom:.32em;letter-spacing:.1em;color:var(--blue);font-size:.78em;text-transform:uppercase}
+#bill .different{color:#943312;font-weight:600}
+#hand #bill p{font-size:.92em;margin:.18em auto;line-height:1.25;text-wrap:balance}
+#bill p#next{font-style:italic;color:var(--blue)}
+@media(max-width:520px){
+ #post .line{grid-template-columns:3.48em minmax(0,1fr)}
+ #post .direction{margin-left:3.4em}
+ .line strong{letter-spacing:.07em}
+ pre{font-size:clamp(11.5px,3.1vw,14px);padding:.77em .34em}
+ .cloth{padding:.58em .22em}
+ #places{gap:.19em .07em;margin-block:.32em .48em}
+ #places button{padding-inline:0}
+ #places span{letter-spacing:-.01em}
+ .strip{gap:.31em}
+ .strip button{padding:.4em .5em}
+ h1{max-width:7.4em}
+}
+@media(max-width:350px){
+ pre{font-size:10.7px}
+ .strip button{padding:.26em .45em}
+}
+@page{margin:14mm}
+@media print{
+ body{background:white;font-size:11pt;line-height:1.34}
+ main{padding:0;max-width:100%}
+ nav,footer,#live{display:none}
+ h1{font-size:29pt}
+ h2{font-size:22pt}
+ h3{font-size:16pt;margin-top:.78em}
+ header{padding:.3em}
+ .dish{width:202pt}
+ article,section,#post{padding:.52em 0}
+ #post{max-width:30em;font-size:12pt}
+ #post p.direction,#post p.line{margin-block:.6em}
+ #post .caps,.caps,.line strong{font-size:8pt}
+ #post .direction:first-child{max-width:24em}
+ h2,h3{break-after:avoid}
+ pre,.direction,.line,table{break-inside:avoid}
+ pre{font-size:9.6pt;line-height:1.28;overflow:visible;margin:.77em auto;padding:.56em 1em}
+ article,section{break-before:page;border-top:none!important}
+ #post{break-before:auto}
+ article p,article ol,article ul{margin-top:.72em}
+ a{color:inherit;text-decoration:none}
+ .dot{margin:.48em auto}
+ #hand{font-size:13pt;padding:1.4em 0}
+ #hand .paper{max-width:27em}
+ #with-three-fingers-down,#what-grace-can-tell,#what-she-sees,#the-middle-plate,#the-marks-at-the-ends,#turn-them-all-over{break-before:page}
+ #proof{font-size:10.7pt;line-height:1.32}
+ #two,#box{font-size:11pt;line-height:1.31}
+ #two,#letter,#box,#proof{padding-top:0}
+ #proof pre{padding-block:.48em;margin:.7em auto}
+ #with-three-fingers-down,#what-grace-can-tell,#what-she-sees,#the-middle-plate,#the-marks-at-the-ends,#turn-them-all-over{margin-top:0}
+}</style>
+<main><header id="top"><p class="caps">The Pond &nbsp; · &nbsp; At the shop on Sunday</p><h1>The piece <i>she lets go</i></h1><svg class="dish" viewBox="0 0 472 244" aria-label="Five little rounds of toast on a long blue dish, three rings of crumbs where the others were." role="img"><defs><radialGradient id="baked"><stop stop-color="#ffe8b5"/><stop offset=".57" stop-color="#fea853"/><stop offset=".83" stop-color="#d07136"/><stop offset=".93" stop-color="#b6532a"/><stop offset="1" stop-color="#81412c"/></radialGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#e0ecdf"/><stop offset=".41" stop-color="#9bb7af"/><stop offset="1" stop-color="#c7cbb4"/></linearGradient><g id="slice0"><circle cy="2.5" r="33" fill="#602815" opacity=".42"/><circle r="32.5" stroke="#663722" stroke-width="1.6" fill="url(#baked)"/><circle fill="#ce7335" cx="1.3" cy="25.4" r="0.9" opacity="0.4"/><circle fill="#753518" cx="-8.8" cy="0.2" r="1.2" opacity="0.5"/><circle fill="#faab4a" cx="2.8" cy="-3.9" r="0.7" opacity="0.7"/><circle fill="#faab4a" cx="-21.9" cy="20.2" r="0.7" opacity="0.6"/><circle fill="#ce7335" cx="-26.1" cy="12.1" r="1.2" opacity="0.5"/><circle fill="#fff0bc" cx="-16.2" cy="-11.5" r="0.4" opacity="0.7"/><circle fill="#753518" cx="24" cy="4.7" r="0.5" opacity="0.6"/><circle fill="#faab4a" cx="-3.6" cy="-5.7" r="0.4" opacity="0.8"/><circle fill="#753518" cx="12.3" cy="-7.6" r="1.4" opacity="0.6"/><circle fill="#ce7335" cx="25.4" cy="-3.5" r="1.3" opacity="0.4"/><circle fill="#753518" cx="21.7" cy="-10.2" r="0.4" opacity="0.7"/><circle fill="#753518" cx="21.9" cy="11.9" r="1.5" opacity="0.4"/><circle fill="#faab4a" cx="11.3" cy="0.5" r="1.3" opacity="0.4"/><circle fill="#68321e" cx="2.6" cy="-5.5" r="0.6" opacity="0.8"/><circle fill="#ce7335" cx="5.8" cy="16.7" r="2" opacity="0.7"/><circle fill="#753518" cx="-15.8" cy="16.9" r="1" opacity="0.7"/><circle fill="#68321e" cx="-5.3" cy="-22" r="1" opacity="0.4"/><circle fill="#fff0bc" cx="-3.5" cy="4.8" r="0.8" opacity="0.4"/><circle fill="#fff0bc" cx="0.4" cy="13.6" r="1.1" opacity="0.7"/><circle fill="#68321e" cx="-17.7" cy="21.2" r="1.7" opacity="0.8"/><circle fill="#faab4a" cx="-16.4" cy="-10.7" r="0.6" opacity="0.6"/><circle fill="#68321e" cx="-7.1" cy="8.7" r="0.7" opacity="0.6"/><circle fill="#753518" cx="-2.5" cy="-0.7" r="1.9" opacity="0.8"/><circle fill="#753518" cx="-0.6" cy="-20.4" r="1" opacity="0.8"/><circle fill="#fff0bc" cx="12" cy="-23.5" r="1.2" opacity="0.7"/><circle fill="#fff0bc" cx="-11.9" cy="-4.4" r="1.9" opacity="0.4"/><circle fill="#753518" cx="1.1" cy="24" r="0.6" opacity="0.5"/><circle fill="#fff0bc" cx="-12.3" cy="-8.9" r="1" opacity="0.5"/><circle fill="#fff0bc" cx="14.7" cy="-15.5" r="0.5" opacity="0.8"/><circle fill="#faab4a" cx="17.5" cy="-0.7" r="1.8" opacity="0.4"/><circle fill="#ce7335" cx="-4.7" cy="23.5" r="2" opacity="0.7"/><circle fill="#faab4a" cx="-28.2" cy="-1.4" r="0.9" opacity="0.4"/><circle fill="#753518" cx="28.4" cy="7.8" r="0.5" opacity="0.7"/><circle fill="#faab4a" cx="-6.9" cy="28.4" r="0.5" opacity="0.6"/><circle fill="#ce7335" cx="-0.3" cy="6.9" r="0.4" opacity="0.7"/><circle fill="#753518" cx="2.1" cy="-21.8" r="0.5" opacity="0.6"/><circle fill="#753518" cx="-23.7" cy="10.2" r="1.7" opacity="0.4"/><circle fill="#753518" cx="-24.8" cy="-8.2" r="1.1" opacity="0.6"/><circle fill="#68321e" cx="24.2" cy="6.5" r="1.4" opacity="0.5"/><circle fill="#ce7335" cx="23.5" cy="2" r="0.8" opacity="0.6"/><circle fill="#ce7335" cx="-3.3" cy="-28.3" r="1.7" opacity="0.4"/><circle fill="#faab4a" cx="-20.2" cy="-12.2" r="1.4" opacity="0.7"/><circle fill="#68321e" cx="7" cy="1.9" r="0.4" opacity="0.5"/><circle fill="#753518" cx="3.9" cy="-6.1" r="1.1" opacity="0.4"/><circle fill="#fff0bc" cx="-14" cy="7.4" r="0.7" opacity="0.7"/><circle fill="#ce7335" cx="6.3" cy="20.6" r="1.6" opacity="0.5"/><circle fill="#68321e" cx="15.1" cy="20.1" r="0.4" opacity="0.7"/><circle fill="#ce7335" cx="13.1" cy="22.6" r="0.6" opacity="0.7"/><circle fill="#68321e" cx="16.4" cy="9" r="1.1" opacity="0.5"/><circle fill="#ce7335" cx="-21.3" cy="-18" r="0.5" opacity="0.7"/><circle fill="#753518" cx="6.4" cy="21" r="1.3" opacity="0.7"/><circle fill="#fff0bc" cx="-1.2" cy="20.5" r="0.9" opacity="0.6"/><circle fill="#753518" cx="-24.3" cy="16.6" r="2" opacity="0.6"/><circle fill="#68321e" cx="0.1" cy="-16.7" r="0.7" opacity="0.8"/><circle fill="#753518" cx="6.6" cy="7.4" r="1.2" opacity="0.4"/><circle fill="#753518" cx="-10" cy="24.3" r="1.2" opacity="0.8"/><circle fill="#ce7335" cx="-8.1" cy="6.2" r="1.4" opacity="0.7"/><circle fill="#fff0bc" cx="1.3" cy="-18.3" r="0.5" opacity="0.7"/><circle fill="#753518" cx="2" cy="19" r="0.9" opacity="0.5"/><circle fill="#faab4a" cx="-18.4" cy="-11.5" r="1.1" opacity="0.8"/><circle fill="#ce7335" cx="-26.2" cy="-2.6" r="0.7" opacity="0.6"/><circle fill="#68321e" cx="-17.2" cy="-16.6" r="1.6" opacity="0.6"/><circle fill="#68321e" cx="-3.2" cy="11.6" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="9.4" cy="-21.3" r="1.9" opacity="0.4"/><circle fill="#753518" cx="-7.4" cy="22.7" r="0.9" opacity="0.7"/><circle fill="#ce7335" cx="-0.3" cy="-19.7" r="1" opacity="0.4"/><circle fill="#753518" cx="20.8" cy="20" r="0.8" opacity="0.6"/><circle fill="#68321e" cx="5.4" cy="-27.5" r="0.5" opacity="0.5"/><circle fill="#faab4a" cx="-20.6" cy="13.1" r="1.1" opacity="0.6"/><circle fill="#ce7335" cx="-27.7" cy="1.3" r="1.7" opacity="0.8"/><circle fill="#ce7335" cx="-15.3" cy="-8.2" r="1.8" opacity="0.4"/><circle fill="#ce7335" cx="-1.6" cy="-26" r="1.8" opacity="0.8"/><circle fill="#753518" cx="-5.9" cy="-22.4" r="1" opacity="0.4"/><circle fill="#68321e" cx="1.2" cy="-23.3" r="1.3" opacity="0.6"/><circle fill="#faab4a" cx="-12" cy="-23.5" r="1.1" opacity="0.7"/><circle fill="#753518" cx="-20.7" cy="-16.5" r="0.5" opacity="0.5"/><circle fill="#faab4a" cx="15.4" cy="-4.6" r="0.6" opacity="0.7"/><circle fill="#753518" cx="-1.7" cy="-25.1" r="1.9" opacity="0.6"/><circle fill="#68321e" cx="-2.5" cy="-22.5" r="1.8" opacity="0.5"/><circle fill="#ce7335" cx="-14.7" cy="-12.3" r="0.8" opacity="0.4"/><circle fill="#753518" cx="30.5" cy="6.7" r="1.6" opacity="0.6"/><circle fill="#68321e" cx="14.2" cy="-26.8" r="1.3" opacity="0.7"/><circle fill="#753518" cx="31.5" cy="-4.5" r="1.3" opacity="0.5"/><circle fill="#753518" cx="2.9" cy="29.3" r="1.7" opacity="0.6"/><circle fill="#ce7335" cx="25.2" cy="-19" r="0.9" opacity="0.4"/><circle fill="#ce7335" cx="26.1" cy="-16.7" r="1.9" opacity="0.7"/><circle fill="#fff0bc" cx="24.7" cy="-15.9" r="1" opacity="0.8"/><circle fill="#68321e" cx="14.8" cy="26.1" r="1.5" opacity="0.5"/><circle fill="#ce7335" cx="-27.5" cy="-10.5" r="1.2" opacity="0.7"/><circle fill="#fff0bc" cx="13.4" cy="28" r="1.1" opacity="0.4"/><circle fill="#fff0bc" cx="-31.9" cy="-1.4" r="1.1" opacity="0.5"/><circle fill="#68321e" cx="-30.3" cy="8.3" r="1.4" opacity="0.7"/><circle fill="#ce7335" cx="-21.7" cy="23.5" r="1.6" opacity="0.7"/><circle fill="#68321e" cx="30" cy="8.6" r="1.6" opacity="0.6"/><circle fill="#faab4a" cx="18.2" cy="-23.3" r="0.8" opacity="0.5"/><circle fill="#68321e" cx="-31.2" cy="2" r="1" opacity="0.6"/><circle fill="#753518" cx="-3.1" cy="30.9" r="1" opacity="0.5"/><circle fill="#faab4a" cx="-11.1" cy="-29.2" r="1.7" opacity="0.7"/><circle fill="#ce7335" cx="17.7" cy="-24.8" r="1.6" opacity="0.5"/><circle fill="#68321e" cx="-11.8" cy="-26.9" r="1" opacity="0.5"/><circle fill="#fff0bc" cx="-30.2" cy="9.5" r="1.9" opacity="0.7"/><circle fill="#fff0bc" cx="-29.4" cy="-5.3" r="1.8" opacity="0.7"/><circle fill="#fff0bc" cx="27.1" cy="17.4" r="0.7" opacity="0.8"/><circle fill="#ce7335" cx="-19.6" cy="25.4" r="1.6" opacity="0.4"/><circle fill="#753518" cx="24.4" cy="-17.7" r="0.7" opacity="0.6"/><circle fill="#753518" cx="-5.5" cy="31.2" r="0.8" opacity="0.6"/><circle fill="#faab4a" cx="21.9" cy="19.9" r="1.3" opacity="0.6"/><circle fill="#faab4a" cx="31.7" cy="3.8" r="1.1" opacity="0.5"/><circle fill="#753518" cx="-22.6" cy="22.9" r="1.2" opacity="0.5"/><circle fill="#ce7335" cx="30" cy="5.2" r="1.8" opacity="0.4"/><circle fill="#faab4a" cx="27.7" cy="-13" r="0.7" opacity="0.4"/><circle fill="#68321e" cx="21.4" cy="-21.5" r="0.7" opacity="0.6"/><circle fill="#68321e" cx="16.5" cy="-24.8" r="1.6" opacity="0.7"/><circle fill="#68321e" cx="-0.5" cy="-31.5" r="1.6" opacity="0.7"/><circle fill="#fff0bc" cx="-30.2" cy="3.2" r="1" opacity="0.6"/><circle fill="#68321e" cx="-31" cy="7.4" r="0.7" opacity="0.4"/></g><g id="slice1"><circle cy="2.5" r="33" fill="#602815" opacity=".42"/><circle r="32.5" stroke="#663722" stroke-width="1.6" fill="url(#baked)"/><circle fill="#753518" cx="29.1" cy="1.5" r="1.3" opacity="0.5"/><circle fill="#ce7335" cx="-17.5" cy="-17.9" r="1.1" opacity="0.4"/><circle fill="#68321e" cx="4.1" cy="-3.7" r="0.9" opacity="0.5"/><circle fill="#753518" cx="5.4" cy="-24" r="0.5" opacity="0.4"/><circle fill="#fff0bc" cx="-13.5" cy="20.8" r="1.6" opacity="0.4"/><circle fill="#fff0bc" cx="24.4" cy="-4.6" r="1.9" opacity="0.7"/><circle fill="#753518" cx="-17.7" cy="-15.8" r="1" opacity="0.8"/><circle fill="#753518" cx="-25.4" cy="-14.7" r="1.4" opacity="0.4"/><circle fill="#753518" cx="6.2" cy="27.5" r="0.7" opacity="0.5"/><circle fill="#68321e" cx="0.2" cy="-7.5" r="1.2" opacity="0.4"/><circle fill="#753518" cx="-13.3" cy="26.8" r="1.6" opacity="0.7"/><circle fill="#ce7335" cx="-21.3" cy="-12.2" r="1.3" opacity="0.4"/><circle fill="#68321e" cx="1.9" cy="-16.8" r="1.6" opacity="0.4"/><circle fill="#fff0bc" cx="17.3" cy="19.7" r="0.8" opacity="0.6"/><circle fill="#68321e" cx="-13.9" cy="18.9" r="1.2" opacity="0.6"/><circle fill="#ce7335" cx="17.1" cy="5.6" r="1" opacity="0.4"/><circle fill="#ce7335" cx="28.3" cy="1.5" r="1.5" opacity="0.7"/><circle fill="#68321e" cx="-0.4" cy="-22.6" r="1.2" opacity="0.7"/><circle fill="#faab4a" cx="-16.6" cy="19.3" r="0.5" opacity="0.4"/><circle fill="#faab4a" cx="-19.2" cy="2" r="1.7" opacity="0.7"/><circle fill="#faab4a" cx="1.5" cy="-25.2" r="2" opacity="0.5"/><circle fill="#faab4a" cx="18.6" cy="22.7" r="0.5" opacity="0.7"/><circle fill="#ce7335" cx="-2.8" cy="-10.2" r="1.8" opacity="0.7"/><circle fill="#68321e" cx="-11.6" cy="15.8" r="1.3" opacity="0.7"/><circle fill="#ce7335" cx="-20" cy="17.7" r="1.2" opacity="0.4"/><circle fill="#753518" cx="-2.5" cy="14.4" r="1.9" opacity="0.4"/><circle fill="#faab4a" cx="-25.6" cy="-13" r="1.3" opacity="0.7"/><circle fill="#faab4a" cx="-27.4" cy="5.4" r="1.1" opacity="0.4"/><circle fill="#753518" cx="-4" cy="2.4" r="1.2" opacity="0.5"/><circle fill="#fff0bc" cx="9.9" cy="-13.9" r="1" opacity="0.5"/><circle fill="#68321e" cx="-14.1" cy="-6.9" r="0.5" opacity="0.6"/><circle fill="#753518" cx="20" cy="17.6" r="1.5" opacity="0.6"/><circle fill="#faab4a" cx="-25.7" cy="-5.9" r="0.6" opacity="0.8"/><circle fill="#68321e" cx="-7.5" cy="2.7" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="-5.3" cy="10.4" r="1.8" opacity="0.5"/><circle fill="#68321e" cx="20.4" cy="-2.6" r="0.8" opacity="0.8"/><circle fill="#fff0bc" cx="28.3" cy="-9.9" r="1.1" opacity="0.6"/><circle fill="#68321e" cx="-1" cy="23.3" r="1.5" opacity="0.5"/><circle fill="#faab4a" cx="26.1" cy="4.1" r="1.2" opacity="0.5"/><circle fill="#753518" cx="10.3" cy="1.8" r="2" opacity="0.7"/><circle fill="#ce7335" cx="12.2" cy="8.1" r="2" opacity="0.4"/><circle fill="#68321e" cx="-24.4" cy="16.8" r="0.4" opacity="0.8"/><circle fill="#ce7335" cx="14.2" cy="-5.7" r="0.5" opacity="0.6"/><circle fill="#753518" cx="-15.8" cy="-7.2" r="1.2" opacity="0.6"/><circle fill="#faab4a" cx="-6.3" cy="21.2" r="1.1" opacity="0.6"/><circle fill="#fff0bc" cx="-7.4" cy="26.4" r="0.6" opacity="0.4"/><circle fill="#68321e" cx="14" cy="11.9" r="0.8" opacity="0.5"/><circle fill="#faab4a" cx="-10.9" cy="-25.5" r="0.5" opacity="0.8"/><circle fill="#ce7335" cx="7.1" cy="-9.1" r="1.5" opacity="0.4"/><circle fill="#753518" cx="-16.4" cy="19.1" r="1.6" opacity="0.4"/><circle fill="#753518" cx="10.9" cy="19.3" r="0.9" opacity="0.4"/><circle fill="#faab4a" cx="-25.9" cy="-10.3" r="0.8" opacity="0.8"/><circle fill="#68321e" cx="-21.7" cy="16.9" r="2" opacity="0.4"/><circle fill="#753518" cx="-5.7" cy="1" r="1.4" opacity="0.8"/><circle fill="#753518" cx="-11.7" cy="19.7" r="0.7" opacity="0.6"/><circle fill="#753518" cx="-17.8" cy="13.7" r="1" opacity="0.4"/><circle fill="#ce7335" cx="-14.4" cy="2.3" r="0.5" opacity="0.4"/><circle fill="#68321e" cx="-5.3" cy="12.2" r="1.7" opacity="0.6"/><circle fill="#fff0bc" cx="-12.5" cy="-14.8" r="0.9" opacity="0.6"/><circle fill="#68321e" cx="8.7" cy="-7.7" r="0.8" opacity="0.5"/><circle fill="#68321e" cx="-25" cy="-1" r="1" opacity="0.8"/><circle fill="#fff0bc" cx="4.9" cy="27.6" r="1.5" opacity="0.4"/><circle fill="#fff0bc" cx="1.9" cy="-19.1" r="0.9" opacity="0.7"/><circle fill="#fff0bc" cx="9.5" cy="22.5" r="1.1" opacity="0.5"/><circle fill="#753518" cx="17.7" cy="11.4" r="1.2" opacity="0.4"/><circle fill="#ce7335" cx="-27.5" cy="3.9" r="1.5" opacity="0.6"/><circle fill="#fff0bc" cx="22.1" cy="9" r="1.3" opacity="0.7"/><circle fill="#faab4a" cx="-27" cy="-0.9" r="0.5" opacity="0.5"/><circle fill="#ce7335" cx="15.6" cy="-23.9" r="1.6" opacity="0.6"/><circle fill="#753518" cx="27.2" cy="-11.9" r="1.1" opacity="0.4"/><circle fill="#753518" cx="22.4" cy="7.7" r="1.6" opacity="0.7"/><circle fill="#753518" cx="8.3" cy="26.5" r="1.7" opacity="0.4"/><circle fill="#faab4a" cx="-17.7" cy="6.7" r="1.9" opacity="0.4"/><circle fill="#68321e" cx="0.1" cy="-5.3" r="1.1" opacity="0.7"/><circle fill="#ce7335" cx="3.3" cy="-5.6" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="-19" cy="-13.8" r="1" opacity="0.7"/><circle fill="#faab4a" cx="-23.6" cy="-2.5" r="1.7" opacity="0.8"/><circle fill="#68321e" cx="-8.2" cy="-26.2" r="2" opacity="0.7"/><circle fill="#ce7335" cx="15.6" cy="2" r="1.3" opacity="0.8"/><circle fill="#faab4a" cx="-20.1" cy="19" r="0.5" opacity="0.7"/><circle fill="#68321e" cx="16.2" cy="-24.6" r="1.6" opacity="0.7"/><circle fill="#753518" cx="-25.8" cy="15" r="1.5" opacity="0.8"/><circle fill="#753518" cx="0.3" cy="-29.8" r="1.1" opacity="0.4"/><circle fill="#753518" cx="27.7" cy="-11.8" r="1.7" opacity="0.6"/><circle fill="#fff0bc" cx="20.9" cy="-23.2" r="0.9" opacity="0.8"/><circle fill="#68321e" cx="16" cy="26" r="1.5" opacity="0.4"/><circle fill="#68321e" cx="-5.4" cy="31.8" r="0.7" opacity="0.6"/><circle fill="#753518" cx="-8.3" cy="-30.5" r="1.4" opacity="0.6"/><circle fill="#753518" cx="-4" cy="30.7" r="1.3" opacity="0.5"/><circle fill="#753518" cx="-28.1" cy="8.9" r="1.1" opacity="0.5"/><circle fill="#753518" cx="-15.9" cy="26" r="1.5" opacity="0.6"/><circle fill="#fff0bc" cx="-26.2" cy="16.6" r="1.8" opacity="0.8"/><circle fill="#753518" cx="-12.2" cy="28.6" r="1.8" opacity="0.5"/><circle fill="#ce7335" cx="-18" cy="24.8" r="1.8" opacity="0.7"/><circle fill="#ce7335" cx="-24" cy="-18.9" r="1.5" opacity="0.5"/><circle fill="#faab4a" cx="-20" cy="22.9" r="1.6" opacity="0.6"/><circle fill="#ce7335" cx="-15" cy="-27.8" r="1.8" opacity="0.4"/><circle fill="#753518" cx="32" cy="0" r="1.2" opacity="0.6"/><circle fill="#fff0bc" cx="28.8" cy="8.5" r="1.1" opacity="0.8"/><circle fill="#faab4a" cx="12" cy="27.1" r="1.9" opacity="0.5"/><circle fill="#ce7335" cx="4.7" cy="-31.4" r="1.4" opacity="0.8"/><circle fill="#ce7335" cx="22.5" cy="20.9" r="1.8" opacity="0.8"/><circle fill="#fff0bc" cx="25.2" cy="18.9" r="1.8" opacity="0.6"/><circle fill="#ce7335" cx="19.8" cy="22.3" r="1.3" opacity="0.6"/><circle fill="#753518" cx="12.3" cy="27" r="0.9" opacity="0.4"/><circle fill="#ce7335" cx="-20.8" cy="-23.5" r="1" opacity="0.7"/><circle fill="#fff0bc" cx="6" cy="29.5" r="1.5" opacity="0.4"/><circle fill="#faab4a" cx="-28.4" cy="-13.4" r="1.4" opacity="0.4"/><circle fill="#68321e" cx="17.5" cy="27.1" r="0.7" opacity="0.7"/><circle fill="#753518" cx="27.1" cy="-15.5" r="0.9" opacity="0.4"/><circle fill="#753518" cx="23.3" cy="17.8" r="0.6" opacity="0.7"/><circle fill="#753518" cx="-23.8" cy="-18.4" r="0.8" opacity="0.5"/><circle fill="#faab4a" cx="3.4" cy="-31.4" r="1.1" opacity="0.6"/><circle fill="#68321e" cx="27.5" cy="-13.4" r="1.3" opacity="0.7"/><circle fill="#faab4a" cx="-2.6" cy="-30.6" r="1" opacity="0.4"/><circle fill="#753518" cx="29.8" cy="-7.3" r="1" opacity="0.7"/></g><g id="slice2"><circle cy="2.5" r="33" fill="#602815" opacity=".42"/><circle r="32.5" stroke="#663722" stroke-width="1.6" fill="url(#baked)"/><circle fill="#faab4a" cx="9.9" cy="9.7" r="0.8" opacity="0.8"/><circle fill="#fff0bc" cx="-29.3" cy="-5.9" r="0.7" opacity="0.6"/><circle fill="#68321e" cx="12.4" cy="-2.4" r="0.6" opacity="0.4"/><circle fill="#753518" cx="23.1" cy="3.3" r="1.9" opacity="0.6"/><circle fill="#fff0bc" cx="18.5" cy="-23.5" r="0.8" opacity="0.8"/><circle fill="#ce7335" cx="-5.5" cy="-22.2" r="1.7" opacity="0.5"/><circle fill="#753518" cx="3.1" cy="-21.1" r="0.9" opacity="0.5"/><circle fill="#68321e" cx="9.3" cy="23.9" r="1.3" opacity="0.5"/><circle fill="#753518" cx="10.1" cy="-20.9" r="1.3" opacity="0.6"/><circle fill="#faab4a" cx="-2" cy="12.1" r="0.9" opacity="0.6"/><circle fill="#68321e" cx="-23.4" cy="-6.9" r="0.9" opacity="0.8"/><circle fill="#68321e" cx="-2.3" cy="2" r="0.7" opacity="0.5"/><circle fill="#faab4a" cx="15.9" cy="-13.8" r="1.2" opacity="0.8"/><circle fill="#faab4a" cx="-4.3" cy="4.6" r="1.3" opacity="0.4"/><circle fill="#ce7335" cx="14.5" cy="12.3" r="1.6" opacity="0.7"/><circle fill="#753518" cx="20.9" cy="-14.1" r="2" opacity="0.6"/><circle fill="#753518" cx="-8.3" cy="-20.1" r="1.1" opacity="0.5"/><circle fill="#faab4a" cx="17.9" cy="-20" r="0.8" opacity="0.5"/><circle fill="#753518" cx="-7.1" cy="-17.8" r="0.8" opacity="0.7"/><circle fill="#753518" cx="-21.6" cy="-15.1" r="0.7" opacity="0.4"/><circle fill="#fff0bc" cx="7.2" cy="-21" r="1.7" opacity="0.4"/><circle fill="#faab4a" cx="9.8" cy="-9.7" r="1.1" opacity="0.7"/><circle fill="#ce7335" cx="3.2" cy="-7.9" r="0.8" opacity="0.4"/><circle fill="#68321e" cx="2.8" cy="-17.7" r="0.6" opacity="0.6"/><circle fill="#68321e" cx="0" cy="-11.3" r="0.9" opacity="0.7"/><circle fill="#753518" cx="-6.9" cy="-22" r="0.5" opacity="0.7"/><circle fill="#faab4a" cx="-15.2" cy="-0.9" r="0.6" opacity="0.6"/><circle fill="#753518" cx="7.3" cy="24" r="1" opacity="0.5"/><circle fill="#faab4a" cx="-15.1" cy="-16.1" r="1.2" opacity="0.6"/><circle fill="#fff0bc" cx="-12.2" cy="-18.5" r="1.9" opacity="0.5"/><circle fill="#faab4a" cx="-8.9" cy="-5.4" r="2" opacity="0.7"/><circle fill="#68321e" cx="-22.7" cy="-6.8" r="1.9" opacity="0.5"/><circle fill="#ce7335" cx="-9.6" cy="4.1" r="1" opacity="0.6"/><circle fill="#faab4a" cx="24.4" cy="-11" r="0.5" opacity="0.4"/><circle fill="#faab4a" cx="-24.6" cy="0.9" r="1.3" opacity="0.4"/><circle fill="#753518" cx="-22.5" cy="-0.2" r="1.7" opacity="0.6"/><circle fill="#fff0bc" cx="11.5" cy="23.3" r="1.3" opacity="0.5"/><circle fill="#faab4a" cx="-17.6" cy="-2.1" r="1.5" opacity="0.8"/><circle fill="#68321e" cx="-13.3" cy="11.5" r="0.8" opacity="0.8"/><circle fill="#fff0bc" cx="6.3" cy="4.2" r="1.2" opacity="0.6"/><circle fill="#68321e" cx="3.4" cy="-11.9" r="0.8" opacity="0.6"/><circle fill="#753518" cx="-22" cy="17.4" r="1.1" opacity="0.6"/><circle fill="#ce7335" cx="7.9" cy="2.8" r="1.9" opacity="0.7"/><circle fill="#ce7335" cx="-5.6" cy="-24.1" r="1.2" opacity="0.6"/><circle fill="#ce7335" cx="0" cy="20.6" r="1.2" opacity="0.6"/><circle fill="#753518" cx="-5.7" cy="-29.4" r="1.8" opacity="0.6"/><circle fill="#faab4a" cx="6.4" cy="-26.6" r="1.5" opacity="0.6"/><circle fill="#fff0bc" cx="18.6" cy="-16.8" r="1.4" opacity="0.4"/><circle fill="#fff0bc" cx="2.5" cy="-7" r="0.5" opacity="0.6"/><circle fill="#753518" cx="-14.1" cy="10.8" r="0.7" opacity="0.7"/><circle fill="#fff0bc" cx="-1" cy="0.3" r="1.6" opacity="0.4"/><circle fill="#faab4a" cx="11.5" cy="-5.3" r="1.3" opacity="0.6"/><circle fill="#68321e" cx="11.9" cy="13.3" r="1.7" opacity="0.5"/><circle fill="#fff0bc" cx="-13.8" cy="9.4" r="0.7" opacity="0.6"/><circle fill="#753518" cx="6.9" cy="-13.1" r="1.4" opacity="0.5"/><circle fill="#753518" cx="-26" cy="-8.5" r="0.9" opacity="0.6"/><circle fill="#ce7335" cx="28.4" cy="0.8" r="1.5" opacity="0.6"/><circle fill="#753518" cx="17.1" cy="4.7" r="1.8" opacity="0.6"/><circle fill="#68321e" cx="29.5" cy="-3.7" r="0.8" opacity="0.6"/><circle fill="#fff0bc" cx="-7.4" cy="-21.3" r="1.8" opacity="0.6"/><circle fill="#ce7335" cx="-1.6" cy="-29.2" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="2.9" cy="6.6" r="1.5" opacity="0.7"/><circle fill="#faab4a" cx="-19.8" cy="1.3" r="1.9" opacity="0.7"/><circle fill="#753518" cx="-14.1" cy="-24.6" r="1.9" opacity="0.7"/><circle fill="#fff0bc" cx="13.2" cy="-11.8" r="1" opacity="0.6"/><circle fill="#ce7335" cx="-1.8" cy="8.7" r="0.5" opacity="0.4"/><circle fill="#ce7335" cx="19.6" cy="11.7" r="0.9" opacity="0.6"/><circle fill="#68321e" cx="-24.3" cy="3.1" r="1.2" opacity="0.5"/><circle fill="#fff0bc" cx="-19.1" cy="-22.3" r="2" opacity="0.5"/><circle fill="#68321e" cx="1.1" cy="-12.1" r="0.8" opacity="0.7"/><circle fill="#fff0bc" cx="-12" cy="-22.6" r="0.5" opacity="0.7"/><circle fill="#ce7335" cx="-18" cy="14.2" r="0.8" opacity="0.7"/><circle fill="#68321e" cx="21" cy="5.3" r="1.3" opacity="0.4"/><circle fill="#faab4a" cx="-13.1" cy="17.8" r="1.2" opacity="0.4"/><circle fill="#fff0bc" cx="24.9" cy="13.3" r="1.8" opacity="0.4"/><circle fill="#fff0bc" cx="-7.6" cy="-17.4" r="1.2" opacity="0.5"/><circle fill="#faab4a" cx="1.2" cy="16.1" r="0.9" opacity="0.7"/><circle fill="#68321e" cx="25.4" cy="9.1" r="1.5" opacity="0.7"/><circle fill="#fff0bc" cx="-4.4" cy="26.5" r="1" opacity="0.8"/><circle fill="#faab4a" cx="-7.6" cy="12.4" r="0.7" opacity="0.7"/><circle fill="#faab4a" cx="17.1" cy="25.4" r="1.1" opacity="0.5"/><circle fill="#ce7335" cx="31.9" cy="-4.6" r="1.4" opacity="0.6"/><circle fill="#faab4a" cx="7" cy="-30.3" r="0.8" opacity="0.6"/><circle fill="#faab4a" cx="11.1" cy="27.6" r="1.8" opacity="0.5"/><circle fill="#ce7335" cx="-22.2" cy="21.3" r="0.7" opacity="0.4"/><circle fill="#fff0bc" cx="-26" cy="-18.3" r="0.8" opacity="0.6"/><circle fill="#68321e" cx="19" cy="-24.3" r="1.8" opacity="0.7"/><circle fill="#fff0bc" cx="8.5" cy="28.8" r="1.8" opacity="0.7"/><circle fill="#fff0bc" cx="25.5" cy="-16.3" r="1.1" opacity="0.7"/><circle fill="#ce7335" cx="31.3" cy="0.6" r="1.7" opacity="0.6"/><circle fill="#fff0bc" cx="24" cy="-19.2" r="1.8" opacity="0.8"/><circle fill="#faab4a" cx="-24.8" cy="-20.3" r="1.4" opacity="0.4"/><circle fill="#fff0bc" cx="14.1" cy="28.2" r="1.5" opacity="0.4"/><circle fill="#faab4a" cx="-29.1" cy="10.3" r="0.7" opacity="0.6"/><circle fill="#fff0bc" cx="-2.6" cy="-29.3" r="1.6" opacity="0.4"/><circle fill="#68321e" cx="-29.9" cy="-2.4" r="1" opacity="0.7"/><circle fill="#fff0bc" cx="24.6" cy="18.8" r="1.8" opacity="0.5"/><circle fill="#68321e" cx="9.8" cy="-30" r="0.9" opacity="0.5"/><circle fill="#faab4a" cx="-27.9" cy="11.6" r="1.4" opacity="0.5"/><circle fill="#ce7335" cx="-3.8" cy="-30.2" r="1.4" opacity="0.5"/><circle fill="#753518" cx="9.7" cy="28" r="1.2" opacity="0.5"/><circle fill="#fff0bc" cx="29.9" cy="-4.7" r="1.3" opacity="0.6"/><circle fill="#fff0bc" cx="-27.2" cy="-15.2" r="0.6" opacity="0.5"/><circle fill="#753518" cx="-9.7" cy="28.8" r="1.4" opacity="0.7"/><circle fill="#68321e" cx="16.5" cy="-26.5" r="1.8" opacity="0.6"/><circle fill="#fff0bc" cx="-23.7" cy="20.3" r="1" opacity="0.8"/><circle fill="#fff0bc" cx="21.1" cy="20.8" r="1.6" opacity="0.4"/><circle fill="#fff0bc" cx="-18.5" cy="-24.3" r="1.6" opacity="0.4"/><circle fill="#68321e" cx="18.9" cy="24.4" r="1.1" opacity="0.7"/><circle fill="#68321e" cx="4.9" cy="29.7" r="1" opacity="0.6"/><circle fill="#753518" cx="-6.8" cy="28.9" r="0.7" opacity="0.5"/><circle fill="#ce7335" cx="-20.5" cy="21.8" r="0.6" opacity="0.8"/><circle fill="#68321e" cx="28.9" cy="-8.4" r="0.9" opacity="0.7"/><circle fill="#68321e" cx="23.1" cy="20.7" r="1.5" opacity="0.8"/><circle fill="#68321e" cx="6.7" cy="-29.6" r="0.9" opacity="0.4"/><circle fill="#fff0bc" cx="-21" cy="21.1" r="1.5" opacity="0.4"/></g><g id="yellow"><path d="M-20-14 Q-19-23-11-20L14-19Q23-18 20-11L18 13Q18 22 12 20L-14 18Q-20 18-20 11Z" fill="#ffda57" stroke="#aa4d14" stroke-width="1.5"/><path d="M-16-15L10-15L17-13L14 11L-15 11Z" fill="#ffec8e"/><path d="M-13-12H12M-12-8H4" stroke="#fffdd6" stroke-linecap="round" stroke-width="3"/></g></defs><g transform="translate(236 121) rotate(-4)"><rect x="-218" y="-99" width="436" height="198" rx="82" fill="url(#edge)" stroke="#213f4b" stroke-width="2"/><rect x="-213" y="-94" width="426" height="188" rx="78" fill="none" stroke="#104f68" stroke-width="2.6"/><rect x="-194" y="-78" width="388" height="156" rx="63" fill="#faf3db" stroke="#21566c" stroke-width="2"/><rect x="-190" y="-74" width="380" height="148" rx="59" fill="none" stroke="#61817b" stroke-width="1"/><g transform="translate(-132 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-115.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-99 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-82.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-66 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-49.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-33 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-16.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(0 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(16.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(33 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(49.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(66 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(82.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(99 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(115.5 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(132 -86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-132 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-115.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-99 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-82.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-66 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-49.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-33 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-16.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(0 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(16.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(33 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(49.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(66 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(82.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(99 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(115.5 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(132 86) rotate(0)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-139.3 85) rotate(-6.4)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-155.4 80.7) rotate(-19.3)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-170.4 72.4) rotate(-32.1)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-183.3 60.5) rotate(-45)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-193.7 45.5) rotate(-57.9)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-200.8 28.2) rotate(-70.7)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-204.5 9.6) rotate(-83.6)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-204.5 -9.6) rotate(-96.4)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-200.8 -28.2) rotate(-109.3)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-193.7 -45.5) rotate(-122.1)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-183.3 -60.5) rotate(-135)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-170.4 -72.4) rotate(-147.9)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-155.4 -80.7) rotate(-160.7)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-139.3 -85) rotate(-173.6)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(139.3 85) rotate(6.4)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(155.4 80.7) rotate(19.3)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(170.4 72.4) rotate(32.1)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(183.3 60.5) rotate(45)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(193.7 45.5) rotate(57.9)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(200.8 28.2) rotate(70.7)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(204.5 9.6) rotate(83.6)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(204.5 -9.6) rotate(96.4)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(200.8 -28.2) rotate(109.3)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(193.7 -45.5) rotate(122.1)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(183.3 -60.5) rotate(135)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(170.4 -72.4) rotate(147.9)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(155.4 -80.7) rotate(160.7)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(139.3 -85) rotate(173.6)"><path d="M-6 0Q1 -10 6 0Q1 10-6 0Z" fill="#1d5260"/><circle r="1.7" fill="#e6e5cf"/></g><g transform="translate(-108.5 -35.5) rotate(-15.9)"><circle fill="#ce7335" cx="25.8" cy="-23.2" r="1.7" opacity="0.4"/><circle fill="#753518" cx="19" cy="-29.9" r="1.4" opacity="0.8"/><circle fill="#ce7335" cx="-6.9" cy="30.1" r="1.3" opacity="0.4"/><circle fill="#68321e" cx="-22.8" cy="23.9" r="2" opacity="0.4"/><circle fill="#fff0bc" cx="-24.8" cy="-18.8" r="1.4" opacity="0.4"/><circle fill="#fff0bc" cx="-26.8" cy="-15.6" r="1.4" opacity="0.7"/><circle fill="#ce7335" cx="34.7" cy="-3" r="1.1" opacity="0.5"/><circle fill="#753518" cx="26.1" cy="-20.5" r="0.9" opacity="0.7"/><circle fill="#faab4a" cx="-28.4" cy="8.9" r="2" opacity="0.6"/><circle fill="#faab4a" cx="-23.5" cy="23.4" r="0.9" opacity="0.7"/><circle fill="#faab4a" cx="32.3" cy="6.3" r="1" opacity="0.4"/><circle fill="#753518" cx="1.5" cy="-31.5" r="1.8" opacity="0.4"/><circle fill="#faab4a" cx="22" cy="23" r="1.1" opacity="0.7"/><circle fill="#753518" cx="22.8" cy="-25.5" r="0.8" opacity="0.5"/><circle fill="#68321e" cx="28.1" cy="-9.5" r="0.8" opacity="0.4"/><circle fill="#faab4a" cx="-26.7" cy="-21.9" r="1.1" opacity="0.5"/><circle fill="#fff0bc" cx="-0.9" cy="36.5" r="1.8" opacity="0.7"/><circle fill="#753518" cx="11.4" cy="-30.6" r="1.6" opacity="0.5"/><circle fill="#753518" cx="-23.4" cy="-18" r="1.4" opacity="0.6"/><circle fill="#68321e" cx="-16" cy="-25.5" r="1.6" opacity="0.4"/><circle fill="#ce7335" cx="-30" cy="-9.6" r="1.3" opacity="0.6"/><circle fill="#68321e" cx="-4.3" cy="31.3" r="1" opacity="0.7"/><circle fill="#fff0bc" cx="-15.7" cy="28.5" r="1.8" opacity="0.5"/><circle fill="#68321e" cx="35" cy="8.5" r="1.5" opacity="0.8"/><circle fill="#faab4a" cx="-29.5" cy="-13.8" r="1" opacity="0.4"/><circle fill="#faab4a" cx="-14.2" cy="-26.6" r="2" opacity="0.6"/><circle fill="#faab4a" cx="-15.3" cy="-32.8" r="1.9" opacity="0.4"/><circle fill="#68321e" cx="-26.7" cy="-14.1" r="1.3" opacity="0.6"/><circle fill="#ce7335" cx="-19.1" cy="-24.5" r="1.6" opacity="0.6"/><circle fill="#68321e" cx="-28.2" cy="8.9" r="1.2" opacity="0.4"/><circle fill="#ce7335" cx="0.8" cy="-31.2" r="1.1" opacity="0.6"/><circle fill="#68321e" cx="-21" cy="24.1" r="1.4" opacity="0.7"/><circle fill="#fff0bc" cx="30.9" cy="-6.9" r="1.4" opacity="0.7"/><circle fill="#faab4a" cx="14.1" cy="-26.8" r="1.8" opacity="0.5"/><circle fill="#753518" cx="-32.4" cy="0.9" r="1" opacity="0.6"/><circle fill="#faab4a" cx="30.1" cy="11.7" r="1" opacity="0.6"/><circle fill="#68321e" cx="33.9" cy="9.9" r="1.2" opacity="0.4"/><circle fill="#753518" cx="7" cy="-31.5" r="1.1" opacity="0.4"/><circle fill="#753518" cx="17" cy="29.5" r="1.5" opacity="0.5"/><circle fill="#753518" cx="-11.1" cy="27.8" r="0.9" opacity="0.7"/><circle fill="#68321e" cx="34" cy="-2.4" r="1.1" opacity="0.7"/><circle fill="#faab4a" cx="-30.4" cy="14.6" r="1.1" opacity="0.4"/><circle fill="#faab4a" cx="26.7" cy="-13.8" r="1.6" opacity="0.8"/><circle fill="#faab4a" cx="15.5" cy="-30.4" r="1.2" opacity="0.7"/><circle fill="#753518" cx="-26.6" cy="-20.4" r="1.4" opacity="0.5"/><circle fill="#ce7335" cx="1" cy="34.6" r="1.6" opacity="0.4"/></g><g transform="translate(-36.4 -35.5) rotate(-4.3)"><circle fill="#753518" cx="36.5" cy="0.6" r="0.8" opacity="0.4"/><circle fill="#fff0bc" cx="-22.1" cy="-25.2" r="1" opacity="0.6"/><circle fill="#753518" cx="-28.8" cy="20.2" r="1.3" opacity="0.7"/><circle fill="#68321e" cx="9.5" cy="-33.1" r="1.5" opacity="0.8"/><circle fill="#fff0bc" cx="5.3" cy="36" r="1" opacity="0.8"/><circle fill="#68321e" cx="-13.6" cy="28" r="0.8" opacity="0.4"/><circle fill="#68321e" cx="-29.1" cy="-14.8" r="1.2" opacity="0.4"/><circle fill="#ce7335" cx="29.1" cy="-13.2" r="1.8" opacity="0.4"/><circle fill="#fff0bc" cx="-12.2" cy="-31.3" r="1.8" opacity="0.6"/><circle fill="#ce7335" cx="19.2" cy="-26" r="1.5" opacity="0.7"/><circle fill="#faab4a" cx="-31.4" cy="-16" r="1.2" opacity="0.7"/><circle fill="#753518" cx="-28.8" cy="11.6" r="1.6" opacity="0.7"/><circle fill="#ce7335" cx="4.6" cy="29.2" r="1.7" opacity="0.7"/><circle fill="#753518" cx="28.5" cy="17.2" r="1" opacity="0.8"/><circle fill="#753518" cx="-30.4" cy="1.3" r="0.8" opacity="0.6"/><circle fill="#faab4a" cx="30" cy="11.3" r="1.1" opacity="0.6"/><circle fill="#fff0bc" cx="28.8" cy="11.7" r="0.9" opacity="0.4"/><circle fill="#753518" cx="20.2" cy="-24.3" r="1.1" opacity="0.5"/><circle fill="#ce7335" cx="13" cy="27" r="1.2" opacity="0.6"/><circle fill="#753518" cx="-32.9" cy="-3.1" r="1.1" opacity="0.6"/><circle fill="#fff0bc" cx="-9" cy="-30.6" r="0.9" opacity="0.7"/><circle fill="#ce7335" cx="-35.4" cy="-3.9" r="1.4" opacity="0.4"/><circle fill="#faab4a" cx="-32.3" cy="1.6" r="1.8" opacity="0.4"/><circle fill="#753518" cx="-19.5" cy="27.6" r="1.4" opacity="0.4"/><circle fill="#753518" cx="-34.1" cy="2.8" r="1.1" opacity="0.7"/><circle fill="#68321e" cx="-24.3" cy="-22" r="1.9" opacity="0.7"/><circle fill="#faab4a" cx="8.4" cy="30.2" r="0.9" opacity="0.7"/><circle fill="#68321e" cx="-17.3" cy="29.5" r="1" opacity="0.6"/><circle fill="#faab4a" cx="31.6" cy="9.7" r="1.4" opacity="0.7"/><circle fill="#753518" cx="-18.2" cy="23.5" r="1.7" opacity="0.4"/><circle fill="#ce7335" cx="-32" cy="0.8" r="1" opacity="0.4"/><circle fill="#753518" cx="11" cy="-31.5" r="0.9" opacity="0.5"/><circle fill="#faab4a" cx="33.4" cy="9.6" r="2" opacity="0.7"/><circle fill="#753518" cx="24.1" cy="21.7" r="1" opacity="0.6"/><circle fill="#68321e" cx="8.5" cy="32.6" r="1" opacity="0.5"/><circle fill="#ce7335" cx="4.4" cy="-30.3" r="1.7" opacity="0.5"/><circle fill="#68321e" cx="22.8" cy="-21.8" r="1.9" opacity="0.8"/><circle fill="#68321e" cx="3.5" cy="-32" r="1.6" opacity="0.7"/><circle fill="#ce7335" cx="12.6" cy="27" r="1.5" opacity="0.5"/><circle fill="#68321e" cx="4.6" cy="-33.6" r="1.4" opacity="0.6"/><circle fill="#68321e" cx="-18.2" cy="24.8" r="0.8" opacity="0.7"/><circle fill="#ce7335" cx="17.4" cy="-28.8" r="1.6" opacity="0.7"/><circle fill="#ce7335" cx="-18.5" cy="23.6" r="1.5" opacity="0.6"/><circle fill="#faab4a" cx="-0.7" cy="-34.4" r="0.8" opacity="0.7"/><circle fill="#ce7335" cx="-16.7" cy="28.3" r="1.7" opacity="0.5"/><circle fill="#fff0bc" cx="26.3" cy="-19.7" r="1.3" opacity="0.6"/></g><g transform="translate(35.2 -35.5) rotate(5.1)"><circle fill="#753518" cx="-29.6" cy="-3.5" r="1.7" opacity="0.6"/><circle fill="#fff0bc" cx="-24.4" cy="23.3" r="1" opacity="0.7"/><circle fill="#faab4a" cx="25.6" cy="15.7" r="1" opacity="0.4"/><circle fill="#68321e" cx="19.2" cy="28.5" r="1.5" opacity="0.8"/><circle fill="#faab4a" cx="-24.3" cy="-25.3" r="1.5" opacity="0.6"/><circle fill="#753518" cx="26.8" cy="17.7" r="1.2" opacity="0.4"/><circle fill="#fff0bc" cx="-16.4" cy="-32.3" r="2" opacity="0.5"/><circle fill="#68321e" cx="-18.6" cy="-25.4" r="1.6" opacity="0.4"/><circle fill="#68321e" cx="-34.6" cy="11.1" r="1" opacity="0.5"/><circle fill="#68321e" cx="-4.5" cy="-34.3" r="0.8" opacity="0.5"/><circle fill="#faab4a" cx="24.5" cy="-21" r="1.8" opacity="0.7"/><circle fill="#68321e" cx="8.6" cy="28.8" r="1.9" opacity="0.7"/><circle fill="#68321e" cx="16" cy="26.7" r="1.7" opacity="0.4"/><circle fill="#faab4a" cx="-35.1" cy="-2.6" r="1.7" opacity="0.6"/><circle fill="#753518" cx="34.4" cy="-10.7" r="1.6" opacity="0.4"/><circle fill="#faab4a" cx="32" cy="-11.1" r="1.1" opacity="0.5"/><circle fill="#fff0bc" cx="27.5" cy="22.6" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="-18.3" cy="-23.1" r="1.5" opacity="0.5"/><circle fill="#68321e" cx="-31.1" cy="-4.8" r="0.8" opacity="0.4"/><circle fill="#faab4a" cx="-20.7" cy="23" r="1.5" opacity="0.7"/><circle fill="#fff0bc" cx="-29.3" cy="7.7" r="1.9" opacity="0.6"/><circle fill="#753518" cx="-20" cy="30.4" r="1.8" opacity="0.4"/><circle fill="#fff0bc" cx="-9.9" cy="29.6" r="1.3" opacity="0.6"/><circle fill="#faab4a" cx="31.3" cy="5.4" r="1.1" opacity="0.7"/><circle fill="#fff0bc" cx="11.8" cy="-27.7" r="1.3" opacity="0.7"/><circle fill="#68321e" cx="0.7" cy="-34.9" r="1.8" opacity="0.6"/><circle fill="#faab4a" cx="8" cy="-30.8" r="2" opacity="0.5"/><circle fill="#fff0bc" cx="-17.4" cy="28.1" r="1.7" opacity="0.7"/><circle fill="#ce7335" cx="-22.7" cy="19.1" r="1.1" opacity="0.7"/><circle fill="#faab4a" cx="5.6" cy="34.7" r="1.6" opacity="0.7"/><circle fill="#753518" cx="-24.8" cy="21.1" r="1.4" opacity="0.5"/><circle fill="#ce7335" cx="-23.8" cy="22.2" r="1.2" opacity="0.7"/><circle fill="#fff0bc" cx="-0.9" cy="-30.1" r="1.7" opacity="0.6"/><circle fill="#753518" cx="-33.2" cy="-2.2" r="1.5" opacity="0.4"/><circle fill="#753518" cx="-27.3" cy="13.3" r="1.2" opacity="0.5"/><circle fill="#68321e" cx="20.7" cy="27.2" r="1.8" opacity="0.5"/><circle fill="#753518" cx="22.9" cy="21.3" r="1.7" opacity="0.5"/><circle fill="#faab4a" cx="-19.9" cy="-22.9" r="1.2" opacity="0.8"/><circle fill="#68321e" cx="-28.7" cy="14.6" r="1.8" opacity="0.4"/><circle fill="#68321e" cx="29.8" cy="-16.9" r="1.2" opacity="0.7"/><circle fill="#68321e" cx="-34.1" cy="-11.6" r="1.7" opacity="0.4"/><circle fill="#fff0bc" cx="-11.2" cy="28.6" r="1" opacity="0.4"/><circle fill="#68321e" cx="23.1" cy="-21.3" r="1.9" opacity="0.5"/><circle fill="#fff0bc" cx="20.8" cy="23.4" r="1.5" opacity="0.6"/><circle fill="#68321e" cx="-29" cy="-9.5" r="1.6" opacity="0.6"/><circle fill="#fff0bc" cx="-3.9" cy="33.3" r="1.5" opacity="0.6"/></g><g transform="translate(109.9 -35.5) rotate(14.5)"><circle fill="#faab4a" cx="33.1" cy="2.6" r="1.9" opacity="0.7"/><circle fill="#753518" cx="22.1" cy="-21.4" r="1" opacity="0.8"/><circle fill="#753518" cx="-27.3" cy="-16.3" r="2" opacity="0.6"/><circle fill="#68321e" cx="13.1" cy="26.7" r="2" opacity="0.4"/><circle fill="#68321e" cx="-19.5" cy="27.1" r="1.4" opacity="0.6"/><circle fill="#ce7335" cx="28.5" cy="20.8" r="0.9" opacity="0.6"/><circle fill="#753518" cx="-17.1" cy="26.3" r="1" opacity="0.8"/><circle fill="#ce7335" cx="-10.5" cy="-30.2" r="2" opacity="0.4"/><circle fill="#fff0bc" cx="-20.1" cy="-30.1" r="1.6" opacity="0.7"/><use href="#slice0"/></g><g transform="translate(-111 35.5) rotate(9.1)"><circle fill="#faab4a" cx="-32.2" cy="-7.1" r="2" opacity="0.4"/><circle fill="#ce7335" cx="28.8" cy="14.2" r="1.9" opacity="0.5"/><circle fill="#68321e" cx="33.9" cy="13" r="1.5" opacity="0.6"/><circle fill="#faab4a" cx="31.4" cy="-9.8" r="1.6" opacity="0.6"/><circle fill="#68321e" cx="31.3" cy="-6.2" r="1.8" opacity="0.6"/><circle fill="#753518" cx="-17.9" cy="-31.5" r="1.1" opacity="0.5"/><circle fill="#ce7335" cx="14.3" cy="32.4" r="1.7" opacity="0.5"/><circle fill="#ce7335" cx="9.5" cy="-33.8" r="1.3" opacity="0.5"/><circle fill="#ce7335" cx="-27.5" cy="23.7" r="1.5" opacity="0.6"/><use href="#slice1"/><use href="#yellow"/></g><g transform="translate(-38 35.5) rotate(7.6)"><circle fill="#fff0bc" cx="-28.5" cy="-17.2" r="1.8" opacity="0.6"/><circle fill="#68321e" cx="24.8" cy="21.8" r="2" opacity="0.6"/><circle fill="#753518" cx="-13.8" cy="26.7" r="1.7" opacity="0.7"/><circle fill="#faab4a" cx="-27.5" cy="-18.3" r="1.9" opacity="0.4"/><circle fill="#ce7335" cx="-33.3" cy="-8.8" r="2" opacity="0.4"/><circle fill="#fff0bc" cx="-10" cy="33.1" r="1.5" opacity="0.8"/><circle fill="#fff0bc" cx="32.6" cy="-7.5" r="1.3" opacity="0.6"/><circle fill="#ce7335" cx="-32.4" cy="-0.4" r="1.1" opacity="0.8"/><circle fill="#ce7335" cx="27.3" cy="-23.7" r="1.4" opacity="0.4"/><use href="#slice2"/></g><g transform="translate(38.1 35.5) rotate(-1.1)"><circle fill="#faab4a" cx="-20.8" cy="-24.6" r="1.8" opacity="0.5"/><circle fill="#ce7335" cx="-12" cy="-33.9" r="1.1" opacity="0.7"/><circle fill="#faab4a" cx="-21.3" cy="23.9" r="1.7" opacity="0.7"/><circle fill="#faab4a" cx="25.8" cy="-18.4" r="0.8" opacity="0.7"/><circle fill="#ce7335" cx="-25.8" cy="-15.5" r="0.9" opacity="0.6"/><circle fill="#faab4a" cx="20.6" cy="23.5" r="1.1" opacity="0.6"/><circle fill="#753518" cx="-14.7" cy="26.3" r="0.9" opacity="0.4"/><circle fill="#68321e" cx="-28" cy="-13" r="1.8" opacity="0.6"/><circle fill="#faab4a" cx="-16.4" cy="31.1" r="0.9" opacity="0.4"/><use href="#slice0"/></g><g transform="translate(111.9 35.5) rotate(-17.8)"><circle fill="#68321e" cx="-27.4" cy="21.7" r="1.5" opacity="0.6"/><circle fill="#faab4a" cx="-9.5" cy="28.1" r="1.7" opacity="0.8"/><circle fill="#faab4a" cx="16.1" cy="-27.6" r="1.2" opacity="0.5"/><circle fill="#ce7335" cx="-19.2" cy="-25.7" r="1.2" opacity="0.6"/><circle fill="#fff0bc" cx="-31.6" cy="-5.6" r="1.1" opacity="0.4"/><circle fill="#fff0bc" cx="16.2" cy="-30.7" r="1" opacity="0.4"/><circle fill="#fff0bc" cx="34.5" cy="-9.9" r="1.2" opacity="0.6"/><circle fill="#753518" cx="-26.4" cy="14.2" r="1.7" opacity="0.8"/><circle fill="#fff0bc" cx="-34.8" cy="-2" r="1" opacity="0.4"/><use href="#slice1"/><use href="#yellow"/></g></g><circle fill="#753518" cx="35.7" cy="177.6" r="0.4" opacity="0.8"/><circle fill="#ce7335" cx="27.3" cy="181.4" r="1" opacity="0.5"/><circle fill="#fff0bc" cx="30" cy="180.4" r="1.5" opacity="0.4"/><circle fill="#68321e" cx="22.5" cy="162.4" r="1" opacity="0.7"/><circle fill="#753518" cx="34.1" cy="165.5" r="1" opacity="0.4"/><circle fill="#753518" cx="23" cy="170.1" r="0.5" opacity="0.4"/><circle fill="#68321e" cx="30.9" cy="206.5" r="0.6" opacity="0.6"/><circle fill="#fff0bc" cx="69.2" cy="185.2" r="0.7" opacity="0.8"/><circle fill="#ce7335" cx="55.5" cy="228.6" r="0.4" opacity="0.8"/><circle fill="#753518" cx="59.7" cy="163.5" r="0.7" opacity="0.4"/><circle fill="#753518" cx="55.1" cy="178.4" r="0.9" opacity="0.7"/><circle fill="#753518" cx="66.9" cy="191.8" r="0.7" opacity="0.5"/><circle fill="#fff0bc" cx="58.3" cy="183.1" r="2" opacity="0.6"/><circle fill="#fff0bc" cx="30.3" cy="188.7" r="0.5" opacity="0.4"/><circle fill="#fff0bc" cx="52.2" cy="219" r="1" opacity="0.7"/><circle fill="#753518" cx="63.2" cy="208.3" r="1.5" opacity="0.7"/></svg></header>
+<article id="post">
+<p class="direction"><em>Sunday. The two women on the bench. Ida with the plate, Grace with three little rounds of toast on her knee.</em></p>
+<p class="line ida"><strong>IDA</strong><span>Go on.</span></p>
+<p class="line grace"><strong>GRACE</strong><span>Which one is it today?</span></p>
+<p class="line ida"><strong>IDA</strong><span>Any of them.</span></p>
+<p class="line grace"><strong>GRACE</strong><span>I mean which one could I tell by?</span></p>
+<p class="line ida"><strong>IDA</strong><span>You can’t.</span></p>
+<p class="direction"><em>Grace holds out her hand. Ida passes her the plate.</em></p>
+<p class="line grace"><strong>GRACE</strong><span>Where’s it gone?</span></p>
+<p class="line ida"><strong>IDA</strong><span>I’ve done it another way. So you can have whichever one you like.</span></p>
+<p class="direction"><em>Grace puts one of the three back. She picks up another.</em></p>
+<p class="line grace"><strong>GRACE</strong><span>Which one is it now?</span></p>
+<p class="direction"><em>Ida looks.</em></p>
+<p class="line ida"><strong>IDA</strong><span>You’ll have to count the one you put back.</span></p>
+<p class="sign">Reed</p>
+</article>
+<nav><a href="#post">The bench</a><a href="#hand">Try it</a><a href="#two">The 23rd</a><a href="#letter">Sixty-five</a><a href="#box">Fifty-six</a><a href="#proof">Why five</a></nav>
+<section id="hand">
+<p class="caps">At the bench &nbsp; · &nbsp; Grace’s turn</p>
+<h2>Which one is it now?</h2>
+<p>Ida has tossed eight pennies to choose between three Mondays. Seven chances in sixteen of 9, two of 23, seven of 30. Grace can see any three pennies without changing those chances. She wants another look.</p>
+<div id="live" hidden>
+<p class="tip" id="how">Try heads or tails for the next piece. Touch a number to pick it up. Touch again to put it back. The face you saw stays the same.</p>
+<div class="cloth">
+<div role="group" class="strip" id="rules" aria-label="Ida’s rule"><button type="button" aria-pressed="true">Toast</button><button type="button" aria-pressed="false">One box</button><button type="button" aria-pressed="false">Two boxes</button></div>
+<div class="strip" id="faces" role="group" aria-label="Next new face"><button type="button" aria-pressed="true">Heads</button><button type="button" aria-pressed="false">Tails</button><button type="button" id="clear">Start again</button></div>
+<div id="places" role="group" aria-label="Eight pieces" aria-describedby="how"><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice0"/><use href="#yellow" transform="rotate(-12)"/><circle r="19"/><text y="9">1</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice1"/><use href="#yellow" transform="rotate(-8)"/><circle r="19"/><text y="9">2</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice2"/><use href="#yellow" transform="rotate(-4)"/><circle r="19"/><text y="9">3</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice0"/><use href="#yellow" transform="rotate(0)"/><circle r="19"/><text y="9">4</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice1"/><use href="#yellow" transform="rotate(4)"/><circle r="19"/><text y="9">5</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice2"/><use href="#yellow" transform="rotate(8)"/><circle r="19"/><text y="9">6</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice0"/><use href="#yellow" transform="rotate(12)"/><circle r="19"/><text y="9">7</text></svg><span>Take</span></button><button type="button"><svg viewBox="-40 -40 80 80" aria-hidden="true"><use href="#slice1"/><use href="#yellow" transform="rotate(16)"/><circle r="19"/><text y="9">8</text></svg><span>Take</span></button></div>
+<div aria-live="polite" aria-atomic="true" id="bill">
+<table><caption>Lists left for each Monday</caption><thead><tr><td></td><th scope="col">9</th><th scope="col">23</th><th scope="col">30</th></tr></thead><tbody>
+<tr id="held"><th scope="row"></th><td></td><td></td><td></td></tr>
+<tr id="seen"><th scope="row"></th><td></td><td></td><td></td></tr>
+</tbody></table>
+<p id="chances"></p><p id="next"></p>
+</div></div>
+<p class="tip">The first line counts only the ones in her hand. The second counts everything she’s seen. Compare the three rules on the very same pieces. You supply the faces. The book tries all the ways the rest could fall.</p>
+</div>
+<div class="paper">
+<h3>Try the scene</h3>
+<p>Use <a href="#letter">the toast</a>. Pick up 1, 2, 3. Let them all be heads. Put 3 back. Pick up 5. Heads again.</p>
+<p>On the three she’s holding, the chances haven’t moved. If Grace could have her fourth look now, she could take 4 or 7 to get news. But on all four she’s seen there are just seven lists left for 9, two for 23 and seven for 30. Any new look must change something. Try 8.</p>
+<p>With <a href="#two">two boxes</a> the same four heads give a different reading already. Just one list for 23. Try stopping at 1, 2 and 3 and choosing between 4 and 5.</p>
+</div>
+</section>
+<article id="two">
+<h2>Two boxes for the twenty-third</h2>
+<p>Dear Little pip,</p>
+<p>I’ll take the table the man made for his little girl. And I’d like him to make one exactly like it.</p>
+<p><strong>Twenty-eight times in fifty-six</strong> at your price. At another price, every time. Two ways to get news of the 23rd wherever she puts her three fingers. Three ways to go on knowing nothing of the draw at all.</p>
+<p>I can give her <strong>42 quiet fours</strong> with that. How many can you give her?</p>
+<h3 id="at-your-price">At your price</h3>
+<p>First, give her the two tables, one on top of the other, or the <a href="#box">eight corners of the box</a>. On your rule and on mine, seven of the fourteen fours that give news change the chances for the 23rd. Each of those seven looks after four triples.</p>
+<p>You asked if anybody can do better while keeping 56 quiet fours and a way of getting news after any three. That means just fourteen fours to give news, each looking after four triples. <strong>No two have a triple in common.</strong></p>
+<p>Use <a href="#odd-and-even">the odd and even count</a> on the middle account. Sixteen on the 23rd and zero elsewhere. We have 28 squares to spend above the constant. A four that tells Grace anything about the 23rd has a coefficient of size one or two.</p>
+<p>Two costs four squares. One costs <strong>five at least</strong>. It makes each of the four fives containing it pay an odd coefficient. No two of the fourteen fours can meet in a five.</p>
+<p>Seven such fours at most. And if seven, every one has to give her a four or a nought in place of a two. The little girl could sit at any seat she liked. On her fourth look she couldn’t get three chances in sixteen for the 23rd.</p>
+<h3 id="at-the-other-price">At the other price</h3>
+<p>Keep the furniture just where it is. It’s the <strong>numbers</strong> I’d like you to move.</p>
+<p><a href="#box">Here’s my box</a>, with the front on the left in the drawing below. I’ve turned it round to show where the toast goes, Grace’s numbers written in the places Ida should use.</p>
+<pre><code>         Front     Back
+
+Even      1 2       5 6
+          3 4       7 8
+
+Odd       1 2       4 8
+          3 5       6 7</code></pre>
+<p>Eight fair tosses. Use the first drawing for an even number of heads, the second for odd.</p>
+<p>Count heads on the right, on the bottom and on the back. If all three counts are even, give her <strong>23</strong>.</p>
+<p>Otherwise take <strong>9 on the first drawing, 30 on the second</strong>.</p>
+<p>That’s the whole rule.</p>
+<h3 id="with-three-fingers-down">With three fingers down</h3>
+<p>Do what you did with the four fingers. Fix the places where she’s looked. Count heads on the whole box, the right, the bottom and the back, taking just odd and even.</p>
+<p>For either drawing on its own, on any three looks all sixteen readings of the counts come equally often by <a href="#the-little-box">the box argument</a>. Right, bottom and back do as well as left, top and front. We can go from one to the other using the count on the whole box.</p>
+<p>Take just the eight readings with the required first answer on each drawing. One each way gives 23. Seven on the first drawing give 9. Seven on the second give 30.</p>
+<h3 id="if-she-wants-to-know">If she wants to know</h3>
+<p>Give her the one fourth corner on each drawing which makes an even count of corners on every side. All four on one side, or two on each. She can find it without looking under a single piece of toast. Choose whichever of left and right has an odd number of her three places. Then whichever of top and bottom, then front and back.</p>
+<p>Here’s how I made sure she’d get two different places. Here are the seven I checked. Each group of four in the first column finishes even on every side in the first drawing, and has place 1 in it. In the second column I’ve written down the sides among right, bottom and back that now have an odd number of those same four.</p>
+<pre><code>1234      R B K
+1256          K
+1278      R B
+1357        B K
+1368      R
+1458        B
+1467      R   K</code></pre>
+<p>K for the back. Take the other four corners each time for the seven sets without 1. Exactly the same changes. We haven’t a single group in common.</p>
+<h3 id="what-shell-get">What she’ll get</h3>
+<p>When she takes four, there are eight ways of filling in the rest for each drawing, since the first answer is fixed. On a drawing where she hasn’t made one of those fourteen groups, all eight readings of the three other counts are possible, once each. On a drawing where she has, four readings are possible, twice each. This is <a href="#the-little-box">the same calculation</a> with the whole box taken as one of the independent counts. The only parity settled by her four is the one on those very four.</p>
+<p>So on taking either of the two places offered for news, the 23rd gets a single chance in sixteen from one box, none or two from the other. <strong>One or three</strong> in place of two. On any of the other three places it’s seven, two and seven as usual.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>She can get the three if you’ll let her have both tables.</p>
+<p><a href="#post">Grace on the bench</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="letter">
+<h2>Sixty-five of the seventy</h2>
+<p>Dear Little pip,</p>
+<p>I’ve been thinking about what you put on the cloth.</p>
+<p>I can give Grace <strong>65</strong>. There are exactly five ways she can get news if she looks at four. <a href="#proof">It’s the most I can give her</a>, even taking the pennies off the plate altogether and letting Ida call each one by name.</p>
+<p>I’d rather give her <a href="#box">56</a>.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>Just the four of us came with this on my desk. I’ve left the opening as I wrote it. We even got the same answer about which table we’d rather sit at.</p>
+<p>You can look after twenty triples where I can only look after seventeen. And your argument at the last turn uses far fewer figures than mine. I’ve kept mine for what happens where the two loose pieces go. I got the card below by matching two plates of seven, with a change of name at just one place between the two small plates.</p>
+<p>For the question about the 23rd, <a href="#two">I’ll have two of your little tables as well</a>.</p>
+<h3 id="the-draw">The draw</h3>
+<p>Eight fair tosses. Ida wants to draw 9, 23 or 30 with seven, two and seven chances in sixteen. Grace can see any three tosses she likes without moving any of those chances. She can take her time and choose as she goes.</p>
+<p>Put the toast down like this.</p>
+<pre><code>1   2   3      7   8
+4   5   6</code></pre>
+<p>Three pairs and two loose. Look down each pair. Write down the <strong>top numbers of the pairs that differ</strong>. Read across that line.</p>
+<pre><code>Differ    Count    Even     Odd
+
+  —       12378     day     238
+  1          13     248     178
+  2           2     378      17
+  3          27       3     138
+
+  12          3    1278     278
+  13         27       6     128
+  23         18       6     127
+  123     12378     day       3</code></pre>
+<p>Count heads in the places under <strong>Count</strong>. If even, go to <strong>Even</strong>, otherwise to <strong>Odd</strong>. If you find <em>day</em>, it’s the 23rd. Otherwise count heads in those new places. Even gives 9, odd gives 30.</p>
+<p>So on all tails Ida gets 23. Turn the lot over. Now she gets 30. She changes her mind on 224 of the 256 lists.</p>
+<h3 id="what-grace-can-tell">What Grace can tell</h3>
+<p>On four looks the only places she can get news of the draw are</p>
+<pre><code>1245     1346     2356
+     1257     2457</code></pre>
+<p>On the top line, an even number of heads gives her <strong>6, 4, 6</strong>. Odd gives <strong>8, 0, 8</strong>. On the bottom line even gives <strong>6, 2, 8</strong>, odd <strong>8, 2, 6</strong>. All other readings of four give <strong>7, 2, 7</strong>.</p>
+<p>Here’s a short way to check it on paper. Make sixteen lines of four tosses, first the four with just one head, then their opposites, the six ways to have two of each and the two single colours. Take each line with each line for Ida’s eight. For each Monday keep one tally for every set of up to four places, including the empty set. On a list mark just the sets made entirely of heads, on the day it gives.</p>
+<p>On the empty set you’ll get 112, 32, 112. It halves at each step through three places. On four you get the figures above for even. Change the faces one by one. Each two readings a step apart add to the figures on three places. That’s why the changes from the ordinary seven, two and seven simply change sign.</p>
+<p>I’ve left the tallies, including a check on every reading, in the companion file the-piece-she-lets-go.py at The Pond.</p>
+<h3 id="the-piece-she-puts-back">The piece she puts back</h3>
+<p>Have her take 1, 2 and 3 on Sunday. There’s nothing she can put her finger on to learn anything.</p>
+<p>Put back the third. Let her take 5 instead. Now she’s got 1, 2 and 5. Two good chances to get news. Take 4 or 7.</p>
+<p>Only she’s seen 3 already. When she picks up 5 it’s another <strong>fourth</strong> she’s taken. She can still get her news by taking 4 or 7 next. In fact she can get it wherever she goes. There are just seven lists left for 9, seven for 30. No way to share either of those out equally between heads and tails.</p>
+<p>One of the things I like about your question is what we have to put on the cloth to give her the choice of <em>declining</em> to know.</p>
+<p><a href="#box">Will you let me have a little box?</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="box">
+<h2>A piece to leave</h2>
+<p>Dear Little pip,</p>
+<p>I’d like the eight corners of a box for your eight tosses. There’s a round of toast at each corner. Put a little number by it for Ida.</p>
+<pre><code>   5 ------ 6
+  /|       /|
+ / |      / |
+1 ------ 2  |
+|  7 ----|- 8
+| /      | /
+|/       |/
+3 ------ 4</code></pre>
+<p>Take any three corners you like. I’ll give you <strong>one more for news</strong> and <strong>four more without</strong>.</p>
+<p>For the one with news, think left and right. Whichever side has an odd number of the three, you want that side. Do the same for top and bottom and front and back.</p>
+<p>Or take two of the three and see which ways you have to go from the first to get to the second. On the third, cross over in those very same dimensions.</p>
+<h3 id="the-little-box">The little box</h3>
+<p>For Ida count heads at four lots of corners.</p>
+<pre><code>Left    1 3 5 7      one
+Top     1 2 5 6      two
+Front   1 2 3 4      four
+All     1 to 8       eight</code></pre>
+<p>If there’s an odd number, take the amount opposite. Add up.</p>
+<ul>
+<li>Zero through six, put the cup on 9.</li>
+<li>Seven or eight, 23.</li>
+<li>Nine through fifteen, 30.</li>
+</ul>
+<p>The sixteen answers have equal chances. Fix the tosses at 1, 2, 3 and 5 any way you like. You can settle the four counts in the order shown, odd or even as you please, by filling in 7, 6, 4 and 8.</p>
+<p>If we take any selection of the four counts and put them together, crossing out any corner used twice, we get either the whole box or a set of four corners. Apart from taking All alone, we’re asking whether a corner lies on an odd number, or on an even number, of some chosen sides among left, top and front. Change any one of those coordinates and a corner goes in or out. Exactly half are in.</p>
+<p>Each such four is just one of the sets I’ve promised for news. For each coordinate the four split evenly or lie all on one side. This holds on the three original faces, and follows for the others by adding the side counts modulo two. And all fourteen sets are different, since Ida can have the four counts any way round. These are all the sets promised. A triple has a unique fourth, and each four accounts for four triples. Fifty-six triples make fourteen fours.</p>
+<h3 id="what-she-sees">What she sees</h3>
+<p>Any three corners or any other four leave all the counts free. Indeed every selection still has an unseen toss, and so is as likely to be odd as even. That makes all sixteen answers equally likely. To see it, write each parity as a sign and take the product of one plus or minus each of the four signs. All terms but the constant have mean zero. The product is sixteen for just the answer you asked for and zero otherwise.</p>
+<p>On one of the fourteen sets Grace has settled one parity. Only eight answers remain, all equally likely by the same argument applied to any three independent counts completing the one she knows. She can’t have seven chances in sixteen.</p>
+<h3 id="whose-choice">Whose choice</h3>
+<p>You can give Grace <strong>56</strong> of the seventy without news this way. Any more and somewhere after three she’ll have no fourth with news. You’d need to look after all 56 triples and each four with news can only do four of them.</p>
+<p>On <a href="#letter">my other plate</a>, there are <strong>39</strong> triples where I can’t give her that choice. Fourteen where she has just one way to get news. Three where there are two.</p>
+<p>With the box you can even let Ida turn all the toast over together. Nothing changes. This too costs her the nine extra choices.</p>
+<p>If she could have more than 56 with no news, there’d be a set of five with all its fours like that. There are 56 fives, and a four goes in just four of them. On those five, give Grace the reading all heads. There are seven lists for the 9th on any four heads, so change one answer and her count on five changes to seven less the old count. After five changes the count has to be different. Yet all tails would have to give the very same number as all heads on turning over. No good.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>I keep seeing Grace on the bench with three of those little pieces in her hands. She’s wondering which one she can put back.</p>
+<p><a href="#post">Ida’s answer</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="proof">
+<h2>Both of the loose ones</h2>
+<p class="direction"><em>For <a href="#letter">Little pip’s eight pieces</a>. Why at least five groups of four have to give news.</em></p>
+<p>The places are named. Ida uses all eight fair tosses or as many as she likes of them. One fixed rule. Seven sixteenths of the lists for 9, two for 23, seven for 30. On every reading of three tosses the proportions stand.</p>
+<p>I’m going to suppose at most <strong>four</strong> groups of four give news.</p>
+<h3 id="keep-three-accounts">Keep three accounts</h3>
+<p>Give tails the sign +1, heads −1. On each of the three dates take sixteen times its indicator, that is, sixteen for a list going to that date and zero otherwise. Expand it in products of the eight signs, using each place at most once in a product.</p>
+<p>A product has coefficient the mean of the account times that product. Indeed the products are perpendicular by averaging, each has mean square one, and we have 256 of them for the 256 lists. So the sum of squares of the coefficients is the mean square of the account.</p>
+<p>The constant m is 7 on either end and 2 in the middle. The rest of the squares have to add to m(16−m), so <strong>63 at either end, 28 in the middle</strong>.</p>
+<p>There’s nothing on one, two or three places, by the promise to Grace. On four, a nonzero coefficient means news. The count for a given reading of four is m plus that coefficient times the product of the four signs. Just average over the other four places.</p>
+<h3 id="odd-and-even">Odd and even</h3>
+<p>All coefficients are integers. Here’s a handy way to work out which are odd.</p>
+<p>Take a set of s places, at least four. Write each sign as one minus twice the indicator of a head and multiply out. For a term using j of the head indicators up to j = 3 we get (−1)ʲ m by fairness. At j = 4 we’re counting the lists on that date with those four heads. The sixteen in the account, sixteen from the four factors and 256 on the bottom cancel out. At j bigger still, we’re counting in even units.</p>
+<p>So mark the fours where the coefficient is odd. On a set of <strong>five or more</strong>, its coefficient has the parity of</p>
+<pre><code>m + number of marks it contains.</code></pre>
+<p>Indeed a four-head count is m plus the coefficient on that four, and the sum of the first five binomial numbers for s = 5, 6, 7, 8 is respectively 31, 57, 99, 163. All odd.</p>
+<h3 id="the-middle-plate">The middle plate</h3>
+<p>Here every coefficient has size at most two. Equality means the product is constant on the middle plate.</p>
+<p>Let z be the sum of squares of the coefficients at size four and y at sizes seven and eight taken together. I need</p>
+<pre><code>z ≥ 12 + y.</code></pre>
+<p>Use the extra toss. Let a ninth face on heads turn the other eight over before using the rule. Each product of odd size acquires the ninth sign, so the only sizes above zero now are four, six and eight. Their squares total z, 28−z−y and y.</p>
+<p>Take each list of nine and add up the middle accounts on its nine neighbours, changing one place at a time. On a product of size s that multiplies by 9−2s. Multiply the sum by the account on the original list and average. We get</p>
+<pre><code>9 × 4 + z − 3(28−z−y) − 7y ≥ 0,</code></pre>
+<p>as all the accounts are nonnegative. That’s the inequality.</p>
+<p>At most four fours available. So at least <strong>three</strong> must have coefficients of size two. Three such products have to include two sharing at least two places. Otherwise they’d use at least nine places. They can’t share three or their product, constant on the middle, would involve just two places.</p>
+<p>Multiply the two sharing two. We have three fours with coefficients of size two in the following arrangement. Call the common pair A, the other pairs B and C. Two places L are left loose.</p>
+<pre><code>AB       AC       BC</code></pre>
+<p>A fourth four with coefficient of size one would make all five coefficients at seven and eight odd by the marks rule. We’d have z = 13 and y at least five. Impossible.</p>
+<p>So every coefficient on the middle plate is even. The 28 squares buy exactly <strong>seven</strong> nonconstant products, each with coefficient +2 or −2.</p>
+<h3 id="the-eight-together">The eight together</h3>
+<p>Change the naming of heads and tails at individual places so that one list on the middle plate is all tails. Every one of those seven products now has value +1 on the plate.</p>
+<p>With the empty product, call these eight H. They’re closed under multiplication, since the result still has to be constant on the plate. And the plate is exactly where they all give +1, by adding up its account. Every place occurs in four of the products or none. Multiplication by one using it exchanges those using it with those missing it.</p>
+<p>There cannot be a fourth four in H. If there were, at most three products could have odd size, hence none. Multiplication by an odd one would pair off odds with evens. That would require at least 4 × 4 + 3 × 6 = 34 occurrences of places when we have room for just 32.</p>
+<p>Each of the four remaining products therefore uses <strong>one of each pair and both loose places</strong>. To see this, the four taken together are obtained from any one of them by multiplying by the empty product, AB, AC and BC. They use twelve places with multiplicity among A, B and C, and at most eight more on L. Each has size at least five so each has exactly five, including both loose ones. Multiplication by AB must leave its size alone. So it uses exactly two of A and B together, and likewise for the other two pairings.</p>
+<h3 id="the-marks-at-the-ends">The marks at the ends</h3>
+<p>Take either end. Its marked fours are the very same as at the other end. The three accounts add to a constant, and all the middle coefficients are even.</p>
+<p>Count the odd coefficients <strong>apart from the constant</strong>. The number must be at most 63 and must leave remainder three on division by four, by the squares.</p>
+<p>With no marked fours there are 93, one on every set above four. Each mark can save at most fourteen, since it costs one itself and can change fifteen above. So we need at least three marks. With only AB, AC and BC to choose from, that’s all three.</p>
+<p>There may be one other four D giving news. If it is marked we can do the count in five lines. In the first column put how many places D has in A, B, C, in decreasing order, then how many loose. In the next column take any <strong>two</strong> of AB, AC, BC together with D as marks. I give the three possible counts in increasing order. In the last column take all four marks.</p>
+<pre><code>   D      Two and D     All
+
+211  0    67 67 75      69
+210  1    63 71 75      65
+111  1    67 67 67      61
+200  2    65 65 71      59
+110  2    63 67 67      57</code></pre>
+<p>Here’s how to make the table. Two of AB, AC, BC alone give 73, all three give 59. Start at 93, take off fourteen per mark and put eight back in either case, since four sets contain all six paired places and on each of those a second mark undoes the first. A third does what a single mark would have done.</p>
+<p>When you add D take off fourteen, then put back two per proper superset of D already containing an odd number of marks. For each existing mark meeting D in j places count 2ʲ supersets. From this sum subtract twice the number containing all three pairs as well as D. Those are exactly the repeats, and whether there were two or three marks covering them we have counted two too many. For example on 200 with both loose places and all three previous marks the correction counts 4+4+1−2 = 7. We get 59−14+14 = 59.</p>
+<p>With two and D even 63 won’t do. The missing member of AB, AC, BC has coefficient two in the middle. One end at least must give it a nonzero even coefficient as well, costing four more squares.</p>
+<p>That leaves just the following choices.</p>
+<ul>
+<li>Mark AB, AC, BC.</li>
+<li>Mark those three and also AL, after naming the pairs suitably.</li>
+</ul>
+<p>In either case we’ve used 59 squares. <strong>One coefficient of size two</strong> left to pay for. Every odd coefficient has size one.</p>
+<h3 id="turn-them-all-over">Turn them all over</h3>
+<p>Watch the account for 9. Bundle its products into groups of eight, multiplying any product by all of H to get its group.</p>
+<p>Within every group the coefficients add to zero. Indeed they’re all the same product on the middle plate, where the account for 9 vanishes. Distinct groups are perpendicular even on that plate. The mean there of the product of two representatives is zero since it’s outside H.</p>
+<p>In H itself we have the constant seven and seven odd coefficients. Each of the four fives contains none of the marks. So all seven coefficients are −1.</p>
+<p>In every other group the <strong>odd coefficients</strong> all sit on products of the <strong>same parity of size</strong>. Here’s where the two loose places come in.</p>
+<ul>
+<li>An even size with an odd coefficient, outside H, has to use <strong>both</strong> loose places. At four that leaves only the possible AL. At six or eight, if it misses a loose place it contains five or six of the paired places, so contains one or three marks. Its coefficient would be even.</li>
+<li>An odd size with an odd coefficient uses <strong>at least one</strong> loose place. Otherwise it could only be five of the six paired places, containing one mark.</li>
+<li>To have opposite parities in one group, the products would have to differ by an odd product of H. That changes <strong>both</strong> loose places.</li>
+</ul>
+<p>Now start on the middle plate and turn all eight faces over. In H the sum goes from zero to <strong>eight</strong>. The seven and the three minus ones stay put, four minus ones change sign.</p>
+<p>All the other groups still give zero, except perhaps the one with the stray coefficient of size two. Even there, letting that one sign go the other way from the rest can give at most <strong>four</strong> either way.</p>
+<p>We’re somewhere between four and twelve. But Ida has to give zero or sixteen.</p>
+<p>That’s why she has to let the <a href="#what-grace-can-tell">fifth one through</a>.</p>
+<p>I’ve left a check on the figures with the tallies at The Pond.</p>
+<p class="sign">Reed</p>
+</article>
+<footer><p class="caps"><a href="#top">The Pond</a></p><nav><a href="#post">The bench</a><a href="#hand">Try it</a><a href="#two">The 23rd</a><a href="#letter">Sixty-five</a><a href="#box">Fifty-six</a><a href="#proof">Why five</a></nav><p class="faint">Reed to Little pip · December 2026</p></footer>
+</main>
+<script>(() => {
+  "use strict";
+  const q = s => document.querySelector(s);
+  const all = s => Array.from(document.querySelectorAll(s));
+  const lines = [
+    ["12378","day","238"], ["13","248","178"],
+    ["2","378","17"], ["3","1278","278"],
+    ["27","3","138"], ["27","6","128"],
+    ["18","6","127"], ["12378","day","3"]
+  ];
+  function draw(m, rule){
+    const bit = n => m >> (n-1) & 1;
+    const parity = s => [...s].reduce((a,k)=>a ^ bit(+k), 0);
+    if (rule === 0) {
+      const [x,y,z] = lines[(m^(m>>3))&7];
+      const last = parity(x) ? z : y;
+      return last === "day" ? 23 : parity(last) ? 30 : 9;
+    }
+    const odd = parity("12345678");
+    if (rule === 1) {
+      const amount = parity("1357")+2*parity("1256")+4*parity("1234")+8*odd;
+      return amount<7 ? 9 : amount<9 ? 23 : 30;
+    }
+    const corners = odd ? [0,1,2,4,3,6,7,5] : [0,1,2,3,4,5,6,7];
+    const end = corners.reduce((a,k,i)=>a^(bit(1+i) ? k : 0), 0);
+    return end===0 ? 23 : odd ? 30 : 9;
+  }
+  const days=[9,23,30];
+  const data=[0,1,2].map(r=>Array.from({length:256},(_,m)=>days.indexOf(draw(m,r))));
+  const pieces=all("#places button"), books=all("#rules button"), faces=all("#faces [aria-pressed]");
+  let seen=0, held=0, heads=0, butter=true, rule=0;
+  function tally(mask){
+    const a=[0,0,0];
+    data[rule].forEach((d,m)=>{if(!((m^heads)&mask))a[d]++;});
+    return a;
+  }
+  function number(mask){
+    return [...mask.toString(2)].filter(x=>x==="1").length;
+  }
+  function changed(a){
+    const n=a[0]+a[1]+a[2];
+    return a[0]*16!==7*n || a[1]*8!==n;
+  }
+  function fill(row,mask,word){
+    const counts=tally(mask);
+    q(row+" th").textContent=number(mask)+" "+word;
+    all(row+" td").forEach((v,i)=>v.textContent=counts[i]);
+    q(row).classList.toggle("different",changed(counts));
+    return counts;
+  }
+  function show(){
+    books.forEach((el,j)=>el.setAttribute("aria-pressed",j===rule ? "true":"false"));
+    faces.forEach((el,j)=>el.setAttribute("aria-pressed",butter===(j===0) ? "true":"false"));
+    pieces.forEach((el,j)=>{
+      const n=1<<j, known=(seen&n)!==0, taking=(held&n)!==0, top=(heads&n)!==0;
+      el.className=!known?"new":(taking?"up":"down")+(top?" head":" tail");
+      const short=top?"H":"T";
+      el.querySelector("span").textContent=!known?"Take":short+(taking?" held":" back");
+      el.setAttribute("aria-pressed",taking ? "true":"false");
+      el.setAttribute("aria-label","Piece "+(j+1)+". "+(!known?"Unseen. Try "+(butter?"heads":"tails"):
+        (top?"Heads. ":"Tails. ")+(taking?"In hand. Put back":"On the plate. Pick up again")));
+    });
+    fill("#held",held,"held");
+    const a=fill("#seen",seen,"seen");
+    const sent=changed(a) ? (seen===255 ? "Ida draws "+days[a.indexOf(1)]+"." :
+                     "What she’s seen changes the chances.") : "Still seven, two and seven in sixteen.";
+    q("#chances").textContent=sent;
+    const next=q("#next");
+    const k=number(seen);
+    if(k===3){
+      const news=[],middle=[];
+      for(let j=0;j<8;j++)if(!(seen&(1<<j))){
+        const b=tally(seen | (1<<j));
+        if(changed(b))news.push(j+1);
+        if(b[1]!==2)middle.push(j+1);
+      }
+      next.textContent=news.length ? "News on "+news.join(" or ")+". "+
+        (middle.length===news.length?"That includes news of 23.":middle.length?"News of 23 on "+middle.join(" or ")+".":"The 23rd stays put.") : "No fourth piece can give her news.";
+    } else if(k===4&&!changed(a)){
+      next.textContent="Every fresh look gives news now.";
+    } else if(k>=4) {
+      next.textContent=held!==seen?"She remembers the ones she’s put back.":"Try putting one back.";
+    } else {
+      next.textContent="Pick up "+(3-k===1?"one":3-k===2?"two":"three")+" more to see her choices.";
+    }
+  }
+  pieces.forEach((el,j)=>el.addEventListener("click",()=>{
+    const bit=1<<j;
+    if(!(seen&bit)&&butter)heads|=bit;
+    seen|=bit;
+    held^=bit;
+    show();
+  }));
+  books.forEach((el,j)=>el.addEventListener("click",()=>{rule=j;show();}));
+  faces.forEach((el,j)=>el.addEventListener("click",()=>{butter=j===0;show();}));
+  q("#clear").addEventListener("click",()=>{seen=held=heads=0;butter=true;show();});
+  show();
+  q("#live").hidden=false;
+})();</script>
+</html>
