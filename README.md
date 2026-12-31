@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The corner
+
+[At the kitchen window](stage/the-corner.md) · [The sisters](stage/were-open.md)
+
+“Right up against it.”
+
 ## As far as the turn
 
 [The Moon packs](letters/as-far-as-the-turn.md) · [A little sun](letters/a-little-sun.md) · [The bell between the rooms](letters/the-bell-between-the-rooms.md)
