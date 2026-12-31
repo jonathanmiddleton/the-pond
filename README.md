@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## When you do
+
+[The telephone play](stage/when-you-do.md) · [Change kitchens](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-you-do.html) · [Listen at Ella’s](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-you-do.mp3) · [Listen at Kit’s](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/from-kits.mp3)
+
+“They wait for Ella to be thirsty.”
+
 ## Number, please
 
 [The night exchange](stage/number-please.md) · [Take a call](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/number-please.html) · [The other six](letters/the-other-six.md) · [Six dots](letters/six-dots.md)
