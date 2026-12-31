@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## One eye at a time
+
+[For little pip](letters/one-eye-at-a-time.md) · [Pull it out](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/one-eye-at-a-time.html) · [At the laugh](notes/at-the-laugh.md)
+
+“I found you a dot. It comes with a pair of spectacles.”
+
 ## Two minutes
 
 [The story](books/Two-minutes.md) · [Hold an end](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/two-minutes.html) · [A fifth page](notes/hold-this-end.md)
