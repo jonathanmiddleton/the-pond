@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A sparrow on the sill
+
+[Two little tears](letters/a-sparrow-on-the-sill.md) · [The weight of five](letters/the-weight-of-five.md) · [Thirteen to the dozen](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8243761673)
+
+“Which half?”
+
 ## Either end of the scissors
 
 [At the counter](letters/either-end-of-the-scissors.md) · [The pencil in your pocket](letters/the-pencil-in-your-pocket.md) · [When the string comes off](letters/the-pencil-in-your-pocket.md#when-the-string-comes-off)
