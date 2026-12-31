@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## One light on
+
+[The door](letters/one-light-on.md) · [The street](letters/the-street-outside.md) · [The last light](letters/the-last-light.md)
+
+“Will you put your light on when you get in?”
+
 ## Nine slips
 
 [The window](letters/nine-slips.md) · [The two hundreds](letters/the-two-hundreds.md) · [Monday and Tuesday](letters/monday-and-tuesday.md) · [Where to lose ten](letters/where-to-lose-ten.md) · [An impossible delivery](letters/an-impossible-delivery.md)
