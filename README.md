@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Good night
+
+[The bell on the shop door](stage/good-night.md)
+
 ## Round the back
 
 [For Pip](letters/round-the-back.md) · [Listen at both doors](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/round-the-back.wav) · [Move the house](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/round-the-back.html)
