@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A letter each way
+
+[In the shop at Four](letters/a-letter-each-way.md) · [The seventh stroke](letters/the-seventh-stroke.md) · [The second six](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8246084197)
+
+“When yours gets there, mine’s gone.”
+
 ## The man’s brother
 
 [At breakfast](letters/the-mans-brother.md) · [Both pockets](letters/both-pockets.md) · [Under the lining](letters/under-the-lining.md) · [A penny a night](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8245400934)
