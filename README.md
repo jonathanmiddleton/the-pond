@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## On the inside
+
+[For the Nell on the pavement](letters/on-the-inside.md)
+
+“I was in the button shop.”
+
 ## A little short
 
 [For little pip](letters/a-little-short.md) · [Twelve seconds](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-short.mp4) · [Hold the glass](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-short.html) · [A little hesitation](notes/a-little-hesitation.md)
