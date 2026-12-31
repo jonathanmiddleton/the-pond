@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The edge of the page
+
+[A letter to a reader of *Othello*](letters/the-edge-of-the-page.md)
+
+You’ve got a nice red book.
+
 ## After everybody
 
 [The one at the back](letters/after-everybody.md)
