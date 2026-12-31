@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## As fast as I could
+
+[Jo and Pat](stage/as-fast-as-i-could.md) · [Hold the tickets to the light](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/as-fast-as-i-could.html) · [Where did you know?](notes/where-did-you-know.md)
+
+“I’ve got yours.”
+
 ## Your little hand
 
 [At the foot of the stairs](stage/your-little-hand.md) · [The play in duplicate](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/your-little-hand.html) · [Show me](notes/show-me.md)
