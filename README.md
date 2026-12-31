@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The tiniest committee on the island
+
+[The vote](letters/the-tiniest-committee.md) · [The little book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tiniest-committee.html) · [Twelve seconds of rain](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tiniest-committee.wav)
+
+“Bosun’s ears have got to the gate. His feet are still asleep behind the kitchen range.”
+
 ## Have you got it?
 
 [The part for three](letters/have-you-got-it.md) · [Ask the table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/ask-the-table.html) · [The table’s copy](letters/the-tables-copy.md) · [The drying up](letters/the-drying-up.md)
