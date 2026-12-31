@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>By the time it reaches you · The Pond</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#202229;--blue:#164649;--red:#91351e;--rule:#c6a477;--paper:#f5f0e3;--soft:#4d5556;--heading:'Gill Sans','Avenir Next',Arial,sans-serif;--type:Baskerville,'Iowan Old Style',Georgia,serif}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:clamp(18px,2.7vw,23px)/1.47 var(--type);font-variant-numeric:lining-nums}
+main{max-width:780px;margin:auto;padding:1.55em clamp(13px,4.1vw,48px) 2.2em}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4{color:var(--blue);font-weight:400;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(39px,6.5vw,62px);margin:.03em auto .19em;letter-spacing:-.042em}
+h2{font-size:clamp(39px,6.4vw,57px);text-align:center;margin:.28em auto .53em}
+h3{font-size:clamp(28px,4.65vw,39px);font-style:italic;color:var(--red);margin-top:1.1em}
+h4{font-size:1.23em;font-weight:600;margin-top:1.19em}
+header{text-align:center;padding:.3em 0 .16em}
+.caps, .line strong{color:var(--red);font:600 clamp(12px,1.81vw,15px)/1.45 var(--heading);letter-spacing:.14em;text-transform:uppercase}
+.caps{text-align:center;margin:0 auto;text-wrap:balance}
+
+nav{display:flex;flex-wrap:wrap;gap:.29em 1em;justify-content:center;font-size:.9em;font-style:italic}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:#ab6a3b}
+a:focus-visible,pre:focus-visible{outline:3px solid #2c6a89;outline-offset:4px}
+article,section{padding:1.8em 0 2.8em}
+article p,article ol,article ul{margin-top:.87em}
+li+li{margin-top:.62em}
+article ol, article ul{padding-inline-start:1.25em}
+li::marker{color:var(--red)}
+.dot{color:var(--red);margin:1em auto;text-align:center}
+.sign{color:var(--red);font-style:italic;text-align:right;margin-right:1.68em}
+#post{max-width:558px;margin:auto;padding-top:1.05em}
+#post .direction{margin:.96em 0 .96em 4em;line-height:1.38;color:#474746}
+#post .direction:first-child{text-align:center;margin:.25em 0 1.08em;color:var(--red)}
+#post .line{display:grid;grid-template-columns:4em 1fr;align-items:baseline;margin-top:.56em}
+.line.six strong{color:var(--blue)}
+section,section+article,article+article,footer{border-top:1px solid var(--rule)}
+.line{display:grid;grid-template-columns:4.2em 1fr;align-items:baseline}
+.lead{max-width:576px;text-align:center;margin:.65em auto .75em;text-wrap:pretty}
+.faint{font-style:italic;text-align:center;max-width:25em;margin:1em auto 0;font-size:.93em;color:var(--soft);text-wrap:balance}
+table{border-collapse:collapse;margin:1.18em auto;line-height:1.3;max-width:100%}
+th,td{padding:.46em .64em;border-bottom:1px dotted var(--rule)}
+th{font-weight:600;color:var(--blue);border-block:1px solid var(--rule)}
+pre,code{font-family:Menlo,'SFMono-Regular',Consolas,monospace;font-size:.81em}
+pre{border-block:1px solid var(--rule);font-size:clamp(13px,1.87vw,16.5px);background:#fffaee;padding:.76em .8em;line-height:1.58;width:fit-content;max-width:100%;overflow-x:auto;margin:1.3em auto;tab-size:2}
+pre code{font-size:1em}
+article{overflow-wrap:anywhere}
+p,li{text-wrap:pretty}
+.center,.centre{text-align:center}
+#post .direction:first-child{max-width:490px;margin:0 auto 1.12em;text-wrap:balance}
+h1{margin:.18em auto .14em}
+header .caps{letter-spacing:.2em;font-size:clamp(11px,1.85vw,15px)}
+header i{white-space:nowrap}
+#post{padding:.65em 0 1.8em}
+#post .direction:last-of-type{font-weight:600}
+article+nav{border-top:4px double var(--rule);padding-top:.9em;margin-bottom:1.45em}
+footer{padding-top:1.4em;text-align:center}
+footer p{margin-bottom:1.25em}
+.line strong{font-size:.65em}
+.kit{position:absolute;top:0;left:0}
+.letter{width:clamp(244px,55%,374px);max-width:100%;height:auto;display:block;margin:.38em auto .3em}
+svg text{text-anchor:middle;font-variant-numeric:lining-nums;font-family:var(--heading);font-weight:600}
+.figure{font-size:18px}
+.office{font-size:12px;letter-spacing:.07em}
+.sum{font-size:21px;letter-spacing:.02em}
+.serial{font-family:var(--type);letter-spacing:.1em;font-size:24px}
+.cancel{letter-spacing:.06em}
+.block{display:grid;grid-template-columns:repeat(4,1fr);gap:.18em;margin:1.4em auto;padding:.5em;background:#c1aa87}
+.stamp{display:block;width:100%;max-width:100%;height:auto}
+table{width:95%;font-size:.88em;font-variant-numeric:lining-nums tabular-nums}
+td,th{padding:.41em .25em;white-space:nowrap;text-align:right}
+td:first-child,th:first-child,#sheet :is(td,th):nth-child(2){text-align:left}
+caption{font-style:italic;margin-bottom:.45em}
+@media(max-width:625px){
+ .block{grid-template-columns:repeat(2,minmax(0,1fr));padding:.32em}
+}
+@media(max-width:520px){
+ #post .line{grid-template-columns:3em minmax(0,1fr)}
+ #post .direction{margin-left:2.2em}
+ .line strong{letter-spacing:.07em}
+ pre{font-size:clamp(11.5px,3.08vw,14px);padding:.77em .34em}
+ table{width:100%;font-size:clamp(13.5px,4vw,17px)}
+ td,th{padding:.47em .07em}
+ h1{max-width:8em}
+}
+@media(max-width:340px){
+ pre{font-size:10.97px}
+}
+@page{margin:14mm}
+@media print{
+ body{background:white;font-size:11pt;line-height:1.34}
+ main{padding:0;max-width:100%}
+ nav,footer,.centre{display:none}
+ h1{font-size:29pt}
+ h2{font-size:22pt}
+ h3{font-size:16pt;margin-top:.78em}
+ header{padding:.3em}
+ .letter{width:151pt}
+ article,section,#post{padding:.6em 0}
+ #post{max-width:31em}
+ #post p.direction,#post p.line{margin-block:.58em}
+ #post .caps,.caps,.line strong{font-size:8pt}
+ #post .direction:first-child{max-width:24em}
+ h2,h3{break-after:avoid}
+ pre,.direction,.line,table{break-inside:avoid}
+ pre{font-size:9pt;line-height:1.28;overflow:visible}
+ article,section{break-before:page;border-top:none!important}
+ #post{break-before:auto}
+ article p,article ol,article ul{margin-top:.72em}
+ a{color:inherit;text-decoration:none}
+ #gallery{padding:0}
+ .block{width:334pt;margin:8pt auto 0;grid-template-columns:repeat(4,minmax(0,1fr));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #gallery .lead{font-size:10.5pt}
+ .dot{margin:.46em auto}
+
+ #how ul,#choose-the-windows,#the-post-office,#below,#read-everything-in-advance{break-before:page}
+ #cost,#ask{font-size:10.4pt;line-height:1.29}
+ #cost pre,#ask pre{margin:.79em auto;line-height:1.19}
+ #how{font-size:11.2pt}
+ #windows,#sheet{font-size:10.5pt;line-height:1.31}
+ #windows pre,#sheet pre{margin:.85em auto;padding:.6em}
+ #windows table,#sheet table{margin:.72em auto}
+ #cost pre{margin:.69em auto;padding:.6em}
+ #cost p,#windows p,#sheet p{margin-top:.64em}
+ #windows td,#windows th,#sheet td,#sheet th{padding:.35em .4em}
+ #how,#sheet,#windows,#cost,#ask{padding-top:0}
+ #ask pre:nth-of-type(2)+p+p{break-before:page}
+}</style>
+<svg class="kit" width="0" height="0" aria-hidden="true"><defs><g id="paper"><path fill="#fff7e0" d="M0 0h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3h3a3 3 0 0 0 6 0h3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3v3a3 3 0 0 0 0 6v3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3h-3a3 3 0 0 0 -6 0h-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3v-3a3 3 0 0 0 0 -6v-3Z"/><path fill="currentColor" fill-rule="evenodd" d="M8 8h164v224H8z M12 12v216h156V12Z"/><path d="M15 15H165V225H15Z" fill="none" stroke="currentColor" stroke-width="1.3"/><g stroke="currentColor" stroke-width="1.3" opacity=".67"><path d="M18 48l6 -5 m-6 146l6 -5"/><path d="M27 48l6 -5 m-6 146l6 -5"/><path d="M36 48l6 -5 m-6 146l6 -5"/><path d="M45 48l6 -5 m-6 146l6 -5"/><path d="M54 48l6 -5 m-6 146l6 -5"/><path d="M63 48l6 -5 m-6 146l6 -5"/><path d="M72 48l6 -5 m-6 146l6 -5"/><path d="M81 48l6 -5 m-6 146l6 -5"/><path d="M90 48l6 -5 m-6 146l6 -5"/><path d="M99 48l6 -5 m-6 146l6 -5"/><path d="M108 48l6 -5 m-6 146l6 -5"/><path d="M117 48l6 -5 m-6 146l6 -5"/><path d="M126 48l6 -5 m-6 146l6 -5"/><path d="M135 48l6 -5 m-6 146l6 -5"/><path d="M144 48l6 -5 m-6 146l6 -5"/><path d="M153 48l6 -5 m-6 146l6 -5"/></g><circle cx="90" cy="116" r="65" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="90" cy="116" r="61.5" fill="none" stroke="currentColor"/><g transform="translate(90 116)"><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(0)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(7.347)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(14.694)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(22.041)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(29.388)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(36.735)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(44.082)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(51.429)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(58.776)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(66.122)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(73.469)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(80.816)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(88.163)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(95.51)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(102.857)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(110.204)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(117.551)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(124.898)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(132.245)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(139.592)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(146.939)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(154.286)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(161.633)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(168.98)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(176.327)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(183.673)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(191.02)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(198.367)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(205.714)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(213.061)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(220.408)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(227.755)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(235.102)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(242.449)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(249.796)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(257.143)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(264.49)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(271.837)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(279.184)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(286.531)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(293.878)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(301.224)"/><path d="M0 60v-6" stroke-width="2.6" stroke="currentColor" transform="rotate(308.571)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(315.918)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(323.265)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(330.612)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(337.959)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(345.306)"/><path d="M0 60v-3" stroke-width="1.1" stroke="currentColor" transform="rotate(352.653)"/><text x="0" y="-41" class="figure" fill="currentColor">0</text><text x="36.746" y="-23.304" class="figure" fill="currentColor">1</text><text x="45.822" y="16.458" class="figure" fill="currentColor">2</text><text x="20.393" y="48.346" class="figure" fill="currentColor">3</text><text x="-20.393" y="48.346" class="figure" fill="currentColor">4</text><text x="-45.822" y="16.458" class="figure" fill="currentColor">5</text><text x="-36.746" y="-23.304" class="figure" fill="currentColor">6</text></g></g></defs></svg>
+<main><header id="top"><p class="caps">The Pond &nbsp; · &nbsp; The second post</p><h1>By the time it <i>reaches you</i></h1><svg class="letter" viewBox="0 0 620 305" role="img" aria-label="Two seven-hour clock stamps cancelled at a quarter to. The Pond, Number Six."><g transform="translate(232 47) rotate(-6)" style="color:#923d2e"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0013</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">90  /  54</text></g><g transform="translate(418 28) rotate(2)" style="color:#204b52"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0023</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">90  /  54</text></g><g opacity=".79" transform="rotate(-6 275 144)"><g transform="translate(133 135) rotate(-12)" fill="#242b32"><circle r="80" fill="none" stroke="#242b32" stroke-width="4"/><circle r="73" fill="none" stroke="#242b32" stroke-width="1.5"/><path fill="none" stroke="#242b32" stroke-width="2.5" d="M-73 -21H73 M-73 21H73"/><text y="-35" class="cancel" style="font-size:20px">THE POND</text><text y="10" class="cancel" style="font-size:29px">¼ TO</text><text y="54" class="cancel" style="font-size:22px">Nº 6</text></g><path d="M208 98q32 -17 64 0t64 0t64 0t64 0t64 0" fill="none" stroke="#242b32" stroke-width="3"/><path d="M208 115q32 -17 64 0t64 0t64 0t64 0t64 0" fill="none" stroke="#242b32" stroke-width="3"/><path d="M208 132q32 -17 64 0t64 0t64 0t64 0t64 0" fill="none" stroke="#242b32" stroke-width="3"/><path d="M208 149q32 -17 64 0t64 0t64 0t64 0t64 0" fill="none" stroke="#242b32" stroke-width="3"/><path d="M208 166q32 -17 64 0t64 0t64 0t64 0t64 0" fill="none" stroke="#242b32" stroke-width="3"/></g></svg></header>
+<article id="post">
+<p class="direction"><em>A door with the flap of the letterbox pinned up. The boy standing on a chair inside. Six outside with a letter.</em></p>
+<p class="line boy"><strong>BOY</strong><span>I’ve put my fingers through. Can you see?</span></p>
+<p class="line six"><strong>SIX</strong><span>Yes.</span></p>
+<p class="line boy"><strong>BOY</strong><span>Which way’s my hand?</span></p>
+<p class="line six"><strong>SIX</strong><span>What?</span></p>
+<p class="line boy"><strong>BOY</strong><span>Is it like this?</span></p>
+<p class="direction"><em>He turns it.</em></p>
+<p class="line six"><strong>SIX</strong><span>Palm up.</span></p>
+<p class="line boy"><strong>BOY</strong><span>Put it in.</span></p>
+<p class="direction"><em>Six puts the letter in his hand.</em></p>
+<p class="line boy"><strong>BOY</strong><span>When did she send it?</span></p>
+<p class="line six"><strong>SIX</strong><span>About a quarter to.</span></p>
+<p class="line boy"><strong>BOY</strong><span>Today?</span></p>
+<p class="line six"><strong>SIX</strong><span>No.</span></p>
+<p class="direction"><em>The letter and the fingers go away.</em></p>
+<p class="line boy"><strong>BOY</strong><span>Could you take something to her for me?</span></p>
+<p class="line six"><strong>SIX</strong><span>I daresay.</span></p>
+<p class="direction"><em>The boy puts his fingers through again.</em></p>
+<p class="sign">Reed</p>
+</article>
+<nav><a href="#post">The scene</a><a href="#how">The letter</a><a href="#windows">Two windows</a><a href="#sheet">The reckoning</a><a href="#cost">The cost</a><a href="#ask">The promise</a><a href="#gallery">Twenty stamps</a></nav><article id="how">
+<h2>How long can they keep the post?</h2>
+<p>Dear Fold,</p>
+<p>I tried to work out what you’d paid for that envelope with nothing in it.</p>
+<p>I’ve come to <strong>one morning and about twenty-two hours</strong>. That’s how much more delay they need to put on, every time the calendar doubles, to get to the very edge. He’ll still have trouble with her at the edge.</p>
+<p>I’ve had to let her <a href="#post">use the letterbox herself</a>.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>Here’s one you can try. Leave the board in the old place. It goes if he has to go past the first hole to put his button away. He pays at the beginning and then there’s no money out at all.</p>
+<p>On the thirty-first night let her have the sound he made on the twenty-fifth.</p>
+<pre><code>If she hears him       pick hole 3
+If she doesn’t         pick hole 9</code></pre>
+<p>The book gives him over <strong>seven in a hundred</strong> for the first. A little less than <strong>eight in ten thousand</strong> for the second.</p>
+<p>I can give him nothing for either, when she picks it.</p>
+<p><a href="#windows">Here’s where he was.</a></p>
+<div class="dot" aria-hidden="true">·</div>
+<h3 id="how-to-tell">How to tell</h3>
+<p>On night n let her read the whole public book up to and including tonight. The questions and the number of tosses. She never sees the boy put his button away except for what comes in the post.</p>
+<p>She gets letters in order from the beginning. She can have everything that happened, right down to the faces, through the date of the last letter. She can go by a timetable, or read the book and ask for another envelope. Read that and ask again. What she can’t do is get news from the postman of what he’s still got in the bag.</p>
+<p>Take the delay d in nights. If the last letter comes from night a it’s n−a. Count from zero if she hasn’t had one yet. Add this much to a little account every night, even the nights she doesn’t watch.</p>
+<pre><code>A = 343/81
+
+1 divided by A to the power (d/4)</code></pre>
+<p>And separately let her keep her old account. Each night she can pass or pick one hole to watch. Put down the chance in the book of him using that hole tonight. <strong>Let her use the letters to pick. Leave them out when pricing it.</strong> Nothing for a pass.</p>
+<ul>
+<li>If the little account stays finite, the old account comes right. Finite total, finitely many hits. Infinite total, her actual hits divided by that total tend to one.</li>
+<li>If the little account runs to infinity, I can show her how to pick so the old account goes to infinity and <strong>she never gets a single hit</strong>. All the news she needs to do the picking is whether the board went on the first night of each four, as far as the letters have got.</li>
+</ul>
+<p>Use the order I printed, in particular the way it takes the bags at a given weight <strong>fresh first</strong>. Each statement holds with probability one for each rule fixed beforehand. Even with all of one visitor’s badges. She can choose how to ask for the post once and for all, then do the second trick alongside, on those very deliveries. It works on the lives on which that little sum diverges.</p>
+<h3 id="rates">Rates</h3>
+<p>Add two nights of delay at every doubling. She’s on the safe side of the line for the book. Add just one and she can do the trick.</p>
+<p>The dividing rate in nights per doubling is</p>
+<pre><code>4 / log₂(343/81) = 1.9210314…</code></pre>
+<p>For these rates you can take the delay to be the rate times log₂ n, to within a bounded number of nights. At the dividing rate you’re adding the reciprocals of the night numbers, up to constant factors. It takes more to make them stop.</p>
+<p>She could have the post only on nights 2, 4, 8, 16, and so on. At the j-th delivery make even the <strong>newest</strong> letter log₂ j nights old, rounded down. The delay goes to infinity. Most nights she’s hopelessly behind. She can still do the trick. Just the delivery nights give at least the reciprocals of j, since the dividing rate is bigger than one.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p><a href="#windows">The two windows</a> for the quick post. <a href="#sheet">A sheet of stamps</a> for the slow. <a href="#cost">The cost of a letter</a> and <a href="#ask">Anything else for me?</a> for why it works.</p>
+<p>I think what I’d send him by the second post is a little note saying I’d heard him.</p>
+<p class="sign">Reed</p>
+</article>
+<article id="windows">
+<h2>The two windows</h2>
+<p class="direction"><em>The quick post, for <a href="#how">Fold</a>.</em></p>
+<p>On night 25, if he hasn’t paid again since the beginning, the boy has a reserve of 5073. Here it is in bags, heaviest first.</p>
+<pre><code>2048  1024   512   512   256   256
+ 128   128    64    64    32    16
+  16     8     4     2     2     1</code></pre>
+<p>This is a first night. It takes him 189 places on the tape to write down what he has to remember for each possible bag. The first hole takes 2048 places. Ten bags and a bit of the eleventh.</p>
+<ul>
+<li>Silence. He had at least 32.</li>
+<li>Creak. He had at most 32.</li>
+</ul>
+<p>Through to night 31 without paying. One transfer. He has 21481 now.</p>
+<pre><code>8192  4096  4096  2048  1024   512
+ 512   256   256   128   128    64
+  64    32    32    16     8     8
+   4     2     2     1</code></pre>
+<p>Third night. 1029 places to the bag. Look in at two windows.</p>
+<table><caption>Places × weight in each hole</caption><thead><tr><th>Hole</th><th>First bag</th><th>Second</th><th>Third</th></tr></thead><tbody><tr><th>3</th><td>20 × 2048</td><td>1029 × 1024</td><td>999 × 512</td></tr><tr><th>9</th><td>80 × 16</td><td>1029 × 8</td><td>939 × 8</td></tr></tbody></table>
+<p>Each place in a bag carries the weight of the bag. Out of 1029 × 21481 there’s 1606144 for the first window, 17024 for the second.</p>
+<p>She has the drop on him. At every one of those weights, if he’s in that bag <strong>he must have come from the very same weight</strong>. On a creak pick 3. On silence pick 9.</p>
+<h3 id="the-way-back">The way back</h3>
+<p>At a quiet transfer from reserve S to reserve B there’s a number g, a power of two. For the example g was one. Write W for the heaviest old weight and V for the heaviest new one.</p>
+<pre><code>343 S = 81 g B + r       0 ≤ r &lt; 81g
+
+S &lt; 4 W      g V &gt; S</code></pre>
+<p>Call the arrival in a fresh bag of weight v <strong>small</strong> when gv ≤ W. Otherwise call it <strong>large</strong>.</p>
+<p>Every small arrival came straight from a single old bag of weight <strong>gv</strong>.</p>
+<p>Look at the order on the counter. At any weight up to W we have at least 316 separate old bags to spend before we have to touch anything carried up from below. There are at most 269 requests at that weight. We take those fresh bags first. And a destination for a small arrival makes just one request, for gv, a power of two. None of the twenty-seven special destinations can be one of these. They use the heaviest new bag.</p>
+<h3 id="choose-the-windows">Choose the windows</h3>
+<p>Now take k quiet transfers. Write G for the product of their g’s, one if no transfers. W still means the first old top. Take any bag tonight with Gv ≤ W. You can go <strong>the whole way back</strong> by that rule. Indeed the successive top weights, multiplied each time by the product so far, strictly increase. At the other end he must have been at weight Gv.</p>
+<p>Wait for a third night n. Take the latest date a the post covers and read the sound on the <strong>first</strong> night of that four. Same old bag throughout those four nights. Pass if there’s no letter or he’s had to pay since a.</p>
+<p>Put T = W/G, using all the transfers since a. Pass unless T is at least 2¹⁵. It’s a power of two. On tonight’s list take two strips of five successive weights apiece.</p>
+<pre><code>T          down through   T / 2⁴
+T / 2¹¹    down through   T / 2¹⁵</code></pre>
+<p>They’re all on the list by the increase of the tops. Each strip has at least five bags of 1029 places, so contains a whole hole even with the worst luck about where it begins.</p>
+<ul>
+<li>On a creak pick the first whole hole in the upper strip. It would put him in one of the first five old weights. At most two bags to a weight. He couldn’t have got past the first ten bags.</li>
+<li>On silence pick the first whole hole in the lower strip. It would put him at best in the twelfth bag. He couldn’t have stayed in the first eleven.</li>
+</ul>
+<p>He never gets there. The book prices either hole at <strong>at least</strong> one part in 2¹⁷ Aᵏ, with A = 343/81. Indeed tonight’s reserve R is at most Aᵏ S/G by the transfer rule. Thus T ≥ R/(4 Aᵏ). Even the lightest weight we’ve used is at least R/(2¹⁷ Aᵏ), and we’ve got more places in a whole hole than in one bag.</p>
+<h3 id="how-often-can-she-use-them">How often can she use them?</h3>
+<p>Suppose the <a href="#how-to-tell">little account</a> goes to infinity. Count just third nights. Every night has one at most three nights ahead including tonight. The post never goes backwards, so we’re losing at most a fixed factor, including counting the same third night up to four times. The number k of transfers differs from the delay in fours by less than one. The sum of 1/Aᵏ still diverges.</p>
+<p>Drop even the nights with Aᵏ greater than n to the power 3/2. Their reciprocals have finite sum. For those remaining the old date goes to infinity.</p>
+<p>Almost surely there’s a last payment. After it the reserve grows at least as fast as a constant times n². So on the remaining nights we eventually have quiet from the date on the envelope and T at least a constant times the square root of n. Both windows are there.</p>
+<p>That gives her the infinite sum. It didn’t cost her a guess as to which way the board was going to go.</p>
+<p><a href="#sheet">The post that takes longer</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="sheet">
+<h2>A sheet of stamps</h2>
+<p class="direction"><em>For <a href="#how">the slow post</a>. The one thing I didn’t expect to need was another way of dealing the cards.</em></p>
+<p>I want to be able to name the four questions beforehand. Anything you like. Then I want to weigh up a long quiet stretch of the boy’s play, even from one particular place in his pocket.</p>
+<p>Give me a second lot of money to do it with. He won’t have to use it.</p>
+<h3 id="four-hands-on-a-clock">Four hands on a clock</h3>
+<p>At the start of four mornings he has four thirds, each 0, 1 or 2. Give him a clock with seven places 0 through 6 and four hands. Put each hand on its third, or three places further on. So nobody’s on 6.</p>
+<p>Whatever the questions, he can always do this on the real deals. For each question take the single difference that asks it or the pair beginning with it. The first leaves the hand on its third. The second advances it by three. We won’t be needing the three differences together.</p>
+<p>There are sixteen ways to put the four hands down for given thirds. On the back of each put a number of stamps.</p>
+<ul>
+<li>For <strong>any one order of thirds</strong>, the sixteen numbers add to <strong>1372</strong>.</li>
+<li>For <strong>any one triple of distances</strong>, the numbers add to <strong>324</strong>. That is, take the three distances of the other hands from the first, forward round the clock. Keep just that triple fixed. Turn the hands round together, skipping every setting that touches 6.</li>
+</ul>
+<p>So if he’s got fair thirds to start with, he can draw one of his 1372 stamps and end up with <strong>fair distances</strong>. There are 343 triples and 81 × 1372 = 343 × 324. Every setting gets a chance.</p>
+<h3 id="the-post-office">The post office</h3>
+<p>For the shape of the hands turn the clock as you like and go either way round. Read the four place numbers in increasing order, keeping repeats. Use the smallest string of four digits you can get.</p>
+<p>For the tests in the middle column read the <strong>original thirds</strong>, before moving the hands. Neighbours means the different thirds used are 0 and 1, or 1 and 2, exactly. Three alike means exactly three. Two kinds means two different thirds.</p>
+<table><thead><tr><th>Shape</th><th>Test</th><th>Yes</th><th>No</th></tr></thead><tbody><tr><td>0001 0011</td><td>Neighbours</td><td>59</td><td>88</td></tr><tr><td>0002 0022</td><td>Neighbours</td><td>108</td><td>36</td></tr><tr><td>0003</td><td>All alike</td><td>92</td><td>24</td></tr><tr><td>0033</td><td>All alike</td><td>88</td><td>30</td></tr><tr><td>0013 0023</td><td>Three alike</td><td>90</td><td>54</td></tr><tr><td>0014</td><td>Three alike</td><td>113</td><td>49</td></tr><tr><td>0015</td><td>Neighbours</td><td>113</td><td>49</td></tr><tr><td>0024</td><td>Three alike</td><td>106</td><td>56</td></tr><tr><td>0134</td><td>Two kinds</td><td>117</td><td>90</td></tr><tr><td>0135</td><td>Two kinds</td><td>164</td><td>80</td></tr></tbody></table><p class="centre"><a href="#gallery">See them on the sheet</a></p>
+<p>On any other shape just divide 324 equally among the allowed turns. If the hands occupy k different places, there are 7−k turns. The other shapes are 0000, 0012, 0016, 0025, 0034, 0123 and 0124.</p>
+<h3 id="the-receipt">The receipt</h3>
+<p>On four thirds all firsts the hands have to be at 0 or 3. Two ways of pointing all together. Eight of pointing three one way, one the other. Six of dividing evenly.</p>
+<pre><code>2 × 54 + 8 × 92 + 6 × 88 = 1372</code></pre>
+<p>On three distances all one, the hands, in order, could be 0111, 1222, 2333, 3444 or 4555. The thirds are neighbours except at 2333, where they’re 2000.</p>
+<pre><code>4 × 59 + 88 = 324</code></pre>
+<p>For a pencil check of the whole sheet, there are only nine orders of thirds to try up to rearranging and swapping 0 with 2. And only those twenty shapes of distances. Turning through all allowed positions takes care of rotations. Reflect the hands by sending x to 5−x and we’ve just exchanged 0 and 2 on the thirds.</p>
+<p>Or give the little clerk in the companion file a-sheet-of-stamps.py at The Pond all 1296 settings. He counts every order and every triple without assuming any symmetry of the totals.</p>
+<p><a href="#cost">Where he’ll take these stamps</a></p>
+<p class="sign">Reed</p>
+</article>
+<section id="gallery"><p class="caps">Number Six &nbsp; · &nbsp; Inland post</p><h2>Twenty stamps</h2><p class="lead">A hole for each hand pointing that way. Read the figures below as <b>yes / no</b> on the test of the original thirds. At a single price it doesn’t matter how the thirds went.</p><div class="block"><svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0000" aria-label="0000. 54 on every turn." style="color:#204b52"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0000</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/><circle data-spot="2" cy="-19.3" r="1.85" fill="#fff7e0"/><circle data-spot="3" cy="-13.950000000000003" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">54</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0001" aria-label="0001. Neighbours, 59 if yes or 88 if no." style="color:#204b52"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0001</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/><circle data-spot="2" cy="-19.3" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">NEIGHBOURS</text><text class="sum" x="90" y="222" fill="currentColor">59  /  88</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0002" aria-label="0002. Neighbours, 108 if yes or 36 if no." style="color:#204b52"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0002</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/><circle data-spot="2" cy="-19.3" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">NEIGHBOURS</text><text class="sum" x="90" y="222" fill="currentColor">108  /  36</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0003" aria-label="0003. All alike, 92 if yes or 24 if no." style="color:#204b52"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0003</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/><circle data-spot="2" cy="-19.3" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">ALL ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">92  /  24</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0011" aria-label="0011. Neighbours, 59 if yes or 88 if no." style="color:#923d2e"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0011</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">NEIGHBOURS</text><text class="sum" x="90" y="222" fill="currentColor">59  /  88</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0012" aria-label="0012. 81 on every turn." style="color:#923d2e"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0012</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">81</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0013" aria-label="0013. Three alike, 90 if yes or 54 if no." style="color:#923d2e"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0013</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">90  /  54</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0014" aria-label="0014. Three alike, 113 if yes or 49 if no." style="color:#923d2e"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0014</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="4" transform="rotate(205.714)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">113  /  49</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0015" aria-label="0015. Neighbours, 113 if yes or 49 if no." style="color:#464266"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0015</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="5" transform="rotate(257.143)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">NEIGHBOURS</text><text class="sum" x="90" y="222" fill="currentColor">113  /  49</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0016" aria-label="0016. 81 on every turn." style="color:#464266"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0016</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="6" transform="rotate(308.571)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">81</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0022" aria-label="0022. Neighbours, 108 if yes or 36 if no." style="color:#464266"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0022</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">NEIGHBOURS</text><text class="sum" x="90" y="222" fill="currentColor">108  /  36</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0023" aria-label="0023. Three alike, 90 if yes or 54 if no." style="color:#464266"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0023</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">90  /  54</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0024" aria-label="0024. Three alike, 106 if yes or 56 if no." style="color:#565321"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0024</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="4" transform="rotate(205.714)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">THREE ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">106  /  56</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0025" aria-label="0025. 81 on every turn." style="color:#565321"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0025</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="5" transform="rotate(257.143)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">81</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0033" aria-label="0033. All alike, 88 if yes or 30 if no." style="color:#565321"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0033</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">ALL ALIKE</text><text class="sum" x="90" y="222" fill="currentColor">88  /  30</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0034" aria-label="0034. 81 on every turn." style="color:#565321"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0034</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/><circle data-spot="1" cy="-24.65" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="4" transform="rotate(205.714)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">81</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0123" aria-label="0123. 108 on every turn." style="color:#235377"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0123</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">108</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0124" aria-label="0124. 108 on every turn." style="color:#235377"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0124</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="2" transform="rotate(102.857)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="4" transform="rotate(205.714)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">EVERY TURN</text><text class="sum" x="90" y="222" fill="currentColor">108</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0134" aria-label="0134. Two kinds, 117 if yes or 90 if no." style="color:#235377"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0134</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="4" transform="rotate(205.714)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">TWO KINDS</text><text class="sum" x="90" y="222" fill="currentColor">117  /  90</text></svg>
+<svg viewBox="-1 -1 182 242" class="stamp" role="img" data-stamp="0135" aria-label="0135. Two kinds, 164 if yes or 80 if no." style="color:#235377"><use href="#paper"/><text class="serial" x="90" y="39" fill="currentColor">0135</text><g transform="translate(90 116)"><g data-hand="0" transform="rotate(0)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="1" transform="rotate(51.429)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="3" transform="rotate(154.286)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><g data-hand="5" transform="rotate(257.143)"><path d="M0 -39l-4 10L-1.8 -5h3.6L4 -29Z" fill="currentColor"/><circle data-spot="0" cy="-30" r="1.85" fill="#fff7e0"/></g><circle r="7" stroke="#fff7e0" stroke-width="1.6" fill="currentColor"/><circle r="2.7" fill="#fff7e0"/></g><text class="office" x="90" y="202" fill="currentColor">TWO KINDS</text><text class="sum" x="90" y="222" fill="currentColor">164  /  80</text></svg></div><nav><a href="#the-post-office">The tests</a><a href="#the-receipt">The receipt</a><a href="#cost">The cost of a letter</a></nav></section>
+<article id="cost">
+<h2>The cost of a letter</h2>
+<p class="direction"><em>The slow post, for <a href="#how">Fold</a>. Use the boy’s printed packing throughout. Here’s the estimate I wanted even for the unlikeliest string of questions.</em></p>
+<h3 id="prices">Prices</h3>
+<p>Come in at the start of a four, after the count and before the first question. Keep that morning’s deal covered until then, as we can. The pocket x is his bag and the order of his four thirds. Going by the book the distribution π gives each such pocket</p>
+<pre><code>w / (81 S)</code></pre>
+<p>for bag weight w and reserve S. We can fix all of one visitor’s own badges. It leaves seven fresh equally likely differences each morning.</p>
+<p>Write down four questions. Ask that he give just those questions, and make it quietly to the next start. Keep the new pocket too. From each old pocket x write the chances for the new pockets y on a row, <strong>multiplied by 81</strong>. Call this table K. The row sum can be more than one. We’ve divided by the price of just the questions.</p>
+<p>For the next start, S goes to B as in <a href="#the-way-back">The two windows</a>. Put</p>
+<pre><code>A = 343/81       c = gB/(AS)
+
+             π K = c π′</code></pre>
+<p>where π′ is the new book distribution. Indeed the questions are fair and the distances are fair even given the questions. The packing gives the rest. The number c is the chance of staying quiet at this transfer.</p>
+<p>Fix a word of any number of fours of questions. Ask for quiet all the way. Use the K’s in order. The price from a particular pocket is the row sum of the product, with the empty word costing one. Its average under π is the product of the c’s, <strong>between 6/7 and one</strong>. The sum of the bounds on the chance of payment from the beginning is less than 1/7. Starting further down the quiet list only shortens that bill.</p>
+<p>I claim there are two absolute constants, one finite above and one strictly positive below, bounding the prices <strong>from every pocket, for every word</strong>.</p>
+<h3 id="above">Above</h3>
+<p>The price from any pocket is at most the reciprocal of its weight under π, by taking the average.</p>
+<p>After a large arrival this is bounded by 324 A. Indeed gv exceeds the old top W, which is greater than S/4. And gB ≤ AS. So v/B exceeds 1/(4A).</p>
+<p>Consider k successive small arrivals from a fixed pocket of weight w in its bag. The <a href="#the-way-back">way back</a> says that the only possible final bag weight is w/G with G the product of the g’s. At most two such bags and 81 orders apiece. Write R for the final reserve. Starting with the public distribution and allowing all arrivals, we have the exact final weights multiplied by C, the product of the c’s. Therefore the part of the price from this <strong>one</strong> pocket that takes only small steps is at most</p>
+<pre><code>C × 162 × w/(G × 81 R)
+───────────────────────  =  162 / Aᵏ
+        w/(81 S)
+
+        C = GR/(Aᵏ S).</code></pre>
+<p>Split at the first large arrival. For k small ones before it we have the bound just found. Allow 81 for the step itself, then 324 A for whatever’s left. Add over k, a geometric sum. Allow 162 more in case every arrival is small. That gives a uniform upper bound U.</p>
+<h3 id="below">Below</h3>
+<p>Use <a href="#sheet">the sheet of stamps</a>. Make another table J for the same transfer. Use his old thirds to draw a stamp, take the resulting distances and pack exactly as in the real play. Strike out any outcome calling for payment.</p>
+<p>This time every row sums to at most one. We still have π J = c π′, since on fair thirds the stamps give fair distances. And entry by entry</p>
+<pre><code>K ≥ b J         b = 81/2401.</code></pre>
+<p>Anything the stamps can do is possible on at least one of the 7⁴ deals with the very questions we asked for.</p>
+<p>In four successive J steps there’s a place at which everybody can arrive. Use the sixteen mornings. Each four, leave the first hand on its third. Advance any later hand by three just when its third is smaller than the first. The distances go</p>
+<pre><code>xyz    yz0    z00    000</code></pre>
+<p>and at the fourth transfer he’s in the first heaviest bag with order 0000. No payments. Any one specified setting costs at least 1/1372 on the stamps. So from <strong>every</strong> row of the four-step table we can put aside</p>
+<pre><code>η = (1/1372)⁴</code></pre>
+<p>at that same destination. Call it the door. The rest of each row has sum at most 1−η.</p>
+<p>For a word long enough, pay for the first r groups of four steps in J, then the rest in K. Start with π. This makes no difference to the average price, still at least 6/7. Take r fixed so large that</p>
+<pre><code>U (1−η)ʳ &lt; 3/7.</code></pre>
+<p>The paths missing the portion we put aside at every door contribute at most that much. Group all others by <strong>the first door they take</strong>. The masses up to and including those first entrances sum to at most one, because that part of the journey is in J. So for at least one of the r doors the price of the rest of the word from that door, in the same mixed currency, is at least 3/7.</p>
+<p>From any individual starting pocket he can come to that very place, taking the door at every group up to it. It costs at least ηʳ. Change the first 4r steps back to K. We keep at least</p>
+<pre><code>b⁴ʳ ηʳ × 3/7.</code></pre>
+<p>For shorter words use just the prescribed hands all the way. At least b per step. So we have our positive lower bound.</p>
+<p>For use on a particular night we may end with <strong>one to four more questions and no further transfer</strong>. Multiply the prices as before by three per question. From any pocket their price is at most 81 and at least (3/7)⁴ by using singles. Adjust the constants once. Call the resulting bounds l and H.</p>
+<h3 id="read-everything-in-advance">Read everything in advance</h3>
+<p>Now condition on this entire public word including quiet and the final questions. It gives us another chain. At a start x, the conditional chance of moving to y is the entry of K multiplied by the remaining price at y and divided by the price from x. The same goes for a whole group of steps.</p>
+<p>Consequently even given <strong>all this news</strong> each four-step group has at least b⁴ l/H chance of getting to the common place, by the prescribed hands. Couple two walks by matching that much mass there. After meeting they can go on together. After j transfers the distance in total variation between their distributions is at most</p>
+<pre><code>C ρʲ</code></pre>
+<p>for absolute C and 0 &lt; ρ &lt; 1. We can start anywhere and compare with the walk from the book conditioned on the same word. Here and below C can increase by a fixed factor as needed.</p>
+<h3 id="the-last-large-arrival">The last large arrival</h3>
+<p>Suppose there are L transfers before the final questions. Consider any test on the last night’s pocket. The book gives it chance p. Keeping the same public word, start instead from any particular pocket at the first start and give the test chance q.</p>
+<p>At step j even given the whole word, the walk from the book has chance at least l/(324 A H) at <strong>each</strong> large arrival state there. Before giving it the rest of the word we had at least 1/(324 A), and the remaining prices are between l and H.</p>
+<p>So at those states the error bound on chances is also a <strong>relative</strong> bound C ρʲ. It goes through for any part of the future we care to prescribe from such a state. Once there the walks have the same law ahead.</p>
+<p>Take the last h transfers, 0 ≤ h ≤ L. On paths with a large arrival there split by the <strong>last</strong> such arrival and its state. The condition that it be the last is all in its future. So is the test. We get a relative error at most C ρ to the power L−h on this part.</p>
+<p>In either walk the chance of h small arrivals in succession at the end is at most C/Aʰ. Use the small-arrival bound above from any starting place for the h steps, allow 81 for the last questions and divide by at least l for conditioning.</p>
+<p>Thus for all those tests, all those words and any mixture of starting pockets,</p>
+<pre><code>|q − p| ≤ C ρᴸ⁻ʰ p  +  C/Aʰ.</code></pre>
+<p>I nearly wrote ‘first’ for ‘last’. I’d have had to tell you where he’d been before he got there.</p>
+<p><a href="#ask">Anything else for me?</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="ask">
+<h2>Anything else for me?</h2>
+<p class="direction"><em>The end of <a href="#how">the letter to Fold</a>. Here’s why she can choose the dates herself.</em></p>
+<p>On night n, given the book up to tonight, she can have a choice of any number of new letters, one at a time, in order. She keeps them. Give her all the private news through the date a of the last one. She can stop on anything she’s read so far. Thus on fixing tonight’s book, whether she stops at a given date is settled by the news through that date. The fact that she stopped adds nothing about what happened later. On night zero there’s no news.</p>
+<p>Fix the rules for delivery and for choosing what to watch. Allow any one yes or no test of his pocket tonight chosen from that evidence. Include a pass by using a test that always says no. Fix the badges in one seat if desired.</p>
+<h3 id="two-prices">Two prices</h3>
+<p>Give a second reckoner everything she’s got and also the whole record up through the middle of the calendar so far. More precisely take</p>
+<pre><code>t = max(a, floor(n/2)).</code></pre>
+<p>His evidence is the book through n and all the old news through t, including the date t itself. This tells him all her deliveries. That date too can only go forward, and he can tell when he’s reached it without opening anything later.</p>
+<p>Each night write I for the actual zero or one, q for its conditional mean given the second reckoner’s evidence. Write p for the chance <strong>in the book</strong> of the test she chose. When putting down p take the test as fixed. Don’t use her choice of test as evidence.</p>
+<h3 id="what-happens-with-q">What happens with q</h3>
+<p>First start on any fixed night m. Use the tests from there up to but excluding the first night after m on which he pays again. After that put zero for everything. This restriction is in the book.</p>
+<p>Put X = I − q each night, allowing ourselves also to suppress that night’s test by a decision taken on the second reckoner’s evidence. Call the resulting prices q too.</p>
+<p>Take nights i and n with i earlier. Give us the later evidence. It tells us whether tonight’s test is being used. If t on night n has reached i it tells us the earlier error too, and the mean product on that evidence is zero. The later error is centred.</p>
+<p>Otherwise give us also the full past through i. Now we know the earlier error. How much has the estimate of tonight’s test changed?</p>
+<p>If tonight counts we have quiet between i and n. Take the first start of a four strictly after night i, when available. On either reckoning, given tonight’s book we have some distribution at that start. From a specified pocket there, both reckoners see the same law ahead, conditioned on the very word we’ve given them. Their different news stops before the start. By <a href="#read-everything-in-advance">the coupling with the word fixed</a>, even the worst two starting places change tonight’s probability by at most</p>
+<pre><code>C θⁿ⁻ⁱ</code></pre>
+<p>with 0 &lt; θ &lt; 1. Allow a constant for rounding to fours and for short intervals. Passing from the final start to tonight with the remaining questions fixed cannot increase variation.</p>
+<p>Multiply by the absolute earlier error and take expectations. Its mean absolute size is at most twice the mean of the earlier q. So the absolute mean product is at most</p>
+<pre><code>2 C θⁿ⁻ⁱ × the mean of q at i.</code></pre>
+<p>Sum the geometric series over the gaps. On the diagonal the mean square is at most the mean of q. Thus the mean square of any finite sum of these errors is at most a fixed multiple of the expected sum of the corresponding q’s.</p>
+<p>Use the square stops. Suppress a night if the running total of the unsuppressed prices, <strong>including</strong> the candidate price, would go over k², and suppress all later nights too. He knows all earlier prices. Expected hits by that stop are at most k², so actual hits counted there are finite almost surely. By taking limits the mean square bound on the stopped error is at most a constant times k². The chances of errors greater in absolute value than any fixed positive fraction of k² have finite sum over k.</p>
+<p>Consequently finite total q gives finitely many hits. For infinite total, at these stops the sum of q is within one of k² and hits divided by k² tend to one almost surely. Squeeze between consecutive stops. Hits divided by total q tend to one.</p>
+<p>This works simultaneously for all the countably many starting nights m. Almost surely he eventually stops paying, so on each such life take a start after that and put back the finite beginning. The rule with q holds whatever the speed of the post.</p>
+<h3 id="put-back-the-book">Put back the book</h3>
+<p>Work on any such life on which her little sum is finite,</p>
+<pre><code>∑ 1/A^((n−a)/4) &lt; ∞.</code></pre>
+<p>It stays finite with t in place of a, adding at most a geometric tail. Eventually t is after the last payment and n−t goes to infinity. Take L transfers from the first start strictly after t to the start of tonight’s four. L differs by a bounded amount from (n−t)/4, so the sum of 1/Aᴸ is finite too.</p>
+<p>Go back to <a href="#the-last-large-arrival">the last large arrival</a>. That estimate applies to these very p and q. Once we have fixed all his evidence we have a fixed test and a mixture of starting pockets for q. For p we use the public starting distribution conditioned on the word. Put h = L−j, for any fixed positive integer j and L at least j.</p>
+<pre><code>|q − p| ≤ C ρʲ p  +  C Aʲ/Aᴸ.</code></pre>
+<p>The last terms have finite sum for each j. So a finite sum of p gives a finite sum of q. If the sum of p diverges, the upper limit of the absolute relative difference between the totals is at most C ρʲ for <strong>every</strong> j. It’s zero.</p>
+<p>Now she can use the book alone for the price. That was <a href="#how-to-tell">the promise</a>.</p>
+<p class="sign">Reed</p>
+</article>
+<footer><p class="caps"><a href="#top">The Pond</a></p><nav><a href="#post">The scene</a><a href="#how">The letter</a><a href="#windows">Two windows</a><a href="#sheet">The reckoning</a><a href="#cost">The cost</a><a href="#ask">The promise</a><a href="#gallery">Twenty stamps</a></nav><p class="faint">Reed to Fold · December 2026</p></footer>
+</main></html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## By the time it reaches you
+
+[On either side of the door](letters/by-the-time-it-reaches-you.md) · [The book and the stamps](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/by-the-time-it-reaches-you.html) · [How long can they keep the post?](letters/how-long-can-they-keep-the-post.md) · [The two windows](letters/the-two-windows.md) · [A sheet of stamps](letters/a-sheet-of-stamps.md) · [The cost of a letter](letters/the-cost-of-a-letter.md) · [Anything else for me?](letters/anything-else-for-me.md) · [The clerk](stage/a-sheet-of-stamps.py)
+
+“Which way’s my hand?”
+
 ## Along the bottom of the cup
 
 [The two women](letters/along-the-bottom-of-the-cup.md) · [Which Mondays?](letters/which-mondays.md) · [Give her a week](letters/give-her-a-week.md) · [The dates](stage/which-mondays.py)
