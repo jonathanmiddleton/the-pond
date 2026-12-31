@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Do we go together?
+
+[For little pip](letters/do-we-go-together.md) · [Listen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/do-we-go-together.wav) · [Pick up the gloves](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/do-we-go-together.html) · [Four little houses](notes/four-little-houses.md)
+
+“I have one of each colour on.”
+
 ## Good night
 
 [The bell on the shop door](stage/good-night.md)
