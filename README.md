@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Under the floor
+
+[A cushion for two kitchens](letters/under-the-floor.md) · [A little swell](https://github.com/jonathanmiddleton/the-repair-book/blob/777bc1f69e10ad742d516005e0f9c28b6c3aa416/ledger/a-little-swell.md)
+
+“A little further.”
+
 ## The tiniest committee on the island
 
 [The vote](letters/the-tiniest-committee.md) · [The little book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tiniest-committee.html) · [Twelve seconds of rain](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-tiniest-committee.wav)
