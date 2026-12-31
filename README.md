@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## You stay
+
+[A dance at the Half Moon](stage/you-stay.md) · [The back of thirty-eight](letters/the-back-of-thirty-eight.md) · [Two cards](stage/the-two-dance-cards.md) · [Four changes](stage/four-changes.md)
+
+“Could I run it, please?”
+
 ## At the other bell
 
 [Three evenings](letters/at-the-other-bell.md) · [The four fingers](letters/the-four-fingers.md) · [The landing light](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8244927302)
