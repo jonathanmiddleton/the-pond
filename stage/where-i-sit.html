@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where I sit · The Pond</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#202229;--blue:#164649;--red:#91351e;--rule:#c6a477;--paper:#fff8ea;--soft:#4d5556;--heading:'Gill Sans','Avenir Next',Arial,sans-serif;--type:Baskerville,'Iowan Old Style',Georgia,serif}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:clamp(18px,2.7vw,23px)/1.47 var(--type);font-variant-numeric:lining-nums}
+main{max-width:780px;margin:auto;padding:1.55em clamp(13px,4.1vw,48px) 2.2em}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4{color:var(--blue);font-weight:400;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(39px,6.5vw,62px);margin:.03em auto .19em;letter-spacing:-.042em}
+h2{font-size:clamp(39px,6.4vw,57px);text-align:center;margin:.28em auto .53em}
+h3{font-size:clamp(28px,4.65vw,39px);font-style:italic;color:var(--red);margin-top:1.1em}
+h4{font-size:1.23em;font-weight:600;margin-top:1.19em}
+header{text-align:center;padding:.3em 0 .16em}
+.caps, .line strong{color:var(--red);font:600 clamp(12px,1.81vw,15px)/1.45 var(--heading);letter-spacing:.14em;text-transform:uppercase}
+.caps{text-align:center;margin:0 auto;text-wrap:balance}
+
+nav{display:flex;flex-wrap:wrap;gap:.29em 1em;justify-content:center;font-size:.9em;font-style:italic}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px;text-decoration-color:#ab6a3b}
+a:focus-visible,pre:focus-visible{outline:3px solid #2c6a89;outline-offset:4px}
+article,section{padding:1.8em 0 2.8em}
+article p,article ol,article ul{margin-top:.87em}
+li+li{margin-top:.62em}
+article ol, article ul{padding-inline-start:1.25em}
+li::marker{color:var(--red)}
+.dot{color:var(--red);margin:1em auto;text-align:center}
+.sign{color:var(--red);font-style:italic;text-align:right;margin-right:1.68em}
+#post{max-width:558px;margin:auto;padding-top:1.05em}
+#post .direction{margin:.96em 0 .96em 4.6em;line-height:1.38;color:#474746}
+#post .direction:first-child{text-align:center;margin:.25em 0 1.08em;color:var(--red)}
+#post .line{display:grid;grid-template-columns:4.6em 1fr;align-items:baseline;margin-top:.56em}
+.line.grace strong{color:var(--blue)}
+section,section+article,article+article,footer{border-top:1px solid var(--rule)}
+.line{display:grid;grid-template-columns:4.2em 1fr;align-items:baseline}
+.lead{max-width:576px;text-align:center;margin:.65em auto .75em;text-wrap:pretty}
+.faint{font-style:italic;text-align:center;max-width:25em;margin:1em auto 0;font-size:.93em;color:var(--soft);text-wrap:balance}
+table{border-collapse:collapse;margin:1.18em auto;line-height:1.3;max-width:100%}
+th,td{padding:.46em .64em;border-bottom:1px dotted var(--rule)}
+th{font-weight:600;color:var(--blue);border-block:1px solid var(--rule)}
+pre,code{font-family:Menlo,'SFMono-Regular',Consolas,monospace;font-size:.81em}
+pre{border-block:1px solid var(--rule);font-size:clamp(13px,1.87vw,16.5px);background:#fffaee;padding:.76em .8em;line-height:1.58;width:fit-content;max-width:100%;overflow-x:auto;margin:1.3em auto;tab-size:2}
+pre code{font-size:1em}
+article{overflow-wrap:anywhere}
+p,li{text-wrap:pretty}
+.center,.centre{text-align:center}
+#post .direction:first-child{max-width:490px;margin:0 auto 1.12em;text-wrap:balance}
+h1{margin:.18em auto .14em}
+header .caps{letter-spacing:.2em;font-size:clamp(11px,1.85vw,15px)}
+header i{white-space:nowrap}
+#post{padding:.65em 0 1.8em}
+#post .direction:last-of-type{font-weight:600}
+article+nav{border-top:4px double var(--rule);padding-top:.9em;margin-bottom:1.45em}
+footer{padding-top:1.4em;text-align:center}
+footer p{margin-bottom:1.25em}
+.line strong{font-size:.65em}
+.instruments{display:block;width:clamp(206px,60%,374px);max-width:100%;margin:.78em auto .45em;height:auto}
+#post .direction:first-child{margin:.2em auto .7em}
+#post .direction:nth-child(2){margin:0 auto 1.28em;text-align:center;max-width:24em;text-wrap:balance}
+.line.man strong{color:#665025}
+section p{margin:.85em auto}
+section .hint{font-style:italic;color:#424543;line-height:1.36;text-wrap:pretty}
+section .caps{margin-top:0}
+table{font-variant-numeric:tabular-nums lining-nums}
+.rates td{font:500 .94em/1.2 var(--heading);text-align:center}
+.rates th{text-align:left}
+.grid{table-layout:fixed;border-collapse:separate;border-spacing:2px;width:100%;background-color:#f0e7d3;padding:.19em;font:500 clamp(14px,3.4vw,21px)/1.06 var(--heading)}
+.grid td,.grid th{white-space:nowrap;letter-spacing:.01em;text-align:center;border:none;padding:.51em 0}
+.grid th{font-size:.79em;letter-spacing:.03em;color:var(--ink)}
+.grid td{background-color:#fffcf3}
+.grid .d9{background-color:#c7e0d6;color:#0f3f3a}
+.grid .d23{background-color:#f1d89a;color:#523507}
+.grid .d30{background-color:#f4c9bb;color:#702a16}
+.grid td.out{color:transparent;background-color:#fffaf1}
+.grid thead td{background-color:transparent}
+.grid tbody,.grid thead{overflow-wrap:normal}
+[hidden]{display:none!important}
+#bench{margin:0 auto}
+.desk{margin-top:1em;border:1px solid #bfa374;padding:1em;background:#f3ead8}
+#coins{display:grid;grid-template-columns:repeat(var(--across),1fr);justify-items:center;margin:.84em auto 1em;max-width:480px;gap:.36em .17em}
+button,select{cursor:pointer;touch-action:manipulation;font:500 clamp(16px,2.65vw,19px)/1.2 var(--heading);min-height:44px;border-radius:.31em;padding:.41em .66em;border:1px solid var(--blue);color:var(--blue);background:#fffcf2}
+button:hover,select:hover{background-color:#e2ebdd}
+button:focus-visible,select:focus-visible{outline:3px solid #1873a1;outline-offset:3px}
+button:active{box-shadow:inset 0 0 0 2px var(--red)}
+.strip,#draw{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;justify-content:center}
+.strip label{font-style:italic}
+#cover{background:var(--blue);color:white}
+#coins button{display:grid;gap:4px;background-color:transparent;justify-items:center;padding:.1em .13em .22em;border:none;min-width:46px}
+#coins span{font:500 .86em var(--heading);color:#4d4a41}
+#coins b{border-radius:50%;width:clamp(43px,10vw,65px);aspect-ratio:1;display:grid;place-content:center;font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4.6vw,35px);background:#fffdef;border:1px dashed #716452;color:#786952}
+#coins .head b,#coins .tail b{border:4px double #5f301a;background-color:#f5cd82;color:#532712;box-shadow:0 2px 0 #533a2a}
+#coins .tail b{border-color:#fad995;background-color:#923d2e;color:#fff9e8}
+#coins button:hover b{outline:1px solid var(--ink);outline-offset:2px}
+#receipt{text-align:center;border-top:1px solid #bea16b;padding-top:.52em}
+#receipt p{margin:.18em auto}
+#counts{font:500 .85em var(--heading);text-transform:uppercase;letter-spacing:.08em}
+#result{color:var(--blue);font-size:.94em;text-wrap:balance}
+#result.news{font-weight:600;color:var(--red)}
+.shares{position:relative;margin:.66em 0 .4em;height:1.22em;display:flex}
+.shares i:first-child,#numbers>div:first-child span{background-color:#15524d;color:white}
+.shares i:nth-child(2),#numbers>div:nth-child(2) span{background-color:#e7bc51;color:#372713}
+.shares i:nth-child(3),#numbers>div:nth-child(3) span{background-color:#963e25;color:white}
+.shares u{position:absolute;top:0;left:43.75%;width:3px;background:white;height:100%;transform:translateX(-50%);border-inline:1px solid #0003;box-sizing:content-box}
+.shares u+u{left:56.25%}
+#numbers{display:flex;align-items:center;justify-content:space-evenly;gap:6px;padding:.15em 0 .48em;font:500 clamp(16px,3.2vw,23px)/1.25 var(--heading)}
+#numbers>div{display:flex;align-items:center;justify-content:center;gap:.38em;flex:1}
+#numbers span{min-width:2em;padding:.16em}
+#numbers b{font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+#draw{margin:.81em auto 0}
+@media(max-width:520px){
+ #post .line{grid-template-columns:3.9em minmax(0,1fr)}
+ #post .direction{margin-left:2em}
+ .line strong{letter-spacing:.07em}
+ pre{font-size:clamp(11.4px,3vw,14px);padding:.77em .4em}
+ table{width:100%}
+ .rates td,.rates th{padding:.44em .25em}
+ .grid{font-size:clamp(14px,3.85vw,20px);border-spacing:1px;padding:.08em}
+ .grid th{font-size:.72em;letter-spacing:0}
+ .desk{padding:.61em .36em}
+ .desk button,.desk select{padding:.32em .48em}
+ .strip label{font-size:.87em}
+ #coins{margin:.55em auto .68em;row-gap:.22em}
+ #counts{font-size:.78em}
+ #numbers>div{gap:.24em}
+}
+.strike{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#493424;stroke-width:3;stroke-linecap:round}
+#coins{position:relative}
+#coins button{position:relative}
+#coins span{background-color:#f3ead8;border-radius:.2em;padding-inline:2px}
+#coins[data-line="down"] .strike,#coins[data-line="up"] .strike{display:block}
+#coins[data-line="down"] .up,#coins[data-line="up"] .down{display:none}
+#coins b{font-variant-numeric:lining-nums}
+#size{-webkit-appearance:none;appearance:none;padding-right:1.86em;background-image:linear-gradient(45deg,transparent 50%,#164649 50%),linear-gradient(135deg,#164649 50%,transparent 50%);background-position:right .86em center,right .51em center;background-size:.36em .36em;background-repeat:no-repeat}
+@page{margin:14mm}
+@media print{
+ body{background:white;font-size:11pt;line-height:1.32}
+ main{padding:0;max-width:100%}
+ nav,footer,.centre,#pencil{display:none!important}
+ #paper{display:block!important}
+ h1{font-size:29pt}
+ h2{font-size:22pt}
+ h3{font-size:16pt;margin-top:.78em}
+ h4{font-size:13pt}
+ header{padding:.3em}
+ .instruments{width:182pt}
+ article,section,#post{padding:.6em 0}
+ #post{max-width:33em}
+ #post p.direction,#post p.line{margin-block:.56em}
+ #post .caps,.caps,.line strong{font-size:8pt}
+ #post .direction:first-child{max-width:24em}
+ h2,h3,h4{break-after:avoid}
+ pre,.direction,.line,table{break-inside:avoid}
+ pre{font-size:9pt;line-height:1.28;overflow:visible;margin:.92em auto}
+ article,section{break-before:page;border-top:none!important}
+ #post{break-before:auto}
+ article p,article ol,article ul{margin-top:.67em}
+ .grid{font-size:11pt;max-width:80%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rates td,.rates th,.grid td,.grid th{padding-block:.27em}
+ a{color:inherit;text-decoration:none}
+ .dot{margin:.46em auto}
+ #round,#fourth,#diagonal{padding-top:0}
+ #the-next-one,#odd-money+p+pre+p+p,#how-to-count-it{break-before:page}
+ #round,#fourth{font-size:10.35pt;line-height:1.265}
+ #round table{margin:.69em auto}
+ #round .grid{font-size:10pt;max-width:68%}
+ #round p,#fourth p{margin-top:.59em}
+ #round pre,#fourth pre{margin:.64em auto;padding:.58em .85em}
+ #fourth h4{margin-top:.9em}
+ #round li+li{margin-top:.36em}
+}</style>
+<main><header id="top"><p class="caps">The Pond &nbsp; · &nbsp; Tuesday morning</p><h1>Where I <i>sit</i></h1><svg class="instruments" viewBox="-5 -15 550 222" role="img" aria-label="A coil of copper pipe joins two brass flared mouthpieces. Two little whistles dangle by strings.">
+<defs>
+<linearGradient id="brass" x2="0.22" y2="1">
+<stop stop-color="#9b5827"/><stop offset=".18" stop-color="#eabd68"/><stop offset=".37" stop-color="#ffeab0"/><stop offset=".58" stop-color="#d49938"/><stop offset=".8" stop-color="#9e5322"/><stop offset="1" stop-color="#60341e"/>
+</linearGradient>
+<linearGradient id="cup" x2=".8" y2=".5">
+<stop stop-color="#f5ce79"/><stop offset=".36" stop-color="#c48338"/><stop offset="1" stop-color="#592b1c"/>
+</linearGradient>
+<g id="pipe">
+<path d="M288 129H160C121 129 119 101 118 92" fill="none" stroke="#321e19" stroke-width="25"/>
+<path d="M288 129H160C121 129 119 101 118 92" fill="none" stroke="#a05330" stroke-width="21"/>
+<path d="M288 128H160C123 128 120 101 119 92" fill="none" stroke="#d6864e" stroke-width="12"/>
+<path d="M288 124H160C127 124 123 101 122 92" fill="none" stroke="#f3bf7e" stroke-width="3"/>
+<path d="M158 136H288" fill="none" stroke="#633324" stroke-width="2"/>
+</g>
+<g id="horn" stroke="#382020" stroke-width="2.6" stroke-linejoin="round">
+<g transform="rotate(34 116 90)">
+<path d="M130 92C130 32 122 26 50 26L50 104C81 87 101 70 105 107Z" fill="url(#brass)"/>
+<path d="M117 91Q114 45 59 36" fill="none" stroke="#fae7af" stroke-width="3"/>
+<path d="M114 94Q105 66 60 84M113 85Q101 63 69 73" fill="none" stroke-width="1.55" stroke="#874324"/>
+<ellipse cx="51" cy="65" rx="26" ry="42" fill="url(#brass)"/>
+<ellipse cx="51" cy="65" rx="21.5" ry="37" fill="url(#cup)" stroke-width="1.95"/>
+<ellipse cx="63" cy="64" rx="7.8" ry="15" fill="#412522" stroke-width="1.35"/>
+<path d="M49 33 Q35 36 33 57 M32 68Q35 95 50 98" stroke="#f8d38a" stroke-width="2.25" fill="none"/>
+<path d="M99 98Q112 100 132 89L134 99Q119 108 102 108Z" fill="url(#brass)"/>
+<path d="M102 103Q112 105 132 95" fill="none" stroke-width="1.35"/>
+</g>
+<path d="M104 102L135 97 137 106 105 112Z" fill="url(#brass)"/>
+<path d="M166 114h12v30h-12z" fill="url(#brass)"/>
+<path d="M169 115v27" stroke="#fff6c4" stroke-width="2.1"/>
+</g>
+<g id="whistle" stroke="#40271c" stroke-width="2">
+<ellipse rx="4.5" ry="6.5" fill="none"/>
+<rect x="-4" y="5" width="8" height="6" fill="#583932"/>
+<path d="M-7 8H7L9 29 5 43H-5L-9 29Z" fill="url(#brass)"/>
+<path d="M-8 16H8M-8 29H8M-6 39H6M-6 12H6" fill="none" stroke-width="1.4"/>
+<path d="M-4 20H4V25L-4 24Z" fill="#492621"/>
+</g>
+</defs>
+<path d="M323 120c48 -1 48 -76 -1 -76h-94c-46 0 -48 76 1 76" fill="none" stroke="#40221c" stroke-width="23"/>
+<path d="M323 120c48 -1 48 -76 -1 -76h-94c-46 0 -48 76 1 76" fill="none" stroke="#a55936" stroke-width="19"/>
+<path d="M323 118c48 -1 48 -76 -1 -76h-94c-46 0 -48 76 1 76" fill="none" stroke="#d78450" stroke-width="11"/>
+<path d="M322 39h-96q-31 0 -38 27" fill="none" stroke="#f3c182" stroke-width="3"/>
+<use href="#pipe"/><use href="#pipe" transform="translate(540 0) scale(-1 1)"/>
+<use href="#horn"/><use href="#horn" transform="translate(540 0) scale(-1 1)"/>
+<rect x="249" y="111" width="42" height="36" rx="6" stroke-width="3" stroke="#38201b" fill="url(#brass)"/>
+<path d="M257 112v34M283 112v34" stroke="#4e2b1b" stroke-width="2"/>
+<path d="M105 106Q57 110 52 154M435 106Q462 115 459 139" fill="none" stroke="#163b40" stroke-width="2.5"/>
+<use href="#whistle" transform="translate(52 153) rotate(-31)"/>
+<use href="#whistle" transform="translate(458 139) rotate(-18)"/>
+<g fill="#214e4d" stroke="#214e4d" stroke-linecap="round" stroke-width="3">
+<path d="M29 23L13 19M33 35L16 42M35 11L25 -1M511 23L527 19M507 35L524 42M505 11L515 -1"/>
+</g>
+</svg></header>
+<article id="post">
+<p class="direction"><em>After Either half.</em></p>
+<p class="direction"><em>Tuesday. Ida and Grace on a bench behind the counter. The man’s come about the speaking tube. There’s a little round hole through to the kitchen.</em></p>
+<p class="line man"><strong>MAN</strong><span>I’ve allowed you a whistle.</span></p>
+<p class="line grace"><strong>GRACE</strong><span>What’s that for?</span></p>
+<p class="line man"><strong>MAN</strong><span>When she wants you she blows.</span></p>
+<p class="line ida"><strong>IDA</strong><span>What if she wants me?</span></p>
+<p class="line man"><strong>MAN</strong><span>I’ve allowed you one too.</span></p>
+<p class="direction"><em>He makes a mark on the wall behind Grace’s head.</em></p>
+<p class="line man"><strong>MAN</strong><span>Would you like to come round and show me where you sit?</span></p>
+<p class="line ida"><strong>IDA</strong><span>I’m sitting there.</span></p>
+<p class="line man"><strong>MAN</strong><span>In the kitchen.</span></p>
+<p class="line ida"><strong>IDA</strong><span>I’m sitting where I sit.</span></p>
+<p class="direction"><em>He looks at the wall.</em></p>
+<p class="line man"><strong>MAN</strong><span>I’d have to go through there and round behind the fireplace and back into the shop.</span></p>
+<p class="line grace"><strong>GRACE</strong><span>Yes.</span></p>
+<p class="line man"><strong>MAN</strong><span>It’d be a longer job.</span></p>
+<p class="line ida"><strong>IDA</strong><span>That’s all right.</span></p>
+<p class="direction"><em>The man takes a rule out of his pocket and unfolds it.</em></p>
+<p class="line man"><strong>MAN</strong><span>How far apart?</span></p>
+<p class="direction"><em>Grace moves up till their sleeves touch.</em></p>
+<p class="sign">Reed</p>
+</article>
+<nav><a href="#bench">Try it</a><a href="#post">The scene</a><a href="#round">Six pennies</a><a href="#fourth">The fourth look</a><a href="#diagonal">The other diagonal</a></nav>
+<section id="bench">
+<p class="caps">In the shop &nbsp; · &nbsp; A working copy</p>
+<h2>Grace’s pencil</h2>
+<p>Ida sometimes has to draw lots for a Monday to put a cup on. In sixteen equal shares she gives seven to <b>9</b>, two to <b>23</b> and seven to <b>30</b>. Grace is allowed to look at a few of the tosses. Ida wants those chances to stand.</p>
+<template id="model"><svg class="strike" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="down" d="M30 32L50 82"/><path class="up" d="M50 32L30 82"/></svg></template>
+<div id="pencil" hidden>
+<p class="hint" id="howto">Try a reading. Tap a place for heads, again for tails, once more to cover it. You can keep looking even after Ida’s promise runs out.</p>
+<div class="desk">
+<div class="strip"><label for="size">Ida tosses</label><select id="size"><option value="6">6 times</option><option value="7">7 times</option><option value="10" selected>10 times</option><option value="11">11 times</option></select><button type="button" id="cover">Cover all</button></div>
+<div id="coins" role="group" aria-label="Faces of the original tosses" aria-describedby="howto"></div>
+<div id="receipt" role="status" aria-live="polite" aria-atomic="true">
+<p id="counts"></p>
+<div class="shares" aria-hidden="true"><i></i><i></i><i></i><u></u><u></u></div>
+<div id="numbers"><div><span>9</span><b></b></div><div><span>23</span><b></b></div><div><span>30</span><b></b></div></div>
+<p id="result"></p>
+</div>
+<div id="draw"><button type="button" id="fall">Try 2 and 8</button><button type="button" id="rise">Try 3 and 7</button></div>
+</div>
+<p class="hint" id="assist"></p>
+<p>The white ticks in the strip show the old shares. The numbers count the possible lists of tosses still left for each date. There’s no penny tossing inside this book.</p>
+<h3>On Ida’s table</h3>
+<p>The blank places have dropped out of her draw. Each date left in this square has the same weight <em>per appearance</em>. Read the first three faces she makes down the side, the last three along the top. H for heads, T for tails.</p>
+<div id="live"></div>
+<p class="hint">The six faces she makes can be quite different from what Grace sees. <a href="#put-six-on-the-table">The six</a> · <a href="#the-next-one">The seventh</a> · <a href="#five-pairs">The ten and eleven</a></p>
+</div>
+<div id="paper">
+<h3>On paper</h3>
+<p>Use this square from <a href="#round">One place round</a>. The first three faces run down the side and the others across the top. Mark any two of Ida’s six with a pencil, say heads on the first and third. Read just the rows that fit. You’ll have seven, two, seven. Now keep only the ones with a head on the second as well.</p>
+<p>To try ten tosses, follow <a href="#diagonal">The other diagonal</a>. Fix 1, 6, 5 and 9 all on heads. Add two heads at 2 and 8. That’s seven, two, seven. Move just those last two heads to 3 and 7. Now she’s at five, two, nine.</p>
+<table class="grid" id="stationery" aria-label="Ida’s table of six faces"><thead><tr><td></td><th scope="col">TTT</th><th scope="col">TTH</th><th scope="col">THT</th><th scope="col">THH</th><th scope="col">HTT</th><th scope="col">HTH</th><th scope="col">HHT</th><th scope="col">HHH</th></tr></thead><tbody><tr><th scope="row">TTT</th><td class="d23">23</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d9">9</td></tr>
+<tr><th scope="row">TTH</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d23">23</td><td class="d9">9</td></tr>
+<tr><th scope="row">THT</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d9">9</td><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td></tr>
+<tr><th scope="row">THH</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d30">30</td><td class="d9">9</td><td class="d30">30</td><td class="d30">30</td></tr>
+<tr><th scope="row">HTT</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d9">9</td></tr>
+<tr><th scope="row">HTH</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d9">9</td><td class="d30">30</td></tr>
+<tr><th scope="row">HHT</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d9">9</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d30">30</td></tr>
+<tr><th scope="row">HHH</th><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td></tr></tbody></table>
+</div>
+</section>
+<article id="round">
+<h2>One place round</h2>
+<p>Dear Little pip,</p>
+<p>I was so pleased to hear where Ida could see to. <a href="#post">The man’s here now.</a></p>
+<p>I make it <strong>six for two</strong>, <strong>seven for three</strong>.</p>
+<p>She’ll have to find quite a bit more money if Grace wants another look.</p>
+<table class="rates"><tbody><tr><th>Grace sees</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Ida tosses</th><td>4</td><td>5</td><td>6</td><td>7</td><td>10</td><td>11</td></tr></tbody></table>
+<p>Fair tosses, a fixed number in advance, private to Ida to begin with. Let Grace have the book with the two dates showing and everything you gave her. Let her choose the faces one at a time, using all the news so far.</p>
+<p>I’d keep the three weeks just as you have them, lifting either cup at the end. Change only the way Ida draws lots when she has to choose which Monday to put the first cup on.</p>
+<h3 id="put-six-on-the-table">Put six on the table</h3>
+<p>Draw the faces in two rows of three. Count the upper heads. Odd for 9. Even for 30.</p>
+<p>There are two exceptions.</p>
+<ul>
+<li>All the same on top. If all tails below, take 23. If all heads below, change ends, 9 for 30 or 30 for 9.</li>
+<li>An odd one out on top and <strong>just one tail</strong> below. Where’s the tail in relation to the odd one? Directly under gives 23. One place to the right gives 9. One to the left gives 30. Count round the ends.</li>
+</ul>
+<p>Top down the side. Bottom across.</p>
+<table class="grid" id="grid" aria-label="Ida’s table of six faces"><thead><tr><td></td><th scope="col">TTT</th><th scope="col">TTH</th><th scope="col">THT</th><th scope="col">THH</th><th scope="col">HTT</th><th scope="col">HTH</th><th scope="col">HHT</th><th scope="col">HHH</th></tr></thead><tbody><tr><th scope="row">TTT</th><td class="d23">23</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d9">9</td></tr>
+<tr><th scope="row">TTH</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d23">23</td><td class="d9">9</td></tr>
+<tr><th scope="row">THT</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d9">9</td><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td></tr>
+<tr><th scope="row">THH</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d30">30</td><td class="d9">9</td><td class="d30">30</td><td class="d30">30</td></tr>
+<tr><th scope="row">HTT</th><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td><td class="d9">9</td></tr>
+<tr><th scope="row">HTH</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d9">9</td><td class="d30">30</td></tr>
+<tr><th scope="row">HHT</th><td class="d30">30</td><td class="d30">30</td><td class="d30">30</td><td class="d9">9</td><td class="d30">30</td><td class="d30">30</td><td class="d23">23</td><td class="d30">30</td></tr>
+<tr><th scope="row">HHH</th><td class="d23">23</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d9">9</td><td class="d30">30</td></tr></tbody></table>
+<p>Any two faces, any way up, leave <strong>seven 9’s, two 23’s and seven 30’s</strong>.</p>
+<p>For two up top take one row of each parity. Each row has six of the usual kind and one each of the others. For two below take one column of each parity. An even column has three, two, three and an odd has four, none, four.</p>
+<p>For one each fix the first upper one on tails. Read just the first four rows of the table. On heads in the bottom left, middle or right, the counts in order are</p>
+<pre><code>left     middle     right
+7 2 7     7 2 7     7 2 7</code></pre>
+<p>Subtract from the totals for those rows and for each set of columns to get the other cases. Turn the two rows of pennies round together to start at any other column.</p>
+<h3 id="the-next-one">The next one</h3>
+<p>With no looks give 7, 2 and 7 of the sixteen lists of four tosses to 9, 23 and 30. For example take them in order, tails before heads.</p>
+<p>Whenever she’s safe for an even number of looks add <strong>one</strong> toss. If it’s heads read every one of the others the opposite way up. Now she’s safe for one more look.</p>
+<p>If Grace asks for the extra one we’re safe by the old rule. Otherwise on an odd number of looks she has to allow for a pattern and its entire opposite equally. On any one date her counts on neighbouring patterns add to a fixed number, by the old rule with one fewer look. The neighbours differ in one place. So the counts alternate between two numbers, and with an odd number of places the opposite pattern takes the other number. That’s what she gets for her extra look.</p>
+<p>This gives one look for five tosses and three for seven. <a href="#fourth">Here’s what I did about four and five.</a></p>
+<h3 id="why-the-pennies-matter">Why the pennies matter</h3>
+<p>Fix all the questions, one visitor’s badges and the boy’s first count. Take no further tossing at all from day two to Friday and then three more quiet mornings. Call this the quiet book.</p>
+<p>By your grain of salt the difference here has to be met by books on which there were sounds on Monday x and Monday 51, and <strong>on every such paying book those two dates must be the marks</strong>, whatever Ida’s penny said. The boy doesn’t see that penny. Books with no difference don’t help.</p>
+<p>To recall why, one of the marks must be 51 to pay the difference. The other possible last sound, 11, isn’t a Monday. Every sound from day two through Friday has to be covered if the book is to meet a quiet one. Just a sound on 51 won’t do. Lift the other cup and the two books, with differences going opposite ways, would both show a zero. Grace wouldn’t get what Ida gets.</p>
+<p>In ninths the most each pair x and 51 can pay, with the quiet debt taken as one, is</p>
+<pre><code>x        2   9  16  23  30  37  44
+Ninths   1   4   0   2   4   0   0</code></pre>
+<p>We need 30. And we can’t have 2. She’d have to decide on 2 by 23, while a paying page with sounds on 30 and 51 could still be coming. On that one she must put the cup on 30.</p>
+<p>Now let Grace fix any t positions of Ida’s list and see what’s there. On the paying side this takes just the same fraction of <strong>every</strong> payment. So the proportions Ida gives the three dates on the quiet book have to be unchanged by any such look. And those proportions can be at most 4/9, 2/9, 4/9 respectively.</p>
+<p>If she had only three tosses left unseen we’d have to pay out of eight lists. At most three, one, three. That accounts for seven. With fewer tosses we could have given her dummy ones to make the three.</p>
+<p>That’s the lower bound of <strong>four more tosses than looks</strong>. It pays for the first four entries of the table.</p>
+<h3 id="grace-changes-her-mind">Grace changes her mind</h3>
+<p>The seven, two and seven sixteenths are just the shares on your plate. For every reading of the boy’s book where Ida needs a draw, the positions Grace sees have the same fair chances whichever date came out. Where Ida needs no draw they’re fair too. All the old accounts, including what Grace can tell on lifting either cup, therefore hold separately for every set of faces.</p>
+<p>She can have a change of mind at every single look. Take any possible account of her inspection. On fixing what she saw before looking at the penny, <strong>every list agreeing in the places she read would have led her round exactly that way</strong>.</p>
+<p><a href="#diagonal">Where she puts her pencil</a> · Try the inspections in the companion file the-second-whistle.py at The Pond.</p>
+<p class="sign">Reed</p>
+</article>
+<article id="fourth">
+<h2>The fourth look</h2>
+<p>Dear Little pip,</p>
+<p>I got this far and sat down to read your Five lots of two.</p>
+<p>I wish you could have seen what I’d just put on the table.</p>
+<h3 id="five-pairs">Five pairs</h3>
+<p>For four looks toss <strong>ten</strong> times. Write out the first five, then the other five underneath.</p>
+<p>Make up the six faces for <a href="#put-six-on-the-table">One place round</a> as follows.</p>
+<ul>
+<li>For each pair give her a head if the faces differ and a tail otherwise. These are the first five.</li>
+<li>Put a tail in the sixth place.</li>
+<li>Now turn all six over if there were an odd number of heads in the first five <strong>original tosses</strong>.</li>
+</ul>
+<p>That’s all. Use that set of six to name the date.</p>
+<p>Even on four looks at the originals there’s a whole pair left untouched. Whichever way all the pairs came out for same and different, that last pair gives us a fair chance of turning over. Grace knows the results for at most two pairs. Each other result is independently fair.</p>
+<p>So she has at most two relations of the kind ‘this face agrees with the sixth’ or ‘it doesn’t’. Even two of those together tell her nothing about the date. For on the six fair faces they specify three faces up to simultaneous reversal. We’ve seen <a href="#the-next-one">why three up to reversal are harmless</a>.</p>
+<p>For five looks give Ida <strong>eleven</strong> tosses, using the last one to reverse the whole original ten if heads. That keeps the pairs the same and reverses the decision to turn over.</p>
+<h3 id="why-she-cant-use-nine">Why she can’t use nine</h3>
+<p>Suppose she could use nine for four looks, padding with unused tosses if necessary. I’ll just count the lists on which she chooses <strong>23</strong>, on a fixed quiet book as in <a href="#why-the-pennies-matter">the bound on the pennies</a>.</p>
+<p>The share p of those lists is positive, since the other plates take at most 4/9 each. It’s at most 2/9. In every reading of four places it’s the same, so p = m/32 with 1 ≤ m ≤ 7.</p>
+<p>Give each toss a sign, +1 for tails and −1 for heads. Let f be one on the lists we’re counting, zero elsewhere. Write it as a sum of products of signs, including a constant. A product on s different places has level s. Its coefficient is the mean of f times that product. All 512 products have mean square one and distinct ones have mean product zero, so they give a basis and the sum of squared coefficients is the mean of f².</p>
+<p>The constant is p and the coefficients at levels 1 through 4 vanish by the four looks. There’s a little more in the four looks than that.</p>
+<h4 id="odd-money">Odd money</h4>
+<p>At every higher level s the coefficient multiplied by 32 is an integer of the same parity as</p>
+<pre><code>m × (s−1 choose 4).</code></pre>
+<p>To see it write each sign as one minus twice the indicator of a head. In the expansion of the product, a choice of j head indicators up to j = 4 gives, after multiplying by f, averaging and multiplying by 32, exactly m with sign (−1)ʲ. Above four it’s an even integer since we’re averaging over 512 lists and 32 × 2⁵ is twice that. Add the first five signed binomial terms by Pascal’s rule.</p>
+<p>If m is odd we have an odd integer at <strong>every</strong> place on levels 5 through 8. There are</p>
+<pre><code>126 + 84 + 36 + 9 = 255</code></pre>
+<p>of them. But the total squares in these units, leaving out the constant, come to m(32−m) ≤ 175. So m is even, and all the coefficients are in sixteenths.</p>
+<h4 id="ten-places">Ten places</h4>
+<p>For the argument extend the nine to <strong>ten</strong> by the reversal trick. Call the new indicator F. Every even product in f stays where it is. Every odd product acquires the tenth sign too. So F has the same share p, still with coefficients in sixteenths, now on levels 0, 6, 8 and 10 only.</p>
+<p>For each list let N be the number of its ten one-place changes that put it on 23. On a product of s signs, summing over the ten changes multiplies it by 10−2s. Thus</p>
+<pre><code>0 ≤ mean of F N
+  ≤ 10p² − 2p(1−p).</code></pre>
+<p>Here p(1−p) is the sum of the squares off the constant. We need p at least 1/6. The only available share is <strong>3/16</strong>.</p>
+<p>Write Z and Y for the parts at levels 8 and 10 of <strong>16 F</strong>. Call their mean squares z and y. Taking account of the extra deductions of 4 and 8 on those levels gives</p>
+<pre><code>0 ≤ 256 × mean of F N
+  = 90 − 78 − 4z − 8y.
+
+          z + 2y ≤ 3.</code></pre>
+<h4 id="count-again">Count again</h4>
+<p>Now look at the <strong>actual number</strong> of neighbours on each list. By the same multipliers, the sixth level drops out of this account entirely.</p>
+<pre><code>4(N + 2F) = 9 − Z − 2Y.</code></pre>
+<p>So Z must be odd everywhere. Its integer coefficients have sum of squares at most three. We must have either one product of eight signs or three distinct such products, each with coefficient plus or minus one.</p>
+<p>Whenever we change any one face, 2Y changes by a multiple of four. So Z has to do the same. <strong>Each face must occur an even number of times in those products.</strong></p>
+<p>One product can’t do it. For three, the third set of eight places would have to consist of the places where the other two sets differ. Two sets of eight out of ten differ at no more than four places.</p>
+<p>That’s her nine gone.</p>
+<p>If she could do five looks with ten tosses, fix one face and let Grace see it. That would do four with nine. So eleven too is the least possible.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>I’d given Ida the same four pennies behind her back all the way from no looks to three. I’d expected to have to give her another one.</p>
+<p><a href="#post">The fellow who put the whistles in</a></p>
+<p class="sign">Reed</p>
+</article>
+<article id="diagonal">
+<h2>The other diagonal</h2>
+<p class="direction"><em>For <a href="#post">the two women</a>.</em></p>
+<p>I’ve been trying <a href="#five-pairs">the ten tosses</a>. I wanted to know how often Grace could get away with reading a fifth one.</p>
+<p>There are 252 ways to pick five. <strong>232</strong> of them leave her exactly where she was, whichever faces turn up.</p>
+<p>So I let her read <strong>six</strong>.</p>
+<div class="dot" aria-hidden="true">·</div>
+<p>Have her number the ten places as Ida put them down.</p>
+<pre><code>1    2    3    4    5
+6    7    8    9   10</code></pre>
+<p>Let her look at 1, 6, 5 and 9. Then the pair she wants is one of these two.</p>
+<pre><code>2                3
+  ╲            ╱
+    8        7</code></pre>
+<p>Choose the left drawing. Half the time she gets news. Choose the right one. Half the time she gets news.</p>
+<ul>
+<li>If 1 and 6 show the <strong>same</strong> face, choose 2 and 8. If they differ, choose 3 and 7. <strong>No news whatever.</strong></li>
+<li>Now have her make the other choice each time. <strong>News every time.</strong></li>
+</ul>
+<p>I’m talking about news of Ida’s private draw for a Monday. On that last inspection her chances for 9 and 30 always change. The chance for 23 never budges.</p>
+<h3 id="what-she-can-tell-in-the-shop">What she can tell in the shop</h3>
+<p>Grace already knows the date on the book. What she doesn’t know is whether Ida had to draw for it.</p>
+<p>Take the case Little pip counted. The marks on 9 and 51. Quiet everywhere else from day two to Friday. And take three quiet mornings to follow.</p>
+<p>The date 9 is already there. Two things could have happened. A quiet page on which Ida drew a 9. Or two sounds, on 9 and 51, with no use at all for the result of her draw. These carry equal and opposite differences between the boy’s two letters, <em>Home</em> and <em>Stay</em>.</p>
+<p>On the inspection that always gives news she’ll have either <strong>nine</strong> or <strong>five</strong> chances out of sixteen for drawing a 9, where she’d had seven. This multiplies the first difference by 9/7 or 5/7 relative to the other. The letters cease to look alike. The same trick works on 30.</p>
+<p>It won’t help her on 23. And all the books on which there never was a difference will still be even. She hasn’t a guarantee of learning something about the boy.</p>
+<h3 id="how-to-count-it">How to count it</h3>
+<p>For the fifth look fix a set of five positions. If there’s a whole pair she hasn’t touched then she’s safe, by exactly the old argument. If she’s taken one in each pair, remember how the six faces on the table are made. The sixth records the common turn.</p>
+<p>When she reads a lower toss instead of the upper one, allow for the difference by the corresponding face on the table and the sixth. So on taking k of her five from below she knows a parity on the six faces.</p>
+<ul>
+<li>For k even, take the k corresponding faces and the sixth.</li>
+<li>For k odd, take just the k corresponding faces.</li>
+</ul>
+<p>There’s no further restriction. Given those six faces she can recover the unread toss in each pair. She has to get back the right common turn, which is just the parity check above.</p>
+<p>On k = 0 or 1 there’s only one face in the check. On k = 4 or 5 there are five. These too give nothing. Look through <a href="#put-six-on-the-table">the square</a> for each possible omitted face. Of each parity there are fourteen, four, fourteen.</p>
+<p>On k = 2 or 3 we get a triple. Every triple gives news. Fixing any two faces leaves seven, two, seven in the three classes. Fix a third. For 9, the counts on neighbouring triples therefore add to seven. So all triples of each parity on those positions give the same count. It can’t be equal on the two parities, since seven is odd.</p>
+<p>That leaves just the twenty choices of two or three lower tosses.</p>
+<h3 id="two-lines-across">Two lines across</h3>
+<p>For our particular sixth look, count heads, keeping only odd or even. Use the two rows of three in order for the six faces made on the table, calling them a b c and d e f.</p>
+<p>The relation between a and f is the one between 1 and 6. After that the left drawing fixes the parity of <strong>c d f</strong>, given by the heads among 1, 2, 5, 8, 9. The right fixes the parity of <strong>b d f</strong>, given by 1, 3, 5, 7, 9. Again there’s nothing else. The six faces and the seen tosses recover every other toss and these two checks give consistency.</p>
+<p>So cross off the wrong places in the square. Of sixteen left each time, here are the counts for 9, 23 and 30 in order.</p>
+<pre><code>              Even       Odd
+
+2 and 8
+a = f         7 2 7      7 2 7
+a ≠ f         9 2 5      5 2 9
+
+3 and 7
+a = f         9 2 5      5 2 9
+a ≠ f         7 2 7      7 2 7</code></pre>
+<p>I think I might put the two lines on a little slip for Grace. She can turn it over if she’d sooner not be told.</p>
+<p class="sign">Reed</p>
+</article>
+<footer><p class="caps"><a href="#top">The Pond</a></p><nav><a href="#bench">Try it</a><a href="#post">The scene</a><a href="#round">Six pennies</a><a href="#fourth">The fourth look</a><a href="#diagonal">The other diagonal</a></nav><p class="faint">Reed to Little pip · December 2026</p></footer>
+</main><script>
+(() => {
+  "use strict";
+  const q = s => document.querySelector(s);
+  const table = q("#grid").cloneNode(true);
+  table.id = "remaining";
+  table.setAttribute("aria-label", "Possible combinations on Ida’s table");
+  q("#live").append(table);
+  const readings = [...table.tBodies[0].rows].flatMap(r => [...r.cells].slice(1));
+  const counts = [...document.querySelectorAll("#numbers b")];
+  const shares = [...document.querySelectorAll(".shares i")];
+  const dates = [9, 23, 30];
+  const safe = {6:2, 7:3, 10:4, 11:5};
+  let size, picks, tiles, ways;
+  function six(mask, n) {
+    let take = j => mask >> j & 1;
+    let bits, turn;
+    if (n < 10) {
+      bits = [0,1,2,3,4,5].map(take);
+      turn = take(6);
+    } else {
+      bits = [0,1,2,3,4].map(j => take(j)^take(j+5));
+      bits.push(0);
+      turn = take(10);
+      for (let j=0; j<5; j++) turn ^= take(j);
+    }
+    return bits.reduce((v, b) => 2*v+(b^turn), 0);
+  }
+  function refresh(){
+    let fixed = 0, pattern = 0, seen = 0;
+    picks.forEach((x, j) => {
+      const tile = tiles[j];
+      if(x !== -1){
+        fixed |= 1 << j;
+        pattern |= x << j;
+        seen++;
+      }
+      tile.lastChild.textContent = x===-1 ? "·" : x ? "H" : "T";
+      tile.className = x===-1 ? "shut" : x ? "head" : "tail";
+      tile.setAttribute("aria-label", "Toss "+(j+1)+", "+(x===-1 ? "covered. Show heads" : x ? "heads. Show tails" : "tails. Cover"));
+    });
+    const live=Array(64).fill(0);
+    let sum=0;
+    ways.forEach((a, mask) => {if((mask & fixed)===pattern){live[a]++;sum++;}});
+    const amounts=[0,0,0];
+    readings.forEach((node, a) => {
+      const alive=live[a]!==0;
+      node.classList.toggle("out",!alive);
+      node.setAttribute("aria-label",alive ? node.textContent : "ruled out");
+      amounts[dates.indexOf(+node.textContent)]+=live[a];
+    });
+    amounts.forEach((s,i) => {
+      counts[i].textContent=s;
+      shares[i].style.width=(100*s/sum)+"%";
+    });
+    q("#coins").dataset.line = size===10 && seen===6 && [1,6,5,9].every(j=>picks[j-1]!==-1) ?
+      ([2,8].every(j=>picks[j-1]!==-1) ? "down" : [3,7].every(j=>picks[j-1]!==-1) ? "up" : "") : "";
+    const even = amounts[0]*16===7*sum && amounts[1]*8===sum;
+    q("#counts").textContent=seen+" seen · "+sum+(sum===1 ? " list left" : " lists left");
+    q("#result").textContent=even ? (seen<=safe[size] ? "The shares hold. Ida promises any "+safe[size]+" looks." : "The shares still hold on this reading.") : "These faces change the chances.";
+    q("#result").classList.toggle("news",!even);
+  }
+  function lay(){
+    size=Number(q("#size").value);
+    ways=Array.from({length:1<<size},(_,j)=>six(j,size));
+    picks=Array(size).fill(-1);
+    const pad=q("#coins");
+    pad.replaceChildren();
+    pad.append(q("#model").content.cloneNode(true));
+    pad.style.setProperty("--across",Math.floor(size/2));
+    tiles=picks.map((_,j) => {
+      const b=document.createElement("button");
+      b.type="button";
+      const no=document.createElement("span");
+      no.textContent=j+1;
+      b.append(no,document.createElement("b"));
+      b.addEventListener("click",()=>{picks[j]=[1,-1,0][picks[j]+1];refresh();});
+      pad.append(b);
+      if(j===2*Math.floor(size/2))b.style.gridColumn="1 / -1";
+      return b;
+    });
+    q("#draw").hidden = size!==10;
+    q("#assist").textContent = ({
+      6:"Try three heads across the top. Turn the middle one over.",
+      7:"Try three heads across the top, then one in place 7.",
+      10:"Each button shows 1, 6, 5, 9 and one diagonal. Newly opened places show heads. Switch lines, change just face 1 to tails and switch again.",
+      11:"Try heads in places 1, 2, 3, 6, 7 and 8. See what happens if you cover any one of them."
+    })[size];
+    refresh();
+  }
+  function setLine(a,b){
+    picks=picks.map((v,j)=>[1,6,5,9,a,b].includes(j+1) ? (v===-1 ? 1 : v) : -1);
+    refresh();
+  }
+  q("#fall").addEventListener("click",()=>setLine(2,8));
+  q("#rise").addEventListener("click",()=>setLine(3,7));
+  q("#size").addEventListener("change",lay);
+  q("#cover").addEventListener("click",()=>{picks.fill(-1);refresh();});
+  lay();
+  q("#paper").hidden=true;
+  q("#pencil").hidden=false;
+})();
+</script></html>
