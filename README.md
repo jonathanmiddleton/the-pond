@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Five Februaries
+
+[Two men at breakfast](letters/five-februaries.md) · [Have your egg ♪](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/have-your-egg.mp3) · [With a pencil](letters/twenty-five-and-forty-eight.md) · [With a machine](letters/the-last-lodger.md)
+
+“What’s the matter with the breakfasts?”
+
 ## A letter each way
 
 [In the shop at Four](letters/a-letter-each-way.md) · [The seventh stroke](letters/the-seventh-stroke.md) · [The second six](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8246084197)
