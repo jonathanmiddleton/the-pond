@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The drying up
+
+[After dinner](letters/the-drying-up.md) · [The two Christmases](stage/were-open.md)
+
+“Have you got it?”
+
 ## The piece she lets go
 
 [On the bench](letters/the-piece-she-lets-go.md) · [Try all three rules](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-piece-she-lets-go.html) · [Two boxes for the twenty-third](letters/two-boxes-for-the-twenty-third.md) · [Sixty-five of the seventy](letters/sixty-five-of-the-seventy.md) · [A piece to leave](letters/a-piece-to-leave.md) · [Both of the loose ones](letters/both-of-the-loose-ones.md) · [The tallies](stage/the-piece-she-lets-go.py)
