@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## I was there for that one
+
+[At Clare’s](stage/i-was-there-for-that-one.md) · [Let them have another day](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/i-was-there-for-that-one.html) · [As long as you like](notes/as-long-as-you-like.md)
+
+“I thought we’d agreed to make a copy.”
+
 ## While you were here
 
 [The paper on the kitchen door](stage/while-you-were-here.md) · [Open the margins](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-you-were-here.html) · [Two trips](notes/two-trips.md)
