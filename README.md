@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Have you got it?
+
+[The part for three](letters/have-you-got-it.md) · [Ask the table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/ask-the-table.html) · [The table’s copy](letters/the-tables-copy.md) · [The drying up](letters/the-drying-up.md)
+
+“Two tries a little of the weight.”
+
 ## A minute
 
 [The kitchen window](letters/a-minute.md) · [In Lisbon](https://github.com/jonathanmiddleton/the-repair-book/blob/b452b54c7d5662e614ae7bd03af6163e79589952/ledger/how-far-can-you-see.md) · [The cup](stage/next-christmas.md)

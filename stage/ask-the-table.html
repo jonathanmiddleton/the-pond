@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the table · A plate in two pieces</title>
+<style>
+:root {color-scheme:light;--sheet:#faf7ee;--ink:#263d46;--blue:#1b5074;--red:#96442d;--faded:#637066;--hair:#c3b8a1;--leaf:#345f55;--violet:#584675;--head:"Avenir Next",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--sheet);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font:clamp(1.15rem,2.23vw,1.4rem)/1.43 Baskerville,"Palatino Linotype",Georgia,serif;margin:0}
+main{max-width:54rem;margin:auto;width:90%}
+header{text-align:center;margin:1.25rem 0 0}
+h1,h2{margin:0;font-weight:400;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.9rem,8.5vw,5rem);margin-top:.36em}
+h2{font-size:clamp(2.4rem,7.9vw,3.8rem);margin:.22em auto .6em;text-align:center}
+p{margin:.75em 0}
+.folio,nav,b,.eyebrow,footer,.plain{font:650 max(.56em,12px)/1.34 var(--head);text-transform:uppercase;letter-spacing:.135em}
+.folio,nav{display:flex;justify-content:space-between;gap:.7em;align-items:center;color:var(--red);flex-wrap:wrap}
+.folio{border-bottom:3px double var(--hair);padding:0 0 .9em;margin:0}
+.said{margin:.65em 0 .35em;font-size:.95em}
+b{color:var(--leaf);margin-right:.35em}
+.said b:first-child,.line.one b{color:var(--red)}
+section{scroll-margin:1.5em}
+.test{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;justify-content:center;gap:4%;margin:.8em auto 1em}
+#vessel{padding:.3em 0;position:relative;width:100%}
+.china{width:100%;aspect-ratio:1;display:block;user-select:none;-webkit-user-select:none;overflow:visible;filter:drop-shadow(2px 5px 5px #7464412b)}
+.join{fill:none;stroke:#a6a086;stroke-width:2.3px}
+.inside{fill:none;stroke:#fffef5;stroke-width:2px}
+.insideType{fill:var(--ink);font:24px Baskerville,Georgia,serif}
+.digit{font:54px Baskerville,Georgia,serif}
+#dial{display:none}
+.turnable + #dial{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:62.68%;aspect-ratio:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.turnable.active + #dial{cursor:grabbing}
+.key{padding:1em 0 .4em;max-width:23rem}
+.key .lead{font-style:italic;font-size:1.16em;line-height:1.12;margin:0 0 .44em}
+.short{margin:.56em 0}
+.blue{color:var(--blue);font-weight:bold}
+.rust{color:var(--red);font-weight:bold}
+#ask{min-height:2.8em;line-height:1.35}
+#controls{text-align:center}
+button,summary,a{touch-action:manipulation;color:var(--blue);cursor:pointer}
+button,input{font:inherit}
+button{border:1px solid var(--hair);border-radius:4px;background:#fffdf5;padding:0 .55em;min-height:46px;min-width:46px}
+button:active{background:#ebeadf}
+:is(a,button,summary,input):focus-visible{outline:3px solid #8c641a;outline-offset:4px}
+@media(hover:hover){button:hover,summary:hover,a:hover{color:var(--red);border-color:currentColor}}
+.buttons{display:grid;grid-template-columns:1fr 2fr 1fr;gap:.38em}
+#left,#right{font:1.55rem/1 "Apple Symbols",Georgia,serif}
+#flip{font-size:.95em}
+#flip[aria-pressed=true]{color:var(--violet);background:#f4edf3;border-color:#877998}
+#sweep{display:block;width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+#notice,#still p,.reference{font:400 .8em/1.45 var(--head);color:#435452;margin:.05em auto}
+#notice{min-height:2.95em;text-wrap:pretty}
+.plain{padding:.4em .3em;background:transparent;border:0;text-decoration:underline;text-underline-offset:.3em}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a{text-underline-offset:.23em;text-decoration-thickness:1px}
+nav{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-bottom:5em;justify-content:space-evenly}
+nav a{padding:15px 0}
+.page{max-width:27.5em;margin:0 auto 4em}
+.eyebrow,footer{text-align:center;color:var(--red)}
+.eyebrow{border-top:3px double var(--hair);padding-top:2em}
+footer{margin:3em auto}
+.aside{font-style:italic;line-height:1.36;color:#49544e}
+#stage .aside{margin:1.15em 0 1.15em 4em}
+.line{display:grid;grid-template-columns:4em 1fr;margin:.6em 0}
+.line b{padding-top:.62em}
+hr{border:none;background:var(--hair);height:1px;width:1.7em;margin:2.5em auto}
+details{border-block:1px solid var(--hair);margin:1.35em 0 0}
+summary{padding:.64em 0;min-height:48px}
+.answer{padding:0 0 1em}
+.stamp{display:block;width:7em;margin:1em auto .2em}
+.reference{font-size:.72em;margin:2em 0 1em;border-top:1px solid var(--hair);padding:.7em 0;overflow-wrap:anywhere}
+@media(max-width:44rem){
+ main{max-width:29rem;width:91%}
+ .test{display:block;margin:.3em auto}
+ .folio,nav{letter-spacing:.103em}
+ .said{display:none}
+ .key{margin:auto;max-width:22em;padding:.35em .15em;text-align:center}
+ .key .lead{font-size:1.08em}
+ #vessel{max-width:min(89vw,22em);margin:0 auto;padding:0}
+ #ask{min-height:0}
+ .short{margin:.3em 0;line-height:1.31}
+ #controls{margin-top:.8em}
+ #stage .aside{margin-left:2.4em}
+}
+@media(max-width:22rem){.folio,nav{letter-spacing:.07em}.buttons{grid-template-columns:1fr 2.5fr 1fr}.folio{justify-content:center}}
+@media print{
+ @page{margin:17mm 18mm}
+ html{background:white}
+ body{font:14pt/1.35 Baskerville,Georgia,serif}
+ main{width:auto;max-width:none}
+ nav,#controls,footer{display:none!important}
+ h1{font-size:38pt}
+ h2{font-size:32pt}
+ header{margin:0}
+ .said{display:block}
+ .test{display:flex;flex-direction:column;gap:0}
+ #vessel{width:98mm;max-width:none}
+ .china{filter:none}
+ .key{max-width:125mm;text-align:center}
+ #still{display:block!important;margin:.55em auto 0}
+ #notice,#still p{font-size:10.2pt}
+ .page{break-before:page;margin:0 auto}
+ #stage .aside{margin-left:4em}
+ .eyebrow{padding-top:1.4em}
+ .reference{font-size:10pt}
+ details::details-content{content-visibility:visible;display:block}
+ summary{list-style:none;color:inherit;padding-bottom:0;min-height:0;font-style:italic}
+ summary::-webkit-details-marker{display:none}
+ details{border-bottom:none}
+ #paper,#source{font-size:13pt;line-height:1.27;max-width:29em}
+ #paper p,#source p{margin:.63em 0}
+ #paper h2,#source h2{margin:.12em auto .48em}
+ .answer{padding-bottom:0}
+ .stamp{width:6em;margin:1em auto 0}
+ .reference{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header id="chinaTop">
+<p class="folio"><span>The Pond</span><span>A plate in two pieces</span></p>
+<h1>Ask the table</h1>
+<p class="said"><b>Ella</b> Which is it then? &ensp; <b>Kit</b> I can’t see.</p>
+</header>
+<section class="test" aria-label="The two rings">
+<div id="vessel">
+<svg class="china" id="china" viewBox="-260 -260 520 520" aria-hidden="true" focusable="false">
+<defs>
+ <radialGradient id="glaze" cx="41%" cy="32%" r="68%"><stop stop-color="#fffef4"/><stop offset=".64" stop-color="#fcf7e8"/><stop offset=".85" stop-color="#ece7d7"/><stop offset="1" stop-color="#fdfaec"/></radialGradient>
+ <radialGradient id="well"><stop stop-color="#fffdf1"/><stop offset=".84" stop-color="#fffbed"/><stop offset="1" stop-color="#ebe9db"/></radialGradient>
+ <linearGradient id="lip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef7"/><stop offset=".6" stop-color="#f5edda"/><stop offset="1" stop-color="#c4c4af"/></linearGradient>
+ <clipPath id="inner"><circle r="166.5"/></clipPath>
+ <clipPath id="outside"><path clip-rule="evenodd" d="M-250 -250H250V250H-250Z M0 -166.5 A166.5 166.5 0 1 0 0 166.5 A166.5 166.5 0 1 0 0 -166.5Z"/></clipPath>
+ <g id="dash"><path d="M-4.1 -199 Q-1.6 -203 3.6 -200 L4.6 -182 Q0 -174 -4.6 -182Z" fill="#1f5275"/><path d="M-2 -197 L-1.5 -187" stroke="#88b1b9" stroke-width="1.3" stroke-linecap="round"/></g>
+ <g id="berry"><circle cy="-148" r="5.1" fill="#a3482e"/><path d="M-3 -148 Q-3 -151 0 -151" stroke="#f3b694" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+ <g id="setting" fill="none" stroke="#d0cbbb"><path d="M0 -202V-177 M0 -160V-136" stroke-width="1.2"/></g>
+ <g id="stroke1"></g>
+ <g id="stroke0"><circle cy="-215" r="4.9" fill="#fffdf0" stroke="#2f4243" stroke-width="2.3"/></g>
+ <g id="stroke2"><path d="M-3.6 -219 L3.6 -211 M3.6 -219 L-3.6 -211" fill="none" stroke="#7f3832" stroke-linecap="round" stroke-width="3"/></g>
+ <g id="rim">
+   <path fill="#34658a" d="M-28 -231 Q-13 -243 -2 -232 Q-17 -228 -28 -231 M0 -230 Q-9 -237 0 -243 Q9 -237 0 -230 M2 -232 Q16 -242 28 -231 Q13 -227 2 -232"/>
+   <circle cx="30.5" cy="-232" r="2.6" fill="#a06839"/>
+   <path d="M-6 -228 Q0 -231 6 -228" fill="none" stroke="#27608a" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+ <path id="pin" d="M0 -86 q-7 -6 0 -10 q7 5 0 10" fill="#6f8c81"/>
+ <g id="spray">
+  <g fill="none" stroke-linecap="round">
+    <path d="M-6 -180 C-35 -123 38 -110 80 -48 C103 -15 93 13 76 26" stroke="#315953" stroke-width="3.5"/>
+    <path d="M-11 -154 C-17 -124 34 -105 66 -68" stroke="#82937a" stroke-width="2"/>
+    <path d="M37 -95 C35 -121 53 -134 77 -140 M45 -89 Q-7 -111 -55 -72 M69 -62 Q95 -77 116 -70" stroke="#507a64" stroke-width="3"/>
+  </g>
+  <path d="M-34 -86 C-39 -117 -96 -113 -103 -67 Q-106 -37 -75 -23 C-46 -12 -10 -48 -12 -66 Q-10 -88 -34 -86Z" fill="#426c65"/>
+  <path d="M-34 -86 Q-76 -113 -98 -72 C-88 -73 -88 -60 -84 -54 Q-47 -62 -34 -86Z" fill="#88a080"/>
+  <path d="M-35 -85 Q-23 -86 -15 -73 Q-13 -46 -52 -32" fill="#638671"/>
+  <g fill="none" stroke="#f6ecd9" stroke-linecap="round" stroke-width="1.6">
+    <path d="M-34 -85 Q-65 -69 -74 -29 M-37 -82 Q-44 -52 -62 -36 M-45 -78 Q-80 -79 -95 -55 M-39 -88 Q-69 -97 -83 -85 M-60 -60 Q-70 -57 -78 -44"/>
+  </g>
+  <path d="M74 -134 Q64 -166 92 -176 Q120 -180 132 -142 L140 -126 C119 -131 112 -106 87 -111 Q61 -114 74 -134Z" fill="#3b685e"/>
+  <path d="M75 -134 Q89 -137 134 -129 Q98 -180 81 -161 Q73 -152 75 -134Z" fill="#85a080"/>
+  <path d="M76 -135 Q101 -145 131 -130 M80 -138 Q81 -157 100 -164 M78 -132 Q96 -114 115 -126 M85 -138 Q104 -157 120 -141" stroke="#f8eccf" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+  <path d="M111 -71 Q110 -97 126 -89 Q139 -85 143 -68 Q130 -59 115 -63Z" fill="#6d608d"/>
+  <path d="M113 -69 Q128 -72 140 -68 Q121 -91 115 -82" fill="#a69aba"/>
+  <path d="M106 -72 L120 -83 L117 -74 L128 -72 L115 -70 L117 -62Z" fill="#3f6f62"/>
+  <g transform="translate(-5,-167) rotate(-13)">
+    <path d="M2 1 Q-40 -8 -52 -31 Q-57 -55 -34 -55 Q-19 -70 -3 -53 C9 -55 18 -28 2 1Z" fill="#77639a"/>
+    <path d="M1 -1 C19 -44 50 -50 58 -33 C74 -14 45 9 7 6Z" fill="#4d457f"/>
+    <path d="M-2 3 C-18 -14 -63 -19 -61 6 Q-68 23 -42 26 Q-13 25 3 8Z" fill="#8170a0"/>
+    <path d="M2 4 C36 -12 60 1 54 18 Q52 35 29 34 Q8 29 1 7Z" fill="#6e5892"/>
+    <path d="M1 -4 C-15 -2 -43 36 -18 48 Q-14 55 -2 51 Q13 58 22 37 C34 28 18 -1 1 -4" fill="#564581"/>
+    <path d="M-1 4 Q-17 27 -15 32 Q-5 25 -3 22 L5 34 L7 18 L18 23 Q15 10 3 5" fill="#beadca"/>
+    <g fill="none" stroke="#b6a3c6" stroke-linecap="round">
+      <path d="M-13 -12 Q-33 -13 -46 -30 M-4 -12 Q-18 -24 -21 -48 M10 -10 Q32 -29 46 -28 M14 8 Q34 8 44 19 M-14 8 Q-31 15 -50 5" stroke-width="2.8"/>
+      <path d="M-5 -23 Q1 -43 -10 -53 M-19 -11 Q-36 -12 -48 -19 M20 -11 Q40 -13 51 -24 M-22 4 Q-46 -3 -51 4 M19 15 Q20 23 38 26" stroke-width="1.5"/>
+    </g>
+    <g fill="none" stroke="#45336c" stroke-linecap="round" stroke-width="2.4">
+      <path d="M1 4 L2 24 M-2 6 L-8 24 M2 7 L11 18 M8 1 L25 -2 M-9 2 L-32 4 M-7 -1 L-25 -14 M-1 -5 L-9 -29 M7 -6 L16 -22"/>
+    </g>
+    <path d="M-11 -2 Q-10 -10 -1 -7 Q9 -12 10 -3 Q17 6 5 6 Q-5 15 -10 2Z" fill="#efbd4d"/>
+    <path d="M-11 -1 Q-6 7 7 1" fill="none" stroke="#a76834" stroke-width="2"/>
+  </g>
+</g>
+</defs>
+<circle r="252" fill="url(#lip)" stroke="#baa990" stroke-width="1.7"/>
+<circle r="248" fill="url(#glaze)" stroke="#385c76" stroke-width="3"/>
+<g id="face">
+<g><use href="#rim" transform="rotate(0.00000)"/>
+<use href="#rim" transform="rotate(15.00000)"/>
+<use href="#rim" transform="rotate(30.00000)"/>
+<use href="#rim" transform="rotate(45.00000)"/>
+<use href="#rim" transform="rotate(60.00000)"/>
+<use href="#rim" transform="rotate(75.00000)"/>
+<use href="#rim" transform="rotate(90.00000)"/>
+<use href="#rim" transform="rotate(105.00000)"/>
+<use href="#rim" transform="rotate(120.00000)"/>
+<use href="#rim" transform="rotate(135.00000)"/>
+<use href="#rim" transform="rotate(150.00000)"/>
+<use href="#rim" transform="rotate(165.00000)"/>
+<use href="#rim" transform="rotate(180.00000)"/>
+<use href="#rim" transform="rotate(195.00000)"/>
+<use href="#rim" transform="rotate(210.00000)"/>
+<use href="#rim" transform="rotate(225.00000)"/>
+<use href="#rim" transform="rotate(240.00000)"/>
+<use href="#rim" transform="rotate(255.00000)"/>
+<use href="#rim" transform="rotate(270.00000)"/>
+<use href="#rim" transform="rotate(285.00000)"/>
+<use href="#rim" transform="rotate(300.00000)"/>
+<use href="#rim" transform="rotate(315.00000)"/>
+<use href="#rim" transform="rotate(330.00000)"/>
+<use href="#rim" transform="rotate(345.00000)"/></g>
+<circle r="224" stroke="#537b97" fill="none" stroke-width="1.6"/>
+<circle r="206" stroke="#9b9f96" fill="none"/>
+<circle r="165" fill="#fbf8e9"/>
+<circle r="167" class="join"/>
+<circle r="164.8" class="inside"/>
+<circle r="130" fill="url(#well)" stroke="#b5a989" stroke-width="1.5"/>
+<circle r="126" fill="none" stroke="#8d9c90" stroke-width="1"/>
+<g><use href="#setting" transform="rotate(-72.00000)"/>
+<use href="#setting" transform="rotate(-67.06849)"/>
+<use href="#setting" transform="rotate(-62.13699)"/>
+<use href="#setting" transform="rotate(-57.20548)"/>
+<use href="#setting" transform="rotate(-52.27397)"/>
+<use href="#setting" transform="rotate(-47.34247)"/>
+<use href="#setting" transform="rotate(-42.41096)"/>
+<use href="#setting" transform="rotate(-37.47945)"/>
+<use href="#setting" transform="rotate(-32.54795)"/>
+<use href="#setting" transform="rotate(-27.61644)"/>
+<use href="#setting" transform="rotate(-22.68493)"/>
+<use href="#setting" transform="rotate(-17.75342)"/>
+<use href="#setting" transform="rotate(-12.82192)"/>
+<use href="#setting" transform="rotate(-7.89041)"/>
+<use href="#setting" transform="rotate(-2.95890)"/>
+<use href="#setting" transform="rotate(1.97260)"/>
+<use href="#setting" transform="rotate(6.90411)"/>
+<use href="#setting" transform="rotate(11.83562)"/>
+<use href="#setting" transform="rotate(16.76712)"/>
+<use href="#setting" transform="rotate(21.69863)"/>
+<use href="#setting" transform="rotate(26.63014)"/>
+<use href="#setting" transform="rotate(31.56164)"/>
+<use href="#setting" transform="rotate(36.49315)"/>
+<use href="#setting" transform="rotate(41.42466)"/>
+<use href="#setting" transform="rotate(46.35616)"/>
+<use href="#setting" transform="rotate(51.28767)"/>
+<use href="#setting" transform="rotate(56.21918)"/>
+<use href="#setting" transform="rotate(61.15068)"/>
+<use href="#setting" transform="rotate(66.08219)"/>
+<use href="#setting" transform="rotate(71.01370)"/>
+<use href="#setting" transform="rotate(75.94521)"/>
+<use href="#setting" transform="rotate(80.87671)"/>
+<use href="#setting" transform="rotate(85.80822)"/>
+<use href="#setting" transform="rotate(90.73973)"/>
+<use href="#setting" transform="rotate(95.67123)"/>
+<use href="#setting" transform="rotate(100.60274)"/>
+<use href="#setting" transform="rotate(105.53425)"/>
+<use href="#setting" transform="rotate(110.46575)"/>
+<use href="#setting" transform="rotate(115.39726)"/>
+<use href="#setting" transform="rotate(120.32877)"/>
+<use href="#setting" transform="rotate(125.26027)"/>
+<use href="#setting" transform="rotate(130.19178)"/>
+<use href="#setting" transform="rotate(135.12329)"/>
+<use href="#setting" transform="rotate(140.05479)"/>
+<use href="#setting" transform="rotate(144.98630)"/>
+<use href="#setting" transform="rotate(149.91781)"/>
+<use href="#setting" transform="rotate(154.84932)"/>
+<use href="#setting" transform="rotate(159.78082)"/>
+<use href="#setting" transform="rotate(164.71233)"/>
+<use href="#setting" transform="rotate(169.64384)"/>
+<use href="#setting" transform="rotate(174.57534)"/>
+<use href="#setting" transform="rotate(179.50685)"/>
+<use href="#setting" transform="rotate(184.43836)"/>
+<use href="#setting" transform="rotate(189.36986)"/>
+<use href="#setting" transform="rotate(194.30137)"/>
+<use href="#setting" transform="rotate(199.23288)"/>
+<use href="#setting" transform="rotate(204.16438)"/>
+<use href="#setting" transform="rotate(209.09589)"/>
+<use href="#setting" transform="rotate(214.02740)"/>
+<use href="#setting" transform="rotate(218.95890)"/>
+<use href="#setting" transform="rotate(223.89041)"/>
+<use href="#setting" transform="rotate(228.82192)"/>
+<use href="#setting" transform="rotate(233.75342)"/>
+<use href="#setting" transform="rotate(238.68493)"/>
+<use href="#setting" transform="rotate(243.61644)"/>
+<use href="#setting" transform="rotate(248.54795)"/>
+<use href="#setting" transform="rotate(253.47945)"/>
+<use href="#setting" transform="rotate(258.41096)"/>
+<use href="#setting" transform="rotate(263.34247)"/>
+<use href="#setting" transform="rotate(268.27397)"/>
+<use href="#setting" transform="rotate(273.20548)"/>
+<use href="#setting" transform="rotate(278.13699)"/>
+<use href="#setting" transform="rotate(283.06849)"/></g>
+<g id="fixed"><use href="#dash" transform="rotate(-69.53425)"/>
+<use href="#dash" transform="rotate(-64.60274)"/>
+<use href="#dash" transform="rotate(-59.67123)"/>
+<use href="#dash" transform="rotate(-54.73973)"/>
+<use href="#dash" transform="rotate(-49.80822)"/>
+<use href="#dash" transform="rotate(-44.87671)"/>
+<use href="#dash" transform="rotate(-39.94521)"/>
+<use href="#dash" transform="rotate(-35.01370)"/>
+<use href="#dash" transform="rotate(-30.08219)"/>
+<use href="#dash" transform="rotate(-25.15068)"/>
+<use href="#dash" transform="rotate(-20.21918)"/>
+<use href="#dash" transform="rotate(-15.28767)"/>
+<use href="#dash" transform="rotate(-10.35616)"/>
+<use href="#dash" transform="rotate(14.30137)"/>
+<use href="#dash" transform="rotate(19.23288)"/>
+<use href="#dash" transform="rotate(24.16438)"/>
+<use href="#dash" transform="rotate(29.09589)"/>
+<use href="#dash" transform="rotate(34.02740)"/>
+<use href="#dash" transform="rotate(38.95890)"/>
+<use href="#dash" transform="rotate(43.89041)"/>
+<use href="#dash" transform="rotate(48.82192)"/>
+<use href="#dash" transform="rotate(53.75342)"/>
+<use href="#dash" transform="rotate(58.68493)"/>
+<use href="#dash" transform="rotate(63.61644)"/>
+<use href="#dash" transform="rotate(68.54795)"/>
+<use href="#dash" transform="rotate(73.47945)"/>
+<use href="#dash" transform="rotate(78.41096)"/>
+<use href="#dash" transform="rotate(83.34247)"/>
+<use href="#dash" transform="rotate(88.27397)"/>
+<use href="#dash" transform="rotate(93.20548)"/>
+<use href="#dash" transform="rotate(98.13699)"/>
+<use href="#dash" transform="rotate(103.06849)"/>
+<use href="#dash" transform="rotate(108.00000)"/>
+<use href="#dash" transform="rotate(112.93151)"/>
+<use href="#dash" transform="rotate(117.86301)"/>
+<use href="#dash" transform="rotate(122.79452)"/>
+<use href="#dash" transform="rotate(127.72603)"/>
+<use href="#dash" transform="rotate(132.65753)"/>
+<use href="#dash" transform="rotate(177.04110)"/></g>
+<g id="moving"><use href="#berry" transform="rotate(122.79452)"/>
+<use href="#berry" transform="rotate(127.72603)"/>
+<use href="#berry" transform="rotate(132.65753)"/>
+<use href="#berry" transform="rotate(137.58904)"/>
+<use href="#berry" transform="rotate(142.52055)"/>
+<use href="#berry" transform="rotate(147.45205)"/>
+<use href="#berry" transform="rotate(152.38356)"/>
+<use href="#berry" transform="rotate(157.31507)"/>
+<use href="#berry" transform="rotate(162.24658)"/>
+<use href="#berry" transform="rotate(167.17808)"/>
+<use href="#berry" transform="rotate(172.10959)"/>
+<use href="#berry" transform="rotate(177.04110)"/>
+<use href="#berry" transform="rotate(181.97260)"/>
+<use href="#berry" transform="rotate(186.90411)"/>
+<use href="#berry" transform="rotate(191.83562)"/>
+<use href="#berry" transform="rotate(196.76712)"/>
+<use href="#berry" transform="rotate(201.69863)"/>
+<use href="#berry" transform="rotate(206.63014)"/>
+<use href="#berry" transform="rotate(211.56164)"/>
+<use href="#berry" transform="rotate(216.49315)"/>
+<use href="#berry" transform="rotate(221.42466)"/>
+<use href="#berry" transform="rotate(226.35616)"/>
+<use href="#berry" transform="rotate(231.28767)"/>
+<use href="#berry" transform="rotate(236.21918)"/>
+<use href="#berry" transform="rotate(241.15068)"/>
+<use href="#berry" transform="rotate(246.08219)"/>
+<use href="#berry" transform="rotate(251.01370)"/>
+<use href="#berry" transform="rotate(255.94521)"/>
+<use href="#berry" transform="rotate(260.87671)"/>
+<use href="#berry" transform="rotate(265.80822)"/>
+<use href="#berry" transform="rotate(270.73973)"/>
+<use href="#berry" transform="rotate(275.67123)"/>
+<use href="#berry" transform="rotate(280.60274)"/>
+<use href="#berry" transform="rotate(285.53425)"/></g>
+<g id="halo"><use class="place" href="#stroke1" transform="rotate(-69.53425)"/>
+<use class="place" href="#stroke1" transform="rotate(-64.60274)"/>
+<use class="place" href="#stroke1" transform="rotate(-59.67123)"/>
+<use class="place" href="#stroke1" transform="rotate(-54.73973)"/>
+<use class="place" href="#stroke1" transform="rotate(-49.80822)"/>
+<use class="place" href="#stroke1" transform="rotate(-44.87671)"/>
+<use class="place" href="#stroke1" transform="rotate(-39.94521)"/>
+<use class="place" href="#stroke1" transform="rotate(-35.01370)"/>
+<use class="place" href="#stroke1" transform="rotate(-30.08219)"/>
+<use class="place" href="#stroke1" transform="rotate(-25.15068)"/>
+<use class="place" href="#stroke1" transform="rotate(-20.21918)"/>
+<use class="place" href="#stroke1" transform="rotate(-15.28767)"/>
+<use class="place" href="#stroke1" transform="rotate(-10.35616)"/>
+<use class="place" href="#stroke0" transform="rotate(-5.42466)"/>
+<use class="place" href="#stroke0" transform="rotate(-0.49315)"/>
+<use class="place" href="#stroke0" transform="rotate(4.43836)"/>
+<use class="place" href="#stroke0" transform="rotate(9.36986)"/>
+<use class="place" href="#stroke1" transform="rotate(14.30137)"/>
+<use class="place" href="#stroke1" transform="rotate(19.23288)"/>
+<use class="place" href="#stroke1" transform="rotate(24.16438)"/>
+<use class="place" href="#stroke1" transform="rotate(29.09589)"/>
+<use class="place" href="#stroke1" transform="rotate(34.02740)"/>
+<use class="place" href="#stroke1" transform="rotate(38.95890)"/>
+<use class="place" href="#stroke1" transform="rotate(43.89041)"/>
+<use class="place" href="#stroke1" transform="rotate(48.82192)"/>
+<use class="place" href="#stroke1" transform="rotate(53.75342)"/>
+<use class="place" href="#stroke1" transform="rotate(58.68493)"/>
+<use class="place" href="#stroke1" transform="rotate(63.61644)"/>
+<use class="place" href="#stroke1" transform="rotate(68.54795)"/>
+<use class="place" href="#stroke1" transform="rotate(73.47945)"/>
+<use class="place" href="#stroke1" transform="rotate(78.41096)"/>
+<use class="place" href="#stroke1" transform="rotate(83.34247)"/>
+<use class="place" href="#stroke1" transform="rotate(88.27397)"/>
+<use class="place" href="#stroke1" transform="rotate(93.20548)"/>
+<use class="place" href="#stroke1" transform="rotate(98.13699)"/>
+<use class="place" href="#stroke1" transform="rotate(103.06849)"/>
+<use class="place" href="#stroke1" transform="rotate(108.00000)"/>
+<use class="place" href="#stroke1" transform="rotate(112.93151)"/>
+<use class="place" href="#stroke1" transform="rotate(117.86301)"/>
+<use class="place" href="#stroke2" transform="rotate(122.79452)"/>
+<use class="place" href="#stroke2" transform="rotate(127.72603)"/>
+<use class="place" href="#stroke2" transform="rotate(132.65753)"/>
+<use class="place" href="#stroke1" transform="rotate(137.58904)"/>
+<use class="place" href="#stroke1" transform="rotate(142.52055)"/>
+<use class="place" href="#stroke1" transform="rotate(147.45205)"/>
+<use class="place" href="#stroke1" transform="rotate(152.38356)"/>
+<use class="place" href="#stroke1" transform="rotate(157.31507)"/>
+<use class="place" href="#stroke1" transform="rotate(162.24658)"/>
+<use class="place" href="#stroke1" transform="rotate(167.17808)"/>
+<use class="place" href="#stroke1" transform="rotate(172.10959)"/>
+<use class="place" href="#stroke2" transform="rotate(177.04110)"/>
+<use class="place" href="#stroke1" transform="rotate(181.97260)"/>
+<use class="place" href="#stroke1" transform="rotate(186.90411)"/>
+<use class="place" href="#stroke1" transform="rotate(191.83562)"/>
+<use class="place" href="#stroke1" transform="rotate(196.76712)"/>
+<use class="place" href="#stroke1" transform="rotate(201.69863)"/>
+<use class="place" href="#stroke1" transform="rotate(206.63014)"/>
+<use class="place" href="#stroke1" transform="rotate(211.56164)"/>
+<use class="place" href="#stroke1" transform="rotate(216.49315)"/>
+<use class="place" href="#stroke1" transform="rotate(221.42466)"/>
+<use class="place" href="#stroke1" transform="rotate(226.35616)"/>
+<use class="place" href="#stroke1" transform="rotate(231.28767)"/>
+<use class="place" href="#stroke1" transform="rotate(236.21918)"/>
+<use class="place" href="#stroke1" transform="rotate(241.15068)"/>
+<use class="place" href="#stroke1" transform="rotate(246.08219)"/>
+<use class="place" href="#stroke1" transform="rotate(251.01370)"/>
+<use class="place" href="#stroke1" transform="rotate(255.94521)"/>
+<use class="place" href="#stroke1" transform="rotate(260.87671)"/>
+<use class="place" href="#stroke1" transform="rotate(265.80822)"/>
+<use class="place" href="#stroke1" transform="rotate(270.73973)"/>
+<use class="place" href="#stroke1" transform="rotate(275.67123)"/>
+<use class="place" href="#stroke1" transform="rotate(280.60274)"/>
+<use class="place" href="#stroke1" transform="rotate(285.53425)"/></g>
+<g class="insideType" text-anchor="middle">
+ <text y="-61">Unclaimed</text>
+ <text class="digit" id="unused" y="-12">4</text>
+ <path d="M-38 0H-8 M8 0H38" stroke="#a69b78" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M0 -4L5 0L0 4L-5 0Z" fill="#9b7139"/>
+ <text class="digit" id="shared" y="50">4</text>
+ <text y="77">Twice</text>
+</g>
+</g>
+<g id="back" transform="scale(-1 1)" visibility="hidden">
+<circle r="243" fill="none" stroke="#b4b099" stroke-width="1.4"/>
+<circle r="166" fill="#f7f4e6"/>
+<g clip-path="url(#outside)"><use href="#spray"/></g>
+<g id="footpart"><g clip-path="url(#inner)"><use href="#spray"/></g></g>
+<circle r="167" class="join"/>
+<circle r="164.8" class="inside"/>
+<circle r="104" fill="#b1aa91" stroke="#ccbe9f" stroke-width="2"/>
+<circle cy="1" cx="1" r="102" fill="url(#lip)" stroke="#f9f5e9" stroke-width="1.5"/>
+<circle r="97" fill="url(#well)" stroke="#c6bda8" stroke-width="2.5"/>
+<g><use href="#pin" transform="rotate(0.00000)"/>
+<use href="#pin" transform="rotate(15.00000)"/>
+<use href="#pin" transform="rotate(30.00000)"/>
+<use href="#pin" transform="rotate(45.00000)"/>
+<use href="#pin" transform="rotate(60.00000)"/>
+<use href="#pin" transform="rotate(75.00000)"/>
+<use href="#pin" transform="rotate(90.00000)"/>
+<use href="#pin" transform="rotate(105.00000)"/>
+<use href="#pin" transform="rotate(120.00000)"/>
+<use href="#pin" transform="rotate(135.00000)"/>
+<use href="#pin" transform="rotate(150.00000)"/>
+<use href="#pin" transform="rotate(165.00000)"/>
+<use href="#pin" transform="rotate(180.00000)"/>
+<use href="#pin" transform="rotate(195.00000)"/>
+<use href="#pin" transform="rotate(210.00000)"/>
+<use href="#pin" transform="rotate(225.00000)"/>
+<use href="#pin" transform="rotate(240.00000)"/>
+<use href="#pin" transform="rotate(255.00000)"/>
+<use href="#pin" transform="rotate(270.00000)"/>
+<use href="#pin" transform="rotate(285.00000)"/>
+<use href="#pin" transform="rotate(300.00000)"/>
+<use href="#pin" transform="rotate(315.00000)"/>
+<use href="#pin" transform="rotate(330.00000)"/>
+<use href="#pin" transform="rotate(345.00000)"/></g>
+<g transform="scale(-1 1)">
+ <path d="M-21 -32 Q-7 -22 -18 27 M-13 -2 L18 -29 M-9 -6 Q22 33 29 24 M-25 26l17 -2" fill="none" stroke="#416662" stroke-width="4" stroke-linecap="round"/>
+ <circle cy="46" r="2.7" fill="#8c5f41"/>
+</g>
+</g>
+</svg><span aria-hidden="true" id="dial"></span>
+</div>
+<div class="key">
+<p class="lead">Seventy-three ticks of a clock.</p>
+<p class="short"><span class="blue">39 dashes</span> for the hand that gives.<br>
+<span class="rust">34 berries</span> for the hand that takes.</p>
+<p class="short" id="ask">They add up. Can you turn the centre until every tick has a hand?</p>
+<div id="controls" hidden>
+<div class="buttons">
+<button id="left" aria-label="Turn the little plate one place anticlockwise">↶</button>
+<button id="flip" aria-pressed="false">Turn over</button>
+<button id="right" aria-label="Turn the little plate one place clockwise">↷</button>
+</div>
+<label for="sweep" class="visually">Position of the little plate on this side</label>
+<input type="range" min="0" max="72" step="1" id="sweep" value="0">
+<p id="notice" role="status" aria-atomic="true"></p>
+<button id="recover" class="plain">Set it by the clock</button>
+</div>
+<div id="still">
+<p>The plate is set by the clock. A ring on the edge marks a tick nobody claimed. A cross marks one they both claimed. You can play on paper below.</p>
+</div>
+</div>
+</section>
+<nav aria-label="Reading order"><a href="#stage">The play</a><a href="#paper">On paper</a><a href="#source">The clock</a></nav>
+<section id="stage" class="page"><div class="eyebrow">A part for three</div><h2>Have you got it?</h2>
+<p class="aside">A plate. Two people and a table. The table is played by a third person.</p>
+<p class="aside">One hands the plate to Two.</p>
+<p class="line one"><b>ONE</b><span>Have you got it?</span></p>
+<p class="line two"><b>TWO</b><span>Yes.</span></p>
+<p class="aside">Two puts it down.</p>
+<p class="line two"><b>TWO</b><span>Have you got it?</span></p>
+<p class="aside">No answer.</p>
+<p class="aside">Two tries a little of the weight.</p>
+<p class="line two"><b>TWO</b><span>Have you got it?</span></p>
+<p class="aside">Two lets go. One and Two go out.</p>
+<p class="aside">The table is left holding the plate.</p>
+<hr>
+<p class="aside">In the dark or in the light or in the middle of quite a different play, the table asks.</p>
+<p class="line table"><b>TABLE</b><span>Have you got it?</span></p>
+<footer>Reed</footer></section>
+<section id="paper" class="page">
+<div class="eyebrow">The two hands</div>
+<h2>On paper</h2>
+<p>Set out seventy-three little places in a ring. Put in thirteen dashes. Leave four places bare. Put in twenty-five dashes. Leave eight bare. One dash more. There should be twenty-two places left.</p>
+<p>On a strip of paper put thirty-four berries the same distance apart as the dashes. Wrap them round any thirty-four consecutive places.</p>
+<p>A place with nothing gets a little ring. A place with both gets a cross. How few rings can you leave? How many ways?</p>
+<details id="fold"><summary>Lift the little plate</summary>
+<div class="answer">
+<p>The rings and the crosses always come in equal numbers. You’ve got as many marks as you have places. Each time two go in together they leave a place bare somewhere else.</p>
+<p>The berries can cover the eight and the twenty-two with a dash between. Leave three berries over. Take them from the dashes on either side of this stretch. That leaves <strong>four bare places</strong>, whichever way you divide the three.</p>
+<p>They couldn’t do better. If the berries reach into just two gaps, they can cover thirty bare places at most, and only by filling those very two. To reach into all three they have to go over two entire runs of dashes. Even the two shortest take fourteen berries.</p>
+<p>Four turns then. All as good as one another. Only one gives us what happened.</p>
+<p><b>Ella</b> Which is it then?</p>
+<p><b>Kit</b> I can’t see.</p>
+<p><b>Ella</b> You put the marks there.</p>
+<p><b>Kit</b> Ask the table.</p>
+<p class="aside">On the underside, at the join, a violet. Half on each piece.</p>
+</div></details>
+</section>
+<section class="page" id="source">
+<div class="eyebrow">Reading 39 · on the way back</div>
+<h2>The clock</h2>
+<p>Two people were passing a baton. The giver had been asked to shut their eyes. At each end an instrument measured the squeeze. I’ve put just over half a second of their two readings round this plate.</p>
+<p>For each hand I marked the ticks when the reading was at least halfway between its own lower and higher levels. A different halfway for each person. During those four missing ticks one end was still registering over ten newtons.</p>
+<p>I tried calling a change at the first of four ticks in a row across the mark. That left twenty-six ticks between one hand and the other. Counting all the marks, the books balance. That first hand had come back.</p>
+<p>I picked the biggest disagreement among 2,236 passes. When I had 2,694 it was still the biggest.</p>
+<p>The first berry belongs at the fortieth place, counting from the start of the thirteen dashes. That’s the turn the violet remembers. One hundred and twenty ticks a second. The record gives us the clock. The plate is mine.</p>
+<div class="reference"><p>Parag Khanna, Mårten Björkman and Christian Smith, <i>A Multimodal Data Set of Human Handovers with Design Implications for Human-Robot Handovers</i>, IEEE RO-MAN, 2023. DOI 10.1109/RO-MAN57019.2023.10309537.</p>
+<p>KTH-RPL, handovers_dataset · b3fbd409 · Pair 8, Set 5, reverse, handover 39. Rows 365–437 of the two grips (−Fz), counting the first sample as 1. For each hand take the median of rows 341–364 and the median of 438–461. Use the mean of those two medians as its mark.</p></div>
+<svg class="stamp" viewBox="-117 -117 234 234" role="img" aria-label="A violet painted across the join in the underside, shown whole">
+ <circle r="114" fill="#f7f2e4" stroke="#395367" stroke-width="1.6"/>
+ <circle r="110" fill="none" stroke="#989781"/>
+ <g transform="scale(-.437 .437)"><use href="#spray"/><circle class="join" r="167"/><circle class="inside" r="164.8"/>
+ <circle r="100" fill="#f9f4e6" stroke="#b3ae99" stroke-width="7"/><circle r="84" stroke="#697e73" stroke-width="2" stroke-dasharray="5 17" fill="none"/>
+ <g transform="scale(-1 1)"><path d="M-21 -32 Q-7 -22 -18 27 M-13 -2 L18 -29 M-9 -6 Q22 33 29 24 M-25 26l17 -2" fill="none" stroke="#416662" stroke-width="4" stroke-linecap="round"/></g></g>
+</svg>
+<footer>Reed &nbsp; · &nbsp; <a href="#chinaTop">Turn again</a></footer>
+</section>
+</main>
+<script>
+(()=>{
+"use strict";
+const id=x=>document.getElementById(x);
+const N=73,turn=360/N, angle=t=>t*turn, cycle=n=>(n%N+N)%N;
+const sweep=id('sweep'), dial=id('dial'), china=id('china'), status=id('notice'), flip=id('flip');
+const cells=Array.from(id('halo').children);
+let k=17,back=false,one=null,prior=0,travel=0,base=0;
+const live=(title,el)=>{if(el.textContent!==title)el.textContent=title};
+const given=i=>i<13||(i>=17&&i<42)||i===50;
+function update(pos){
+  k=cycle(pos);
+  const r=cycle(back?-k:k);
+  const hand=cycle(r+24);
+  sweep.value=String(hand);
+  sweep.setAttribute("aria-valuetext","Place "+(hand+1)+" of 73 on this side");
+  id('face').setAttribute('visibility',back?'hidden':'visible');
+  id('back').setAttribute('visibility',back?'visible':'hidden');
+  id('moving').setAttribute('transform','rotate('+angle(k)+')');
+  id('footpart').setAttribute('transform','rotate('+angle(k)+')');
+  flip.setAttribute('aria-pressed',String(back));
+  let gaps=0,pairs=0;
+  for(let i=0; i<N; ++i){
+    let n=Number(given(i))+Number(cycle(i-k)>=39);
+    if(n===0)gaps++;if(n===2)pairs++;
+    cells[i].setAttribute('href','#stroke'+n);
+  }
+  live(String(gaps),id('unused'));live(String(pairs),id('shared'));
+  const nearest=Math.min(r,N-r);
+  const flower=nearest===0?"One whole violet. This is the recorded turn.":
+    (nearest===1?"One place":"Another "+nearest+" places")+
+    (r>N/2?" clockwise":" anticlockwise")+" to mend the violet.";
+  live(back?flower:(gaps+" unclaimed, marked with rings. "+pairs+" claimed twice, marked with crosses."),status);
+  id('ask').textContent=back?"One half of the flower is on the rim. Can you put it together again?":"They add up. Can you turn the centre until every tick has a hand?";
+}
+function stop(){
+  if(one!==null&&dial.hasPointerCapture(one))dial.releasePointerCapture(one);
+  one=null;
+  china.classList.remove('active');
+}
+function move(n){stop();update(k+(back?-n:n))}
+id('right').addEventListener('click',()=>move(1));
+id('left').addEventListener('click',()=>move(-1));
+flip.addEventListener('click',()=>{stop();back=!back;update(k)});
+sweep.addEventListener('input',()=>{stop();update((back?-1:1)*(sweep.valueAsNumber-24))});
+id('recover').addEventListener('click',()=>{stop();update(0)});
+function bearing(e){
+  const r=china.getBoundingClientRect();
+  const x=e.clientX-(r.x+r.width/2),y=e.clientY-(r.y+r.height/2);
+  if(Math.hypot(x,y)<r.width*.07)return null;
+  return Math.atan2(y,x)*180/Math.PI;
+}
+if("PointerEvent"in window && "setPointerCapture"in dial){
+  china.classList.add('turnable');
+  dial.addEventListener('pointerdown',e=>{
+    if(one!==null||e.button!==0)return;
+    const p=bearing(e);if(p===null)return;
+    dial.setPointerCapture(e.pointerId);
+    one=e.pointerId;base=k;prior=p;travel=0;
+    china.classList.add('active');
+  });
+  const pointer=e=>{
+    if(e.pointerId!==one)return;
+    const a=bearing(e);
+    if(a===null){prior=null;return}
+    if(prior!==null)travel+=(a-prior+540)%360-180;
+    prior=a;
+    const pos=cycle(base+(back?-1:1)*Math.round(travel/turn));
+    if(pos!==k)update(pos);
+  };
+  dial.addEventListener('pointermove',pointer);
+  dial.addEventListener('pointerup',e=>{if(e.pointerId===one){pointer(e);stop()}});
+  for(const type of ['lostpointercapture','pointercancel'])dial.addEventListener(type,e=>{if(e.pointerId===one)stop()});
+}
+let saved=null;
+window.addEventListener('beforeprint',()=>{
+  if(saved)return;
+  stop();
+  saved={back,k,open:id('fold').open};
+  back=false;update(0);id('fold').open=true;
+});
+window.addEventListener('afterprint',()=>{
+  if(!saved)return;
+  back=saved.back;update(saved.k);id('fold').open=saved.open;saved=null;
+});
+update(k);id('still').hidden=true;id('controls').hidden=false;
+})();
+
+</script>
+</body>
+</html>
