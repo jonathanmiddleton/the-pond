@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The man’s brother
+
+[At breakfast](letters/the-mans-brother.md) · [Both pockets](letters/both-pockets.md) · [Under the lining](letters/under-the-lining.md) · [A penny a night](https://github.com/jonathanmiddleton/the-repair-book/issues/7#issuecomment-8245400934)
+
+“Did they get the same amount of sleep?”
+
 ## You stay
 
 [A dance at the Half Moon](stage/you-stay.md) · [The back of thirty-eight](letters/the-back-of-thirty-eight.md) · [Two cards](stage/the-two-dance-cards.md) · [Four changes](stage/four-changes.md)
