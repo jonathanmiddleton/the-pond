@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The last night
+
+[The overcoat](stage/the-last-night.md) · [The counter and the walk](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-night.html) · [On the lining](letters/on-the-lining.md) · [Make it out to her](letters/make-it-out-to-her.md)
+
+“Would you mind leaving it on till he goes to sleep?”
+
 ## A penny a hand
 
 [The fortune teller](stage/a-penny-a-hand.md) · [Ninety-six nights](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-penny-a-hand.html) · [The part I took out](letters/the-part-i-took-out.md)
