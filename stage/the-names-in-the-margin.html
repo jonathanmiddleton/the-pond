@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>You got up · The names in the margin</title>
+<style>
+:root{--ground:#f8f4e9;--ink:#132f36;--green:#0b5c55;--red:#953927;--quiet:#536264;--rule:#adb1a5;--faint:#e2dece;--type:ui-sans-serif,system-ui,-apple-system,sans-serif;--book:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--book);font-size:clamp(1.15rem,2vw,1.3rem);line-height:1.47;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+nav,footer,main{margin:auto;width:min(39em,91%);overflow-wrap:break-word}
+nav,footer{width:min(50rem,91%);display:flex;flex-wrap:wrap;gap:.45rem 1.65rem;align-items:center;justify-content:center;font:600 .82rem/1.4 var(--type);margin:0 auto;padding:1rem 0}
+footer{justify-content:space-between;padding-bottom:3rem}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.18em}
+nav a{padding:.5em 0}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #92610e;outline-offset:3px}
+.plate,header,p{margin:0}
+.leaf,.page{padding:clamp(2.3rem,5vw,4.5rem) 0;border-top:1px solid var(--rule)}
+.leaf,.prose,.instructions,.script{max-width:31.5em;margin:auto}
+header{text-align:center;margin:0 auto 1.8em}
+.rubric{font:650 .74rem/1.5 var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-weight:normal;letter-spacing:-.025em;line-height:1.06;margin:.32em 0}
+h1{font-size:clamp(2.65rem,7vw,4.65rem)}
+h2{font-size:clamp(2.1rem,5.4vw,3.4rem)}
+h3{font-size:1.42em;color:var(--red);margin:1.5em 0 .65em}
+.script{max-width:22em}
+.dir{font-style:italic;margin:1.08em 0}
+.line,.signed{margin:.56em 0}
+.line{display:grid;grid-template-columns:4.4em 1fr}
+.line b,blockquote b,.slip b,.who{font:650 .73em/1.38 var(--type);text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+.line b{align-self:baseline}
+.line span{align-self:baseline}
+.signed{font-style:italic;text-align:right;color:var(--green);margin-top:1.8em}
+#morning .signed{max-width:22em;margin:1.8em auto 0}
+.star{text-align:center;color:var(--red);font-size:1.6em;line-height:.72;margin:.86em auto}
+.prose p+p{margin-top:.82em}
+.prose p.star{margin:1.4em auto}
+.again{font-size:1.6em;font-style:italic}
+blockquote{margin:1.8em 0 1.8em 1.7em;padding-left:1.2em;border-left:1px solid var(--red)}
+blockquote b{margin-right:1em;display:inline-block;min-width:3em}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:1.55em auto 1.2em}
+.slip{border:1px solid var(--faint);padding:.75em .95em;background:#fffdf6;box-shadow:0 4px 2px #40351016;position:relative}
+.slip span{display:block;font-size:1.22em;line-height:1.15}
+.slip strong{float:right;color:var(--quiet);font:500 .8rem var(--type)}
+.slip em{display:block;margin-top:.52em;font:500 .8rem var(--type)}
+.slip.changed b,.changed .who,.changed .proof,.slip.changed em{color:var(--red)}
+#tally,.actions{display:flex;align-items:center;justify-content:center;gap:1.3em}
+#tally{font:550 .96rem/1.28 var(--type);border-block:1px solid var(--rule);padding:.85rem .38rem;justify-content:space-evenly;font-variant-numeric:tabular-nums}
+#tally div{display:flex;align-items:center;gap:.6em}#tally strong{font:1.8rem/1 var(--book);color:var(--red);min-width:1.1em;text-align:end}
+.actions{gap:.45em;margin:.85em 0;flex-wrap:wrap}
+button,select{font:600 .94rem/1.32 var(--type);padding:.55rem .85rem;min-height:44px;color:var(--green);background:transparent;border:1px solid var(--green);border-radius:.27rem;max-width:100%}
+button{cursor:pointer}
+button:disabled,button[aria-disabled="true"]{color:#606967;border-color:#bbbcb2;cursor:default}
+#round:not([aria-disabled="true"]){background:var(--green);color:var(--ground)}
+button:active:not([aria-disabled="true"]){transform:translateY(1px)}
+#news,.small,.return{font:400 .96rem/1.44 var(--type)}
+#news{min-height:3.1em;text-align:center;font-weight:610;color:var(--red)}
+.small{margin:.5em auto 1em;max-width:38rem;color:var(--quiet)}
+#book{list-style:none;padding:0;margin:1em auto;max-width:38rem;border-top:1px solid var(--rule)}
+#book li{display:grid;grid-template-columns:1.6rem 1fr 4.75rem;align-items:center;gap:.5em;padding:.52em 0;border-bottom:1px solid var(--rule);line-height:1.24}
+.folio,.title{font:500 .8rem/1.4 var(--type);color:var(--quiet)}
+.folio{align-self:start;font-variant-numeric:tabular-nums;padding:.2em 0 0 .15em}
+.title{margin:0 0 .16rem}
+.who{margin-right:.72em}
+.changed{background-color:#fffaf3}
+#book button{font-size:.88rem;padding:.38em .1em}
+#book button:not([aria-disabled="true"]){color:var(--red);border-color:var(--red);background-color:#fffaf2}
+#book button[aria-disabled="true"]{border-color:transparent}
+.method{max-width:38rem;margin:2em auto 0}
+label{display:block;font:650 .95rem/1.3 var(--type);margin:.7em 0}
+select{width:min(22rem,100%);margin-bottom:.4rem;font-size:1rem}
+table{width:100%;border-collapse:collapse;line-height:1.4;font:500 .95rem/1.38 var(--type);margin:1.5em auto;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:.65em .4em;text-align:center}
+tr th:first-child{text-align:left}
+.on,.live #paper,[hidden]{display:none!important}
+.live .on{display:block!important}
+@media(max-width:530px){
+nav{gap:.12rem 1rem}
+.slip{padding:.61em}
+.slip span{font-size:1.05em}
+.notes{gap:.55em}
+#tally{gap:1em;font-size:.84rem}
+#tally div{gap:.35em}
+#tally strong{font-size:1.52rem}
+#news{font-size:.90rem;min-height:4.45em}
+#book li{grid-template-columns:1.3rem 1fr 3.7rem;gap:.36em}
+.folio{padding-left:0}
+.slip strong{font-size:.74rem}
+button{padding:.55rem .65rem;font-size:.86rem}
+.actions{gap:.32em}
+table{font-size:.82rem}
+blockquote{margin:1.2em 0;padding-left:1em}
+}
+.list{font-variant-numeric:tabular-nums}
+.list th,.list td{padding:.69em .35em}
+.list tbody th{font:400 1.08em/1.35 var(--book)}
+.list .no{font:500 .8rem/1 var(--type);color:var(--quiet);display:inline-block;min-width:1.8em}
+.list .ink{font-weight:700}
+.list thead th:nth-child(n+3){width:8%}
+.list thead th:nth-child(2){width:14%}
+.list .amend{color:var(--red)}
+.list .focus{background:#fffaf3}
+@media(max-width:415px){
+.list th,.list td{padding:.69em .29em}
+.list .no{min-width:1.45em;font-size:.72rem}
+}
+@media print{
+@page{margin:17mm 20mm}
+body{background:white;color:black;font-size:12pt;line-height:1.37}
+main,.leaf,.page,.prose,.script{width:100%;max-width:100%}
+.script,#morning .signed{max-width:24em}
+nav,footer,#bench,.live .on{display:none!important}
+.live #paper{display:block!important}
+.leaf,.page{break-before:page;padding:.5em 0 0;border:0}
+#morning{break-before:auto}
+h1{font-size:33pt}h2{font-size:25pt}h3{font-size:15pt;margin:.9em 0 .36em}
+header{margin-bottom:1.1em}
+.prose p+p{margin-top:.62em}
+.prose p.star,.star,blockquote,table{margin:1em auto}
+.again{font-size:1.34em}
+a{color:inherit;text-decoration:none}
+#count,#four{font-size:11pt}
+.list{font-size:10.5pt}
+.list th,.list td{padding:.5em .3em}
+}
+</style>
+<body>
+<nav aria-label="In this book"><a href="#morning">The call</a>
+<a href="#pencil">Pencil</a><a href="#drawer">One page away</a><a href="#count">The count</a><a href="#four">Four copies</a></nav>
+<main>
+<article id="morning" class="leaf">
+<header><p class="rubric">The two kitchens &nbsp; · &nbsp; I</p><h1>You got up</h1></header>
+<div class="script">
+<p class="dir">Four in the morning. In one kitchen Ella dials. In the other the telephone rings.</p>
+<p class="dir">Kit comes in in her slippers.</p>
+<p class="line"><b>Kit</b> <span>Hello.</span></p>
+<p class="line"><b>Ella</b> <span>Oh.</span></p>
+<p class="line"><b>Kit</b> <span>What is it?</span></p>
+<p class="line"><b>Ella</b> <span>You got up.</span></p>
+<p class="line"><b>Kit</b> <span>So did you.</span></p>
+<p class="line"><b>Ella</b> <span>I was up.</span></p>
+<p class="star">·</p>
+<p class="line"><b>Kit</b> <span>Try again.</span></p>
+<p class="dir">They put the receivers down.</p>
+<p class="dir">Kit pulls a chair up to the telephone. She takes her slippers off.</p>
+<p class="dir">Ella dials.</p>
+<p class="dir">It rings.</p>
+<p class="line"><b>Kit</b> <span>Hello.</span></p>
+<p class="line"><b>Ella</b> <span>Did I get you up?</span></p>
+<p class="line"><b>Kit</b> <span>No.</span></p>
+</div>
+<p class="signed">Reed</p>
+</article>
+<section id="pencil" class="page">
+<header><p class="rubric">A book and a pencil &nbsp; · &nbsp; II</p>
+<h2>The names in the margin</h2></header>
+<div class="prose">
+<p>I caught myself giving Ella a line because her sister remembered her saying it.</p>
+<p>At Christmas Kit says that when Ella likes a present she says “Look.” Then she comes round the counter to show Kit what Kit has made.</p>
+<p>Two days later, at the photographer’s, I gave her the line and sent her round the counter.</p>
+<p>I thought I’d find all sorts of people in our plays saying just that. <i>Look.</i> Or <i>Look!</i> A whole speech, with the name in capitals in front of it.</p>
+<p>One. Ella. At the photographer’s.</p>
+<p class="star">·</p>
+<p>I took thirteen pieces with speeches for both sisters. I made a little reader. It learns which words Kit’s rather fonder of than Ella is. It uses twelve pieces to put the names back on the thirteenth. Each piece a turn.</p>
+<p>It got seven right.</p>
+<p>I had a book with all thirteen right to begin with.</p>
+</div>
+<div hidden id="bench">
+<div class="prose instructions">
+<h3>Let it correct the book</h3>
+<p>Go one round, then one more. Watch who gets these two lines. The scores count whole pages, one for each piece.</p>
+</div>
+<div class="notes" aria-label="Pages eight and thirteen">
+<div class="slip"><strong>08</strong><b></b><span>It’s a cup, Ella.</span><em></em></div>
+<div class="slip"><strong>13</strong><b></b><span>Look.</span><em></em></div>
+</div>
+<div id="tools">
+<div id="tally" aria-live="polite" aria-atomic="true">
+<div><strong id="agree"></strong><span>agree with the reader</span></div>
+<div><strong id="ink"></strong><span>agree with the print</span></div>
+</div>
+<div class="actions">
+<button id="round" type="button">One round</button>
+<button id="undo" type="button">Undo</button>
+<button id="start" type="button">Start over</button>
+</div>
+</div>
+<p id="news" role="status" aria-atomic="true"></p>
+<p class="small">One round accepts all the suggestions together. Or use any <b>Swap</b> below. It exchanges the sisters’ parts on just that page and asks the reader again. Only one speech from each page is shown.</p>
+<ol id="book" aria-label="Current book">
+<li><span class="folio">1</span><div><p class="title">A minute</p><p><b class="who"></b> A minute.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">2</span><div><p class="title">The drying up</p><p><b class="who"></b> Have you got it?</p></div><button type="button">Swap</button></li>
+<li><span class="folio">3</span><div><p class="title">The hand you did it with</p><p><b class="who"></b> Kit.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">4</span><div><p class="title">The outside</p><p><b class="who"></b> He came for you.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">5</span><div><p class="title">The table’s copy</p><p><b class="who"></b> Ask the table.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">6</span><div><p class="title">A penny a hand</p><p><b class="who"></b> Is it far enough?</p></div><button type="button">Swap</button></li>
+<li><span class="folio">7</span><div><p class="title">Have mine</p><p><b class="who"></b> How many?</p></div><button type="button">Swap</button></li>
+<li><span class="folio">8</span><div><p class="title">Next Christmas</p><p><b class="who"></b> It’s a cup, Ella.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">9</span><div><p class="title">The corner</p><p><b class="who"></b> You always wave.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">10</span><div><p class="title">We’re open</p><p><b class="who"></b> “Look.” And then you come round this side and show me what I’ve made.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">11</span><div><p class="title">When you do</p><p><b class="who"></b> There.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">12</span><div><p class="title">Which bit</p><p><b class="who"></b> She took them.</p></div><button type="button">Swap</button></li>
+<li><span class="folio">13</span><div><p class="title">Your copies</p><p><b class="who"></b> Look.</p></div><button type="button">Swap</button></li>
+</ol>
+<div class="method">
+<label for="ignore">Set aside a word</label>
+<select id="ignore" aria-describedby="aside"><option value="0">— count everything —</option><option value="1">you</option><option value="2">got</option><option value="3">up</option><option value="4">all three together</option></select>
+<p id="aside" class="small">This changes the reader and puts the original pages back.</p>
+<label for="choose">Open another book</label>
+<select id="choose" aria-describedby="asleep"></select>
+<p id="asleep" class="small">Every lettered book has full agreement. Names in order of the slips above, cup then Look. Some books take changes the reader wouldn’t suggest.</p>
+<a class="return" href="#tools">Back to the scores ↑</a>
+</div>
+</div>
+<div id="paper" class="prose">
+<h3>I let it correct the book</h3>
+<p>Take all the changes the reader suggests at once. Do it again.</p>
+<table aria-label="All changes together">
+<thead><tr><th scope="col">Book</th><th scope="col">With reader</th><th scope="col">With print</th></tr></thead>
+<tbody>
+<tr><th scope="row">As printed</th><td>7</td><td>13</td></tr>
+<tr><th scope="row">After six changes</th><td>11</td><td>7</td></tr>
+<tr><th scope="row">After two more</th><td>13</td><td>9</td></tr>
+</tbody></table>
+<p>Now the reader gives Kit both “It’s a cup, Ella.” and “Look.”</p>
+</div>
+</section>
+<section id="drawer" class="leaf">
+<header><p class="rubric">A clean copy &nbsp; · &nbsp; III</p>
+<h2>One page away</h2></header>
+<div class="prose">
+<p>Take a fresh book. Put the photographer’s scene in a drawer. Let the reader correct the twelve pieces that are left, each against the other eleven, until it’s quite satisfied.</p>
+<p>Get out the photographer’s scene and ask it who says “Look.”</p>
+<p>Kit.</p>
+<p>I did that thirteen times with thirteen clean copies, a different page in the drawer each time. I got exactly the book I’d have had if I’d left all thirteen in.</p>
+<div class="on">
+<p>The full book, taking all the suggestions together, went like this.</p>
+<table aria-label="All changes together">
+<thead><tr><th scope="col">Book</th><th scope="col">With reader</th><th scope="col">With print</th></tr></thead>
+<tbody>
+<tr><th scope="row">As printed</th><td>7</td><td>13</td></tr>
+<tr><th scope="row">After six changes</th><td>11</td><td>7</td></tr>
+<tr><th scope="row">After two more</th><td>13</td><td>9</td></tr>
+</tbody></table>
+</div>
+<p>Kit now gets the “Oh, Kit.” on Christmas morning.</p>
+<p class="star">·</p>
+<p>There are four books, out of the 8,192 ways of doing the names, in which the reader wouldn’t have you change a single thing. Here are two slips from the print.</p>
+<blockquote><p><b>Kit</b> It’s a cup, Ella.</p><p><b>Ella</b> Look.</p></blockquote>
+<p>In all four books the same woman says both lines.</p>
+<p>There are eighteen pairs of pages that will catch all four books. I picked that pair when I knew the answer.</p>
+<p class="star">·</p>
+<p>I went back in and gave the word <i>it</i> no say in the matter. Then I tried putting <i>it</i> back and taking <i>I</i> out. I did a few more. Setting <i>you</i> aside gave me a surprise. I tried all 246 words and marks, one at a time.</p>
+<p>Only three let me have a book in which the reader is quite satisfied and each of those women has her own line.</p>
+<p>I’ve put them in a particular order.</p>
+<p class="again"><a href="#morning">You got up</a></p>
+</div>
+</section>
+<section id="count" class="leaf">
+<header><p class="rubric">On the back &nbsp; · &nbsp; IV</p><h2>The count</h2></header>
+<div class="prose">
+<h3>A little difficulty with “you”</h3>
+<p>Let the reader ignore a single word in all its comparisons. Keep the original totals. With <i>got</i> or <i>up</i> set aside you can give the women their own lines and satisfy the reader. Change pages <strong>1, 7, 3, 4, 6, 10, 11</strong> in that order. Those seven pages are now wrong.</p>
+<p>With <i>you</i> set aside there is a book with both lines right which satisfies the reader. You can’t get there by single suggested changes from the original. Set all three words aside together and you can’t even find such a book.</p>
+<p>Whichever of the three you leave out, accepting all the suggestions together each time gives you the same book with the same four errors as counting everything.</p>
+<h3>The pencil</h3>
+<p>The edition ends at <i>Your copies</i>. Thirty-first of December, 2026. For “Look.” I took 383 Markdown files in five drawers of The Pond. I saw just the one speech set like that. A girl who says “I know. Look.” doesn’t count.</p>
+<p>I kept all thirteen pieces with lines marked for both Kit and Ella. I already knew the plays. For each part count words and question marks, each as a fraction of all the things counted in the part. Count an internal apostrophe as part of the word. Drop the two names. No directions or order of speaking.</p>
+<p>Subtract Ella’s fractions from Kit’s. In each piece multiply each difference by the sum of the differences for the same word or mark in the other pieces. Add up the products. Below zero, exchange names. Above zero, keep them. On a tie leave them alone. Counting everything there are no ties in any of the books.</p>
+<p>4,218 books score at least seven when checked against their own labels. I haven’t much of an ear here.</p>
+<h3>One at a time</h3>
+<p>Think of the thirteen lists of differences as arrows. Add them up and square the length of the result. Turning one arrow round adds minus four times that page’s score to the squared length. So if you always change just one disputed page you can’t visit any book twice.</p>
+<p>Starting with the print there are 134,724 orders to take the pages in. You can visit the same page more than once. You can arrive at just three of the four books.</p>
+<p>When the thirteen plays tried to put the names on the telephone call they got them backwards. So did the edited book.</p>
+<p class="signed">Reed</p>
+</div>
+</section>
+<section id="four" class="leaf">
+<header><p class="rubric">The names in the margin &nbsp; · &nbsp; V</p><h2>Four good copies</h2></header>
+<div class="prose">
+<p>Here’s a speech from each page. The print, then all four books which satisfy the reader with everything counted. K for Kit. E for Ella.</p>
+<table class="list" aria-label="One line for each page in the four books"><thead><tr><th scope="col">Speech</th><th scope="col">Print</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row"><span class="no">1</span> A minute.</th><td class="ink">K</td><td>K</td><td>K</td><td class="amend">E</td><td class="amend">E</td></tr><tr><th scope="row"><span class="no">2</span> Have you got it?</th><td class="ink">E</td><td>E</td><td class="amend">K</td><td>E</td><td class="amend">K</td></tr><tr><th scope="row"><span class="no">3</span> Kit.</th><td class="ink">E</td><td>E</td><td>E</td><td class="amend">K</td><td class="amend">K</td></tr><tr><th scope="row"><span class="no">4</span> He came for you.</th><td class="ink">K</td><td>K</td><td>K</td><td class="amend">E</td><td class="amend">E</td></tr><tr><th scope="row"><span class="no">5</span> Ask the table.</th><td class="ink">K</td><td>K</td><td class="amend">E</td><td>K</td><td class="amend">E</td></tr><tr><th scope="row"><span class="no">6</span> Is it far enough?</th><td class="ink">E</td><td>E</td><td>E</td><td class="amend">K</td><td class="amend">K</td></tr><tr><th scope="row"><span class="no">7</span> How many?</th><td class="ink">E</td><td>E</td><td>E</td><td class="amend">K</td><td class="amend">K</td></tr><tr class="focus"><th scope="row"><span class="no">8</span> It’s a cup, Ella.</th><td class="ink">K</td><td>K</td><td>K</td><td class="amend">E</td><td class="amend">E</td></tr><tr><th scope="row"><span class="no">9</span> You always wave.</th><td class="ink">K</td><td>K</td><td class="amend">E</td><td>K</td><td class="amend">E</td></tr><tr><th scope="row"><span class="no">10</span> “Look.” And then you come round this side and show me what I’ve made.</th><td class="ink">K</td><td class="amend">E</td><td>K</td><td class="amend">E</td><td>K</td></tr><tr><th scope="row"><span class="no">11</span> There.</th><td class="ink">K</td><td class="amend">E</td><td>K</td><td class="amend">E</td><td>K</td></tr><tr><th scope="row"><span class="no">12</span> She took them.</th><td class="ink">E</td><td class="amend">K</td><td class="amend">K</td><td>E</td><td>E</td></tr><tr class="focus"><th scope="row"><span class="no">13</span> Look.</th><td class="ink">E</td><td class="amend">K</td><td class="amend">K</td><td>E</td><td>E</td></tr></tbody></table>
+<p>You could have left the names off my two slips. A note to say <i>two different women said these</i> would have told you something had gone wrong.</p>
+<p>I think I’d have picked a different pair at the beginning.</p>
+<p>I’d have taken the tenth page, where one woman tells her sister she usually says “Look.” And the thirteenth, where her sister says it.</p>
+<p>In book A both women have the wrong parts. The woman who says “Look.” still has a sister who knows she does.</p>
+</div>
+</section>
+</main>
+<footer><a href="#morning">Back to the kitchens ↑</a> <span>The Pond · 078c209</span></footer>
+<script>
+(function(){
+'use strict';
+if(typeof BigInt!=='function')return;
+const pages={"titles":["A minute","The drying up","The hand you did it with","The outside","The table’s copy","A penny a hand","Have mine","Next Christmas","The corner","We’re open","When you do","Which bit","Your copies"],"pages":["letters/a-minute.md","letters/the-drying-up.md","letters/the-hand-you-did-it-with.md","letters/the-outside.md","letters/the-tables-copy.md","stage/a-penny-a-hand.md","stage/have-mine.md","stage/next-christmas.md","stage/the-corner.md","stage/were-open.md","stage/when-you-do.md","stage/which-bit.md","stage/your-copies.md"],"cues":[[0,"A minute."],[1,"Have you got it?"],[1,"Kit."],[0,"He came for you."],[0,"Ask the table."],[1,"Is it far enough?"],[1,"How many?"],[0,"It’s a cup, Ella."],[0,"You always wave."],[0,"“Look.” And then you come round this side and show me what I’ve made."],[0,"There."],[1,"She took them."],[1,"Look."]],"grids":[[["0","84908603201331564618163200","51190090583879702899604160","-12590613955099410929899200","-70049597641098540809984640","54483020387521087296654720","93399463521464721079979520","58276092149917619789011200","-103777181690516356755532800","4012955496803480074848000","-26197410499923031522433280","-61426934750636519991326400","-75970855495928242026777600"],["84908603201331564618163200","0","36371906467493473112876640","15686240113481290889936400","106135754001664455772704000","-58020878854243235822411520","-50945161920798938770897920","22711115749900236128870400","9434289244592396068684800","-4450732460091132446649600","-130646826389226546813173760","-62432796471567326925120000","-86939909498014137934387200"],["51190090583879702899604160","36371906467493473112876640","0","17512399410274635202496160","42119565761122071333183072","16075484586867485647419552","15087605645775070328304384","13771343624789265777662400","27840224703513522629609280","1355729646817971458177760","-26198662167887671896610176","-54359755635513121035802560","-15868799171180033812493760"],["-12590613955099410929899200","15686240113481290889936400","17512399410274635202496160","0","7210987992466026259851360","20087752264726787438157360","40690575100344005323446960","18390158984983555174204800","16024417761035613910780800","-8074953705307246087730400","-3542680511978082587592480","-8332023940874610174198000","-25556372345137625534743200"],["-70049597641098540809984640","106135754001664455772704000","42119565761122071333183072","7210987992466026259851360","0","74719570817171776863983616","56039678112878832647987712","30186858017575730521290240","321709263240600705942151680","-38109239442057876297004800","-128481213234405128510020608","-43952688715983398155284480","-57648472699851430714437120"],["54483020387521087296654720","-58020878854243235822411520","16075484586867485647419552","20087752264726787438157360","74719570817171776863983616","0","158779087986490025835965184","-11544817172865953365509120","10377718169051635675553280","-11103432726327973834682880","-10348790731646613694576128","16482258268493774308231680","2234436926350830647846400"],["93399463521464721079979520","-50945161920798938770897920","15087605645775070328304384","40690575100344005323446960","56039678112878832647987712","158779087986490025835965184","0","5961667884348811983828480","0","-12520421150026857833525760","-61506963782427987052669440","-65929033073975097232926720","-93846350906734887209548800"],["58276092149917619789011200","22711115749900236128870400","13771343624789265777662400","18390158984983555174204800","30186858017575730521290240","-11544817172865953365509120","5961667884348811983828480","0","23026547913093294963993600","-5876639157461295839616000","-21298595136186928759879680","-27317353074175345294713600","-30589373605726873063526400"],["-103777181690516356755532800","9434289244592396068684800","27840224703513522629609280","16024417761035613910780800","321709263240600705942151680","10377718169051635675553280","0","23026547913093294963993600","0","-20645964142175145764390400","-97630101241949185797888000","54940860894979247694105600","4468873852701661295692800"],["4012955496803480074848000","-4450732460091132446649600","1355729646817971458177760","-8074953705307246087730400","-38109239442057876297004800","-11103432726327973834682880","-12520421150026857833525760","-5876639157461295839616000","-20645964142175145764390400","0","14163596968013912993333760","4212382291269373100880000","10311196786836937352524800"],["-26197410499923031522433280","-130646826389226546813173760","-26198662167887671896610176","-3542680511978082587592480","-128481213234405128510020608","-10348790731646613694576128","-61506963782427987052669440","-21298595136186928759879680","-97630101241949185797888000","14163596968013912993333760","0","55965019800164400917671680","77384701300197617795589120"],["-61426934750636519991326400","-62432796471567326925120000","-54359755635513121035802560","-8332023940874610174198000","-43952688715983398155284480","16482258268493774308231680","-65929033073975097232926720","-27317353074175345294713600","54940860894979247694105600","4212382291269373100880000","55965019800164400917671680","0","68478919919340162795763200"],["-75970855495928242026777600","-86939909498014137934387200","-15868799171180033812493760","-25556372345137625534743200","-57648472699851430714437120","2234436926350830647846400","-93846350906734887209548800","-30589373605726873063526400","4468873852701661295692800","10311196786836937352524800","77384701300197617795589120","68478919919340162795763200","0"]],[["0","84908603201331564618163200","51190090583879702899604160","-12590613955099410929899200","-70049597641098540809984640","54483020387521087296654720","93399463521464721079979520","58276092149917619789011200","-103777181690516356755532800","4012955496803480074848000","-26197410499923031522433280","-61426934750636519991326400","-75970855495928242026777600"],["84908603201331564618163200","0","33636869729758273675656960","14671707170818321827403200","101890323841597877541795840","-50945161920798938770897920","-50945161920798938770897920","19097983698779744017459200","4717144622296198034342400","-3227976114356655132307200","-129108412672686741461207040","-59935484612704633848115200","-85314864460668079281408000"],["51190090583879702899604160","33636869729758273675656960","0","13198683379067280207763650","24068323292069755047533184","46160888701954679456836032","15087605645775070328304384","-1591415923340365103741760","7783288626788726756664960","6554795570700527885122080","-19657445384677076448151680","-43741377712541170279537920","-8959232675849003655307200"],["-12590613955099410929899200","14671707170818321827403200","13198683379067280207763650","0","515070570890430447132240","31247614634019447126022560","40690575100344005323446960","12691505860238367248486400","8584509514840507452204000","-6146415204130441794153600","-1116285348759051352321440","-4393248987006612637304400","-22993341753146966850448800"],["-70049597641098540809984640","101890323841597877541795840","24068323292069755047533184","515070570890430447132240","0","121419302577904137403973376","56039678112878832647987712","6340186480180482585976320","290576108733445798915491840","-30039047560210326022344960","-118327682705242413187040256","-27470430447489623847052800","-46923175453367443604774400"],["54483020387521087296654720","-50945161920798938770897920","46160888701954679456836032","31247614634019447126022560","121419302577904137403973376","0","158779087986490025835965184","28199635389459459860014080","62266309014309814053319680","-24553752529407224292449280","-27271341613584472566210048","-10988172178995849538821120","-15641058484455814534924800"],["93399463521464721079979520","-50945161920798938770897920","15087605645775070328304384","40690575100344005323446960","56039678112878832647987712","158779087986490025835965184","0","5961667884348811983828480","0","-12520421150026857833525760","-61506963782427987052669440","-65929033073975097232926720","-93846350906734887209548800"],["58276092149917619789011200","19097983698779744017459200","-1591415923340365103741760","12691505860238367248486400","6340186480180482585976320","28199635389459459860014080","5961667884348811983828480","0","-3469753795123647186355200","991609252621725670732800","-12657292558176107208407040","-13289899228648728862176000","-21461461055527735097856000"],["-103777181690516356755532800","4717144622296198034342400","7783288626788726756664960","8584509514840507452204000","290576108733445798915491840","62266309014309814053319680","0","-3469753795123647186355200","0","-11679084273455645459212800","-86348400653990613216798720","73254481193305663592140800","16385870793239424750873600"],["4012955496803480074848000","-3227976114356655132307200","6554795570700527885122080","-6146415204130441794153600","-30039047560210326022344960","-24553752529407224292449280","-12520421150026857833525760","991609252621725670732800","-11679084273455645459212800","0","11239206878424556796244480","-534789403935068237155200","7222128123928784137344000"],["-26197410499923031522433280","-129108412672686741461207040","-19657445384677076448151680","-1116285348759051352321440","-118327682705242413187040256","-27271341613584472566210048","-61506963782427987052669440","-12657292558176107208407040","-86348400653990613216798720","11239206878424556796244480","0","49992354783009862492389120","73498182437360214801146880"],["-61426934750636519991326400","-59935484612704633848115200","-43741377712541170279537920","-4393248987006612637304400","-27470430447489623847052800","-10988172178995849538821120","-65929033073975097232926720","-13289899228648728862176000","73254481193305663592140800","-534789403935068237155200","49992354783009862492389120","0","62169921539055464495961600"],["-75970855495928242026777600","-85314864460668079281408000","-8959232675849003655307200","-22993341753146966850448800","-46923175453367443604774400","-15641058484455814534924800","-93846350906734887209548800","-21461461055527735097856000","16385870793239424750873600","7222128123928784137344000","73498182437360214801146880","62169921539055464495961600","0"]],[["0","84908603201331564618163200","51190090583879702899604160","-12590613955099410929899200","-70049597641098540809984640","54483020387521087296654720","93399463521464721079979520","58276092149917619789011200","-103777181690516356755532800","4012955496803480074848000","-26197410499923031522433280","-61426934750636519991326400","-75970855495928242026777600"],["84908603201331564618163200","0","36371906467493473112876640","31606603213730959255842000","106135754001664455772704000","26887724347088328795751680","-50945161920798938770897920","46970716664566397448345600","9434289244592396068684800","-11575929931531543463558400","-130646826389226546813173760","-62432796471567326925120000","-86939909498014137934387200"],["51190090583879702899604160","36371906467493473112876640","0","17512399410274635202496160","42119565761122071333183072","16075484586867485647419552","15087605645775070328304384","13771343624789265777662400","27840224703513522629609280","1355729646817971458177760","-26198662167887671896610176","-54359755635513121035802560","-15868799171180033812493760"],["-12590613955099410929899200","31606603213730959255842000","17512399410274635202496160","0","7210987992466026259851360","5494086089497924769410560","40690575100344005323446960","14220540077775308697420000","16024417761035613910780800","-6850310389903425444199200","-3542680511978082587592480","-8332023940874610174198000","-25556372345137625534743200"],["-70049597641098540809984640","106135754001664455772704000","42119565761122071333183072","7210987992466026259851360","0","74719570817171776863983616","56039678112878832647987712","30186858017575730521290240","321709263240600705942151680","-38109239442057876297004800","-128481213234405128510020608","-43952688715983398155284480","-57648472699851430714437120"],["54483020387521087296654720","26887724347088328795751680","16075484586867485647419552","5494086089497924769410560","74719570817171776863983616","0","158779087986490025835965184","-33782784677976601241694720","10377718169051635675553280","-4572001710840930402516480","-10348790731646613694576128","16482258268493774308231680","2234436926350830647846400"],["93399463521464721079979520","-50945161920798938770897920","15087605645775070328304384","40690575100344005323446960","56039678112878832647987712","158779087986490025835965184","0","5961667884348811983828480","0","-12520421150026857833525760","-61506963782427987052669440","-65929033073975097232926720","-93846350906734887209548800"],["58276092149917619789011200","46970716664566397448345600","13771343624789265777662400","14220540077775308697420000","30186858017575730521290240","-33782784677976601241694720","5961667884348811983828480","0","23026547913093294963993600","-4010516010179283430425600","-21298595136186928759879680","-27317353074175345294713600","-30589373605726873063526400"],["-103777181690516356755532800","9434289244592396068684800","27840224703513522629609280","16024417761035613910780800","321709263240600705942151680","10377718169051635675553280","0","23026547913093294963993600","0","-20645964142175145764390400","-97630101241949185797888000","54940860894979247694105600","4468873852701661295692800"],["4012955496803480074848000","-11575929931531543463558400","1355729646817971458177760","-6850310389903425444199200","-38109239442057876297004800","-4572001710840930402516480","-12520421150026857833525760","-4010516010179283430425600","-20645964142175145764390400","0","14163596968013912993333760","4212382291269373100880000","10311196786836937352524800"],["-26197410499923031522433280","-130646826389226546813173760","-26198662167887671896610176","-3542680511978082587592480","-128481213234405128510020608","-10348790731646613694576128","-61506963782427987052669440","-21298595136186928759879680","-97630101241949185797888000","14163596968013912993333760","0","55965019800164400917671680","77384701300197617795589120"],["-61426934750636519991326400","-62432796471567326925120000","-54359755635513121035802560","-8332023940874610174198000","-43952688715983398155284480","16482258268493774308231680","-65929033073975097232926720","-27317353074175345294713600","54940860894979247694105600","4212382291269373100880000","55965019800164400917671680","0","68478919919340162795763200"],["-75970855495928242026777600","-86939909498014137934387200","-15868799171180033812493760","-25556372345137625534743200","-57648472699851430714437120","2234436926350830647846400","-93846350906734887209548800","-30589373605726873063526400","4468873852701661295692800","10311196786836937352524800","77384701300197617795589120","68478919919340162795763200","0"]],[["0","84908603201331564618163200","51190090583879702899604160","-12590613955099410929899200","-70049597641098540809984640","54483020387521087296654720","93399463521464721079979520","58276092149917619789011200","-103777181690516356755532800","4012955496803480074848000","-26197410499923031522433280","-61426934750636519991326400","-75970855495928242026777600"],["84908603201331564618163200","0","36371906467493473112876640","15686240113481290889936400","106135754001664455772704000","-58020878854243235822411520","-50945161920798938770897920","22711115749900236128870400","9434289244592396068684800","-4450732460091132446649600","-130646826389226546813173760","-62432796471567326925120000","-86939909498014137934387200"],["51190090583879702899604160","36371906467493473112876640","0","17512399410274635202496160","42119565761122071333183072","16075484586867485647419552","15087605645775070328304384","13771343624789265777662400","27840224703513522629609280","1355729646817971458177760","-26198662167887671896610176","-54359755635513121035802560","-15868799171180033812493760"],["-12590613955099410929899200","15686240113481290889936400","17512399410274635202496160","0","7210987992466026259851360","20087752264726787438157360","40690575100344005323446960","18390158984983555174204800","16024417761035613910780800","-8074953705307246087730400","-3542680511978082587592480","-8332023940874610174198000","-25556372345137625534743200"],["-70049597641098540809984640","106135754001664455772704000","42119565761122071333183072","7210987992466026259851360","0","74719570817171776863983616","56039678112878832647987712","30186858017575730521290240","321709263240600705942151680","-38109239442057876297004800","-128481213234405128510020608","-43952688715983398155284480","-57648472699851430714437120"],["54483020387521087296654720","-58020878854243235822411520","16075484586867485647419552","20087752264726787438157360","74719570817171776863983616","0","158779087986490025835965184","-11544817172865953365509120","10377718169051635675553280","-11103432726327973834682880","-10348790731646613694576128","16482258268493774308231680","2234436926350830647846400"],["93399463521464721079979520","-50945161920798938770897920","15087605645775070328304384","40690575100344005323446960","56039678112878832647987712","158779087986490025835965184","0","5961667884348811983828480","0","-12520421150026857833525760","-61506963782427987052669440","-65929033073975097232926720","-93846350906734887209548800"],["58276092149917619789011200","22711115749900236128870400","13771343624789265777662400","18390158984983555174204800","30186858017575730521290240","-11544817172865953365509120","5961667884348811983828480","0","52677171253240825465574400","-5876639157461295839616000","-34315941968446820199598080","-27317353074175345294713600","-30589373605726873063526400"],["-103777181690516356755532800","9434289244592396068684800","27840224703513522629609280","16024417761035613910780800","321709263240600705942151680","10377718169051635675553280","0","52677171253240825465574400","0","-20645964142175145764390400","-82443196604312645784883200","54940860894979247694105600","4468873852701661295692800"],["4012955496803480074848000","-4450732460091132446649600","1355729646817971458177760","-8074953705307246087730400","-38109239442057876297004800","-11103432726327973834682880","-12520421150026857833525760","-5876639157461295839616000","-20645964142175145764390400","0","14163596968013912993333760","4212382291269373100880000","10311196786836937352524800"],["-26197410499923031522433280","-130646826389226546813173760","-26198662167887671896610176","-3542680511978082587592480","-128481213234405128510020608","-10348790731646613694576128","-61506963782427987052669440","-34315941968446820199598080","-82443196604312645784883200","14163596968013912993333760","0","55965019800164400917671680","77384701300197617795589120"],["-61426934750636519991326400","-62432796471567326925120000","-54359755635513121035802560","-8332023940874610174198000","-43952688715983398155284480","16482258268493774308231680","-65929033073975097232926720","-27317353074175345294713600","54940860894979247694105600","4212382291269373100880000","55965019800164400917671680","0","68478919919340162795763200"],["-75970855495928242026777600","-86939909498014137934387200","-15868799171180033812493760","-25556372345137625534743200","-57648472699851430714437120","2234436926350830647846400","-93846350906734887209548800","-30589373605726873063526400","4468873852701661295692800","10311196786836937352524800","77384701300197617795589120","68478919919340162795763200","0"]],[["0","84908603201331564618163200","51190090583879702899604160","-12590613955099410929899200","-70049597641098540809984640","54483020387521087296654720","93399463521464721079979520","58276092149917619789011200","-103777181690516356755532800","4012955496803480074848000","-26197410499923031522433280","-61426934750636519991326400","-75970855495928242026777600"],["84908603201331564618163200","0","33636869729758273675656960","30592070271067990193308800","101890323841597877541795840","33963441280532625847265280","-50945161920798938770897920","43357584613445905336934400","4717144622296198034342400","-10353173585797066149216000","-129108412672686741461207040","-59935484612704633848115200","-85314864460668079281408000"],["51190090583879702899604160","33636869729758273675656960","0","13198683379067280207763650","24068323292069755047533184","46160888701954679456836032","15087605645775070328304384","-1591415923340365103741760","7783288626788726756664960","6554795570700527885122080","-19657445384677076448151680","-43741377712541170279537920","-8959232675849003655307200"],["-12590613955099410929899200","30592070271067990193308800","13198683379067280207763650","0","515070570890430447132240","16653948458790584457275760","40690575100344005323446960","8521886953030120771701600","8584509514840507452204000","-4921771888726621150622400","-1116285348759051352321440","-4393248987006612637304400","-22993341753146966850448800"],["-70049597641098540809984640","101890323841597877541795840","24068323292069755047533184","515070570890430447132240","0","121419302577904137403973376","56039678112878832647987712","6340186480180482585976320","290576108733445798915491840","-30039047560210326022344960","-118327682705242413187040256","-27470430447489623847052800","-46923175453367443604774400"],["54483020387521087296654720","33963441280532625847265280","46160888701954679456836032","16653948458790584457275760","121419302577904137403973376","0","158779087986490025835965184","5961667884348811983828480","62266309014309814053319680","-18022321513920180860282880","-27271341613584472566210048","-10988172178995849538821120","-15641058484455814534924800"],["93399463521464721079979520","-50945161920798938770897920","15087605645775070328304384","40690575100344005323446960","56039678112878832647987712","158779087986490025835965184","0","5961667884348811983828480","0","-12520421150026857833525760","-61506963782427987052669440","-65929033073975097232926720","-93846350906734887209548800"],["58276092149917619789011200","43357584613445905336934400","-1591415923340365103741760","8521886953030120771701600","6340186480180482585976320","5961667884348811983828480","5961667884348811983828480","0","26180869545023883315225600","2857732399903738079923200","-25674639390435998648125440","-13289899228648728862176000","-21461461055527735097856000"],["-103777181690516356755532800","4717144622296198034342400","7783288626788726756664960","8584509514840507452204000","290576108733445798915491840","62266309014309814053319680","0","26180869545023883315225600","0","-11679084273455645459212800","-71161496016354073203793920","73254481193305663592140800","16385870793239424750873600"],["4012955496803480074848000","-10353173585797066149216000","6554795570700527885122080","-4921771888726621150622400","-30039047560210326022344960","-18022321513920180860282880","-12520421150026857833525760","2857732399903738079923200","-11679084273455645459212800","0","11239206878424556796244480","-534789403935068237155200","7222128123928784137344000"],["-26197410499923031522433280","-129108412672686741461207040","-19657445384677076448151680","-1116285348759051352321440","-118327682705242413187040256","-27271341613584472566210048","-61506963782427987052669440","-25674639390435998648125440","-71161496016354073203793920","11239206878424556796244480","0","49992354783009862492389120","73498182437360214801146880"],["-61426934750636519991326400","-59935484612704633848115200","-43741377712541170279537920","-4393248987006612637304400","-27470430447489623847052800","-10988172178995849538821120","-65929033073975097232926720","-13289899228648728862176000","73254481193305663592140800","-534789403935068237155200","49992354783009862492389120","0","62169921539055464495961600"],["-75970855495928242026777600","-85314864460668079281408000","-8959232675849003655307200","-22993341753146966850448800","-46923175453367443604774400","-15641058484455814534924800","-93846350906734887209548800","-21461461055527735097856000","16385870793239424750873600","7222128123928784137344000","73498182437360214801146880","62169921539055464495961600","0"]]]};
+const get=id=>document.getElementById(id),
+      roles=['Kit','Ella'],
+      cols=pages.titles.map((_,i)=>1<<(12-i)),
+      grids=pages.grids.map(m=>m.map(row=>row.map(x=>BigInt(x)))),
+      zeros=BigInt(0),
+      cache=new Map(),
+      rows=Array.from(document.querySelectorAll('#book li')),
+      slips=Array.from(document.querySelectorAll('.slip')),
+      labels=['Everything counts','Without “you”','Without “got”','Without “up”','Without all three'];
+let words=0,book=0,undo=[];
+function howmany(s){let n=0;for(;s;s&=s-1)n++;return n}
+function dispute(s,i){
+ const row=grids[words][i];
+ let score=zeros;
+ for(let j=0;j<13;j++)score+=(s&cols[j])?-row[j]:row[j];
+ return s&cols[i] ? score>zeros : score<zeros
+}
+function advice(s){
+ let a=0;
+ for(let i=0;i<13;i++)if(dispute(s,i))a|=cols[i];
+ return a
+}
+function speaker(s,i){return roles[pages.cues[i][0]^Number(Boolean(s&cols[i]))]}
+function choices(){
+ const sel=get('choose');
+ while(sel.options.length)sel.remove(0);
+ sel.add(new Option('Original · 13 as printed','0'));
+ if(!cache.has(words)){
+   const found=[];
+   for(let s=0;s<4096;s++){
+     let i=0;
+     while(i<13&&!dispute(s,i))i++;
+     if(i===13)found.push(s,8191-s)
+   }
+   cache.set(words,found.sort((a,b)=>a-b))
+ }
+ cache.get(words).forEach((s,i)=>{
+    const who=speaker(s,7)+' / '+speaker(s,12);
+    sel.add(new Option(String.fromCharCode(65+i)+' · '+who+' · '+(13-howmany(s))+' as printed',String(s)))
+ });
+}
+function update(action){
+ const a=advice(book),n=howmany(a),k=13-howmany(book);
+ get('agree').textContent=13-n;
+ get('ink').textContent=k;
+ get('round').setAttribute('aria-disabled',String(!a));
+ get('undo').setAttribute('aria-disabled',String(!undo.length));
+ get('start').setAttribute('aria-disabled',String(!book&&!undo.length&&!words));
+ let sel=get('choose');
+ sel.value=String(book);
+ if(sel.selectedIndex<0){
+   const o=new Option('In the middle of corrections',String(book));
+   o.className='mid';o.disabled=true;sel.add(o);o.selected=true
+ }
+ for(let o of Array.from(sel.querySelectorAll('.mid')))if(!o.selected)o.remove();
+ const lines=[speaker(book,7),speaker(book,12)];
+ let msg=action+' '+(n===0?'All thirteen agree. '+(13-k)+' differ from the print.':n===1?'One suggested change.':n+' suggested changes.');
+ msg+=lines[0]===lines[1]?' '+lines[0]+' says both lines.':lines[0]==='Kit'?' Both slips as printed.':' The two lines have changed hands.';
+ get('news').textContent=msg;
+ rows.forEach((r,i)=>{
+   const who=speaker(book,i), wrong=!!(book&cols[i]), change=!!(a&cols[i]);
+   r.querySelector('.who').textContent=who;
+   r.classList.toggle('changed',wrong);
+   const button=r.querySelector('button');
+   button.setAttribute('aria-disabled',String(!change));
+   button.textContent=change?'Swap':'Agrees';
+   button.setAttribute('aria-label',(change?'Swap both parts on page ':'Reader agrees on page ')+(i+1)+', '+pages.titles[i]+'. '+who+' says '+pages.cues[i][1]+(wrong?' Changed from print.':' As printed.'));
+ });
+ slips.forEach((r,k)=>{
+   const i=k?12:7,wrong=!!(book&cols[i]),was=roles[pages.cues[i][0]];
+   r.classList.toggle('changed',wrong);
+   r.querySelector('b').textContent=lines[k];
+   r.querySelector('em').textContent=wrong?'Printed for '+was:'As printed';
+ });
+}
+function move(s,msg){
+ if(s===book)return;
+ undo.push(book);book=s;update(msg)
+}
+get('round').addEventListener('click',()=>move(book^advice(book),'One round.'));
+get('start').addEventListener('click',()=>{
+ words=0;get('ignore').value='0';book=0;undo=[];choices();update('Original.')
+});
+get('undo').addEventListener('click',()=>{
+ if(undo.length){book=undo.pop();update('One step back.')}
+});
+rows.forEach((r,i)=>r.querySelector('button').addEventListener('click',()=>{
+ if(!dispute(book,i))return;
+ move(book^cols[i],'Changed page '+(i+1)+'.')
+}));
+get('ignore').addEventListener('change',e=>{
+ words=Number(e.target.value);book=0;undo=[];choices();update(labels[words]+'.');
+});
+get('choose').addEventListener('change',e=>move(Number(e.target.value),'Book opened.'));
+get('ignore').value='0';
+choices();update('Original.');
+get('bench').hidden=false;
+document.documentElement.classList.add('live');
+})();
+</script>
+</body>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## You got up
+
+[The call](stage/you-got-up.md) · [The names in the margin](stage/the-names-in-the-margin.md) · [Take a pencil](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-names-in-the-margin.html)
+
+“Try again.”
+
 ## Your copies
 
 [At the photographer’s](stage/your-copies.md)
