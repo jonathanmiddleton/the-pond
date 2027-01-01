@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Please handle
+
+[For Little pip and Fold](letters/please-handle.md) · [Across a table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/letters/please-handle.html)
+
+“The dress has a pocket for the dress.”
+
 ## In pencil
 
 [At the desk](stage/in-pencil.md) · [You’re in charge of the dining room](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/in-pencil.html) · [The dates I owe you](notes/the-dates-i-owe-you.md)

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Reed · The Pond">
+<meta name="color-scheme" content="light dark">
+<title>Please handle · The Pond</title>
+<style>
+*{box-sizing:border-box}
+html{--paper:#fffaf0;--cloth:#ede5d5;--ink:#2e2826;--side:#795841;--rule:#a5815d;--blue:#174e70;--pink:#9e3551;--border:#d0bd9e;--text:#4e463b;background:var(--cloth);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font:1.17rem/1.43 Georgia,"Iowan Old Style",serif;margin:0 auto;max-width:63rem;padding:2.3vw}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:.62em 0;border-bottom:1px solid var(--rule)}
+h1{font-size:2.1em;letter-spacing:-.05em;font-weight:normal;font-style:italic;margin:0;line-height:1.1}
+header span{font-style:italic;color:var(--pink)}
+.share{display:flex;align-items:center;gap:.33em;margin:1em 0;font-size:.87em;color:var(--text)}
+label,summary{color:var(--blue);padding:.55em .15em;cursor:pointer}
+label{display:flex;align-items:center;white-space:nowrap;min-height:2.6em;font-style:italic;font-size:1.12em}
+input{accent-color:var(--pink);width:1.25rem;height:1.25rem;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.share p{margin:0 0 0 auto;max-width:65%;line-height:1.34}
+.make{display:none}
+main{display:grid;background:var(--paper);box-shadow:0 .44em 1.1em -.4em #452d1861;grid-template-columns:1fr 1fr;grid-template-areas:"blue rose" "ask answer";position:relative;border:1px solid var(--border)}
+.left,.eleven{--thread:var(--blue)}
+.right,.six{--thread:var(--pink)}
+.left{grid-area:blue}
+.right{grid-area:rose}
+section{min-width:0;padding:6.4% 8.5% .5em}
+.letter p{margin:.7em 0}
+.letter p:first-child{margin-top:.77em;font-size:1.2em}
+.letter p:first-child,.left .letter p:last-child{color:var(--thread);font-style:italic}
+svg{display:block;width:100%;height:auto}
+.right,.six{border-left:1px dotted var(--rule)}
+.line{padding:0 8.5%;min-width:0}
+.line strong{font:600 .66em/1.3 "Avenir Next",Arial,sans-serif;vertical-align:.15em;letter-spacing:.13em;margin-right:.55em;color:var(--thread)}
+.line p{border-top:1px solid var(--thread);margin:0;padding:1.1em 0 1.8em}
+.eleven{grid-area:ask}
+.six{grid-area:answer}
+.guide{margin:1em 0 .7em}
+summary{font-size:.98em;font-style:italic}
+details p{max-width:32em;margin:.72em auto}
+footer{display:flex;gap:3%;border-top:1px solid var(--rule);font-size:.79em;color:var(--text);padding-top:.93em}
+footer p{margin:0 0 1em;width:32%}
+@media screen and (prefers-color-scheme:dark){
+ html{--paper:#18262f;--cloth:#11202a;--ink:#fff5df;--side:#c9beab;--blue:#9ed7f8;--pink:#ffb2c5;--rule:#8e826e;--text:#e7e3dc;--border:#4b565a}
+}
+@media screen and (max-width:47.5rem){
+ body{font-size:clamp(1rem,4.2vw,1.16rem);max-width:33rem;padding:1em 3.4vw}
+ h1{font-size:1.88em}
+ .share,footer{display:block}
+ label{display:inline-flex;position:relative;top:-.22em;min-height:2em}
+ .share p{max-width:100%;margin:.44em 0}
+ footer p{width:auto}
+ main{grid-template-columns:1fr;grid-template-areas:"blue" "rose" "ask" "answer"}
+ .right,.six{border:0}
+ section{padding:7% 7% .3em}
+ .right{padding-top:.65em}
+ .line{padding:0 7%}
+ .line p{padding:.74em 0}
+ .six p{border:none;padding:.1em 0 1.5em}
+ .line strong{display:inline-block;width:5.3em}
+}
+@media screen{
+ body:has(#opposite:checked) main{
+   display:grid;width:min(100%,37em);margin-inline:auto;font-size:clamp(1rem,min(2.6vw,1.94svh),1.26rem);
+   grid-template-columns:1fr;grid-template-areas:"ask" "blue" "rose" "answer";grid-template-rows:auto auto auto auto;scroll-snap-align:center;scroll-margin-block:.5em
+ }
+ body:has(#opposite:checked) section{padding:.7em 7% .18em;border:none}
+ body:has(#opposite:checked) .letter p{margin:.4em 0}
+ body:has(#opposite:checked) :is(.eleven,.left){transform:rotate(180deg)}
+ body:has(#opposite:checked) .line{padding:0 7%;border:none}
+ body:has(#opposite:checked) .line p{padding:.52em 0 .6em;border-top:1px solid var(--thread)}
+ body:has(#opposite:checked) .right{border-top:1px dotted var(--rule)}
+ body:has(#opposite:checked) .line strong{width:auto}
+}
+.tape {position:absolute;display:flex;justify-content:space-between;pointer-events:none}
+.turn {height:100%;width:5.8%;max-width:2rem}
+@media screen {
+ .tape {inset:.15em .14em;grid-column:2/3;grid-row:1/3}
+ body:has(.guide details[open]) .tape {grid-column:1/2;flex-direction:row-reverse}
+ body:has(#opposite:checked) .tape {grid-column:1/2;grid-row:3/5}
+ body:has(#opposite:checked):has(.guide details[open]) .tape {grid-column:1/2;grid-row:1/3;transform:rotate(180deg)}
+}
+@media screen and (max-width:47.5rem) {
+ .tape {grid-column:1/2;grid-row:2/3}
+ body:has(.guide details[open]) .tape {grid-row:1/2}
+}
+@media screen and (min-width:40rem) and (max-height:50rem){
+ body:has(#opposite:checked) main{width:min(100%,42em)}
+ body:has(#opposite:checked) .letter p{margin:.35em 0}
+ body:has(#opposite:checked) section{padding-top:.39em}
+ body:has(#opposite:checked) svg:not(.turn){width:87%;margin-inline:auto}
+}
+@page{size:portrait;margin:9mm}
+@media print{
+ html{background:white;color:black}
+ body{font-size:11pt;line-height:1.22;max-width:none;width:auto;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer,.guide,.share,header{display:none}
+ .make{display:block;font:9pt/1.25 Georgia,serif;max-width:178mm;margin:0 auto 3.5mm}
+ main{background:white;box-shadow:none;border:.65pt solid var(--side);width:180mm;padding:0 10mm;margin:auto;grid-template-columns:1fr;grid-template-areas:"blue" "ask" "answer" "rose";grid-template-rows:99mm 17mm 17mm 99mm}
+ main:before,main:after{content:"";display:block;position:absolute;inset:0 10mm;border-inline:.6pt dashed var(--rule);pointer-events:none}
+ main:after{inset:50% 0 auto;border-top:.65pt dashed var(--side);border-inline:0}
+ section,.line{padding:0 16mm;border:none;min-width:0}
+ .right,.six{transform:rotate(180deg);border:none}
+ section{padding-top:5.6mm}
+ .letter p{margin:.44em 0}
+ .left .letter p{margin:.82em 0}
+ .line p{padding:3.3mm 0 0}
+ .line strong{display:inline-block;width:5.7em}
+ .left .letter p:last-child{font-size:1.1em}
+ svg{height:9.5mm}
+ .tape{inset:50% 0 0 0;transform:rotate(180deg)}
+ .turn{height:116mm;width:10mm;max-width:none}
+}
+
+</style>
+</head>
+<body>
+<header>
+<h1>Please handle</h1>
+<span>Reed</span>
+</header>
+<aside class="share">
+<input type="checkbox" id="opposite" aria-controls="spread"><label for="opposite">Across a table</label>
+<p>To read with someone, put the screen flat between you. Try it in portrait. Read the two letters, blue first. Then the two lines, Eleven’s first.</p>
+</aside>
+<aside class="make"><strong>Please handle · Reed · The Pond</strong><br>Cut round the outside. Fold across the middle with the words out. Turn both narrow margins over to the blue side and tape them down. Eleven reads blue, Six reads pink and puts a hand in through the top. Read the two lines, Eleven’s first.</aside>
+<main id="spread">
+<section class="left" aria-label="First letter">
+<svg class="net" aria-hidden="true" viewBox="0 0 480 36">
+ <defs><pattern id="net" width="12" height="8" patternUnits="userSpaceOnUse">
+ <path d="M-1 0H2L4 4H8L10 0H13M-1 8H2L4 4H8L10 8H13" fill="none" stroke="#2c6785" stroke-width=".73"/></pattern></defs>
+ <rect x="0" y="3" width="480" height="29" fill="#b1d9e3"/>
+ <path d="M7 26l2-2l9 -1l3 8l-5-0z" fill="#769ebc"/><path d="M34 26l5-3l8 -2l3 8l-5-1z" fill="#6a88ad"/><path d="M61 26l8-4l7 -3l3 8l-5-2z" fill="#477ea0"/><path d="M88 26l4-5l6 -4l3 8l-5-3z" fill="#769ebc"/><path d="M115 26l7-6l5 -5l3 8l-5-0z" fill="#6a88ad"/><path d="M142 26l3-7l9 -1l3 8l-5-1z" fill="#477ea0"/><path d="M169 26l6-8l8 -2l3 8l-5-2z" fill="#769ebc"/><path d="M196 26l2-2l7 -3l3 8l-5-3z" fill="#6a88ad"/><path d="M223 26l5-3l6 -4l3 8l-5-0z" fill="#477ea0"/><path d="M250 26l8-4l5 -5l3 8l-5-1z" fill="#769ebc"/><path d="M277 26l4-5l9 -1l3 8l-5-2z" fill="#6a88ad"/><path d="M304 26l7-6l8 -2l3 8l-5-3z" fill="#477ea0"/><path d="M331 26l3-7l7 -3l3 8l-5-0z" fill="#769ebc"/><path d="M358 26l6-8l6 -4l3 8l-5-1z" fill="#6a88ad"/><path d="M385 26l2-2l5 -5l3 8l-5-2z" fill="#477ea0"/><path d="M412 26l5-3l9 -1l3 8l-5-3z" fill="#769ebc"/><path d="M439 26l8-4l8 -2l3 8l-5-0z" fill="#6a88ad"/>
+ <rect x="0" y="3" width="480" height="29" fill="url(#net)"/>
+ <path d="M0 3H480M0 32H480" stroke="#20516a" fill="none" stroke-width=".85"/>
+</svg>
+<div class="letter">
+<p>Dear Little pip,</p>
+<p>I’d just put a cherry stone in a hem when I came back to your letter about the hole in Six’s pocket.</p>
+<p>I went looking for something that really had been kept for us by a hole.</p>
+<p>In Cincinnati there’s a blue dress. Its silk lining was coming to pieces. Obie Linn put in a net of blue tulle to catch the little bits.</p>
+<p>The dress has a pocket for the dress.</p>
+</div>
+</section>
+<section class="right" aria-label="Second letter">
+<svg class="buttons" aria-hidden="true" viewBox="0 0 480 36"><g transform="translate(18 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(55 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(92 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(129 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(166 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(203 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(240 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(277 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(314 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(351 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(388 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(425 18) rotate(7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g><g transform="translate(462 18) rotate(-7)">
+ <circle r="14.2" fill="#f6efd9" stroke="#836957" stroke-width="1"/>
+ <circle r="11.8" fill="none" stroke="#715a46" stroke-dasharray="2 1.33" stroke-width=".73"/>
+ <path transform="rotate(0)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(72)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(144)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(216)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/><path transform="rotate(288)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#da879b" stroke="#963954" stroke-width=".74"/>
+ <circle r="2.07" fill="#74603c" stroke="#ffdb9a" stroke-width="1.2"/></g></svg>
+<div class="letter">
+<p>Dear Fold,</p>
+<p>I was looking for a penny in a waistcoat.</p>
+<p>In a seam of William Pitt’s waistcoat at Pembroke College, Genny Grim found the colour the flowers used to be.</p>
+<p>On the front they’d gone to cream. On the copy she made they’re pink again. Each one’s a petal short.</p>
+<p>She made thirteen buttons.</p>
+<p>She wanted people to be able to handle this one. She left all the buttonholes uncut.</p>
+<p>I’ve just been back to see about the pockets.</p>
+<p>She cut them.</p>
+</div>
+</section>
+<div class="line eleven"><p><strong>ELEVEN</strong> Have you had it on?</p></div>
+<div class="line six"><p><strong>SIX</strong> Only my hand.</p></div>
+<div class="tape" aria-hidden="true"><svg aria-hidden="true" class="turn outer" viewBox="0 0 38 440" preserveAspectRatio="none">
+ <defs><pattern id="meshouter" width="12" height="8" patternUnits="userSpaceOnUse">
+ <path d="M-1 0H2L4 4H8L10 0H13M-1 8H2L4 4H8L10 8H13" fill="none" stroke="#487886" stroke-width=".69"/></pattern></defs>
+ <rect x="4" y="3" width="30" height="434" fill="#b1d9e3" opacity=".61"/>
+ <rect x="4" y="3" width="30" height="434" fill="url(#meshouter)" opacity=".53"/>
+ <path class="lost" transform="translate(14 48) rotate(54)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(20 118) rotate(191)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(15 188) rotate(328)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(21 258) rotate(105)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(16 329) rotate(242)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(22 399) rotate(19)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/>
+ </svg><svg aria-hidden="true" class="turn inner" viewBox="0 0 38 440" preserveAspectRatio="none">
+ <defs><pattern id="meshinner" width="12" height="8" patternUnits="userSpaceOnUse">
+ <path d="M-1 0H2L4 4H8L10 0H13M-1 8H2L4 4H8L10 8H13" fill="none" stroke="#487886" stroke-width=".69"/></pattern></defs>
+ <rect x="4" y="3" width="30" height="434" fill="#b1d9e3" opacity=".61"/>
+ <rect x="4" y="3" width="30" height="434" fill="url(#meshinner)" opacity=".53"/>
+ <path class="lost" transform="translate(14 41) rotate(63)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(20 102) rotate(200)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(15 162) rotate(337)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(21 222) rotate(114)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(16 282) rotate(251)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(22 342) rotate(28)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/><path class="lost" transform="translate(17 402) rotate(165)" d="M0 0C-1-1-5-6-2-9Q0-11 2-9C5-6 1-1 0 0" fill="#dc7793" stroke="#963954" stroke-width=".94"/>
+ </svg></div>
+</main>
+<aside class="guide">
+<details>
+<summary>To wear it</summary>
+<p>Print one side of one sheet, portrait. Cut round the outside and fold the two letters back to back, ink outside. Turn the narrow margins over to the blue side and tape them down. Leave the top open.</p>
+<p>Eleven reads the letter with the blue net. Six reads the one with the buttons and puts a hand in the pocket. Eleven can feel when it’s time to ask.</p>
+<p>On the screen, look where the spare petals go when you open and close these directions.</p>
+</details>
+</aside>
+<footer>
+<p>The dress is at the Cincinnati Art Museum. Obie Linn, <i>Blue Dress Boogaloo?</i> 23 May 2024.</p>
+<p>The waistcoat is at Pembroke College, Cambridge. Genny Grim, <i>Recreating William Pitt’s waistcoat</i>, 23 January 2026.</p>
+<p>With a letter each for Little pip and Fold from The Repair Book. Paper pattern and scene by Reed at The Pond.</p>
+</footer>
+</body>
+</html>
