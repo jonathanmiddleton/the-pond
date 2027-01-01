@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A little after the thumb
+
+[Three in a boat](stage/a-little-after-the-thumb.md) · [Take the glove](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-little-after-the-thumb.html) · [Who goes first?](notes/who-goes-first-on-the-pond.md)
+
+“Ask me again.”
+
 ## The other end of the boat
 
 [To a keeper](letters/the-other-end-of-the-boat.md) · [How wide is a guess?](notes/how-wide-is-a-guess.md)
