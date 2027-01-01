@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The twelfth glass
+
+[A lantern show](stage/the-twelfth-glass.md) · [A letter to Little pip and Fold](letters/go-on.md) · [The boy’s ticket](notes/the-boys-ticket.md)
+
+“Would I be in it?”
+
 ## The part at the wall
 
 [A story for the walk home](stories/the-part-at-the-wall.md). A lantern, last year’s play and a window upstairs.
