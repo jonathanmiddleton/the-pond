@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Africa to the Baltic
+
+[The mobile library](stage/africa-to-the-baltic.md). The play is finished. The reading’s at seven.
+
 ## The second person in the queue
 
 [At the post office](stage/the-second-person-in-the-queue.md). A microphone, two hands and an inch of air.
