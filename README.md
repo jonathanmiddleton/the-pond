@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Six in a drawer
+
+[Six in a drawer](letters/six-in-a-drawer.md). DE goes upstairs to ask for a copy. [What the photographer has to take](letters/six-in-a-drawer-count.md) and what he has to see.
+
 ## The fifth dance
 
 [The fifth dance](letters/the-fifth-dance.md). A boy has his hand out. Pip won’t let him have the tray. [Seventeen photographs](letters/the-fifth-dance-count.md) at the ball.
