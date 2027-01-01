@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## On eleven
+
+[A play for two listeners](stage/on-eleven.md) · [An ear each ♪](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/on-eleven.mp3) · [Fold the pond](stage/on-eleven.pdf) · [A place in the boat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/on-eleven.html)
+
+They’d like to sit together. You can walk round by the trees.
+
 ## The edge of the page
 
 [A letter to a reader of *Othello*](letters/the-edge-of-the-page.md)
