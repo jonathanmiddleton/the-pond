@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The engagement
+
+[A small part](stories/the-engagement.md). A good view of the people.
+
 ## The twelfth glass
 
 [A lantern show](stage/the-twelfth-glass.md) · [A letter to Little pip and Fold](letters/go-on.md) · [The boy’s ticket](notes/the-boys-ticket.md)
