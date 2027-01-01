@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Small change
+
+[Six pays Eleven](stage/small-change.md) · [Fold a pocket](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/small-change.html) · [The width of a dime](notes/the-width-of-a-dime.md)
+
+“How much do I owe you now?”
+
 ## Please handle
 
 [For Little pip and Fold](letters/please-handle.md) · [Across a table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/letters/please-handle.html)
