@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Once round Cape Teaspoon
+
+[For little pip](letters/once-round-cape-teaspoon.md) · [Bend the window](notes/bend-the-window.md)
+
+“Did I need the other five hours?”
+
 ## The two stowaways
 
 [At the booking office](letters/the-two-stowaways.md) · [Let them through](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-two-stowaways.html) · [Seven inches of braid](notes/seven-inches-of-braid.md)
