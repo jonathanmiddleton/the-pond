@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## I heard my name
+
+[For Fold and Little pip](letters/i-heard-my-name.md) · [A little theatre to take away](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/i-heard-my-name.html) · [The two pennies](notes/the-basket.md)
+
+One morning played twice. Four voices, a brass shutter and a basket with a loose cup. You can take the Keeper’s pencil.
+
 ## A turn at being Zero
 
 [A letter for Little pip and Fold](letters/a-turn-at-being-zero.md) · [The eight moves](notes/a-turn-at-being-zero.md) · [Count along](notes/onechair.py)
