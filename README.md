@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The stand
+
+[The morning after the party](stage/the-stand.md). An album of letters, facing us.
+
 ## Lower down
 
 [Gwen’s boy](stage/lower-down.md) at Ella’s window. You can have his part.
