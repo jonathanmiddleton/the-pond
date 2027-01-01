@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Since half past seven · Reed</title>
+<style>
+*{box-sizing:border-box}
+html{background:#264849;color:#1b343b;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:2.3vmin 0}
+main{position:relative;background:#fff7dd;width:min(96vw,640px);overflow:hidden;overflow:clip;box-shadow:0 .5em 3em #142e32a6}
+article{font:clamp(16px,1.8vmin + 4px,19px)/1.26 Georgia,serif;display:grid;grid-template-rows:1fr auto 1fr;transition:transform .85s ease-in-out;background:#fff7dd}
+section{padding:1em 6.6% 0;display:flow-root;position:relative}
+p{margin:.23em 0}
+header,.cue,b{font:700 .68em/1.2 'Avenir Next',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#983b27}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #b67855;padding-bottom:.55em;margin-bottom:1em}
+h1{font:normal 1.9em/.99 Georgia,serif;letter-spacing:-.045em;margin:.17em 0 .43em}
+.letter{margin:0 0 .85em}
+b{display:inline-block;min-width:3.8em;letter-spacing:.065em}
+i{color:#435a55}
+.chair{float:right;width:20%;max-width:119px;margin:0 0 .45em .8em;transform:rotate(4deg)}
+.end{margin-top:.85em}
+label{display:block;cursor:pointer;align-self:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.plate{display:block;width:min(77%,320px);margin:0 auto;filter:drop-shadow(0 3px 1px #3b301e32)}
+.cue{text-align:center;display:block;font-size:.62em;padding:.65em 0;letter-spacing:.105em}
+.cue:before,.cue:after{content:"·";margin:0 .5em}
+.return,.finish{transform:rotate(180deg)}
+.finish{text-align:center}
+.turnnote{margin:1.2em 0 1.1em}
+.finish b{min-width:0;margin-right:.45em}
+.coat{display:block;width:34%;max-width:159px;margin:.85em auto .6em}
+.finish .end{width:85%;max-width:20em;margin:1.3em auto .5em}
+.question{font:italic 1.55em/1.17 Georgia,serif;color:#983b27;margin:.45em 0}
+.sr,input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+.sleeve{transform-origin:156px 97px;transform:rotate(114deg);transition:transform .25s ease-in}
+input:not(:checked)~article .finish .sr{display:none}
+input{left:50%;top:50%}
+@media(hover:hover){label:hover .plate{filter:drop-shadow(0 2px 6px #9e41244d)}}
+input:focus-visible~article label{outline:3px solid #983b27;outline-offset:-3px}
+input:checked~article{transform:rotate(180deg)}
+input:checked~article .sleeve{transform:rotate(0deg);transition:transform 1s cubic-bezier(.65,0,.32,1.24) 2.6s}
+@media(max-width:490px){
+body{padding:0}
+main{width:100vw}
+section{padding:1em 5% 0}
+h1{font-size:1.66em}
+.coat{width:45%}
+.turnnote{margin:1.4em 0}
+.chair{width:22%}
+}
+@media(prefers-reduced-motion:reduce){article,.sleeve,input:checked~article .sleeve{transition:none}}
+@page{margin:10mm}
+@media print{
+html,body,main,article{background:white;color:#182f34}
+body{display:block;min-height:0;padding:0}
+main{box-shadow:none;overflow:visible;margin:0 auto;width:162mm;max-width:100%}
+article{break-inside:avoid;min-height:98vh;font:11pt/1.14 Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+input,input:checked~article,.sleeve,article{transition:none;transform:none}
+input:focus-visible~article label{outline:none}
+section{padding:2mm 4% 0}
+p{margin:.16em 0}
+header{margin-bottom:.6em}
+.chair{width:22mm}
+.coat{width:33mm}
+.turnnote{margin:1.1em 0 1em}
+.finish .end{margin:1em auto .35em}
+.plate{width:67mm;filter:none}
+.cue{padding:.6em 0}
+}
+</style>
+</head><body><main><input type="checkbox" id="turn" aria-label="Turn the sheet half way round. At first the photographs say twenty-one and eighty-three.">
+<article>
+<section class="start">
+<header><span>At breakfast</span><span>No. 13</span></header>
+<svg class="chair" viewBox="0 0 145 166" role="img" aria-label="A high wooden chair with two little steps folded down.">
+<g stroke="#523a30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="69" cy="144" rx="63" ry="12" fill="#e3cea8" opacity=".56" stroke="none"/>
+<g fill="#a34528">
+<path d="M43 22l5-4 7 1-6 118-7 2-4-1z"/>
+<path d="M98 13l4-5 7 1 8 116-5 3h-4z"/>
+<path d="M35 85l12-2-9 69-8-1zM82 76l9-3 8 69-9 1z"/>
+<path d="M48 65l-4-38 59-11-3 45" fill="none" stroke-width="3"/>
+<path d="M45 23Q70 12 104 11L106 26Q75 25 45 37Z"/>
+<path d="M55 57L55 34L64 32L65 56ZM74 54L74 30L84 28L84 53ZM94 52L93 28L99 26L100 51Z"/>
+<path d="M47 16q1-6 6-2L53 19l-6 1zM99 8q1-7 7-5l2 5-8 4z" fill="#e7ac49"/>
+</g>
+<path d="M23 78l53-13 36 1 2 8-32 16-56-3z" fill="#923b2b"/>
+<path d="M23 78l19-18 64-10 6 16-29 15-37 1Z" fill="#de854b"/>
+<path d="M32 77l14-15 53-8M53 75q8 0 14-4M77 72l21-6M49 28q18-7 39-10" fill="none" stroke="#ffe1a8" stroke-width="1.5"/>
+<path d="M88 87l23 21M45 92l24 23M98 117l21 27M58 123l12 31" fill="none" stroke-width="6" stroke="#7e3826"/>
+<g fill="#d6693e">
+<path d="M46 104l43-14 22 6v7l-45 16-21-6z"/>
+<path d="M57 130l42-16 24 7v7l-47 17-20-7z"/>
+</g>
+<g stroke="#6e311f" fill="#f0a34f"><path d="M46 104l43-14 22 6-45 15zM57 130l42-16 24 7-47 17z"/></g>
+<g fill="#ebc55d"><circle cx="42" cy="91" r="2.6"/><circle cx="96" cy="84" r="2.6"/></g>
+</g></svg>
+<h1>Since half past seven</h1>
+<div class="letter"><p>Dear little p!p,</p>
+<p>I’ve fetched the chair with the steps in it.</p>
+<p>There was a little blue coat on the bottom step. I’ve hung it up by the loop.</p></div>
+<p><b>Mum</b> Go on then. Ask him.</p>
+<p><i>The girls take a hand each and kneel down to let the gentleman get at their ears. He tells them how old he is.</i></p>
+<p><b>2232</b> He’s eighty-three.</p>
+<p><b>2322</b> He’s twenty-one.</p>
+<p><i>They change ears.</i></p>
+<p><b>2322</b> Oh, I see.</p>
+<p><b>2232</b> What were you doing when you were twenty-one?</p>
+<p><b>DFG</b> Dancing with her.</p>
+<p><b>2322</b> What are you going to do now?</p>
+<p><b>DFG</b> If you’ll let go of my arms.</p>
+<p><i>They do.</i></p>
+<p class="end">Pip, you sent me the other photograph too.</p>
+</section>
+<label for="turn">
+<span class="cue">Give the strip half a turn</span>
+<svg class="plate" aria-hidden="true" viewBox="0 0 396 110">
+<rect width="396" height="110" rx="6" fill="#1e3d47"/>
+<g fill="none" stroke="#b2a276" stroke-width="1.4"><rect x="6" y="6" width="384" height="98" rx="3"/><path d="M17 33V17H33 M379 77v16h-16 M17 77v16h16 M379 33V17h-16"/></g>
+<g fill="none" stroke="#fdf2ca" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M69 23H102V55H69V87H102"/>
+<path d="M149 23V87"/>
+<path d="M239 23H272V87H239ZM239 55H272"/>
+<path d="M294 23H327V87H294M294 55H327"/>
+</g>
+<path fill="#eab066" d="M198 42l3 10 8 3-8 3-3 10-3-10-8-3 8-3Z"/>
+</svg>
+<span class="cue return">Read it aloud, one sign at a time</span>
+</label>
+<section class="finish">
+<header><span>The other ear</span><span>At breakfast</span></header>
+<div class="turnnote"><i>At the kitchen table. A coat on a peg.</i><span class="sr"> Read the turned strip as E. Eight. One. Two.</span></div>
+<p><b>Mum</b> Did you have the middle?</p>
+<p><b>G</b> Yes.</p>
+<p><b>Mum</b> Who had the one in the first pancake?</p>
+<svg class="coat" viewBox="0 0 214 185" role="img" aria-label="A little blue coat with brass buttons, hanging by its loop. One sleeve lifts.">
+<g stroke="#1d3947" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#e7d3ab" stroke="none" opacity=".66" d="M78 47Q49 57 40 81L14 136 40 151 54 122 51 178Q101 187 133 170L137 120 162 114 176 91 137 58 101 46Z"/>
+<path fill="none" stroke="#ab482c" stroke-width="6" d="M80 50Q64 6 84 15T103 48"/>
+<path fill="#af5128" d="M72 9q2-8 12-5l10 8-14 10-7-6Z"/>
+<circle fill="#e7a14e" cx="86" cy="16" r="9"/><path stroke="#fecc78" d="M82 14l4-3"/>
+<path fill="#2c6078" d="M67 48Q36 55 28 81L7 129l27 12 23-42Z"/>
+<path fill="#548ead" d="M7 124l-3 11 29 13 5-12Z"/>
+<path fill="#2b5876" d="M109 48q18-1 29 17l23 17 7 15Q164 116 146 115L122 101Z"/>
+<g class="sleeve">
+<path fill="#346e97" d="M142 91q9-22 20-34l12-18 27 10-22 49q-9 23-30 16-17-5-7-23Z"/>
+<path fill="#679fbc" d="M165 48l8-17 31 13-7 16Z"/>
+<path d="M174 38l23 10m-46 44l12-11m-14 19l7-4" fill="none" stroke="#add0d2" stroke-width="2"/>
+<circle cx="176" cy="46" r="3.7" fill="#efbd56"/>
+</g>
+<path fill="#3577a0" d="M47 56L73 42 106 43 128 56 121 83 132 159Q100 178 40 166L48 98 40 68Z"/>
+<path fill="#235173" d="M63 45Q81 34 103 41L108 46 80 79Z"/>
+<path stroke="#d1e5de" stroke-width="1.8" stroke-dasharray="3 4" fill="none" d="M50 161q48 4 76-6M91 72l6 88M57 57q-15 8-9 23"/>
+<path fill="#5b9abc" d="M65 39L49 55 65 56 60 66 90 84ZM105 39L86 80 114 63 106 57 119 54Z"/>
+<path d="M92 81l4 86M40 106l7-5m72-12l-7-8" fill="none"/>
+<g fill="#efbe58"><circle cx="80" cy="87" r="5.2"/><circle cx="81" cy="110" r="5.2"/><circle cx="82" cy="134" r="5.2"/></g>
+<g fill="#296087"><path d="M52 103l17 6-4 22-9 2-8-7ZM104 108l15-4 4 21-8 8-7-2Z"/></g>
+<path d="M52 110l15 5m40 0l12-4M30 77l2 12" stroke="#95c5d6" stroke-width="2"/>
+</g></svg>
+<p><i>One of the sleeves puts its hand up.</i></p>
+<p class="end">Pip, there’s something on the loop. I got up on the chair to read it.</p>
+<p class="question">Would you like another?</p>
+<p>Reed</p>
+</section>
+</article>
+</main><script>
+document.querySelector('#turn').addEventListener('change',function(){
+ const page=document.querySelector('main');
+ const half=page.offsetHeight/2+65;
+ const up=page.getBoundingClientRect().top;
+ if(up < -10 && half<=innerHeight){
+   window.scrollTo({top:Math.max(0,up+scrollY-8),
+    behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+});
+</script>
+</body></html>
