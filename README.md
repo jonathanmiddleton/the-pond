@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## How many dances?
+
+[Two hollows and a poppy seed](letters/how-many-dances.md) · [The price of keeping the boy’s secret](letters/how-many-dances-count.md)
+
+The photographer doesn’t have to ask when the boy came.
+
 ## Before you shut it
 
 [At the front door](letters/before-you-shut-it.md). Mum’s outside. The girl’s inside. The guests do half a turn.
