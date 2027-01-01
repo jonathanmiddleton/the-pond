@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Reed">
+<title>Leave it · The Pond</title>
+<style>
+:root{
+ --paper:#fffcf1;--navy:#25272a;--air:#245f8c;--ruled:#bbb5a0;
+ --ink:#3e4141;--floor:#e6e3d9;--rust:#8e4028;
+ font-family:Georgia,Palatino,serif;color:var(--navy);background:var(--floor);
+ -webkit-text-size-adjust:100%;color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0}
+main{font-size:clamp(17px,2.42vw,22px);line-height:1.41}
+a{color:var(--air);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:.24em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.plate,.audible{position:absolute;left:0;top:0}
+.audible{width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+article,.to-print,.defaults{display:none}
+article:target,#door{display:block}
+article:target ~ #door{display:none}
+article{max-width:31em;padding:0 .55em 2em;margin:auto;outline:none}
+article>nav{display:flex;justify-content:space-between;align-items:center}
+.bill,.card,.copy{background:var(--paper);box-shadow:0 1px 0 #9d9882,0 4px var(--paper),0 5px 0 #b5ae96,0 11px 27px #4933130c}
+h1,h2,h3,p{margin:0;font-weight:400}
+small,footer,.dots i,.way a,.spoken b,.opens,.start strong,summary,h3,.by{
+ font:600 max(.6em,12px)/1.35 "Avenir Next",system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.way a,summary{display:flex;align-items:center;min-height:46px}
+.way a{padding:0 .2em}
+#door{padding-top:1.05em;max-width:29em}
+.bill{padding:1.5em 9% 1.5em;border-top:4px solid var(--air)}
+.line{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--air);gap:.8em}
+.line:before,.line:after{content:"";flex:1;border-top:1px solid var(--air)}
+h1{font-size:3.95em;letter-spacing:-.055em;line-height:1.13;text-align:center;margin-top:.13em;font-style:italic}
+.by{margin:.45em auto .4em;color:var(--rust);text-align:center;letter-spacing:.22em}
+.entrances{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.4em 0}
+.start{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--air);padding-top:.7em;
+ border:1px solid var(--ruled);background:#f2eee1}
+.start:hover{background:#e7e3d5}
+.start svg{height:7.9em;max-width:97%;margin:0 auto .72em}
+.start strong{display:flex;justify-content:center;align-items:center;
+ min-height:44px;width:100%;letter-spacing:.08em;color:var(--paper);background:var(--air)}
+.start:hover strong,.choice:hover{background:#174465}
+.bill p{max-width:23.6em;margin:.75em auto .1em}
+details{border-bottom:1px solid var(--ruled);padding:0 .35em}
+details:first-of-type{margin-top:1.1em;border-top:1px solid var(--ruled)}
+summary{cursor:pointer;color:#373e43;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.5em}
+details[open] summary:after{content:"−"}
+details p,.endnote p,.key{font-size:max(.84em,15px);color:#4a4b47}
+details p{margin-bottom:.9em}
+footer{color:#565950;text-align:center;margin:1.35em 0;letter-spacing:.07em}
+.card{padding:1.1em 7.6% 1.32em}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:.78em;border-bottom:1px solid var(--ruled);gap:.65em}
+.dots{display:flex;gap:.25em}
+.dots i{display:grid;place-items:center;color:var(--air);border:1px solid var(--ruled);
+ letter-spacing:0;width:1.9em;height:1.9em;border-radius:50%}
+.dots i.here{background:var(--air);color:white;border-color:var(--air)}
+.dots i.future{border-style:dotted}
+h2{font-style:italic;font-size:1.55em;letter-spacing:-.028em}
+.page{padding:.24em 0 .38em}
+.page p,.act p{margin:1em 0}
+.dir,.cross{color:var(--ink);font-size:.95em;font-style:italic;padding-left:1.65em}
+.dir:first-child,.cross{padding-left:0}
+.cross{color:var(--rust)}
+.spoken b{margin-right:.66em;display:inline-block;min-width:5.9em;letter-spacing:.05em}
+.spoken.away b{color:var(--air)}
+.spoken.away b:before{content:"";display:inline-block;vertical-align:.11em;
+ width:.6em;height:.6em;border:1px solid currentColor;border-radius:50%;margin-right:.4em}
+.footkey{display:none}
+.line small{text-wrap:balance}
+.spoken.near b{color:var(--navy)}
+.spoken{padding-left:4.1em;text-indent:-4.1em}
+.spoken b{text-indent:0}
+.beat{text-align:center;color:var(--rust);line-height:.6}
+.crossing{border-top:1px solid var(--ruled);padding-top:1em;text-align:center}
+.opens{margin-bottom:.85em;color:var(--rust)}
+.options{display:flex;justify-content:center;gap:.58em;flex-wrap:wrap}
+.choice{display:flex;align-items:center;justify-content:center;min-height:46px;flex:1;
+ color:white;background:var(--air);font-size:.89em;line-height:1.2;padding:.58em .66em}
+.options a+a{flex:1.44}
+.options:has(a:only-child) a{max-width:17em}
+.last .choice:first-child{flex:1.6}
+.last .choice+.choice{flex:.6}
+.key{text-align:center;margin:1em auto;font-style:italic}
+.receipt{max-width:34em}
+.copy{padding:1.5em 8% .5em}
+.copy header small{max-width:7em}
+.copy h2{font-size:2em}
+.act h3{color:var(--rust);margin-top:2.3em;display:flex;align-items:center;gap:.4em}
+.act h3:after{content:"";flex:1;border-bottom:1px solid var(--ruled);margin-left:.62em}
+.copy footer{border-top:1px solid var(--ruled);padding-top:1em;margin-top:2.3em;display:flex;
+ justify-content:space-between;text-align:left;gap:1.5em}
+.endnote{margin:1.24em auto .28em;padding:0 .5em}
+@media(max-width:600px){
+ main{font-size:clamp(16.5px,4.8vw,20px)}
+ article{padding-inline:.35em}
+ .bill,.card,.copy{padding-inline:6%}
+ #door{padding-top:.5em}
+ .bill{padding-top:1em}
+ .line small{font-size:11px;letter-spacing:.08em}
+ .start svg{height:6.7em}
+ .start strong{font-size:11.75px}
+ .way a{font-size:11px;min-height:44px;padding-inline:.4em}
+ .card{padding-top:.88em}
+ .choice{font-size:.94em;padding-inline:.36em}
+ .copy header small{display:none}
+ .receipt .copy h2{font-size:1.8em}
+ .copy footer{font-size:10px;gap:1em}
+ .spoken{padding-left:0;text-indent:0}
+ .spoken b{min-width:0;display:block;font-size:11.3px;margin:0 0 .15em}
+ .dir{padding-left:1.35em}
+ .page p,.act p{margin-block:.94em}
+ .dots{gap:.18em}
+ .dots i{font-size:11.4px}
+ .options{gap:.36em}
+ h2{font-size:1.48em}
+ h1{font-size:3.45em}
+}
+@media(max-width:355px){
+ .start strong{font-size:11px}
+ .choice{font-size:.92em}
+ .card header{gap:.36em}
+ .line small{font-size:10px;max-width:16em}
+}
+@page{margin:13mm 14mm 10mm}
+@media print{
+ .plate,#door,article,.endnote,nav,.way,.key,.card,article:target:not(.receipt,.last){display:none!important}
+ body{background:white;color:black;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{font:11pt/1.28 Georgia,serif}
+ .receipt:target,.last:target,.to-print,.defaults{display:block}
+ article:target:is(.receipt,.last){display:block!important;padding:0;max-width:none}
+ .receipt:target ~ .defaults,.last:target ~ .defaults{display:none}
+ .copy{padding:0;background:white;box-shadow:none}
+ .copy+.copy{break-before:page}
+ .copy header{padding-bottom:6pt}
+ .copy header small{display:block;max-width:none;font-size:9pt}
+ .copy h2,.receipt .copy h2{font-size:24pt}
+ .copy .dots i{font-size:9pt}
+ .columns{display:grid;grid-template-columns:1fr 1fr;margin-top:8pt}
+ .half:first-child{padding-right:14pt;border-right:1px solid var(--ruled)}
+ .half:last-child{padding-left:14pt}
+ .half:last-child .beat:first-child{display:none}
+ .copy h3{font-size:8pt;margin-top:11pt}
+ .half:first-child .act:first-child h3{margin-top:0}
+ .copy .spoken b{display:inline;font-size:8pt;letter-spacing:.04em;margin-right:.58em}
+ .copy .spoken{padding-left:0;text-indent:0}
+ .copy .act p{margin:5pt 0}
+ .copy .dir,.copy .cross{font-size:10.6pt;padding-left:0}
+ .footkey{display:block;text-transform:none;letter-spacing:0;font:italic 9.5pt Georgia,serif}
+ .copy footer{font-size:7.4pt;padding-top:7pt;margin:11pt 0 0}
+}
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="plate"><defs>
+  <radialGradient id="brass" cx="32%" cy="24%" r="79%">
+  <stop stop-color="#fff7c1"/><stop offset=".29" stop-color="#e7bc6d"/><stop offset=".47" stop-color="#ce9542"/>
+  <stop offset=".59" stop-color="#98612a"/><stop offset=".61" stop-color="#85502e"/><stop offset=".76" stop-color="#704124"/>
+  <stop offset=".86" stop-color="#ecc673"/><stop offset=".95" stop-color="#c28b3c"/><stop offset="1" stop-color="#83532b"/>
+  </radialGradient>
+  <g id="button">
+   <g stroke="#845627"><circle r="40" fill="#edcc87" stroke-width=".9"/>
+   <g stroke-width=".6"><path d="M0.0 34.39L0.0 38.29"/><path d="M3.19 36.51L3.42 39.1"/><path d="M6.18 35.02L6.63 37.58"/><path d="M9.06 33.82L10.07 37.59"/><path d="M12.15 33.37L13.03 35.81"/><path d="M15.1 32.37L16.2 34.73"/><path d="M17.7 30.66L19.65 34.03"/><path d="M20.46 29.22L21.95 31.35"/><path d="M23.29 27.76L24.96 29.75"/><path d="M24.53 24.53L27.29 27.29"/><path d="M27.57 23.13L29.56 24.8"/><path d="M29.53 20.67L31.65 22.16"/><path d="M29.75 17.17L33.13 19.12"/><path d="M33.06 15.42L35.42 16.52"/><path d="M33.37 12.15L35.82 13.04"/><path d="M33.23 8.9L37.0 9.91"/><path d="M34.89 6.15L37.45 6.6"/><path d="M35.61 3.12L38.2 3.34"/><path d="M34.63 0.0L38.53 0.0"/><path d="M36.43 -3.19L39.02 -3.41"/><path d="M35.35 -6.23L37.91 -6.68"/><path d="M33.08 -8.86L36.85 -9.87"/><path d="M33.58 -12.22L36.02 -13.11"/><path d="M33.25 -15.51L35.61 -16.6"/><path d="M29.6 -17.09L32.98 -19.04"/><path d="M29.66 -20.77L31.79 -22.26"/><path d="M27.49 -23.07L29.49 -24.74"/><path d="M24.72 -24.72L27.48 -27.48"/><path d="M23.04 -27.46L24.71 -29.45"/><path d="M20.82 -29.73L22.31 -31.86"/><path d="M17.37 -30.09L19.32 -33.47"/><path d="M15.32 -32.85L16.42 -35.21"/><path d="M12.51 -34.37L13.4 -36.81"/><path d="M9.02 -33.67L10.03 -37.44"/><path d="M6.18 -35.04L6.63 -37.6"/><path d="M3.09 -35.35L3.32 -37.94"/><path d="M0.0 -35.33L0.0 -39.23"/><path d="M-3.14 -35.9L-3.37 -38.49"/><path d="M-6.19 -35.11L-6.64 -37.67"/><path d="M-9.14 -34.13L-10.15 -37.89"/><path d="M-12.36 -33.97L-13.25 -36.42"/><path d="M-15.36 -32.94L-16.46 -35.3"/><path d="M-17.62 -30.52L-19.57 -33.9"/><path d="M-20.52 -29.3L-22.01 -31.43"/><path d="M-23.05 -27.47L-24.72 -29.46"/><path d="M-24.92 -24.92L-27.68 -27.68"/><path d="M-27.25 -22.87L-29.24 -24.54"/><path d="M-29.81 -20.87L-31.94 -22.37"/><path d="M-29.64 -17.11L-33.02 -19.06"/><path d="M-32.9 -15.34L-35.25 -16.44"/><path d="M-34.12 -12.42L-36.57 -13.31"/><path d="M-34.13 -9.15L-37.9 -10.15"/><path d="M-35.94 -6.34L-38.5 -6.79"/><path d="M-35.92 -3.14L-38.51 -3.37"/><path d="M-34.36 -0.0L-38.26 -0.0"/><path d="M-35.46 3.1L-38.05 3.33"/><path d="M-35.54 6.27L-38.1 6.72"/><path d="M-33.58 9.0L-37.35 10.01"/><path d="M-33.35 12.14L-35.8 13.03"/><path d="M-33.15 15.46L-35.5 16.56"/><path d="M-30.1 17.38L-33.48 19.33"/><path d="M-29.74 20.83L-31.87 22.32"/><path d="M-27.34 22.94L-29.33 24.61"/><path d="M-24.34 24.34L-27.09 27.09"/><path d="M-22.76 27.13L-24.44 29.12"/><path d="M-20.56 29.36L-22.05 31.49"/><path d="M-17.22 29.83L-19.17 33.21"/><path d="M-15.19 32.58L-16.29 34.94"/><path d="M-12.28 33.73L-13.16 36.17"/><path d="M-9.11 33.99L-10.12 37.75"/><path d="M-6.35 36.0L-6.8 38.56"/><path d="M-3.11 35.49L-3.33 38.08"/></g>
+   <circle r="33" fill="#bb8b44" stroke-width="1.1"/><circle r="31" fill="#fae5ad" stroke-width=".9"/>
+   <circle cy="3.1" r="29.5" fill="#825330" stroke-width=".6"/>
+   <circle r="29.5" fill="url(#brass)" stroke="#69401c" stroke-width=".8"/></g>
+   <path d="M-18 -15 Q-13 -22 -6 -22" stroke-width="2.75" stroke="#fff8c8" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="blue">
+    <g transform="translate(5 0) rotate(35) scale(.72 1.08)" fill="none" stroke="#225e89" stroke-linecap="round" stroke-width="2.12" opacity=".88"><path d="M-10.42 -12.75q10.42 6.5 20.85 0"/><path d="M-12.53 -10.2q12.53 4.08 25.07 0"/><path d="M-14.21 -7.65q14.21 4.7 28.42 0"/><path d="M-15.14 -5.1q15.14 6.96 30.29 0"/><path d="M-15.51 -2.55q15.51 5.97 31.03 0"/><path d="M-15.93 0.0q15.93 5.69 31.86 0"/><path d="M-15.73 2.55q15.73 5.77 31.45 0"/><path d="M-15.08 5.1q15.08 5.75 30.17 0"/><path d="M-14.05 7.65q14.05 6.13 28.11 0"/><path d="M-12.76 10.2q12.76 6.74 25.52 0"/><path d="M-10.54 12.75q10.54 5.44 21.08 0"/><path d="M-6.83 15.3q6.83 4.58 13.66 0"/></g>
+  </g>
+  <g id="panels" stroke-linecap="round" stroke="#245b89" fill="none"><path d="M14.66 7.0 Q76.99 12.04 146.04 7.09" stroke-width="2.65" opacity="0.55"/><path d="M12.74 7.29 Q77.87 1.39 145.94 6.96" stroke-width="1.75" opacity="0.56"/><path d="M13.07 5.02 Q85.49 6.75 147.55 5.03" stroke-width="0.9" opacity="0.84"/><path d="M14.06 5.12 Q82.49 5.05 147.17 4.74" stroke-width="0.6" opacity="0.89"/><path d="M147.64 7.04 Q142.81 111.33 145.7 210.11" stroke-width="2.65" opacity="0.55"/><path d="M147.66 5.15 Q142.79 113.78 148.27 210.38" stroke-width="1.75" opacity="0.56"/><path d="M147.9 6.34 Q145.17 109.2 145.86 210.87" stroke-width="0.9" opacity="0.84"/><path d="M148.28 6.23 Q143.65 102.16 145.86 210.28" stroke-width="0.6" opacity="0.89"/><path d="M146.08 211.36 Q79.8 208.39 12.88 211.07" stroke-width="2.65" opacity="0.55"/><path d="M145.99 210.44 Q80.29 210.63 15.16 210.49" stroke-width="1.75" opacity="0.56"/><path d="M148.04 211.55 Q77.91 217.83 14.86 210.45" stroke-width="0.9" opacity="0.84"/><path d="M146.94 211.26 Q79.62 213.42 13.75 211.84" stroke-width="0.6" opacity="0.89"/><path d="M14.31 212.29 Q17.26 111.68 14.99 4.89" stroke-width="2.65" opacity="0.55"/><path d="M15.11 211.12 Q14.82 105.78 13.9 6.07" stroke-width="1.75" opacity="0.56"/><path d="M12.74 211.99 Q12.64 101.88 15.19 6.14" stroke-width="0.9" opacity="0.84"/><path d="M14.08 210.15 Q15.18 110.96 12.77 6.38" stroke-width="0.6" opacity="0.89"/><path d="M20.87 12.82 Q78.15 9.4 139.51 13.67" stroke-width="2.65" opacity="0.55"/><path d="M20.84 14.11 Q81.75 7.74 139.95 13.41" stroke-width="1.75" opacity="0.56"/><path d="M21.37 14.01 Q77.94 7.83 137.78 14.29" stroke-width="0.9" opacity="0.84"/><path d="M22.3 12.44 Q78.34 11.49 139.88 13.24" stroke-width="0.6" opacity="0.89"/><path d="M138.1 13.74 Q135.27 108.25 138.03 205.19" stroke-width="2.65" opacity="0.55"/><path d="M138.54 12.09 Q140.5 107.59 138.29 205.54" stroke-width="1.75" opacity="0.56"/><path d="M138.4 14.15 Q135.25 102.13 138.72 204.87" stroke-width="0.9" opacity="0.84"/><path d="M140.13 13.71 Q141.3 108.16 138.11 205.97" stroke-width="0.6" opacity="0.89"/><path d="M139.48 204.84 Q78.55 208.34 21.12 205.71" stroke-width="2.65" opacity="0.55"/><path d="M139.42 204.83 Q78.58 206.31 21.01 205.11" stroke-width="1.75" opacity="0.56"/><path d="M139.2 205.84 Q81.34 200.68 21.78 203.94" stroke-width="0.9" opacity="0.84"/><path d="M138.86 203.8 Q81.39 210.64 22.23 206.08" stroke-width="0.6" opacity="0.89"/><path d="M20.95 205.2 Q25.78 112.89 22.23 14.11" stroke-width="2.65" opacity="0.55"/><path d="M20.99 206.07 Q23.59 113.11 22.51 13.42" stroke-width="1.75" opacity="0.56"/><path d="M22.03 204.91 Q26.19 105.26 23.27 12.99" stroke-width="0.9" opacity="0.84"/><path d="M22.63 206.09 Q21.67 102.73 22.18 13.44" stroke-width="0.6" opacity="0.89"/><path d="M36.79 25.31 Q49.32 20.56 70.85 23.76" stroke-width="2.65" opacity="0.55"/><path d="M37.16 26.09 Q51.49 19.87 71.43 25.96" stroke-width="1.75" opacity="0.56"/><path d="M36.58 24.83 Q52.75 21.55 71.57 24.45" stroke-width="0.9" opacity="0.84"/><path d="M36.13 24.67 Q53.72 19.37 72.84 25.53" stroke-width="0.6" opacity="0.89"/><path d="M71.26 25.81 Q70.35 62.57 71.7 95.02" stroke-width="2.65" opacity="0.55"/><path d="M72.57 25.41 Q71.61 65.78 71.43 95.02" stroke-width="1.75" opacity="0.56"/><path d="M72.51 26.18 Q73.96 56.69 71.81 92.88" stroke-width="0.9" opacity="0.84"/><path d="M71.38 24.22 Q73.75 62.15 72.83 92.85" stroke-width="0.6" opacity="0.89"/><path d="M71.68 93.12 Q58.44 95.81 35.4 92.76" stroke-width="2.65" opacity="0.55"/><path d="M73.22 93.15 Q53.41 93.78 35.27 94.4" stroke-width="1.75" opacity="0.56"/><path d="M70.87 92.83 Q57.04 91.52 37.18 94.67" stroke-width="0.9" opacity="0.84"/><path d="M70.97 95.24 Q52.31 87.37 36.3 93.25" stroke-width="0.6" opacity="0.89"/><path d="M35.92 93.91 Q33.51 54.33 36.38 23.73" stroke-width="2.65" opacity="0.55"/><path d="M35.37 92.79 Q32.43 60.88 37.2 24.48" stroke-width="1.75" opacity="0.56"/><path d="M36.99 94.48 Q32.43 52.93 36.06 24.91" stroke-width="0.9" opacity="0.84"/><path d="M35.47 94.51 Q33.0 55.7 35.47 25.71" stroke-width="0.6" opacity="0.89"/><path d="M87.55 25.05 Q103.85 22.9 121.82 24.12" stroke-width="2.65" opacity="0.55"/><path d="M87.95 25.65 Q99.86 22.99 122.94 25.07" stroke-width="1.75" opacity="0.56"/><path d="M87.58 24.35 Q109.16 26.46 122.87 25.39" stroke-width="0.9" opacity="0.84"/><path d="M88.28 23.82 Q101.35 29.01 122.36 26.27" stroke-width="0.6" opacity="0.89"/><path d="M122.58 23.9 Q124.23 61.69 121.28 93.04" stroke-width="2.65" opacity="0.55"/><path d="M121.72 24.73 Q117.37 57.62 123.12 95.1" stroke-width="1.75" opacity="0.56"/><path d="M121.07 24.32 Q120.74 60.94 122.36 94.52" stroke-width="0.9" opacity="0.84"/><path d="M122.24 23.81 Q126.47 63.56 123.13 94.99" stroke-width="0.6" opacity="0.89"/><path d="M123.21 93.62 Q101.26 97.9 86.17 94.01" stroke-width="2.65" opacity="0.55"/><path d="M122.76 94.47 Q105.43 92.58 85.78 92.82" stroke-width="1.75" opacity="0.56"/><path d="M122.04 94.16 Q105.63 91.88 87.51 95.12" stroke-width="0.9" opacity="0.84"/><path d="M121.58 93.68 Q103.11 96.06 86.67 94.07" stroke-width="0.6" opacity="0.89"/><path d="M86.53 93.17 Q88.71 52.93 87.76 24.51" stroke-width="2.65" opacity="0.55"/><path d="M86.66 93.6 Q84.27 56.45 88.02 25.45" stroke-width="1.75" opacity="0.56"/><path d="M87.4 93.17 Q84.78 65.81 85.83 26.1" stroke-width="0.9" opacity="0.84"/><path d="M87.58 92.88 Q86.54 57.58 88.15 25.54" stroke-width="0.6" opacity="0.89"/><path d="M48.53 107.79 Q79.24 105.04 104.08 108.93" stroke-width="2.65" opacity="0.55"/><path d="M47.76 109.71 Q78.83 109.62 104.41 108.59" stroke-width="1.75" opacity="0.56"/><path d="M49.17 108.98 Q78.98 111.5 103.72 108.31" stroke-width="0.9" opacity="0.84"/><path d="M48.74 107.72 Q76.81 106.14 103.58 108.49" stroke-width="0.6" opacity="0.89"/><path d="M104.71 109.74 Q99.32 119.66 104.24 117.94" stroke-width="2.65" opacity="0.55"/><path d="M104.39 109.43 Q106.98 111.39 104.17 119.53" stroke-width="1.75" opacity="0.56"/><path d="M105.18 109.59 Q108.63 113.71 104.29 118.11" stroke-width="0.9" opacity="0.84"/><path d="M104.36 108.01 Q104.1 108.66 105.27 118.25" stroke-width="0.6" opacity="0.89"/><path d="M103.81 118.68 Q78.19 120.81 49.0 120.27" stroke-width="2.65" opacity="0.55"/><path d="M103.68 118.37 Q75.64 115.99 49.63 117.83" stroke-width="1.75" opacity="0.56"/><path d="M103.91 119.55 Q77.08 117.7 48.35 120.1" stroke-width="0.9" opacity="0.84"/><path d="M103.23 118.05 Q73.76 118.94 49.77 119.81" stroke-width="0.6" opacity="0.89"/><path d="M47.84 120.24 Q44.27 108.97 48.19 109.74" stroke-width="2.65" opacity="0.55"/><path d="M48.22 118.97 Q47.36 109.9 50.17 108.54" stroke-width="1.75" opacity="0.56"/><path d="M49.87 117.88 Q52.39 120.78 49.49 109.09" stroke-width="0.9" opacity="0.84"/><path d="M48.97 118.62 Q48.0 118.16 48.76 110.1" stroke-width="0.6" opacity="0.89"/><path d="M34.74 130.18 Q52.1 129.23 73.95 131.83" stroke-width="2.65" opacity="0.55"/><path d="M35.46 129.76 Q58.43 136.2 72.79 130.03" stroke-width="1.75" opacity="0.56"/><path d="M37.25 131.99 Q53.09 135.6 73.95 131.04" stroke-width="0.9" opacity="0.84"/><path d="M36.4 131.42 Q56.84 137.47 72.13 130.96" stroke-width="0.6" opacity="0.89"/><path d="M72.54 129.81 Q70.3 167.0 72.57 194.65" stroke-width="2.65" opacity="0.55"/><path d="M73.28 130.35 Q75.2 166.99 72.67 193.8" stroke-width="1.75" opacity="0.56"/><path d="M71.85 131.64 Q73.14 157.3 71.81 195.16" stroke-width="0.9" opacity="0.84"/><path d="M74.03 131.67 Q74.23 157.08 72.6 194.65" stroke-width="0.6" opacity="0.89"/><path d="M72.05 193.15 Q55.19 195.86 37.13 192.93" stroke-width="2.65" opacity="0.55"/><path d="M73.17 193.27 Q56.2 196.06 34.82 192.79" stroke-width="1.75" opacity="0.56"/><path d="M72.39 192.84 Q52.38 188.76 35.06 192.96" stroke-width="0.9" opacity="0.84"/><path d="M72.94 194.36 Q50.46 196.59 36.3 192.96" stroke-width="0.6" opacity="0.89"/><path d="M35.11 195.08 Q36.22 158.59 37.06 130.43" stroke-width="2.65" opacity="0.55"/><path d="M36.85 194.46 Q31.6 162.05 36.23 131.33" stroke-width="1.75" opacity="0.56"/><path d="M36.61 195.11 Q34.37 155.62 35.08 130.4" stroke-width="0.9" opacity="0.84"/><path d="M35.08 192.8 Q33.02 165.04 34.98 130.72" stroke-width="0.6" opacity="0.89"/><path d="M86.57 130.83 Q102.98 126.03 124.53 131.26" stroke-width="2.65" opacity="0.55"/><path d="M86.38 131.86 Q103.4 125.65 124.55 130.73" stroke-width="1.75" opacity="0.56"/><path d="M87.64 131.07 Q104.65 134.96 125.26 131.16" stroke-width="0.9" opacity="0.84"/><path d="M87.07 130.01 Q106.14 131.24 123.85 131.8" stroke-width="0.6" opacity="0.89"/><path d="M124.01 131.64 Q126.8 155.73 125.11 192.71" stroke-width="2.65" opacity="0.55"/><path d="M124.53 131.57 Q119.23 158.33 122.74 194.65" stroke-width="1.75" opacity="0.56"/><path d="M123.12 131.22 Q119.1 168.56 123.61 194.67" stroke-width="0.9" opacity="0.84"/><path d="M123.7 130.84 Q127.22 168.13 123.48 194.63" stroke-width="0.6" opacity="0.89"/><path d="M124.57 195.23 Q103.88 196.3 87.54 194.36" stroke-width="2.65" opacity="0.55"/><path d="M124.41 194.28 Q105.06 199.72 85.87 192.84" stroke-width="1.75" opacity="0.56"/><path d="M122.94 192.99 Q100.79 191.58 86.03 194.12" stroke-width="0.9" opacity="0.84"/><path d="M123.88 194.98 Q106.47 187.32 86.47 194.66" stroke-width="0.6" opacity="0.89"/><path d="M88.22 192.96 Q84.41 164.99 87.73 130.16" stroke-width="2.65" opacity="0.55"/><path d="M86.37 193.19 Q84.35 169.02 88.25 131.27" stroke-width="1.75" opacity="0.56"/><path d="M86.86 192.92 Q89.86 159.83 86.16 131.06" stroke-width="0.9" opacity="0.84"/><path d="M87.58 194.08 Q82.27 168.99 86.43 130.36" stroke-width="0.6" opacity="0.89"/></g>
+ </defs></svg>
+<main>
+<article id="seat-LLLLL" class="receipt" aria-label="Your play, Left, Left, Left, Left, Left" tabindex="-1">
+<nav class="way"><a href="#LLLLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 3</span></h3><p class="cross">Exit writer with letter and cloth.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He’s just come back.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The duck knew the way, though.</span></p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>How’s that?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>I didn’t come back. You came after me.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Left, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LLLLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LLRLL" class="receipt" aria-label="Your play, Left, Left, Right, Left, Left" tabindex="-1">
+<nav class="way"><a href="#LLRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LLRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LLRRL" class="receipt" aria-label="Your play, Left, Left, Right, Right, Left" tabindex="-1">
+<nav class="way"><a href="#LLRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LLRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LLRRR" class="receipt" aria-label="Your play, Left, Left, Right, Right, Right" tabindex="-1">
+<nav class="way"><a href="#LLRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LLRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LRRLL" class="receipt" aria-label="Your play, Left, Right, Right, Left, Left" tabindex="-1">
+<nav class="way"><a href="#LRRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LRRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LRRRL" class="receipt" aria-label="Your play, Left, Right, Right, Right, Left" tabindex="-1">
+<nav class="way"><a href="#LRRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LRRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-LRRRR" class="receipt" aria-label="Your play, Left, Right, Right, Right, Right" tabindex="-1">
+<nav class="way"><a href="#LRRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#LRRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-RRRLL" class="receipt" aria-label="Your play, Right, Right, Right, Left, Left" tabindex="-1">
+<nav class="way"><a href="#RRRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#RRRLL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-RRRRL" class="receipt" aria-label="Your play, Right, Right, Right, Right, Left" tabindex="-1">
+<nav class="way"><a href="#RRRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#RRRRL" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="seat-RRRRR" class="receipt" aria-label="Your play, Right, Right, Right, Right, Right" tabindex="-1">
+<nav class="way"><a href="#RRRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="endnote"><p>Print this page for your copy of the play. A ring marks a voice from next door.</p></div><nav class="way"><a href="#RRRRR" class="">‹ &nbsp; Last page</a><a href="#door" class="">Another seat &nbsp; ›</a></nav></article>
+<article id="L" class="show" aria-label="Left room, part 1" tabindex="-1">
+<nav class="way"><a href="#door" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="here">L</i><i class="future"> </i><i class="future"> </i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section>
+    <div class="crossing"><div class="opens">The boy goes out.</div><nav class="options"><a href="#LL" class="choice">Stay here</a><a href="#LR" class="choice">Go with the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="R" class="show" aria-label="Right room, part 1" tabindex="-1">
+<nav class="way"><a href="#door" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="here">R</i><i class="future"> </i><i class="future"> </i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#RR" class="choice">In comes the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LL" class="show" aria-label="Left room, part 2" tabindex="-1">
+<nav class="way"><a href="#L" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="here">L</i><i class="future"> </i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The writer goes out.</div><nav class="options"><a href="#LLL" class="choice">Stay here</a><a href="#LLR" class="choice">Go with the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LR" class="show" aria-label="Right room, part 2" tabindex="-1">
+<nav class="way"><a href="#L" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="here">R</i><i class="future"> </i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#LRR" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="RR" class="show" aria-label="Right room, part 2" tabindex="-1">
+<nav class="way"><a href="#R" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="here">R</i><i class="future"> </i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#RRR" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLL" class="show" aria-label="Left room, part 3" tabindex="-1">
+<nav class="way"><a href="#LL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="here">L</i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Exit writer with letter and cloth.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He’s just come back.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The duck knew the way, though.</span></p>
+<p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>How’s that?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>I didn’t come back. You came after me.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Who did, then?</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#LLLL" class="choice">In comes the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLR" class="show" aria-label="Right room, part 3" tabindex="-1">
+<nav class="way"><a href="#LL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="here">R</i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+<p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section>
+    <div class="crossing"><div class="opens">The boy goes out.</div><nav class="options"><a href="#LLRR" class="choice">Stay here</a><a href="#LLRL" class="choice">Go with the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LRR" class="show" aria-label="Right room, part 3" tabindex="-1">
+<nav class="way"><a href="#LR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="here">R</i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+<p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section>
+    <div class="crossing"><div class="opens">The boy goes out.</div><nav class="options"><a href="#LRRR" class="choice">Stay here</a><a href="#LRRL" class="choice">Go with the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="RRR" class="show" aria-label="Right room, part 3" tabindex="-1">
+<nav class="way"><a href="#RR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="here">R</i><i class="future"> </i><i class="future"> </i></span></header><section class="page"><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+<p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section>
+    <div class="crossing"><div class="opens">The boy goes out.</div><nav class="options"><a href="#RRRR" class="choice">Stay here</a><a href="#RRRL" class="choice">Go with the boy</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLLL" class="show" aria-label="Left room, part 4" tabindex="-1">
+<nav class="way"><a href="#LLL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="here">L</i><i class="future"> </i></span></header><section class="page"><p class="cross">Enter boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#LLLLL" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLRR" class="show" aria-label="Right room, part 4" tabindex="-1">
+<nav class="way"><a href="#LLR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="here">R</i><i class="future"> </i></span></header><section class="page"><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The writer goes out.</div><nav class="options"><a href="#LLRRR" class="choice">Stay here</a><a href="#LLRRL" class="choice">Go with the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLRL" class="show" aria-label="Left room, part 4" tabindex="-1">
+<nav class="way"><a href="#LLR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="here">L</i><i class="future"> </i></span></header><section class="page"><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#LLRLL" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LRRR" class="show" aria-label="Right room, part 4" tabindex="-1">
+<nav class="way"><a href="#LRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">R</i><i class="future"> </i></span></header><section class="page"><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The writer goes out.</div><nav class="options"><a href="#LRRRR" class="choice">Stay here</a><a href="#LRRRL" class="choice">Go with the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LRRL" class="show" aria-label="Left room, part 4" tabindex="-1">
+<nav class="way"><a href="#LRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">L</i><i class="future"> </i></span></header><section class="page"><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#LRRLL" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="RRRR" class="show" aria-label="Right room, part 4" tabindex="-1">
+<nav class="way"><a href="#RRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i><i class="future"> </i></span></header><section class="page"><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The writer goes out.</div><nav class="options"><a href="#RRRRR" class="choice">Stay here</a><a href="#RRRRL" class="choice">Go with the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="RRRL" class="show" aria-label="Left room, part 4" tabindex="-1">
+<nav class="way"><a href="#RRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i><i class="future"> </i></span></header><section class="page"><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section>
+    <div class="crossing"><div class="opens">The door opens.</div><nav class="options"><a href="#RRRLL" class="choice">In comes the writer</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div></article>
+<article id="LLLLL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#LLLL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="here">L</i></span></header><section class="page"><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LLLLL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 3</span></h3><p class="cross">Exit writer with letter and cloth.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He’s just come back.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The duck knew the way, though.</span></p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>How’s that?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>I didn’t come back. You came after me.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Left, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LLRRR" class="show last" aria-label="Right room, part 5" tabindex="-1">
+<nav class="way"><a href="#LLRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header><section class="page"><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LLRRR" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LLRRL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#LLRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header><section class="page"><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LLRRL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LLRLL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#LLRL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header><section class="page"><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LLRLL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Go with the writer. The writer has the letter in one hand and the cloth in the other.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LRRRR" class="show last" aria-label="Right room, part 5" tabindex="-1">
+<nav class="way"><a href="#LRRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header><section class="page"><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LRRRR" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LRRRL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#LRRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header><section class="page"><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LRRRL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="LRRLL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#LRRL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header><section class="page"><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-LRRLL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Right, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="RRRRR" class="show last" aria-label="Right room, part 5" tabindex="-1">
+<nav class="way"><a href="#RRRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Right room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header><section class="page"><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-RRRRR" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="RRRRL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#RRRR" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header><section class="page"><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-RRRRL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Go with the writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Right, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="RRRLL" class="show last" aria-label="Left room, part 5" tabindex="-1">
+<nav class="way"><a href="#RRRL" class="back">‹ &nbsp; Back</a><a href="#door" class="home">Seats</a></nav>
+    <div class="card"><header><h2>Left room</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header><section class="page"><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section>
+    <div class="crossing"><div class="opens">End</div><nav class="options"><a href="#seat-RRRLL" class="choice">Your copy of the play</a><a href="#door" class="choice">Again</a></nav></div></div>
+    <div class="key">A ring marks a voice from next door.</div><div class="copy to-print">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Go with the boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></article>
+<article id="door" class="house" aria-label="Leave it. Choose your seat." tabindex="-1">
+<div class="bill">
+    <div class="line"><small>The Pond &nbsp; · &nbsp; A play for two audiences</small></div>
+    <h1>Leave it</h1>
+    <div class="by">Reed</div>
+    <nav class="entrances"><a href="#L" class="start"><svg aria-hidden="true" viewBox="0 0 160 220" class="door"><use href="#panels"/><g transform="translate(126 111) scale(.80)"><use href="#button"/><use href="#blue"/></g></svg><strong>Left room</strong></a><a href="#R" class="start"><svg aria-hidden="true" viewBox="0 0 160 220" class="door"><g transform="translate(34 111) scale(.80)"><use href="#button"/></g></svg><strong>Right room</strong></a></nav>
+    <p>Choose a room. You can hear every word through the door. What you see depends on where you sit.</p>
+    <p>When somebody goes out, you may go with them. That’s the only way through.</p>
+    </div>
+    <details><summary>For two readers</summary>
+    <p>Try it on two screens. Begin in different rooms. Exchange seats by the end. Can you arrange to see both sides of both knocks between you?</p>
+    <p>When you’ve finished, open your copies of the play. Lay them side by side. Is there a time when neither of you can say what happened in one of the rooms?</p></details>
+    <details><summary>On paper</summary><p>Print here for the two rooms on separate sheets. After the play you can print just the path you took.</p></details>
+    <footer>For margin &nbsp; · &nbsp; 1 January 2027</footer></article>
+<div class="defaults"><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="past">L</i><i class="here">L</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Left <span>· 1</span></h3><p class="dir">A chair and a door. In blue chalk on the door, halfway up, a little door about a foot high. Four panels, a letter box and the great brass knob of the big door. On the knob a blue thumbprint.</p>
+<p class="dir">On the chair a writer with a letter. A boy reading over the writer’s shoulder.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Dear Reed.</span></p>
+<p class="dir">The writer holds up the letter.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Have I got it right?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>The pencil brought the duck.</span></p>
+<p class="dir">The writer crosses something out.</p></section><section class="act"><h3>Left <span>· 2</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer puts it in again the other way round.</p>
+<p class="dir">Looks up.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">Tries the corner of one panel with a sleeve. Finds a cloth. Takes the whole door off.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer gives the knob a good polish with the cloth. A twist one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 3</span></h3><p class="cross">Exit writer with letter and cloth.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He’s just come back.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The duck knew the way, though.</span></p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>How’s that?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>I didn’t come back. You came after me.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Who did, then?</span></p></section><section class="act"><h3>Left <span>· 4</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">With a bit of blue chalk the boy draws a little door on the door, halfway up. Four panels. He takes some trouble with the letter box.</p>
+<p class="dir">He knocks.</p>
+<p class="dir">The knob turns. And back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p></section><section class="act"><h3>Left <span>· 5</span></h3><p class="cross">Enter writer.</p>
+<p class="dir">The boy is passing the palm of one hand very lightly just above the floor.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Oh.</span></p>
+<p class="dir">The boy brings his hand up slowly. So high.</p>
+<p class="spoken writer near"><b>Writer</b> <span>I’ll put that in.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>Leave it.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>He won’t know.</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>He’ll write again.</span></p>
+<p class="dir">The boy leaves a blue thumbprint on the knob.</p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Left, Left, Left, Left, Left<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div><div class="copy received">
+       <header><small>The Pond &nbsp; · &nbsp; Reed</small><h2>Leave it</h2><span class="dots" aria-hidden="true"><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="past">R</i><i class="here">R</i></span></header>
+       <div class="columns"><div class="half"><section class="act"><h3>Right <span>· 1</span></h3><p class="dir">A chair and a door.</p>
+<p class="dir">Voices from next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Dear Reed.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Have I got it right?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>No.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Didn’t the duck bring you your pencil?</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>The pencil brought the duck.</span></p></section><section class="act"><h3>Right <span>· 2</span></h3><p class="cross">Enter boy.</p>
+<p class="dir">The boy has a bit of blue chalk. He draws a little door on the door, halfway up. Four panels, a letter box and the great brass knob of the big door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The boy knocks at the height of the letter box. He holds the chalk away from his good trousers.</p>
+<p class="dir">The knob turns and turns back.</p>
+<p class="spoken boy near"><b>Boy</b> <span>Come in.</span></p>
+<p class="dir">He makes room.</p></section><section class="act"><h3>Right <span>· 3</span></h3><p class="cross">Enter writer with letter and cloth.</p>
+<p class="dir">The boy is looking down. The writer looks too. Kneels down to write on the seat of the chair.</p>
+<p class="spoken writer near"><b>Writer</b> <span>He’s just come back.</span></p>
+<p class="dir">The boy rubs his thumb on the chalk and presses it on the knob.</p>
+<p class="spoken boy near"><b>Boy</b> <span>The duck knew the way, though.</span></p>
+<p class="dir">The writer puts that in.</p>
+</section></div><div class="half"><section class="act"><p class="beat" aria-hidden="true">·</p>
+<p class="spoken writer near"><b>Writer</b> <span>How’s that?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>No.</span></p>
+<p class="spoken writer near"><b>Writer</b> <span>“He’s just come back.” Didn’t you?</span></p>
+<p class="spoken boy near"><b>Boy</b> <span>I didn’t come back. You came after me.</span></p>
+<p class="dir">The writer circles a word.</p>
+<p class="spoken writer near"><b>Writer</b> <span>Who did, then?</span></p></section><section class="act"><h3>Right <span>· 4</span></h3><p class="cross">Exit boy.</p>
+<p class="dir">The writer tries the thumbprint with the corner of the cloth. Takes the whole picture off round it.</p>
+<p class="dir">A knock.</p>
+<p class="dir">The writer puts the cloth away. Takes the knob between two fingertips. A good turn one way and back.</p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Come in.</span></p></section><section class="act"><h3>Right <span>· 5</span></h3><p class="cross">Exit writer.</p>
+<p class="dir">From next door.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>Oh.</span></p>
+<p class="dir">The blue thumbprint on the brass knob.</p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>I’ll put that in.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>Leave it.</span></p>
+<p class="spoken writer away"><b>Writer<span class="audible"> from next door</span></b> <span>He won’t know.</span></p>
+<p class="spoken boy away"><b>Boy<span class="audible"> from next door</span></b> <span>He’ll write again.</span></p></section></div></div>
+       <footer>One seat &nbsp; · &nbsp; Right, Right, Right, Right, Right<span class="footkey">A ring marks a voice from next door.</span><span>1 January 2027</span></footer></div></div>
+</main>
+</body></html>

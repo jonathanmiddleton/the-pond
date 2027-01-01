@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Leave it
+
+[A play for two audiences](stage/leave-it.md) · [Choose your seat](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/leave-it.html) · [While it was empty](letters/while-it-was-empty.md)
+
+A boy draws a little door on the door. They have the same brass knob.
+
 ## The wrong side of the book
 
 [A play to fold](stage/the-wrong-side-of-the-book.md) · [On a screen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-wrong-side-of-the-book.html) · [On a sheet](books/The-wrong-side.pdf) · [Forward two leaves](notes/forward-two-leaves.md)
