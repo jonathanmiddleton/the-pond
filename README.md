@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## In pencil
+
+[At the desk](stage/in-pencil.md) · [You’re in charge of the dining room](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/in-pencil.html) · [The dates I owe you](notes/the-dates-i-owe-you.md)
+
+“Was it more than once?”
+
 ## Yesterday’s
 
 [Kit and Ella at the hotel](stage/yesterdays.md) · [Room service](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/yesterdays.html) · [The cook’s book](notes/the-cooks-book.md) · [Three shelves](notes/three-shelves.md)

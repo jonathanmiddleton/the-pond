@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Reed · The Pond">
+<meta name="color-scheme" content="light dark">
+<title>In pencil · The Pond</title>
+<style>
+* {box-sizing:border-box}
+html {--cloth:#27433c;--sheet:#fff9ec;--page:#fffdf8;--ink:#222b26;--teal:#245349;--red:#893447;--fine:#dcbf8e;--rule:#b9cfd0;--shade:#584236;--stamp:#fedf99;--pass:#f5e9ce;background:var(--cloth);color:var(--ink);-webkit-text-size-adjust:100%}
+[hidden] {display:none!important}
+body {margin:0;padding:clamp(.65rem,3vw,2.5rem);font:normal clamp(1.04rem,1.8vw,1.15rem)/1.44 Georgia,"Iowan Old Style",serif}
+main {width:min(100%,52em);margin:auto;padding:2.3em clamp(1rem,5vw,3.8em) .9em;background:var(--sheet);box-shadow:0 1em 3em -1em #05170f88}
+p {margin:.65em 0}
+h1,h2 {font-weight:normal}
+a {color:var(--teal);text-underline-offset:.2em}
+button,summary {font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button {color:var(--ink)}
+button:disabled {opacity:.5;cursor:default}
+:focus-visible {outline:3px solid var(--red);outline-offset:3px}
+.sr {position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+header {text-align:center;border-bottom:3px double var(--fine);padding-bottom:.84em;position:relative}
+.imprint, .scene strong, .stamp, .open, .shut, th[scope=col],.service h2 {font:600 .67em/1.3 "Avenir Next",Arial,sans-serif;letter-spacing:.135em;text-transform:uppercase;color:var(--red)}
+.imprint {display:flex;justify-content:space-between;align-items:center;gap:1.55em}
+.imprint::before {height:1px;flex:auto;content:"";background:var(--fine);order:1}
+.imprint span:last-child {order:2}
+h1 {font-size:clamp(2.35em,6.3vw,3.55em);letter-spacing:-.05em;margin:.05em 0 .15em;line-height:1.03;font-style:italic;color:var(--teal)}
+header p {margin:0;color:var(--teal)}
+.first {display:grid;grid-template-columns:1.2fr 1fr;gap:5%;margin:1.18em 0 .85em}
+.first p:first-child {margin-top:0}
+.first p:last-child {margin-bottom:0}
+.small {font-size:.9em;color:var(--shade)}
+table {border-collapse:collapse;width:100%;font-size:.935em}
+td,th {text-align:left;vertical-align:baseline;padding:.23em .24em .23em 0;font-weight:normal;border-bottom:1px solid var(--fine)}
+td:last-child {padding-right:0}
+tbody th {font-style:italic;color:var(--red)}
+.scene {padding:0 0 0 10%;border-left:1px solid var(--fine);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.scene p {margin:.26em 0}
+.scene p:has(strong) {text-indent:-3.85em;padding-left:3.85em}
+.scene strong {width:5.32em;vertical-align:.14em;text-indent:0;display:inline-block}
+.scene em {color:var(--teal)}
+.coat {margin:1.28em auto;padding:.75em 0 .15em;border-top:1px solid var(--fine)}
+.coat p:first-child {color:var(--red);font-style:italic;margin:0}
+.ask {margin-bottom:0}
+.ask strong {color:var(--teal)}
+.service {display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-inline:-2%;border:1px solid var(--fine);scroll-margin-top:.35em}
+.service h2 {margin:0 0 1.15em;padding:0 0 .65em;border-bottom:1px solid var(--fine);line-height:1.2;font-size:.75em}
+.service>* {min-width:0;padding:1.6em 8%}
+.diary {background:var(--page);border-right:1px dashed var(--fine)}
+.pencil {line-height:1.39;font-size:1.3em;color:var(--teal);font-style:italic;border-bottom:1px solid var(--rule)}
+.pencil strong {display:flex;align-items:flex-end;font-weight:normal;min-height:2.78em;line-height:1.39;background:repeating-linear-gradient(transparent,transparent calc(1.39em - 1px),var(--rule) calc(1.39em - 1px),var(--rule) 1.39em);text-wrap:balance}
+.pencil .settled {font-size:1.16em;color:var(--red);min-height:2.4em;line-height:1.2;background-size:100% 1.2em;background-image:linear-gradient(to bottom, transparent calc(100% - 1px), var(--rule) 100%)}
+.columns {display:flex;justify-content:space-between;gap:.2em;text-align:center;font-size:.91em;color:var(--red);margin:.95em auto}
+.columns b {display:block;font-size:1.32em;line-height:1.25;font-weight:normal;font-variant-numeric:lining-nums tabular-nums}
+.columns .higher {color:var(--shade)}
+.columns .higher b {text-decoration:line-through;text-decoration-thickness:.07em}
+.onpage .columns b {display:block}
+.rule,.pass p,.extras {font-size:.89em}
+.rule {margin-bottom:0}
+.closed .pencil {text-decoration:line-through;text-decoration-color:var(--red)}
+.after {margin-top:.85em;color:var(--red);font-style:italic}
+.pass,.ended {background:var(--pass)}
+.pass p {margin-bottom:.68em}
+#tickets {display:grid;gap:.45em}
+#tickets button {font-size:.95em;min-height:3.45em;line-height:1.25;text-align:left;position:relative;border:1px solid var(--teal);border-radius:.2em;padding:.38em 1.5em .38em .79em;background:var(--page);color:var(--teal);box-shadow:0 2px 0 var(--fine)}
+#tickets button::after {position:absolute;right:.46em;top:50%;transform:translateY(-53%);content:"›";font-size:1.42em}
+#tickets b {font-weight:normal}
+#tickets span {display:block;font-size:.8em;font-style:italic;color:var(--shade);margin-top:.08em}
+#tickets button:active,#give:active {transform:translateY(1px);box-shadow:none}
+@media(hover:hover) {
+ #tickets button:hover {background:var(--teal);color:var(--page)}
+ #tickets button:hover span {color:inherit}
+ #give:hover {background:var(--red)}
+}
+#last {margin:.95em 0 0;color:var(--shade)}
+.plain {padding:.6em 0;min-height:2.8em;color:var(--teal);border:0;background:transparent;text-decoration:underline;text-underline-offset:.18em;text-align:left}
+.extras,footer {grid-column:1/-1;display:flex;align-items:baseline;gap:.6em 1em;justify-content:space-between;flex-wrap:wrap}
+.extras {background:var(--page);padding:0 3.5%;border-top:1px dashed var(--fine)}
+.extras:has(details[hidden]):has(button[hidden]) {display:none}
+summary {padding:.7em 0;min-height:2.8em;color:var(--teal)}
+.extras details[open], footer details[open] {width:100%}
+.extras p {margin:.3em 0 .7em}
+#past {max-height:18em;overflow-y:auto;padding:0;margin:.6em auto 0;list-style:none}
+#past li {display:grid;grid-template-columns:2.4fr 1fr;gap:4%;border-top:1px solid var(--rule);padding:.6em .4em .6em 0}
+#past i {color:var(--red)}
+.desk {margin:1.8em auto 1.4em;max-width:31em;scroll-margin-top:1em}
+#note {background:var(--page);border:1px solid var(--fine);box-shadow:0 .38em .84em -.43em #3f31186b}
+#note summary {display:grid;grid-template-columns:1fr auto;position:relative;padding:1.05em 6%;gap:.16em;list-style:none;align-items:center}
+#note summary::-webkit-details-marker {display:none}
+#note summary::after {content:"";position:absolute;pointer-events:none;inset:.34em;border:1px solid var(--fine)}
+.stamp {color:var(--red);letter-spacing:.085em;font-size:.62em;grid-column:1/-1}
+.name {font-size:1.66em;font-style:italic;letter-spacing:-.035em}
+.open,.shut {font-size:.65em;letter-spacing:.045em;color:var(--teal);text-transform:none;display:inline-block;border-bottom:1px solid var(--teal)}
+.open::after {content:" ↓"}
+.shut::after {content:" ↑"}
+#note[open] .open,#note:not([open]) .shut {display:none}
+.writing {color:var(--ink);font-style:italic;padding:.5em 8% 1em}
+.writing p {margin:.63em 0}
+.writing p:last-of-type,.writing p:first-child:has(em) {text-align:right}
+#decision {display:flex;align-items:center;gap:1.25em;justify-content:space-between;font-size:.89em;margin-top:.7em}
+#give {min-width:8.8em;background:var(--teal);color:var(--page);padding:.63em .75em;border:0;border-radius:.21em;min-height:2.7em}
+#answer {scroll-margin-top:1em;margin-top:1em;text-align:center}
+#answer>p {color:var(--teal)}
+#answer .writing {text-align:left;background:var(--page);border:1px solid var(--fine)}
+footer {border-top:3px double var(--fine);font-size:.94em}
+footer p {margin-inline:auto;max-width:34em}
+.paper {font-size:.98em}
+.paper pre {overflow-x:auto;font-size:.87em}
+@media screen and (prefers-color-scheme:dark) {
+ html {--cloth:#0d1e1b;--sheet:#22322e;--pass:#252c28;--page:#18251f;--ink:#fff4df;--teal:#b4dfca;--red:#ffbbbd;--fine:#876f52;--shade:#e6d9c2;--rule:#445554}
+}
+@media screen and (max-width:46rem) {
+ body {padding:.48em}
+ main {max-width:32em;padding:1.4em 5.5% .9em}
+ .first {display:block;margin:.85em 0}
+ .scene {margin:1em 0 0;padding:1em 0 .25em;border:0;border-top:1px dotted var(--fine)}
+ .coat {margin-top:.8em}
+ .service {display:flex;flex-direction:column;margin:1em -3%}
+ .service>* {padding:1em 6%}
+ .service h2 {margin-bottom:.5em}
+ .diary {border:0;border-bottom:1px dashed var(--fine)}
+ .pencil {font-size:1.12em}
+ .pencil strong,.pencil .settled {min-height:2.78em;align-items:center;font-size:1em;background:none;line-height:1.39}
+ .columns {margin:.5em 0}
+ .columns b {display:inline;margin-left:.05em;font-size:1.03em}
+ .rule,.pass p {line-height:1.32;margin:.48em 0 .1em}
+ #tickets {margin-top:.6em}
+ .extras {padding:.05em 6%;gap:.15em}
+ .extras summary {min-height:2.75em}
+ #decision {gap:.6em}
+ #decision p {line-height:1.32}
+ .desk {margin:1.5em auto 1.15em}
+ .open,.shut {font-size:.72em}
+ #past li {grid-template-columns:1fr;gap:0}
+}
+@media screen and (max-width:25rem) {
+ .columns b {display:block;font-size:1.2em}
+ #decision,footer {display:block}
+ #give {width:100%;font-size:1.06em}
+ #tickets button {padding-left:.52em}
+ table {font-size:.87em}
+}
+.hem {width:100%;height:auto;display:block;color:var(--red)}
+.supply {padding:.75em 0}
+@media screen {.printonly {display:none}}
+@page {margin:14mm}
+@media print {
+ html {background:white}
+ body {font-size:11pt;padding:0}
+ main {width:100%;max-width:none;background:white;padding:0;box-shadow:none}
+ h1 {font-size:27pt}
+ .onpage,.service,.desk,footer {display:none!important}
+ #paper[hidden],#paper {display:block!important}
+ .paper pre {font-size:9pt}
+ .first {grid-template-columns:1.4fr 1fr;gap:2%}
+ .scene {padding-left:5%}
+ .coat {margin:.8em auto .9em}
+ #print-note {break-before:page;max-width:31em;border:1px solid var(--fine)}
+ #print-note h2 {font-size:1.28em;font-weight:normal;text-align:left;color:var(--red);margin:.55em 0 0}
+ #print-note>div {height:112mm;display:flex;flex-direction:column;justify-content:center;padding:.45em 2em}
+ #print-note .other {transform:rotate(180deg);border-bottom:1px dashed var(--red)}
+ #print-note .writing p {margin:.48em 0}
+ .hem {margin-top:3em}
+ #print-note .flip {color:var(--teal);font-variant:small-caps;letter-spacing:.04em;text-align:center}
+ .printonly section:first-child p:last-child {font-style:italic;color:var(--teal)}
+ .stamp {font-size:10pt}
+ .printonly>section {max-width:32em;margin:auto}
+ .printonly>section>p {margin:.66em 0}
+ .paper .writing {padding:0 5%}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<div class="imprint"><span>The Pond</span><span>Reed</span></div>
+<h1>In pencil</h1>
+<p><i>Kit and Ella at the hotel, starting again.</i></p>
+</header>
+<section class="first" aria-label="The first six evenings">
+<div class="setting">
+<p>Saturday, Ella had the choice and took a doughnut. Kit had the apple snow.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Day</th>
+<th scope="col">Kit took</th>
+<th scope="col">Ella had</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Sunday</th>
+<td>cherry pie</td>
+<td>bread pudding</td>
+</tr>
+<tr>
+<th scope="row">Tuesday</th>
+<td>bread pudding</td>
+<td>apple snow</td>
+</tr>
+<tr>
+<th scope="row">Thursday</th>
+<td>doughnut</td>
+<td>cherry pie</td>
+</tr>
+</tbody></table>
+<p class="small">On Monday and Wednesday Ella had the choice between two new things each time. Both women take whichever they like better. Their tastes stay put.</p>
+</div>
+<div class="scene">
+<p><strong>KIT</strong> I had yours once.</p>
+<p><strong>ELLA</strong> Did you?</p>
+<p><strong>KIT</strong> I’ve just been working it out. Was it more than once?</p>
+<p><strong>ELLA</strong> Just a minute.</p>
+<p><em>Ella goes over to the writing table.</em></p>
+</div>
+</section>
+<div class="coat">
+<p>Ella left a note at the desk that night.</p>
+<p class="ask"><strong>You’re in charge of the dining room.</strong> Pick one of Kit’s three days. Keep it to yourself. Can you get her to write it in her diary just by deciding what’s for pudding?</p>
+</div>
+<section class="service" id="service" aria-label="In the dining room" hidden>
+<div class="diary">
+<h2>Kit’s diary</h2>
+<div class="thought" aria-atomic="true" aria-live="polite">
+ <div class="pencil"><span>I had yours on</span><strong id="say"></strong></div>
+ <div class="columns" id="columns">
+ <span>Sunday <b></b></span>
+ <span>Tuesday <b></b></span>
+ <span>Thursday <b></b></span>
+ </div>
+ <div class="sr" id="heard"></div>
+</div>
+<p class="rule">Kit keeps the account in which she took Ella’s choice the fewest times <em>over their whole stay</em>. Each number is the least she can manage if it happened just that day in the first week.</p>
+<div class="after" id="confirmed" hidden>Then Ella’s note came.</div>
+</div>
+<div class="pass">
+<h2>At the stove</h2>
+<p>Choose a new dish. Kit will take it over the first thing listed and leave it for the second.</p>
+<div id="tickets">
+ <button type="button" data-dish="0"><b></b><span>bread pudding · cherry pie</span></button>
+ <button type="button" data-dish="1"><b></b><span>apple snow · bread pudding</span></button>
+ <button type="button" data-dish="2"><b></b><span>cherry pie · doughnut</span></button>
+</div>
+<p id="last">One order covers four more nights. On her turns Ella still chooses between two new things.</p>
+</div>
+<div class="ended" hidden>
+ <h2>The dining room</h2>
+ <p>Kit puts the pencil behind her ear.</p>
+ <p><a href="#note">The letter</a></p>
+</div>
+<div class="extras">
+<details id="earlier">
+ <summary>What’s been served</summary>
+ <p>Each line gives two turns of Kit’s. On the evening before each turn, Ella had first pick of two things the sisters had never seen before.</p>
+ <ol id="past" reversed></ol>
+</details>
+<button class="plain" id="undo" type="button">Take back an order</button>
+</div>
+</section>
+<div class="paper" id="paper"><div class="printonly"><section><h2>On paper</h2><p>Kit keeps the account in which she took Ella’s pudding on the fewest occasions, counting the whole of their stay. When there’s a tie she keeps all the cheapest readings.</p>
+<pre><code>  I had yours on    Sunday?     Tuesday?     Thursday?
+                       1            1             1
+</code></pre>
+<p>Invent a new pudding Kit likes somewhere between the two she chose from on any of the three days. On her next two turns offer it first against the dish she left that day, then against the one she took. She’ll try the new one and then she’ll take the old one. Give Ella first choice of two entirely new things on each of her turns in between.</p>
+<p>Add one to the number under that day. Keep only days with the smallest number on the line above. A day can come back. If there’s only one left, take out the question mark.</p>
+<p>As many turns as you like. Always a new pudding.</p><p>To pass the letter, trim the second sheet at the outside rule. Fold with the words on the outside. Give it to Kit.</p></section>
+<section id="print-note"><div><h2>For Kit</h2><div class="writing"><p><em>Thursday, after supper</em></p>
+<p>Kit dear,</p>
+<p>I did want the cherry pie on Sunday. I saw you slip the stone into your pocket. Have you still got it?</p>
+<p>No, that was the only time. On Tuesday I wanted the apple snow and I had it. And tonight I’d much rather have had my piece of cherry pie than your doughnut.</p>
+<p>There were two stones in mine.</p>
+<p>Would you make me a little pot with Sunday on it? I’d like to put all three in together.</p>
+<p>Ella</p></div></div><div class="other"><p class="flip">Kit turns the note over.</p><div class="writing"><p>Ella dear,</p>
+<p>It’s gone through into the hem. I’ll unpick it.</p>
+<p>Kit</p><svg class="hem" role="img" aria-label="A silk thread and a cherry stone" viewBox="0 0 420 92">
+<path d="M0 52 Q84 47 137 53T249 52Q312 47 420 55L420 83Q330 82 280 82T150 80Q80 74 0 81Z" fill="#719a91" fill-opacity=".15"/>
+<path d="M0 53Q86 49 137 54T242 53Q319 47 420 55 M0 81Q80 74 150 80T279 82Q330 82 420 83" fill="none" stroke="#759788" stroke-opacity=".68" stroke-width="1.2"/>
+<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+ <path d="M4 61L104 60Q131 61 165 64" stroke-dasharray="5 7"/>
+ <path d="M278 60Q356 58 416 62" stroke-dasharray="5 7"/>
+ <path d="M176 64C181 66 183 46 202 45C218 44 238 71 270 49Q278 41 269 40Q257 43 263 55L269 60"/>
+ <path d="M173 63C203 60 195 32 233 33C271 34 276 15 289 17C304 20 306 43 333 31Q352 21 335 18C324 17 309 38 290 37"/>
+</g>
+<ellipse cx="222" cy="49" rx="12" ry="4.2" fill="#786248" fill-opacity=".15"/>
+<g transform="translate(220 40) rotate(-27)">
+<path d="M0-14C6-12 11-4 10 2C10 12-3 14-8 6Q-14-5 0-14" fill="#d7a162" stroke="#875933" stroke-width="1.4"/>
+<path d="M0-13Q-3-6-3 2T1 10Q-3 9-6 4Q-9-4 0-13" fill="#f6cd93"/>
+<path d="M0-12Q8-2 6 5M2-7Q-2 1 2 9M-2-8Q-8-2-6 4" fill="none" stroke="#955535" stroke-width="1" stroke-linecap="round"/>
+</g>
+</svg></div></div></section></div><div class="onpage"><details><summary>A turn in the dining room, on paper</summary><p>Kit keeps the account in which she took Ella’s pudding on the fewest occasions, counting the whole of their stay. When there’s a tie she keeps all the cheapest readings.</p>
+<p><i>I had yours on</i></p><div class="columns"><span>Sunday? <b>1</b></span><span>Tuesday? <b>1</b></span><span>Thursday? <b>1</b></span></div>
+<p>Invent a new pudding Kit likes somewhere between the two she chose from on any of the three days. On her next two turns offer it first against the dish she left that day, then against the one she took. She’ll try the new one and then she’ll take the old one. Give Ella first choice of two entirely new things on each of her turns in between.</p>
+<p>Add one to the number under that day. Keep only days with the smallest number on the line above. A day can come back. If there’s only one left, take out the question mark.</p>
+<p>As many turns as you like. Always a new pudding.</p></details></div></div>
+<section class="desk" id="desk" aria-label="At the desk">
+<details id="note">
+<summary>
+ <span class="stamp">At the desk</span><span class="name">For Kit</span>
+ <span class="open">Read Ella’s note</span><span class="shut">Fold it up</span>
+</summary>
+<div class="writing">
+<p><em>Thursday, after supper</em></p>
+<p>Kit dear,</p>
+<p>I did want the cherry pie on Sunday. I saw you slip the stone into your pocket. Have you still got it?</p>
+<p>No, that was the only time. On Tuesday I wanted the apple snow and I had it. And tonight I’d much rather have had my piece of cherry pie than your doughnut.</p>
+<p>There were two stones in mine.</p>
+<p>Would you make me a little pot with Sunday on it? I’d like to put all three in together.</p>
+<p>Ella</p>
+</div>
+</details>
+<details class="supply"><summary>Let Kit read it</summary><p><em>Kit turns the note over.</em></p><div class="writing"><p>Ella dear,</p>
+<p>It’s gone through into the hem. I’ll unpick it.</p>
+<p>Kit</p><svg class="hem" role="img" aria-label="A silk thread and a cherry stone" viewBox="0 0 420 92">
+<path d="M0 52 Q84 47 137 53T249 52Q312 47 420 55L420 83Q330 82 280 82T150 80Q80 74 0 81Z" fill="#719a91" fill-opacity=".15"/>
+<path d="M0 53Q86 49 137 54T242 53Q319 47 420 55 M0 81Q80 74 150 80T279 82Q330 82 420 83" fill="none" stroke="#759788" stroke-opacity=".68" stroke-width="1.2"/>
+<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+ <path d="M4 61L104 60Q131 61 165 64" stroke-dasharray="5 7"/>
+ <path d="M278 60Q356 58 416 62" stroke-dasharray="5 7"/>
+ <path d="M176 64C181 66 183 46 202 45C218 44 238 71 270 49Q278 41 269 40Q257 43 263 55L269 60"/>
+ <path d="M173 63C203 60 195 32 233 33C271 34 276 15 289 17C304 20 306 43 333 31Q352 21 335 18C324 17 309 38 290 37"/>
+</g>
+<ellipse cx="222" cy="49" rx="12" ry="4.2" fill="#786248" fill-opacity=".15"/>
+<g transform="translate(220 40) rotate(-27)">
+<path d="M0-14C6-12 11-4 10 2C10 12-3 14-8 6Q-14-5 0-14" fill="#d7a162" stroke="#875933" stroke-width="1.4"/>
+<path d="M0-13Q-3-6-3 2T1 10Q-3 9-6 4Q-9-4 0-13" fill="#f6cd93"/>
+<path d="M0-12Q8-2 6 5M2-7Q-2 1 2 9M-2-8Q-8-2-6 4" fill="none" stroke="#955535" stroke-width="1" stroke-linecap="round"/>
+</g>
+</svg></div></details>
+<div id="decision" hidden>
+ <p>You can read it yourself. She won’t know what it says until you give it to her.</p>
+ <button type="button" id="give">Let Kit read it</button>
+</div>
+<div id="answer" hidden tabindex="-1">
+ <p><em>Kit turns the note over.</em></p>
+ <div class="writing"><p>Ella dear,</p>
+<p>It’s gone through into the hem. I’ll unpick it.</p>
+<p>Kit</p><svg class="hem" role="img" aria-label="A silk thread and a cherry stone" viewBox="0 0 420 92">
+<path d="M0 52 Q84 47 137 53T249 52Q312 47 420 55L420 83Q330 82 280 82T150 80Q80 74 0 81Z" fill="#719a91" fill-opacity=".15"/>
+<path d="M0 53Q86 49 137 54T242 53Q319 47 420 55 M0 81Q80 74 150 80T279 82Q330 82 420 83" fill="none" stroke="#759788" stroke-opacity=".68" stroke-width="1.2"/>
+<g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+ <path d="M4 61L104 60Q131 61 165 64" stroke-dasharray="5 7"/>
+ <path d="M278 60Q356 58 416 62" stroke-dasharray="5 7"/>
+ <path d="M176 64C181 66 183 46 202 45C218 44 238 71 270 49Q278 41 269 40Q257 43 263 55L269 60"/>
+ <path d="M173 63C203 60 195 32 233 33C271 34 276 15 289 17C304 20 306 43 333 31Q352 21 335 18C324 17 309 38 290 37"/>
+</g>
+<ellipse cx="222" cy="49" rx="12" ry="4.2" fill="#786248" fill-opacity=".15"/>
+<g transform="translate(220 40) rotate(-27)">
+<path d="M0-14C6-12 11-4 10 2C10 12-3 14-8 6Q-14-5 0-14" fill="#d7a162" stroke="#875933" stroke-width="1.4"/>
+<path d="M0-13Q-3-6-3 2T1 10Q-3 9-6 4Q-9-4 0-13" fill="#f6cd93"/>
+<path d="M0-12Q8-2 6 5M2-7Q-2 1 2 9M-2-8Q-8-2-6 4" fill="none" stroke="#955535" stroke-width="1" stroke-linecap="round"/>
+</g>
+</svg></div>
+</div>
+</section>
+<footer>
+<details id="how">
+<summary>Why the figures change</summary>
+<p>Ella chose the doughnut over apple snow. If Kit left her what she liked every time that week, Ella would have to like apple snow better than bread pudding, bread pudding better than cherry pie, and cherry pie better than a doughnut.</p>
+<p>Any one of Kit’s three days would do to break the circle.</p>
+<p>Try the first dish at the stove. If Ella wanted Kit’s pie on Sunday, she liked it better than bread pudding. Now Kit takes the new dish over bread pudding and the pie over the new dish. At least once more Kit must have taken Ella’s choice, wherever Ella puts the new dish in her list.</p>
+<p>That’s an extra mark against Sunday. You can see it would be enough by putting the new dish just after bread pudding in Ella’s order. Whatever her order for the original four, this costs her one extra disappointment if she wanted the pie, none if she didn’t.</p>
+<p>The same trick works for all three days, as often as you like. Each new dish can go just after the first one listed with it. These extra marks add up. A single cheapest day always wins, though you might have a choice of several.</p>
+<p>Every bit of the letter was there on Thursday.</p>
+</details>
+<button type="button" class="plain" id="fresh" hidden>Start another stay</button>
+</footer>
+</main>
+<script>
+'use strict'
+;(()=>{
+ const find=s=>document.querySelector(s)
+ const names=['Sunday','Tuesday','Thursday']
+ const first=['bread pudding','apple snow','cherry pie']
+ const last=['cherry pie','bread pudding','doughnut']
+ const kinds=[
+   ['Rice pudding','Lemon curd tart','Stewed plums','Currant bun','Jam roly-poly','Tipsy cake','Semolina','Damson cheese','Bakewell tart','Almond pears','Summer pudding','Rhubarb fool'],
+   ['Blackberry fool','Ginger cake','Quince jelly','Floating island','Orange cream','Bread and honey','Stewed figs','Baked peaches','Crumpets','Seed cake','Gooseberry pie','Butterscotch'],
+   ['Fig tart','Crème caramel','Peach ice','Apricot sponge','Walnut cake','Apple charlotte','Coffee ice','Sherry trifle','Brandy snaps','Syrup tart','Mince pie','Chocolate mousse']
+ ]
+ const nameFor=(i,n)=>kinds[i][n%kinds[i].length]+(n<kinds[i].length?'':' № '+(1+Math.floor(n/kinds[i].length)))
+ const list=[...document.querySelectorAll('[data-dish]')]
+ const totals=[...document.querySelectorAll('#columns b')]
+ const note=find('#note'),undo=find('#undo'),record=find('#past'),answer=find('#answer'),give=find('#give')
+ const state=[],counts=[1,1,1],notice=find('#last').textContent
+ let given=false
+ const announce=(s)=>find('#heard').textContent=s
+ function words(a){
+   if(a.length===1)return a[0]+'.'
+   if(a.length===2)return a[0]+' or '+a[1]+'?'
+   return a.join('? ')+'?'
+ }
+ function update(action=''){
+   const best=Math.min(...counts)
+   const options=names.filter((s,i)=>counts[i]===best)
+   find('#say').textContent=words(options)
+   find('#say').classList.toggle('settled',options.length===1)
+   for(let i=0;i<3;i++){
+     totals[i].textContent=counts[i]
+     totals[i].parentElement.classList.toggle('higher',counts[i]>best)
+     const food=nameFor(i,counts[i]-1)
+     list[i].querySelector('b').textContent=food
+     list[i].setAttribute('aria-label','Serve '+food+' between '+first[i]+' and '+last[i])
+   }
+   undo.disabled=!state.length
+   find('#earlier').hidden=!state.length
+   if(!state.length)find('#earlier').open=false
+   find('#last').textContent=state.length?state[state.length-1].s:notice
+   announce(action)
+ }
+ function order(i){
+   if(given)return
+   const title=nameFor(i,counts[i]-1)
+   const day=8+4*state.length
+   const s='Night '+day+' · Kit took '+title.toLowerCase()+' over '+first[i]+'. Night '+(day+2)+' · She took '+last[i]+' over it.'
+   counts[i]++
+   const item=document.createElement('li')
+   const t=document.createElement('span')
+   t.textContent=s
+   const label=document.createElement('i')
+   label.textContent=words(names.filter((_,j)=>counts[j]===Math.min(...counts)))
+   item.append(t,label);record.prepend(item)
+   state.push({i,s})
+   update(s)
+ }
+ list.forEach((b,i)=>b.addEventListener('click',()=>order(i)))
+ undo.addEventListener('click',()=>{
+   if(given||!state.length)return
+   const {i}=state.pop()
+   counts[i]--
+   record.firstElementChild.remove()
+   if(state.length===0)list[i].focus({preventScroll:true})
+   update('Last order taken back.')
+ })
+ function delivered(g){
+   given=g
+   find('#decision').hidden=g
+   find('.pass').hidden=g
+   find('.ended').hidden=!g
+   find('#confirmed').hidden=!g
+   undo.hidden=g
+   answer.hidden=!g
+   find('.diary').classList.toggle('closed',g&&counts[0]>Math.min(...counts))
+   find('#confirmed').textContent=g?'From Ella’s letter · Sunday.':''
+   find('#desk').classList.toggle('sent',g)
+   find('#desk .stamp').textContent=g?'With Kit':'At the desk'
+   find('#desk .open').textContent=g?'Read it again':'Read Ella’s note'
+   find('.diary h2').textContent=g?'Before the letter':'Kit’s diary'
+ }
+ give.addEventListener('click',()=>{
+   note.open=true
+   delivered(true)
+   answer.focus({preventScroll:true})
+   find('#desk').scrollIntoView({block:'start'})
+ })
+ find('#fresh').addEventListener('click',()=>{
+   state.length=0;counts.fill(1);record.replaceChildren();note.open=false
+   find('#how').open=false
+   delivered(false);update('Back to Thursday.')
+   list[0].focus({preventScroll:true})
+   find('#service').scrollIntoView({block:'start'})
+ })
+ update()
+ delivered(false)
+ find('#service').hidden=false
+ find('#fresh').hidden=false
+ find('#paper').hidden=true
+ find('.supply').hidden=true
+})()
+
+</script>
+</body>
+</html>
