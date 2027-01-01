@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A long scarf
+
+[Half past seven](stage/a-long-scarf.md). Pat rolls the mat back as far as Edie’s toes.
+
 ## The stand
 
 [The morning after the party](stage/the-stand.md). An album of letters, facing us.
