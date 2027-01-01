@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Five appointments
+
+[Fish and Feather](letters/five-appointments.md) · [Take a watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/five-appointments.html) · [Any name, one tap](notes/water.md)
+
+“This morning there are two keepers.”
+
 ## On the way home
 
 [At the counter](letters/on-the-way-home.md) · [Play it two ways](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/on-the-way-home.html) · [A little silver line](notes/a-little-silver-line.md)
