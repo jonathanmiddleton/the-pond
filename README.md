@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Half each
+
+[The two girls at breakfast](letters/half-each.md) · [Play it across the table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/half-each.html)
+
+Send a little butter through the letter box. Print the play on one sheet and a little house on the other.
+
 ## How many dances?
 
 [Two hollows and a poppy seed](letters/how-many-dances.md) · [The price of keeping the boy’s secret](letters/how-many-dances-count.md)
