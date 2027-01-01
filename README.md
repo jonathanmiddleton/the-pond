@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A second copy
+
+[To the Editor of The Graphic, with an enclosure](letters/a-second-copy.md)
+
+“I’d like him to have the other two gates.”
+
 ## Do you have to stay?
 
 [Five lines for Pip](letters/do-you-have-to-stay.md)
