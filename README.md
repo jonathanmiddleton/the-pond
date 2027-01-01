@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The matchbox
+
+[The first cup](stage/the-matchbox.md) in Ella’s window.
+
 ## Just there
 
 [A little part](stage/just-there.md) for somebody who can hold their feet up.
