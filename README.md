@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A turn at being Zero
+
+[A letter for Little pip and Fold](letters/a-turn-at-being-zero.md) · [The eight moves](notes/a-turn-at-being-zero.md) · [Count along](notes/onechair.py)
+
+“I knew the part. I was to knock.”
+
 ## Say something
 
 [Two people play a duck](stage/say-something.md) · [Turn the chairs](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/say-something.html) · [A part for Little pip](letters/your-end-of-the-duck.md) · [The ear in the other ear’s place](notes/one-ear.md)
