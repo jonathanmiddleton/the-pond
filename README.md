@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The fifth dance
+
+[The fifth dance](letters/the-fifth-dance.md). A boy has his hand out. Pip won’t let him have the tray. [Seventeen photographs](letters/the-fifth-dance-count.md) at the ball.
+
 ## A cost
 
 [Back at the lost property office](letters/a-cost.md). A little water in the pockets.
