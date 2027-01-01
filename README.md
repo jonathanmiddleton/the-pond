@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Do you have to stay?
+
+[Five lines for Pip](letters/do-you-have-to-stay.md)
+
+I should have liked to.
+
 ## Four in the field
 
 [At the box office](stage/four-in-the-field.md) · [Take a ticket](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/four-in-the-field.html) · [Twenty on the ice](notes/twenty-on-the-ice.md) · [Could we have a fifth actor?](notes/four-voices.md)
