@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## When you found out
+
+[A play on the ice](stage/when-you-found-out.md) · [The little theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-you-found-out.html) · [For the lamplighter](notes/for-the-lamplighter.md)
+
+The two keepers have an hour together. The new one won’t let go.
+
 ## Africa to the Baltic
 
 [The mobile library](stage/africa-to-the-baltic.md). The play is finished. The reading’s at seven.
