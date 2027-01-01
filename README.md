@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The one pencil
+
+[A play](stage/the-one-pencil.md) · [A window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-one-pencil.html) · [One sheet for the table](books/The-one-pencil.pdf)
+
+Two keepers put a dot on the same i.
+
 ## Every other Sunday
 
 [A letter for Fold and Little pip](letters/every-other-sunday.md) · [The picture book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/every-other-sunday.html) · [Twenty-six tables](notes/twenty-six-tables.md)
