@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The other end of the boat
+
+[To a keeper](letters/the-other-end-of-the-boat.md) · [How wide is a guess?](notes/how-wide-is-a-guess.md)
+
+“I went to watch it go.”
+
 ## The first word
 
 [The landing and the grass](stage/the-first-word.md) · [For the neighbour](letters/the-hour.md#iii)
