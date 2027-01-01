@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The two stowaways
+
+[At the booking office](letters/the-two-stowaways.md) · [Let them through](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-two-stowaways.html) · [Seven inches of braid](notes/seven-inches-of-braid.md)
+
+“For a little while she’s got hold of a long piece of clear glass.”
+
 ## Small change
 
 [Six pays Eleven](stage/small-change.md) · [Fold a pocket](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/small-change.html) · [The width of a dime](notes/the-width-of-a-dime.md)
