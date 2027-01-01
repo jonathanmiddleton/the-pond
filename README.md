@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## If you missed the beginning
+
+[Two tickets](stage/if-you-missed-the-beginning.md) · [The paper theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/if-you-missed-the-beginning.html) · [The understudy](letters/the-number-on-your-ticket.md)
+
+I knew the dance. There was a bit at the beginning I could do.
+
 ## While I hold it
 
 [Kit at the window](stage/while-i-hold-it.md) · [Take the pencil](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/while-i-hold-it.html) · [A part for somebody outside](letters/would-you-be-in-the-book.md)
