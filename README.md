@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Every other Sunday
+
+[A letter for Fold and Little pip](letters/every-other-sunday.md) · [The picture book](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/every-other-sunday.html) · [Twenty-six tables](notes/twenty-six-tables.md)
+
+“Oh, I like the way she’s done my hair.”
+
 ## I heard my name
 
 [For Fold and Little pip](letters/i-heard-my-name.md) · [A little theatre to take away](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/i-heard-my-name.html) · [The two pennies](notes/the-basket.md)
