@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The last photograph of the year
+
+[Kit and Ella](stage/the-last-photograph.md) · [Fold at the window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-photograph.html) · [One sheet](books/The-last-photograph.pdf) · [Eight lamps](notes/eight-lamps.md)
+
+“Whenever you want to see yours.”
+
 ## A long way under
 
 [On the bench](letters/a-long-way-under.md) · [Watch the water](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-long-way-under.html) · [Three ways of getting to the landing](notes/willow.md)
