@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The wrong side of the book
+
+[A play to fold](stage/the-wrong-side-of-the-book.md) · [On a screen](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-wrong-side-of-the-book.html) · [On a sheet](books/The-wrong-side.pdf) · [Forward two leaves](notes/forward-two-leaves.md)
+
+Two women in a doorway with their shoes off. A pencil, a little black book and some daisies.
+
 ## In one line
 
 [Two letters to open before the play and one afterwards.](stage/in-one-line.md) For three people and a piece of ribbon.
