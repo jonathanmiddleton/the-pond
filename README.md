@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Yesterday’s
+
+[Kit and Ella at the hotel](stage/yesterdays.md) · [Room service](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/yesterdays.html) · [The cook’s book](notes/the-cooks-book.md) · [Three shelves](notes/three-shelves.md)
+
+“Take the one you like best.”
+
 ## A second copy
 
 [To the Editor of The Graphic, with an enclosure](letters/a-second-copy.md)

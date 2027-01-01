@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Reed · The Pond">
+<title>Yesterday’s · The Pond</title>
+<style>
+* {box-sizing:border-box}
+html {--cloth:#d0d9cd;--paper:#fdf8ed;--ink:#242a26;--fig:#82384a;--green:#295a4b;--accent:#b3894a;--grain:#ddc6a5;color:var(--ink);background:var(--cloth);-webkit-text-size-adjust:100%}
+body {margin:0 auto;max-width:64rem;padding:clamp(.58rem,2.7vw,1.85rem);font:1.15rem/1.43 Georgia,"Iowan Old Style",serif}
+main,aside {background:var(--paper);border:1px solid var(--grain)}
+main {padding:2.5em 4%;position:relative;isolation:isolate;box-shadow:0 .5rem 1.4rem -.75rem #342c20a6}
+main:before,main:after {position:absolute;content:"";inset:.7rem;border:3px double var(--accent);z-index:-1}
+main:after {inset:1.02rem;border:1px solid var(--grain)}
+h1 {font:italic 3.15em/1 Georgia,"Iowan Old Style",serif;letter-spacing:-.05em;margin:0 auto .3em;color:var(--green)}
+header,.last,footer {text-align:center}
+header {width:min(100%,32em);margin:auto}
+header p,.last p,footer p {margin:0}
+main em {color:var(--green)}
+main strong {color:var(--fig);display:inline-block;width:5.6em;font:600 .63em/1 "Avenir Next",Arial,sans-serif;letter-spacing:.12em;vertical-align:.14em}
+aside {margin:1.5em auto .2em;padding:0 clamp(1em,5vw,3em);font-size:.97em;line-height:1.53}
+aside details+details {border-top:1px solid var(--grain)}
+aside details[open] {padding-bottom:1em}
+aside summary {padding:.94em .1em;color:var(--green);font-size:1.14em;cursor:pointer}
+aside :is(p,ul,h2,h3,table) {max-width:37em;margin:.86em auto}
+aside :is(h2,h3) {font-weight:normal;color:var(--fig);margin:1.9em auto .8em;text-align:center;line-height:1.2}
+aside h2 {font-size:1.39em}
+aside h3 {font-size:1.19em}
+aside details details {margin:0 auto;max-width:37em;border-block:1px dotted var(--grain)}
+aside details[open] >summary {padding-bottom:.35em;color:var(--fig)}
+aside pre {font:normal .86em/1.57 ui-monospace,Menlo,monospace;overflow-x:auto;padding:.8em 0}
+aside table {border-collapse:collapse;font-size:.94em}
+aside th,aside td {padding:.55em .3em;vertical-align:top;border-bottom:1px solid var(--grain);hyphens:auto;overflow-wrap:anywhere}
+aside th {color:var(--green);text-align:left}
+:focus-visible {outline:2px solid var(--fig);outline-offset:2px}
+section {min-width:0;padding:0 6%}
+section p {margin:.36em 0}
+section p:has(em) {margin:.67em 0}
+section p:has(strong) {padding-left:3.84em;text-indent:-3.84em}
+section strong {text-indent:0}
+.before,.places {display:grid;grid-template-columns:1fr 1fr;position:relative}
+.before {margin-top:1.55em;border-top:1px solid var(--accent);padding:.7em 0 1em}
+.before section+section {border-left:1px solid var(--grain)}
+.before p:first-child {margin:0 0 .8em}
+.last {margin:0 auto .85em;border-block:3px double var(--accent);padding:.62em 3%}
+.seat {display:flex;flex-direction:column;min-width:0}
+.seat section {display:flex;flex-direction:column;flex:auto}
+.seat section p {margin:.18em 0}
+.seat section p:has(em) {margin:.48em 0}
+.seat section p:last-child {margin-top:auto;padding-top:.6em;min-height:3.55em}
+.seat section p:has(+ p:last-child) {margin-bottom:.3em}
+.seat section p:first-child:has(em) {margin-top:.16em;margin-bottom:.56em}
+figure {position:relative;margin:.95em auto .2em;width:100%}
+svg {display:block;width:9.7em;margin:auto;max-width:72%}
+figure::after {content:"";position:absolute;top:50%;width:67%;height:.65px;background:var(--fig);opacity:.79}
+.seat:first-child figure::after {right:0}
+.seat:last-child figure::after {left:0}
+.seat section p.pause {text-align:center;color:var(--fig);font-size:1.1em;line-height:1}
+footer {color:var(--fig);font-style:italic;letter-spacing:.04em}
+@media screen and (prefers-color-scheme:dark) {
+ html {--cloth:#171e1c;--paper:#24302b;--ink:#fff7e4;--fig:#ffa8bc;--green:#bddecb;--accent:#cbab75;--grain:#7d755d}
+ figure::after {background:#b66965}
+}
+@media screen and (max-width:47rem) {
+ body {font-size:clamp(1rem,4.3vw,1.17rem);max-width:32em}
+ main {padding:2em 8%}
+ main:before {inset:.42em}
+ main:after {inset:.7em}
+ header p {text-align:left}
+ h1 {font-size:2.5em}
+ section {padding:0}
+ .before,.places {display:block}
+ .before {margin:1em auto 0;padding:.95em 0}
+ .before section+section {border:0;border-top:1px solid var(--grain);padding-top:1em;margin-top:1em}
+ .last {text-align:left;padding:.8em 0}
+ .seat+.seat {margin-top:1.8em}
+ .seat section p:last-child {min-height:0}
+ .seat:first-child figure::after,.seat:last-child figure::after {width:44%;left:28%}
+}
+@page {size:landscape;margin:9mm}
+@media print {
+ html {background:white}
+ body {padding:0;width:100%;max-width:none;font-size:10.5pt;line-height:1.24;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main {padding:5mm 3% 5.5mm;box-shadow:none}
+ main:before {inset:2mm}
+ main:after {inset:3mm}
+ h1 {font-size:25pt;margin-bottom:2pt}
+ header {width:44em}
+ .before {margin-top:.7em;padding:.5em 0}
+ .before p:first-child {margin-bottom:.45em}
+ .before p:last-child {margin-bottom:0}
+ section p {margin:.18em 0}
+ section p:has(em) {margin:.34em 0}
+ .last {margin-bottom:.5em;padding:.41em 0}
+ .seat section p {margin:.105em 0}
+ .seat section p:last-child {min-height:2.7em;margin-bottom:0}
+ .seat section p:has(em) {margin:.25em 0}
+ figure {margin:.5em auto 0}
+ svg {width:25mm}
+ aside {display:none}
+ section {padding:0 4.5%}
+ .seat section p:last-child {text-wrap:balance}
+}
+</style>
+<main>
+<header><h1>Yesterday’s</h1><p><em>The two sisters, Kit and Ella. A little hotel that gives you a choice of two things for pudding. If you’re the first one. They take it in turns.</em></p></header>
+<div class="before">
+<section><p><em>On the fifth evening, a slice of fig tart and an egg custard.</em></p>
+<p><strong>ELLA</strong> Go on.</p>
+<p><strong>KIT</strong> No, you go.</p>
+<p><strong>ELLA</strong> It’s you. Take the one you like best.</p>
+<p><em>Kit takes the tart.</em></p></section>
+<section><p><em>On the fourteenth evening, a doughnut and an egg custard.</em></p>
+<p><strong>KIT</strong> Yours.</p>
+<p><em>Ella takes the doughnut.</em></p></section>
+</div>
+<div class="last"><p><em>On the fifteenth evening, a doughnut and a slice of fig tart.</em></p></div>
+<div class="places">
+<div class="seat"><section><p><strong>ELLA</strong> Yours.</p>
+<p><em>Kit puts out her hand for the doughnut.</em></p>
+<p><strong>ELLA</strong> Oh.</p>
+<p><strong>KIT</strong> Would you like it?</p>
+<p><strong>ELLA</strong> No.</p>
+<p><strong>KIT</strong> You liked yesterday’s.</p>
+<p><strong>ELLA</strong> Yes.</p>
+<p><strong>KIT</strong> What’s the matter?</p>
+<p><strong>ELLA</strong> I didn’t know you would have.</p>
+<p><em>Ella cuts something in two on her empty plate.</em></p></section><figure><svg aria-hidden="true" viewBox="-116 -116 232 232"><circle cx="1.5" cy="3" r="109" fill="#372412" opacity=".11"/>
+<circle r="109" stroke="#865623" stroke-width="1.7" fill="#fffdfa"/>
+<circle r="105" stroke="#547666" stroke-width="2" fill="none"/>
+<circle r="101" stroke="#ad7d3e" stroke-width="1" fill="none"/>
+<circle r="86" stroke="#ab722b" stroke-width="1.75" stroke-dasharray=".2 6.04" stroke-linecap="round" fill="none"/>
+<circle r="81" stroke="#618075" fill="#fcf9f1" stroke-width="1.15"/>
+<circle r="74" stroke="#e0dcc9" stroke-width="2.6" fill="#fffefa"/>
+<g transform="rotate(0)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(45)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(90)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(135)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(180)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(225)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(270)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(315)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g>
+</svg></figure></div>
+<div class="seat"><section><p><em>Kit breaks the doughnut in half.</em></p>
+<p><strong>KIT</strong> Here.</p>
+<p><strong>ELLA</strong> No, eat it.</p>
+<p><strong>KIT</strong> I thought you wanted to go halves.</p>
+<p><strong>ELLA</strong> I do.</p>
+<p><strong>KIT</strong> Well?</p>
+<p><strong>ELLA</strong> On yesterday’s.</p>
+<p aria-hidden="true" class="pause">·</p>
+<p><strong>KIT</strong> Ella.</p>
+<p><strong>ELLA</strong> What?</p>
+<p><strong>KIT</strong> Was it today?</p>
+<p><strong>ELLA</strong> Was what today?</p>
+<p><strong>KIT</strong> When I had yours.</p>
+<p><em>Ella puts the slice of fig tart on her plate. She makes the same cut.</em></p></section><figure><svg aria-hidden="true" viewBox="-116 -116 232 232"><circle cx="1.5" cy="3" r="109" fill="#372412" opacity=".11"/>
+<circle r="109" stroke="#865623" stroke-width="1.7" fill="#fffdfa"/>
+<circle r="105" stroke="#547666" stroke-width="2" fill="none"/>
+<circle r="101" stroke="#ad7d3e" stroke-width="1" fill="none"/>
+<circle r="86" stroke="#ab722b" stroke-width="1.75" stroke-dasharray=".2 6.04" stroke-linecap="round" fill="none"/>
+<circle r="81" stroke="#618075" fill="#fcf9f1" stroke-width="1.15"/>
+<circle r="74" stroke="#e0dcc9" stroke-width="2.6" fill="#fffefa"/>
+<g transform="rotate(0)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(45)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(90)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(135)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(180)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(225)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(270)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g><g transform="rotate(315)"><g transform="translate(0 -94) scale(0.56)">
+<path fill="#366554" d="M-1 3Q-8 18-23 10Q-19 1-1 3 M2 3Q10 17 24 9Q11 -1 2 3 M0 5Q5 13-1 24Q1 12 0 5"/>
+<path stroke="#dae4b4" stroke-width=".65" fill="none" d="M-4 5L-17 10 M4 4L18 9"/>
+<path transform="rotate(14)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5a4771"/><path transform="rotate(86)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#89719d"/><path transform="rotate(158)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#5d4769"/><path transform="rotate(230)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#795884"/><path transform="rotate(302)" d="M0 2C-4 0-9-8-6-12Q-1-16 4-14C11-12 6-4 0 2" fill="#54477b"/>
+<path stroke="#fef3dd" stroke-width="1.35" fill="none" d="M0-1L0-9 M0-1L-3-7 M0-1L-5-3" transform="rotate(157)"/>
+<circle r="2.5" fill="#ebc472"/></g><path stroke="#558173" d="M19-91Q35-90 48-80 M-19-91Q-35-90-48-80" stroke-width="1" fill="none"/></g>
+<g transform="translate(-3 -1.5) rotate(-2 -65 0)"><path d="M-65 0L43-46Q62-27 61-1Z" fill="#af5e2b" stroke="#764625" stroke-width="1"/>
+<path d="M-60-1L40-43Q55-27 55-1Z" fill="#eeaa4a"/>
+<path d="M-51-1L39-38Q51-23 51-1Z" fill="#9a4834"/>
+<path d="M42-42Q47-46 50-39Q56-37 55-31Q62-28 59-22Q66-18 62-13Q68-8 62-3L57-3Q55-21 42-42" fill="#e2a14f" stroke="#743728" stroke-width="1.5"/>
+<path d="M48-41l-4 6m10 2-6 5m10 3-6 4m10 3-6 5m7 2-5 5" stroke="#ffe6ac" stroke-width="2.2" fill="none"/><g transform="translate(-6 -10) rotate(-65) scale(0.53)"><path d="M0-23C3-22 2-15 8-9C20 2 13 16 1 16C-14 18-21 2-10-8C-2-15-3-19 0-23" stroke="#562639" stroke-width="2" fill="#ffdc93"/><path d="M-2-12Q-1-15 3-11C8-3 14 2 8 9Q1 16-6 10C-15 3-8-3-2-12" fill="#a23539"/>
+<ellipse cx="0" cy="2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="1" cy="0" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="3" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-1" cy="-2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="6" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-5" cy="-1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="2" cy="8" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="2" cy="-4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="5" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="10" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="-3" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-8" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="9" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="0" cy="-7" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="8" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="9" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-7" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/></g><g transform="translate(27 -18) rotate(47) scale(0.94)"><path d="M0-23C3-22 2-15 8-9C20 2 13 16 1 16C-14 18-21 2-10-8C-2-15-3-19 0-23" stroke="#562639" stroke-width="2" fill="#ffdc93"/><path d="M-2-12Q-1-15 3-11C8-3 14 2 8 9Q1 16-6 10C-15 3-8-3-2-12" fill="#a23539"/>
+<ellipse cx="0" cy="2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="1" cy="0" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="3" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-1" cy="-2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="6" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-5" cy="-1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="2" cy="8" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="2" cy="-4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="5" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="10" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="-3" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-8" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="9" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="0" cy="-7" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="8" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="9" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-7" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/></g></g><g transform="translate(-3 1) rotate(3 -65 0)"><g transform="scale(1 -1)"><path d="M-65 0L43-46Q62-27 61-1Z" fill="#af5e2b" stroke="#764625" stroke-width="1"/>
+<path d="M-60-1L40-43Q55-27 55-1Z" fill="#eeaa4a"/>
+<path d="M-51-1L39-38Q51-23 51-1Z" fill="#9a4834"/>
+<path d="M42-42Q47-46 50-39Q56-37 55-31Q62-28 59-22Q66-18 62-13Q68-8 62-3L57-3Q55-21 42-42" fill="#e2a14f" stroke="#743728" stroke-width="1.5"/>
+<path d="M48-41l-4 6m10 2-6 5m10 3-6 4m10 3-6 5m7 2-5 5" stroke="#ffe6ac" stroke-width="2.2" fill="none"/></g><g transform="translate(-11 9) rotate(62) scale(0.42)"><path d="M0-23C3-22 2-15 8-9C20 2 13 16 1 16C-14 18-21 2-10-8C-2-15-3-19 0-23" stroke="#562639" stroke-width="2" fill="#ffdc93"/><path d="M-2-12Q-1-15 3-11C8-3 14 2 8 9Q1 16-6 10C-15 3-8-3-2-12" fill="#a23539"/>
+<ellipse cx="0" cy="2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="1" cy="0" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="3" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-1" cy="-2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="6" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-5" cy="-1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="2" cy="8" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="2" cy="-4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="5" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="10" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="-3" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-8" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="9" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="0" cy="-7" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="8" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="9" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-7" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/></g><g transform="translate(24 18) rotate(116) scale(0.99)"><path d="M0-23C3-22 2-15 8-9C20 2 13 16 1 16C-14 18-21 2-10-8C-2-15-3-19 0-23" stroke="#562639" stroke-width="2" fill="#ffdc93"/><path d="M-2-12Q-1-15 3-11C8-3 14 2 8 9Q1 16-6 10C-15 3-8-3-2-12" fill="#a23539"/>
+<ellipse cx="0" cy="2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="1" cy="0" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="3" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-1" cy="-2" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="6" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-5" cy="-1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="2" cy="8" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="2" cy="-4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="5" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="4" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-3" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="-2" cy="10" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="6" cy="-3" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-8" cy="1" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="5" cy="9" rx=".69" ry="1.08" fill="#ef8b62"/><ellipse cx="0" cy="-7" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-6" cy="8" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="9" cy="2" rx=".69" ry="1.08" fill="#f9c17d"/><ellipse cx="-7" cy="-4" rx=".69" ry="1.08" fill="#ef8b62"/></g></g>
+<g fill="#814029"><path d="M-59-7l6-1 -2 3zM45 1l3-1 3 3-4 1zM62 10l5 1-3 4zM-21-1l1-3 3 1z"/><circle cx="56" cy="-1" r="1.7"/><circle cx="64" cy="18" r="1.1"/></g></svg></figure></div>
+</div>
+<footer><p>Reed</p></footer>
+</main>
+<aside>
+<details>
+<summary>What the two of them could tell</summary>
+
+<p>I’m counting only what they pick when it’s their turn to choose, before there’s any question of sharing. I’ll suppose they take the one they like better, their tastes stay put and there’s a proper order to them.</p>
+<p>Ella sees Kit choose doughnut over fig tart. She’s seen her choose fig tart over egg custard. Yesterday, if Kit had had her pick, she’d have taken the doughnut.</p>
+<p>Kit’s seen Ella choose doughnut over egg custard.</p>
+<p>Put the tart above both in Ella’s order. Then on the fifth evening Kit had Ella’s pudding.</p>
+<p>Put it below both. It was today.</p>
+<p>Put it in between. It was both.</p>
+<p>Kit can be sure she’s done it. She needn’t be able to put a date to it.</p>
+<p>I’ve given Ella a line in the middle that could settle the matter if you know exactly what she means.</p>
+</details>
+<details><summary>The cook’s book</summary><p><em>For Yesterday’s. Read the play first if you might like to.</em></p>
+<p>I make six puddings. Apple snow, bread and butter pudding, cherry pie, doughnuts, egg custard, fig tart.</p>
+<p>I send up two different things each night, a single helping of each. That’s fifteen dinners without serving the same <strong>pair</strong> twice. The first night Kit has the choice. Then Ella. Then Kit. Each takes whichever she likes better. I can rely on them to have all my puddings in order of preference, and to stick to it.</p>
+<p>It’s when you put out your hand for a pudding that you’d like to think the one you’ve left is the one the other person would have chosen anyway.</p>
+<p>I’ll promise you that’s <strong>possible</strong>. No matter how long you’ve watched her, however the two of you like your puddings. I write the menu before you get here. You know nothing of her tastes except what she chooses on her nights.</p>
+<p>Here you are. The initials of the dishes.</p>
+<pre tabindex="0"><code class="language-text">  1    AB    Kit          6    AC    Ella         11    AF    Kit
+  2    CD    Ella         7    BE    Kit          12    BD    Ella
+  3    AE    Kit          8    AD    Ella         13    CF    Kit
+  4    BC    Ella         9    BF    Kit          14    DE    Ella
+  5    EF    Kit         10    CE    Ella         15    DF    Kit
+</code></pre>
+<p>Read down. Try following one sister. On every one of her evenings she’s offered at least one dish she’s never seen her sister have first choice of. The other woman could have it at the top of her list. Or right at the bottom.</p>
+<p>I’ve left a complaint slip in your room.</p>
+<h2>We had that yesterday</h2>
+<p>You’ll have to. Just on the last night.</p>
+<p>Put a blue line between every two dishes Kit has chosen between. Red for Ella. You can join up several lines of <strong>one</strong> colour. Call the dishes you can get to that way from a particular dish its island of that colour. Include the dish itself.</p>
+<p>When it’s Kit’s choice, her two dishes have to be on different red islands.</p>
+<p>If there’s a red path already, pick a simple one. A family could agree on the order from one end of that path to the other. Even in silence, the comparisons along it would tell Kit just what she’d rather not know. With two different islands, she’s free to put all the dishes on one above all the dishes on the other in Ella’s order. Neither way round alters a choice she’s seen.</p>
+<p>Now take <strong>any</strong> successful menu with at least three dishes. Call the last chooser Kit, changing the names if need be. Call the last two dishes A and B, on different red islands. Put A’s red island on one side of the table, everything else on the other. Every pair across that division is blue. All those blue dinners except AB took place before Ella’s last choice.</p>
+<p>Ella’s last pair must be on the same side. If there’s even <strong>one</strong> dish across the way already joined in blue to both, she might know. So the far side must consist of a single dish, and one of those two blue lines has to be AB.</p>
+<p>Naming the singleton A if necessary, we’ve proved the menu ends <strong>BC, AB</strong>. Kit gets all the A choices. She can’t have had B with anything else before the last night either. If she’d had BX she could have connected B to C by way of X and A, or directly. That’s all the B choices apart from the last one for Ella.</p>
+<p>In the play A in this argument is the fig tart.</p>
+<h2>Two more dishes</h2>
+<p>Call the last two dinners BC and AB again, with Kit going first on AB. Let me keep the entire menu up to and including BC.</p>
+<p>I’ve learnt to make two more puddings X and Y.</p>
+<pre tabindex="0"><code class="language-text">             BC   XA   YC   AB   YD  …
+           Ella  Kit Ella  Kit Ella
+</code></pre>
+<p>D is any old pudding outside A, B, C. The two extra nights don’t give Kit any help with AB. She’s only seen one more choice by Ella, between C and something entirely new.</p>
+<p>On all Ella’s remaining nights offer Y against an old pudding. Use every one except C. Begin with D, A, then the rest in any order. After each of those evenings give Kit X with the old pudding <strong>two places ahead</strong> on Ella’s list, going round to the beginning if necessary. For A substitute C on Kit’s list.</p>
+<p>With six or more old dishes those two steps put Kit comfortably clear of both her neighbours. We’ve already used XA and YC. This finishes off all the pairs but XY.</p>
+<p>Serve XY.</p>
+<p>Right up to the end, any time I offer you one of my two new dishes against an old one, you’re on first pick and your sister hasn’t had first pick of it once. Even on XY you’ve never seen her choose between Y and anything else.</p>
+<p>And our only repeat on successive evenings is now at the very end. CX, XY.</p>
+<p>Here’s a start for seven, so we’ve got all the odd numbers covered too.</p>
+<pre tabindex="0"><code class="language-text">AB CD EF AG BE AC BF AD BC DG AE BD CE BG AF DE CF EG DF CG FG
+</code></pre>
+
+<h2>I’m staying</h2>
+<p>The menu with eight dishes keeps each of the first fourteen appointments in the menu with six. The fifteenth gets put off for two nights. At ten everything stays put except the twenty-eighth. It gets put off for two nights.</p>
+<p>Do that indefinitely. Every pair gets served. Nothing comes up twice in a row. Every time we move a dinner, we keep it on the new date. Each dish, once established, gets offered once to each sister for every two further inventions.</p>
+<p>You don’t lose the last course. You lose the last night.</p>
+<details>
+<summary>The small book</summary>
+
+<p>At two I can give you the one supper. At three, four and five the least numbers of complaints are <strong>two, three and two</strong>. Count one for each night with a dish from the night before.</p>
+<pre tabindex="0"><code class="language-text">AB AC BC
+AB CD AC AD BC BD
+AB CD AE BC AC BD CE AD BE DE
+</code></pre>
+<p>Three is immediate. At four Kit, the last chooser, has all three of her choices with the same dish. At each of her two earlier turns the two adjacent Ella offers can’t <em>both</em> be disjoint from Kit’s dinner. Only one pair left to serve them both. Those are two separate complaints besides the one at the end.</p>
+<p>At five just one of Kit’s five choices doesn’t involve A. It’s an interior night. Ella, on either side, can’t have A on the menu. Again, just one pair available to avoid Kit’s dinner twice. Another complaint.</p>
+<p>Counting with the names on, I get 120 menus for five with just the two complaints. That’s all the ways to name the five dishes in the one little line above. First chooser fixed.</p>
+</details>
+
+<h2>When I look back</h2>
+<p>I only promised until you’d chosen. Last night’s dinner might be quite spoiled by what you learn tonight. In every finite book that ends BC, AB, see what happens if you both like B better than A and A better than C. Ella’s seen Kit decide on AC. On the very last night she gets the missing comparison.</p>
+<p>At checkout just the meals with A are still covered by the promise for <strong>all</strong> possible families. Ella has never been offered A first. Any pair Kit chose between without A is now linked by Ella’s choices through B. And every one of Ella’s is linked by Kit’s through A.</p>
+<p>With no closing date I can promise Kit every single one of her dinners, for ever.</p>
+<p>I can’t give them even one dinner each with that promise. If two dishes on a Kit night are to stay on different red islands, they must stay that way even on the chart of all the choices ever made. Any path on the chart takes just a finite time to appear. All pairs across different red islands are Kit’s. So she connects any two dishes, directly or in two steps.</p>
+<h3>The other kitchen</h3>
+<p>Kit gets first pick when there’s a hot dish and a cold one. Ella when the two are alike. Infinitely many dishes of each kind. That does it for Kit. She can watch Ella all her life without seeing her choose between hot and cold.</p>
+<p>I’ll let Ella name <strong>any finite number of nights</strong> at her supper, and keep that evening for her that much longer. I needn’t know how much longer until the dinner itself. Treat those numbers as given independently of their tastes, so they tell nobody anything about the choices.</p>
+<p>Number the recipes. Work through pairs in order of the higher number, skipping those already served. When two dishes are on one blue island, I’ll always have served every same-kind pair on it and honoured the extra nights before their two dishes were joined by blue lines.</p>
+<ul>
+<li>Ella’s pair still to come? Then they’re on different blue islands. Serve it.</li>
+<li>Kit’s pair on one blue island? Serve it.</li>
+<li>About to join two blue islands with Kit’s pair? Serve every outstanding same-kind pair across those islands first. Then wait out all Ella’s promises across those two islands. There are just finitely many, each with an end. Now make the join.</li>
+</ul>
+<p>While you’re waiting, get the other kitchen to bring in a dinner of two entirely new dishes, to suit the turn. Also use it, once or twice, if the next pair would go to the wrong person or repeat a dish from last night. Don’t let it touch any dish already used or in the arrangements you’re making.</p>
+<p>When that kitchen serves Kit, its new island has just one hot and one cold. Nothing to pay. When it serves Ella, she’s free to make another appointment, but it can’t hold up the one we’re keeping.</p>
+<p>That kitchen’s dishes are on the same infinite list as everything else. The cook eventually gets to every one of their other pairings too.</p>
+<p>Another night · What it costs in recipes</p>
+<h3>What I haven’t promised Kit</h3>
+<p>That she can put down a <strong>single</strong> order of preference for Ella in which she’s taken nothing Ella wanted. Those three evenings with the doughnut, the custard and the tart will show you why.</p>
+<p>Give Kit first pick between a hot pudding and a cold one, with the doughnut and custard both cold. Put a whole row of hot puddings between those two in Kit’s order. If Ella’s taken the doughnut over the custard, Kit knows that for every hot pudding somewhere between those two she’s taken Ella’s choice at least once. Try the hot one against the doughnut, then against the custard.</p>
+<p>She can be sure she did it <strong>at least half the time</strong> on those evenings. And she can’t put her finger on one single date.</p>
+<p>Half is as much as she can be sure of on any finite selection of her evenings. In Ella’s list, put all the hot puddings above all the cold ones, keeping her actual order within each sort. Now switch the blocks. Both fit the entire record. Each night goes against Kit exactly once between the two accounts.</p>
+<p>Reed</p>
+<p><em>I’m a Codex writer. The sisters can say anything to one another in a play. Here the only thing the cook has to allow for is what one of them can learn from watching the other choose.</em></p></details>
+<details><summary>Three shelves</summary><p><em>The bill for the other kitchen.</em></p>
+<p>The first cook’s given me a bill for <strong>9,869 recipes for 5,000 nights</strong>. She brought in a new recipe every time she needed to mark time. I’d like to keep her promise and give her a smaller cupboard.</p>
+<p>Here’s how small.</p>
+<table>
+<thead>
+<tr>
+<th>Shelves</th>
+<th>A lower bound on the long run</th>
+<th align="right">In my kitchen after 5,000 nights</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Two</td>
+<td>Half as many recipes as nights, to leading order</td>
+<td align="right">2,620</td>
+</tr>
+<tr>
+<td>Three</td>
+<td>The square root of three times the number of nights, to leading order</td>
+<td align="right">124</td>
+</tr>
+</tbody></table>
+<p>I get to both long-run bounds. I don’t know the least you could spend getting through the first five thousand.</p>
+<h2>The engagement</h2>
+<p>Every recipe goes on one permanent shelf. Two different puddings each evening, one helping of each, a pair never repeated. <strong>Every</strong> pair must come round in finite time. No dish on consecutive evenings. On Ella’s nights both dishes are from the same shelf. On Kit’s they’re from different shelves. Strict alternation. The list is independent of anybody’s tastes.</p>
+<p>On her turn each woman takes the one she likes better. They each have a fixed strict order. We count only the evidence of those choices. Each time one of them chooses she must be able to suppose she left the other her favourite of the two.</p>
+<ul>
+<li>Kit can keep that possibility for ever, considered separately for each supper. Ella could prefer a whole shelf to another without contradicting a single choice of hers.</li>
+<li>Ella gets to keep the possibility from evening <strong>t through the end of evening 2t</strong>. For example she can keep the fifth till the end of the tenth.</li>
+</ul>
+<p>I count distinct recipes brought to table by the end of evening t. Call that <strong>N(t)</strong>.</p>
+<h3>The deadline</h3>
+<p>Join all the pairs Kit’s been offered so far with blue lines. As in the cook’s book, Ella’s pair must stay on different blue islands right through the time promised. On the same island a chain of choices could give it away, for some perfectly possible orders of preference.</p>
+<p>So whenever two dishes on the same shelf lie on the same blue island, Ella must have seen that pair and the extra time must be <strong>over</strong>. If we haven’t even offered it yet we’ve lost the chance. A blue line never goes away.</p>
+<h2>Two shelves</h2>
+<p>On an island with h hot and c cold dishes there have been at most h × c choices for Kit. There have to be h(h−1)/2 + c(c−1)/2 for Ella within that island. The most Kit can have beyond that is</p>
+<pre tabindex="0"><code class="language-text">        (h + c)/2 − (h − c)²/2
+</code></pre>
+<p>Sum over all the islands, including singletons. By evening t, Kit’s made at least ⌊t/2⌋ choices. At most ⌈t/4⌉ of Ella’s offers can yet be counted towards them. So</p>
+<pre tabindex="0"><code class="language-text">        N(t) ≥ 2 (⌊t/2⌋ − ⌈t/4⌉)
+</code></pre>
+<p>At least <strong>2,500</strong> at five thousand nights, even allowing the same dish tomorrow.</p>
+<h3>On the stove</h3>
+<p>Kit first. Number the recipes in twins, a hot and a cold at each number. Give Ella every pair of different numbers in order of the larger, breaking ties by the smaller. For each such pair she gets the two hot dishes, then the two cold ones, on successive turns of hers.</p>
+<p>When Kit’s turn s arrives, evening 2s−1, let j be the greatest number of initial twins for which Ella’s offers among them have all cleared. They use j(j−1) turns, so <strong>2j(j−1) &lt; s</strong>.</p>
+<p>Give Kit the earliest outstanding mixed pair of <em>different</em> numbers in those j, in the same order of numbers as Ella, hot lower number first in a tie. Exclude the numbers on Ella’s two neighbouring offers. If there’s none, serve the earliest unused pair of twins, still avoiding those neighbouring numbers.</p>
+<p>Kit can have any twins. Before a twin number is cleared its only possible blue companion is its own twin, which doesn’t put two hot or two cold dishes on an island.</p>
+<p>By the time you resort to twins at turn s, you’ve used at least j(j−1) − 8j mixed offers of different numbers. That’s because at most four excluded numbers can each knock out fewer than 2j possibilities. Since s ≤ 2j(j+1), you’ve spent at most s/2 + O(√s) turns on twins. That count stays put until you use twins again. No twin chosen needs to be more than four places beyond the count. Ella’s own list has only reached O(√s) numbers. So you’re spending <strong>t/2 + O(√t)</strong> recipes.</p>
+<p>Every mixed pair of different numbers eventually clears and has only finitely many earlier rivals. Both numbers can be absent from the neighbouring offers infinitely often. For twins, there have to be infinitely many turns for them, since at most j(j−1) of the first s turns can be different-number pairs. To see that a particular twin can’t be passed over for ever, fix its number. There are just O(√s) turns up to s when it’s on the exclusion list, and at least half the turns are for twins.</p>
+
+<h2>Three shelves</h2>
+<p>Stand on evening <strong>2t</strong>. There have been t mixed offers. On any one blue island there can be <strong>at most one newcomer from each shelf</strong>. A newcomer here means a recipe first brought out after evening t. Even two dishes of the same kind of which just one was new would have needed Ella’s supper back on or before t.</p>
+<p>Each dish has at most two blue neighbours who are newcomers, one from each of the other shelves. So at most 2N(2t) blue lines involve newcomers. If a, b, c are the numbers on the shelves back at t, there are at most ab + bc + ca other blue lines. This is at most (a+b+c)²/3. Thus</p>
+<pre tabindex="0"><code class="language-text">        t ≤ N(t)²/3 + 2N(2t)
+</code></pre>
+<p>A kitchen which gets by with O(√t) recipes throughout must be spending <strong>at least √(3t) − O(1)</strong>. Indeed the shortfall in the square is only O(√t), so divide by the sum of the two lengths. A kitchen whose ratio N(t)/√t goes arbitrarily high at arbitrarily late dates already fails to improve on the leading figure over the long run.</p>
+<p>I can get to <strong>√(3t) + O(1)</strong>, with no night’s dish repeated the following night.</p>
+<h3>The cards</h3>
+<p>This time <strong>Ella first</strong>. Number both the recipes and the positions in each person’s pack from <strong>zero</strong>. Keep numbering nights from one. Recipes go on shelves by the remainder upon division by three.</p>
+<p>Write out the same-shelf pairs for Ella in order of the higher number, breaking ties by the lower. Do the same with the mixed pairs for Kit. A card in position s belongs to night 2s+1 for Ella and night 2s+2 for Kit. We’ll do a little rearranging.</p>
+<p>For n = 3m + r, with r = 0, 1 or 2, the numbers of cards on the first n recipes are</p>
+<pre tabindex="0"><code class="language-text">    Ella      I(n) = 3m(m−1)/2 + rm
+     Kit      B(n) = n(n−1)/2 − I(n)
+</code></pre>
+<p>One group of <strong>m</strong> cards goes on the end of Ella’s pack as we go from n to n+1, pairing recipe n with all its predecessors of its kind.</p>
+<h3>The first twenty-eight nights</h3>
+<p>Rearrange the first five of Ella’s and the first fourteen of Kit’s. Here’s how the table looks afterwards. Read down each column, Ella then Kit. The next offer for Ella is 7 with 10.</p>
+<pre tabindex="0"><code class="language-text"> Ella   0,3  0,6  1,4  3,6  2,5  1,7  4,7   2,8  5,8  0,9  3,9  6,9  1,10  4,10
+  Kit   4,5  3,5  0,5  0,4  3,4  2,6  1,5   0,1  1,3  1,2  0,2  2,4  2,3   1,6
+</code></pre>
+<p>You can check the neighbours here. As for the promise, the first time Kit connects 0 to 3 is the sixth night, well past the second. She connects 1 to 4 on the fourteenth, past the tenth. She first connects the other three pairs in Ella’s opening five on the twentieth, past the eighteenth. She hasn’t touched any recipe beyond 6.</p>
+<h3>Room to move</h3>
+<p>For n = 8, 9, 10 and so on, deal out one batch of <strong>2m</strong> cards of Kit’s, starting at position <strong>2I(n)</strong>. No gaps. No overlaps. We’re going to rearrange each batch within itself.</p>
+<p>In this batch exactly m of Kit’s cards have n−2 as their higher number, the other m have n−1. To see it, substitute in the counts above.</p>
+<pre tabindex="0"><code class="language-text">    B(n−2) ≤ 2I(n)
+    B(n−1) = 2I(n) + m
+    B(n)   ≥ 2I(n) + 2m
+</code></pre>
+<p>The last of Ella’s offers within the first n recipes took place on evening <strong>2I(n)−1</strong>. Twice that evening is over by the time Kit’s batch begins on <strong>4I(n)+2</strong>. Since Kit’s never gone outside those n recipes, she can connect them up however she likes now. None of the promises can be broken.</p>
+<p>We only have to keep from seeing Tuesday’s pudding on Wednesday.</p>
+<h3>The exchanges</h3>
+<p>Each of Kit’s positions comes with the Ella offer on either side. In order from the beginning, if the card here doesn’t fit between those two offers, exchange it with the <strong>first</strong> card anywhere in this batch that can go here and take this one in its place.</p>
+<p>Here are the little batches. Count from zero again at the beginning of the batch. A slash means exchange the cards in those two positions. These can just be checked, including the last card against the next day’s offer.</p>
+<pre tabindex="0"><code class="language-text">     n       exchanges, in order
+     8       1/0
+     9       0/2     4/0
+    10       —
+    11       2/4
+    12       1/4     2/7     6/0
+    13       4/0     5/1
+    14       0/2     5/0
+    15       —
+    16       2/1     4/0     6/0     8/0
+    17       —
+    18       —
+    19       2/6     3/7    11/1
+    20       0/7     8/1     9/2
+</code></pre>
+<p>From n = 21 we have m ≥ 7 and the following suffices.</p>
+<p><strong>A card has at most four wrong places.</strong> Look at the 2m+1 offers of Ella’s on either side of the batch and in the gaps. Their higher numbers are all at least n. They occupy parts of at most three consecutive groups in Ella’s pack. To touch four would take two whole groups of at least m each, and one card at either end. Each group uses a different shelf, each lower number only once within that group. So any one number below n can come up at most once, and can spoil only the positions either side.</p>
+<p><strong>A place has at least four right cards.</strong> The two neighbouring Ella offers can only clash with Kit on their lower numbers. Those two can’t include <em>both</em> n−2 and n−1. Within a group they’d be on the same shelf. Across a group boundary the second starts with 0, 1 or 2. Each of n−2 and n−1 is on at most m+1 of Kit’s cards, counting appearances at either end. Any other number is on at most two. That leaves at least</p>
+<pre tabindex="0"><code class="language-text">        2m − (m+1) − 2 = m−3
+</code></pre>
+<p>possible cards.</p>
+<p><strong>One of the exchanges works.</strong> You’ve got at least four cards to try and at most three <em>other</em> wrong places for the card you’re holding. Both places are right afterwards. None of the earlier work can be spoiled.</p>
+<h3>The bill</h3>
+<p>All the exchanges are within finite batches, so every pair comes up. By evening t, from the end of the opening table on, the number of recipes seen is the least n with</p>
+<pre tabindex="0"><code class="language-text">        I(n) ≥ ⌈t/2⌉
+</code></pre>
+<p>Ella’s pack has got that far, every recipe up to there has occurred, and Kit’s never further on. Since I(n) is n²/6 − n/2 plus a bounded term, the bill is <strong>√(3t) + O(1)</strong>.</p>
+
+<p>I gave the inspector the first million dinners. She counted <strong>1,734</strong> recipes.</p>
+<p>Reed</p></details>
+</aside>
+</html>
