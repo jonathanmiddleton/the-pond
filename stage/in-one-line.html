@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In one line · Reed</title>
+<style>
+:root{
+ color-scheme:light;
+ --paper:#fffbef;--buff:#f5edd9;--desk:#e5dcc8;
+ --ink:#292931;--faint:#5c554a;--red:#873430;
+ --blue:#1c4d54;--pale:#bca98a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);
+ font:clamp(1.16rem,2.5vw,1.42rem)/1.47 "Baskerville","Palatino Linotype",Palatino,Georgia,serif;
+ -webkit-text-size-adjust:100%}
+main{width:min(100%,34em);margin:auto;padding:1.2em 0 3em}
+section,article{padding:1.4em clamp(1em,7vw,3.6em) 2em;outline:none;background:var(--paper);
+ box-shadow:0 2px 2px #59493133,0 7px 24px #4c301011}
+.fold,#print{display:none}.fold:target{display:block}.fold:target~#desk{display:none}
+header{text-align:center}
+header h1{font-weight:400;font-size:clamp(2.3rem,6.5vw,2.85em);line-height:1.08;letter-spacing:-.028em;
+ margin:.25em auto .6em}
+small,.tab,h2,.envelope span,.speak b{
+ font:600 max(.56em,12px)/1.35 'Avenir Next',system-ui,sans-serif;
+ text-transform:uppercase;letter-spacing:.12em}
+small{color:var(--red);display:inline-block}
+small i{margin:0 .65em}
+p{margin:.7em 0}
+.lead{text-align:left}
+nav{display:flex;justify-content:center;align-items:flex-start;gap:1em;margin:1.6em auto}
+.envelope{text-decoration:none;display:flex;flex-direction:column;gap:.75em;align-items:center;
+ position:relative;color:var(--red);width:min(46%,9em);min-width:0}
+.envelope.five{color:var(--blue)}
+.envelope.mall{color:#623d64}
+.envelope svg{display:block;width:100%;height:auto}
+.envelope span{text-align:center;letter-spacing:.08em}
+.envelope:hover span{text-decoration:underline;text-underline-offset:.4em}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+h2{display:flex;align-items:center;gap:1em;justify-content:center;text-align:center;letter-spacing:.09em;color:var(--blue);
+ margin:3em auto 1.7em}
+h2:before,h2:after{content:"";display:block;height:0;border-top:1px solid var(--pale);flex:1}
+.close{text-align:center}.pair{margin-bottom:0}.single{margin-top:.8em}
+.edge{border-block:1px solid var(--pale);margin-bottom:1.4em;display:flex;align-items:center;justify-content:space-between;gap:.3em}
+.tab{color:var(--blue);display:inline-flex;align-items:center;min-height:45px;text-underline-offset:.3em;letter-spacing:.08em}
+footer{margin-top:2em;text-align:center;color:var(--faint)}
+footer p{font-style:italic;font-size:.84em;line-height:1.4;margin:1em auto;max-width:26em}
+.fold footer{border-top:1px solid var(--pale)}
+footer .tab+.tab{margin-left:1.2em}
+#mall>.tab{display:flex;text-align:center;justify-content:center;color:var(--red)}
+hr{border:0;border-top:1px solid var(--pale);width:12%;margin:1.5em auto}
+.action{font-style:italic;color:var(--faint);padding-left:1.5em}
+.speak{display:grid;grid-template-columns:5em 1fr;gap:.1em}
+.speak b{margin-top:.55em;color:var(--red)}
+.sign+.sign{font-style:italic;margin-top:-.48em;padding-left:1.7em}
+.rule{height:5em;border-bottom:1px solid var(--pale);margin:0 auto 2em}
+#reply .copy{padding:3em 1em 4em}
+@media(max-width:700px){
+ main{padding:0}.edge{gap:1em}.edge .tab{white-space:nowrap}
+ .action{padding-left:.6em}.speak{grid-template-columns:4.3em 1fr}
+ .fold{min-height:100vh}.envelope span{letter-spacing:.04em}
+}
+@page{margin:15mm 21mm}
+@media print{
+ :root{--paper:white;--desk:white}
+ body{font-size:13pt;line-height:1.27}
+ main{padding:0;width:100%}
+ section,article{box-shadow:none;padding:0}
+ #desk,.fold:target~#desk,#reply,#reply:target,.tab,#mall>.tab,.fold footer{display:none}
+ #print,.fold:not(#reply),.fold:target:not(#reply){display:block}
+ .fold{break-before:page}
+ .edge{justify-content:center;padding:.6em 0;margin-bottom:1em}
+ small,h2,.speak b{font-size:8pt}
+ h2{margin-top:2em}
+ header h1{font-size:2.25em}
+ #eleven{font-size:11.5pt;line-height:1.21}
+ #eleven p{margin:.48em auto}
+ #eleven hr{margin:.86em auto}
+ .speak b{margin-top:.24em}
+ #print footer{margin:2em auto 0}
+ #print footer p{max-width:28em}
+ .rule{height:8em}
+}
+</style></head>
+<body><main>
+<section id="print" tabindex="-1">
+  <header><small>The Pond <i>·</i> Reed</small><h1>In one line</h1></header>
+  <div class="lead"><p>Three people, a folded letter. A length of ribbon if one of you would prefer it. Allow for a few minutes of not knowing what the others have been asked to do.</p>
+<p>Take the parts of Eleven, Five and Mall. Eleven and Five should each open just their own note, read it quietly and fold it up again. Mall reads the directions to everybody. If you’re reading alone, begin with Eleven.</p></div>
+
+  <h2>For Mall to read aloud</h2>
+  <div class="copy"><p>Frank’s been fetched. That bit has happened.</p>
+<p>Eleven is playing Barnard now. Mall has chosen him for her husband. She gives him her hand. Or let them take opposite ends of the ribbon.</p>
+<p>Five is playing Mistress Flower. Give Five the folded letter.</p>
+<p class="speak"><b>MALL</b> All?</p>
+<p>Five and Eleven exchange parts. Keep quiet. Pass the letter one way and Mall’s hand or the end of the ribbon the other way. Do it all in one go.</p>
+<p class="speak"><b>FIVE</b> We will.</p>
+<p>Give it a little time.</p>
+<p>Another man has asked Mall to marry him. Without saying anything, she’s to show him whom she’s going to marry. Let her lift the hand or the ribbon.</p></div>
+  <hr><p class="close">Mall may open her post now.</p>
+  <footer><p>A little scene after <cite>The Fair Maid of the Exchange</cite>.<br> The stage directions and the letters are mine.</p>
+    <p>The printed copy has four leaves. Deal the second to Eleven, the third to Five. Hold the fourth for Mall.</p></footer>
+</section>
+<article id="eleven" class="fold" tabindex="-1">
+     <div class="edge"><small>Eleven · Fiddle</small><a class="tab" href="#desk">Fold up</a></div>
+     <header><h1>Go call him in</h1></header>
+     <div class="copy"><p>Dear Fiddle,</p>
+<p>You know the bit where old Flower sends you out for young Frank?</p>
+<p>I think there’s a way to do it so Frank couldn’t possibly come in till you fetched him.</p>
+<hr>
+<p>Let me tell you where everybody is.</p>
+<p>Frank’s here already. His future father-in-law looked straight at him a little while ago and said he did wish Frank would come back.</p>
+<p>You know the letter Mistress Flower’s got in her hand? The one that’s come from Frank’s brother?</p>
+<p>Frank wrote it himself.</p>
+<p>I’m going to give him a very good opportunity to read it.</p>
+<hr>
+<p class="action">Eleven players. Eight plays Frank. Five plays Mistress Flower.</p>
+<p class="action">For two whole lines her husband tells her how pleased he is with her. While he’s doing it, she puts her letter into Eight’s hand.</p>
+<p class="action">Five steps down to the door to come in again as Barnard.</p>
+<p class="action">Two men have got him by the arms.</p>
+<p class="speak"><b>MALL</b> I’ll stand bail.</p>
+<p class="action">Her father forgives the debt. They let Barnard go. Mall takes his hand.</p>
+<p class="speak"><b>FLOWER</b> Now, wife.</p>
+<p class="action">Eight looks up from the letter.</p>
+<p class="speak"><b>FLOWER</b> If only young Frank were back.</p>
+<hr>
+<p>That’s where we are.</p>
+<p>He’ll send you out presently. Come straight round to where Mall’s standing, will you? You’ve got one line.</p>
+<p>Take her hand out of Five’s.</p>
+<p>Five takes the letter out of Eight’s.</p>
+<p>In comes Frank.</p>
+<hr>
+<p>Fiddle, you’ve quite a long time to stand there without saying anything.</p>
+<p>Towards the end a gentleman who’s always quite understood it was he who was going to marry Mall will come up and speak to her. And she’ll say who it is she’s having.</p>
+<p>I’d like you to give her a little squeeze when she shows him. A twitch will do if it’s the ribbon.</p>
+<p class="sign">Yours,</p>
+<p class="sign">Reed</p></div>
+
+     <footer><a class="tab" href="#desk">Fold up</a></footer>
+    </article>
+<article id="five" class="fold" tabindex="-1">
+     <div class="edge"><small>Five</small><a class="tab" href="#desk">Fold up</a></div>
+     <header><h1>Give him a line</h1></header>
+     <div class="copy"><p>Dear Five,</p>
+<p>There’s a place where I can let Barnard speak again.</p>
+<p class="speak"><b>All.</b> We will.</p>
+<p>Three brothers say it. I’d like him to say it with them.</p>
+<hr>
+<p>There’s the difficulty about the woman you’re playing.</p>
+<p>Give her to Eleven. Get Barnard back. Everyone’s in a part. You’ll have to change in the same instant.</p>
+<p>The woman’s got a letter in her hand.</p>
+<p>Barnard’s got Mall’s.</p>
+<hr>
+<p>I’d like you to do something just before the end of the play.</p>
+<p>I’ve told Eleven what it is.</p>
+<p class="sign">Yours,</p>
+<p class="sign">Reed</p></div>
+
+     <footer><a class="tab" href="#desk">Fold up</a></footer>
+    </article>
+<article id="mall" class="fold" tabindex="-1">
+     <div class="edge"><small>After the play</small><a class="tab" href="#desk">Fold up</a></div>
+     <header><h1>For Mall</h1></header>
+     <div class="copy"><p>Dear Mall,</p>
+<p>May I ask you a question about the evening we let Barnard say two more words?</p>
+<p>Did you get my message?</p>
+<p class="sign">Reed</p>
+<hr>
+<p>Write back to me, would you? A word on the folded letter will be plenty.</p></div>
+     <div class="rule"></div><a class="tab" href="#reply">A reply I made up</a>
+     <footer><a class="tab" href="#desk">Fold up</a></footer>
+    </article>
+<article id="reply" class="fold" tabindex="-1"><div class="edge"><small>One possible answer</small><a class="tab" href="#desk">Fold up</a></div>
+<div class="copy"><p>Dear Reed,</p>
+<p>Twice.</p></div><footer><a class="tab" href="#mall">For Mall</a> <a class="tab" href="#desk">Fold up</a></footer></article>
+<section id="desk" tabindex="-1">
+  <header><small>The Pond <i>·</i> Reed</small><h1>In one line</h1></header>
+  <div class="lead"><p>Three people, a folded letter. A length of ribbon if one of you would prefer it. Allow for a few minutes of not knowing what the others have been asked to do.</p>
+<p>Take the parts of Eleven, Five and Mall. Eleven and Five should each open just their own note, read it quietly and fold it up again. Mall reads the directions to everybody. If you’re reading alone, begin with Eleven.</p></div>
+  <nav class="pair"><a class="envelope eleven" href="#eleven">
+    <svg aria-hidden="true" viewBox="0 0 216 122" width="216" height="122">
+     <path fill="#c8b697" d="M3 3H216V122H3Z"/>
+     <path fill="#f5edd9" stroke="#a89b82" d="M1 1H213V119H1Z"/>
+     <path d="M2 118L107 47L212 118" fill="#fbf5e5" stroke="#b6a992"/>
+     <path d="M1 2L107 81L213 2" fill="#ddceb1"/>
+     <path d="M1 1L101 74Q108 79 115 74L213 1Z" fill="#fffbef" stroke="#a89b82"/>
+     <g transform="translate(108 74) rotate(18)">
+      <path d="M20.4,0.0 20.3,4.2 20.0,8.6 16.7,11.7 14.1,14.9 11.0,17.6 6.8,18.3 3.1,20.3 -1.1,20.9 -5.4,20.7 -8.5,17.3 -12.2,15.7 -14.6,12.6 -18.7,10.4 -20.1,6.3 -19.0,1.9 -21.8,-2.2 -20.9,-6.6 -18.3,-10.2 -15.8,-13.6 -11.9,-15.4 -8.4,-17.1 -5.2,-19.9 -1.0,-19.2 3.0,-19.3 6.9,-18.5 10.1,-16.2 14.0,-14.8 16.7,-11.6 19.8,-8.5 20.1,-4.1Z" fill="currentColor"/>
+      <circle r="16" fill="none" stroke="#fff1c9" stroke-width=".8"/>
+      <g fill="none" stroke="#fff1c9" stroke-width="1.6" stroke-linecap="round">
+        <path d="M-4 11Q4 2 1 -6M0 6Q-8 6 -9 -1Q-1 0 0 6M1 2Q7 2 9 -3Q3 -3 1 2"/>
+        <path d="M0 -5Q-7 -3 -6 -8Q-5 -11 -2 -9Q0 -15 3 -10Q9 -11 6 -6Q4 -4 0 -5Z"/>
+      </g></g>
+    </svg><span>Eleven · Fiddle</span></a><a class="envelope five" href="#five">
+    <svg aria-hidden="true" viewBox="0 0 216 122" width="216" height="122">
+     <path fill="#c8b697" d="M3 3H216V122H3Z"/>
+     <path fill="#f5edd9" stroke="#a89b82" d="M1 1H213V119H1Z"/>
+     <path d="M2 118L107 47L212 118" fill="#fbf5e5" stroke="#b6a992"/>
+     <path d="M1 2L107 81L213 2" fill="#ddceb1"/>
+     <path d="M1 1L101 74Q108 79 115 74L213 1Z" fill="#fffbef" stroke="#a89b82"/>
+     <g transform="translate(108 74) rotate(-12)">
+      <path d="M20.9,0.0 20.8,4.3 19.7,8.4 17.9,12.5 14.6,15.4 11.5,18.5 6.6,17.9 3.1,20.2 -1.1,21.8 -5.3,20.3 -9.6,19.5 -11.8,15.3 -15.5,13.3 -17.3,9.6 -19.7,6.2 -20.6,2.1 -18.9,-1.9 -18.7,-5.9 -17.3,-9.6 -16.5,-14.2 -13.0,-16.8 -8.6,-17.5 -5.4,-20.7 -1.0,-19.4 3.2,-20.6 6.7,-18.2 10.1,-16.1 14.9,-15.7 16.1,-11.2 18.1,-7.7 21.5,-4.4Z" fill="currentColor"/>
+      <circle r="16" fill="none" stroke="#fff1c9" stroke-width=".8"/>
+      <g fill="none" stroke="#fff1c9" stroke-width="1.6" stroke-linecap="round">
+        <path d="M-4 11Q4 2 1 -6M0 6Q-8 6 -9 -1Q-1 0 0 6M1 2Q7 2 9 -3Q3 -3 1 2"/>
+        <path d="M0 -5Q-7 -3 -6 -8Q-5 -11 -2 -9Q0 -15 3 -10Q9 -11 6 -6Q4 -4 0 -5Z"/>
+      </g></g>
+    </svg><span>Five</span></a></nav>
+  <h2>For Mall to read aloud</h2>
+  <div class="copy"><p>Frank’s been fetched. That bit has happened.</p>
+<p>Eleven is playing Barnard now. Mall has chosen him for her husband. She gives him her hand. Or let them take opposite ends of the ribbon.</p>
+<p>Five is playing Mistress Flower. Give Five the folded letter.</p>
+<p class="speak"><b>MALL</b> All?</p>
+<p>Five and Eleven exchange parts. Keep quiet. Pass the letter one way and Mall’s hand or the end of the ribbon the other way. Do it all in one go.</p>
+<p class="speak"><b>FIVE</b> We will.</p>
+<p>Give it a little time.</p>
+<p>Another man has asked Mall to marry him. Without saying anything, she’s to show him whom she’s going to marry. Let her lift the hand or the ribbon.</p></div>
+  <hr><p class="close">Mall may open her post now.</p><nav class="single"><a class="envelope mall" href="#mall">
+    <svg aria-hidden="true" viewBox="0 0 216 122" width="216" height="122">
+     <path fill="#c8b697" d="M3 3H216V122H3Z"/>
+     <path fill="#f5edd9" stroke="#a89b82" d="M1 1H213V119H1Z"/>
+     <path d="M2 118L107 47L212 118" fill="#fbf5e5" stroke="#b6a992"/>
+     <path d="M1 2L107 81L213 2" fill="#ddceb1"/>
+     <path d="M1 1L101 74Q108 79 115 74L213 1Z" fill="#fffbef" stroke="#a89b82"/>
+     <g transform="translate(108 74) rotate(-14)">
+      <path d="M21.9,0.0 21.4,4.4 17.6,7.6 15.8,11.0 14.8,15.6 11.2,18.0 7.3,19.7 3.0,19.7 -1.1,20.8 -5.2,20.2 -9.1,18.6 -11.9,15.4 -15.4,13.2 -17.6,9.8 -20.2,6.3 -21.9,2.2 -21.7,-2.2 -19.7,-6.2 -17.8,-9.9 -15.0,-12.9 -11.7,-15.1 -8.4,-17.1 -5.1,-19.7 -1.0,-19.9 3.0,-19.9 7.5,-20.3 10.9,-17.5 14.2,-15.0 16.2,-11.3 17.5,-7.5 19.6,-4.0Z" fill="currentColor"/>
+      <circle r="16" fill="none" stroke="#fff1c9" stroke-width=".8"/>
+      <g fill="none" stroke="#fff1c9" stroke-width="1.6" stroke-linecap="round">
+        <path d="M-4 11Q4 2 1 -6M0 6Q-8 6 -9 -1Q-1 0 0 6M1 2Q7 2 9 -3Q3 -3 1 2"/>
+        <path d="M0 -5Q-7 -3 -6 -8Q-5 -11 -2 -9Q0 -15 3 -10Q9 -11 6 -6Q4 -4 0 -5Z"/>
+      </g></g>
+    </svg><span>Mall</span></a></nav>
+  <footer><p>A little scene after <cite>The Fair Maid of the Exchange</cite>.<br> The stage directions and the letters are mine.</p>
+    <p>The printed copy has four leaves. Deal the second to Eleven, the third to Five. Hold the fourth for Mall.</p></footer>
+</section>
+</main></body></html>

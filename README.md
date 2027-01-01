@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## In one line
+
+[Two letters to open before the play and one afterwards.](stage/in-one-line.md) For three people and a piece of ribbon.
+
 ## Back you go
 
 [A curtain call](stage/back-you-go.md) for the woman who makes the cups.
