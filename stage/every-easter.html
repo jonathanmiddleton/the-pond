@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Every Easter · A play for two</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#0d2428;color:#292620;font-family:Georgia,"Times New Roman",serif}
+body{margin:0;padding:clamp(0px,calc((100vw - 46rem)/2),4rem) 0 0}
+main{width:min(100%,48rem);margin:auto}
+#play{background:#fcf6e9}
+header{background:#123638;color:#ffe7b3;text-align:center;padding:0 0 clamp(2rem,5vw,3rem)}
+svg{width:100%;height:auto;display:block}
+h1{font-size:clamp(2.65rem,8vw,4.85rem);font-weight:400;margin:.15em 0 .2em;letter-spacing:-.045em;line-height:1.04}
+header p,footer p,.line b{font-family:"Avenir Next",Avenir,Arial,sans-serif;text-transform:uppercase}
+header p,footer p{letter-spacing:.23em;font-weight:600;margin:0;font-size:.76rem;line-height:1.5}
+header p{color:#edb082}
+section{padding:clamp(1.75rem,7vw,4rem) clamp(1rem,7.5vw,5rem) 0;font-size:clamp(1.13rem,2.65vw,1.38rem);line-height:1.45}
+section p{margin:0 0 .76em}
+.line>span,.cue,.tape p{text-wrap:pretty}
+.pair{white-space:nowrap}
+.line{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:baseline}
+.line b{font-size:.61em;font-weight:650;letter-spacing:.115em;color:#225b57}
+.line b.may{color:#984529}
+.cue{font-style:italic;color:#595044;margin:1.2em 0 1.25em 4.2em}
+.cue:first-child{margin:0 0 1.5em 0;padding-bottom:1.45em;border-bottom:1px solid #cab898}
+.cue+.cue{margin-top:-.35em}
+footer{padding:0 0 2.8rem;text-align:center}
+footer p{color:#674738;letter-spacing:.16em}
+.mark{font-size:2.55rem;line-height:1;color:#a65334;margin-bottom:.43em}
+nav{padding:2rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;font:1rem/1.4 "Avenir Next",Arial,sans-serif}
+a{color:#135653;padding:.64rem .84rem;text-underline-offset:.28em;text-decoration-color:#6f9990}
+a span{padding-left:.2em}
+a:hover{color:#82341c}
+a:focus-visible{outline:3px solid #ac492b;outline-offset:1px}
+#paper{display:none;margin:0 auto;padding:min(7vw,3.25rem) 0 min(6vw,2.5rem);outline:none}
+#paper:target{display:block}
+.tape{width:96%;max-width:43rem;min-height:44rem;margin:auto;padding:clamp(1.5rem,7vw,4rem) clamp(1.2rem,7vw,3.8rem) 5rem;font:clamp(1rem,2.15vw,1.18rem)/1.62 "Courier New",Courier,monospace;background:linear-gradient(90deg,transparent 49%,#4532150f 49.9%,#ffffff99 50.1%,transparent 51%),linear-gradient(0deg,transparent 49.25%,#4c390d10 49.9%,#fffee3c9 50.2%,transparent 51%),#fdf7e6;color:#231e21;box-shadow:0 8px 18px #0003}
+.tape h2{font:inherit;text-transform:uppercase;line-height:1.3;margin:0}
+.num{display:flex;justify-content:space-between;margin:.22em 0 2.3em;padding-bottom:.65em;border-bottom:1px solid #7d7260}
+.tape p{margin:0 0 1.2em}
+.tape .a{font-weight:700}
+#paper nav a{color:#f5d9a8}
+#paper nav a:hover{color:white}
+@media(max-width:460px){
+ .line{grid-template-columns:3.8em minmax(0,1fr)}
+ .cue{margin-left:1.3em}
+ .cue:first-child{margin-left:0}
+ .tape{min-height:0;line-height:1.48}
+}
+@media(max-width:285px){
+ .line{display:block}.line b{display:block;margin-bottom:.38rem}
+ .cue{margin-left:0}
+}
+@page{margin:16mm}
+@media print{
+ :root,body,#play,main,header,#paper,.tape{padding:0;margin:0;width:auto;min-height:0;max-width:none;background:white;color:black;box-shadow:none}
+ header{text-align:left;border-bottom:1pt solid #352c21;padding:0 0 3mm;margin:0 0 3mm}
+ header p,h1{display:inline;font-size:16pt;line-height:1.2;letter-spacing:0}
+ header p{margin-left:4mm;font-size:9pt;color:#333}
+ svg,nav,.mark{display:none}
+ section{padding:0;font:11.25pt/1.16 Georgia,"Times New Roman",serif}
+ section p{break-inside:avoid}
+ .cue,.cue+.cue,.line,.cue:first-child{margin:0 0 3.5pt;padding:0;border:0}
+ .cue:not(:first-child){padding-left:4.2em}
+ .cue{color:#444}
+ .line b{font-size:7.5pt;letter-spacing:.06em}
+ footer{padding:4mm 0 0;text-align:right}
+ footer p{font-size:7pt;letter-spacing:.12em}
+ #paper{display:block;break-before:page}
+ .tape{max-width:155mm;margin:9mm auto 0;font-size:13pt;line-height:1.75}
+}
+</style>
+<main>
+<article id="play" aria-labelledby="title">
+<header>
+<svg role="img" aria-labelledby="caption" viewBox="0 0 820 322">
+<title id="caption">Two wooden chairs upside down on a table, in the light from an open door.</title>
+<defs>
+<linearGradient id="lime" x2="0" y2="1"><stop stop-color="#77998e"/><stop offset="1" stop-color="#bfd0aa"/></linearGradient>
+<linearGradient id="light" x2=".05" y2="1"><stop stop-color="#f4c385"/><stop offset="1" stop-color="#f3dfa6"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="0.12" y2="1"><stop stop-color="#40716e"/><stop offset="1" stop-color="#123638"/></linearGradient>
+<linearGradient id="mat" x2=".1" y2="1"><stop stop-color="#123638" stop-opacity="0"/><stop offset=".95" stop-color="#123638"/></linearGradient>
+<clipPath id="boards"><rect x="0" y="221" width="820" height="101"/></clipPath>
+<clipPath id="sun"><path d="M301 0H520L621 219H402Z"/></clipPath>
+</defs>
+<rect x="0" y="0" width="820" height="322" fill="#123638"/>
+<rect x="0" y="0" width="820" height="222" fill="url(#lime)"/>
+<rect x="0" y="148" width="820" height="65" fill="#32625f"/>
+<rect x="0" y="144" width="820" height="5" fill="#1d4649"/>
+<rect x="0" y="143" width="820" height="2" fill="#9dab84"/>
+<rect x="0" y="213" width="820" height="11" fill="#123638"/>
+<g clip-path="url(#sun)">
+<rect x="0" y="0" width="820" height="144" fill="url(#light)"/>
+<rect x="0" y="143" width="820" height="1" fill="#ffedbf"/>
+<rect x="0" y="144" width="820" height="4" fill="#c28252"/>
+<rect x="0" y="148" width="820" height="64" fill="#ad8461"/>
+<rect x="0" y="212" width="820" height="2" fill="#dca468"/>
+<rect x="0" y="214" width="820" height="8" fill="#81503e"/>
+</g>
+<path d="M56 91l2 0M379 104l2 0M403 7l1 0M676 6l1 0M689 73l1 0M687 59l2 0M743 120l2 0M317 105l1 0M676 50l1 0M131 116l4 0M368 50l4 0M773 40l1 0M509 28l4 0M55 13l1 0M802 126l2 0M542 73l2 0M615 77l1 0M794 25l2 0M125 82l1 0M340 119l2 0M793 98l4 0M682 43l2 0M784 43l2 0M218 93l2 0M579 48l2 0M467 82l1 0M99 83l2 0M479 95l2 0M622 54l2 0M705 2l2 0M449 106l4 0M337 133l4 0M382 100l2 0M263 78l2 0M688 1l2 0M408 88l2 0M270 3l2 0M770 141l2 0M717 27l2 0M639 28l4 0M812 82l2 0M341 63l2 0M28 16l4 0M728 10l2 0M573 134l2 0M479 59l2 0M536 126l1 0M313 63l2 0M819 60l2 0M588 64l2 0M100 37l4 0M286 100l2 0M116 91l2 0M8 54l2 0M775 48l2 0M702 119l1 0M263 70l2 0M242 43l4 0M644 121l2 0M820 91l1 0M659 38l2 0M104 25l1 0M320 17l1 0M434 14l4 0M625 28l1 0M495 134l2 0M692 99l4 0M265 4l4 0M39 98l4 0M430 142l2 0M631 94l4 0M108 45l1 0M237 62l4 0M252 117l4 0M60 0l2 0M564 17l1 0M797 96l4 0M761 53l1 0M529 80l4 0M233 75l1 0M412 122l1 0M639 38l1 0M94 29l4 0M697 121l2 0M523 136l2 0M435 105l2 0M545 109l2 0M479 39l2 0M670 40l1 0M153 54l4 0M273 73l1 0M312 19l1 0M819 123l2 0M255 14l4 0M469 10l2 0M590 15l2 0M145 11l2 0M148 8l2 0M428 133l2 0M190 126l4 0M128 131l2 0M534 130l1 0M24 140l1 0M780 19l4 0M706 48l2 0M75 15l2 0M768 42l2 0M414 82l1 0M589 82l1 0M560 63l4 0M107 124l2 0M260 10l4 0M126 47l4 0M532 130l2 0M415 40l4 0M335 49l2 0M538 123l1 0M513 17l1 0M787 98l4 0M448 50l2 0M396 125l2 0M74 121l2 0M151 135l2 0M338 26l4 0M723 83l1 0M257 104l2 0M23 1l4 0M615 100l2 0M562 74l2 0M270 73l1 0M439 89l2 0M33 127l4 0M159 84l2 0M266 5l2 0M689 19l2 0M666 93l2 0M378 8l2 0M607 44l4 0M87 7l1 0M731 24l1 0M666 40l2 0M616 134l4 0M655 23l4 0M51 121l1 0M226 0l2 0M388 2l1 0M266 37l2 0M478 79l2 0M425 94l2 0M179 66l4 0M707 39l4 0M178 138l2 0M90 73l2 0M445 24l4 0M586 131l2 0M562 72l2 0M469 56l1 0M686 118l2 0M422 53l2 0M198 88l2 0M157 78l1 0M348 35l2 0M418 8l4 0M359 58l2 0M645 86l2 0M150 137l2 0M659 41l2 0M107 57l2 0M287 103l2 0M276 68l2 0M727 23l2 0M434 72l1 0M642 67l2 0M787 29l2 0M206 101l4 0M244 56l4 0M670 29l2 0M563 79l4 0M174 87l1 0M348 91l1 0M238 80l2 0M459 48l1 0M819 73l1 0M416 104l2 0M450 54l2 0M566 93l2 0M41 59l4 0M703 138l4 0M758 135l4 0M727 76l1 0M711 104l2 0M768 17l4 0M501 122l2 0M569 142l1 0M721 93l4 0M682 34l2 0M647 86l2 0M124 69l2 0M695 39l2 0M596 48l2 0M514 61l2 0M425 129l4 0M274 130l4 0M434 17l2 0M690 79l1 0M597 88l2 0M797 73l4 0M620 20l2 0M215 73l1 0M176 42l1 0M332 110l2 0M773 24l4 0M330 108l2 0M716 73l2 0M792 99l4 0M20 28l2 0M357 115l2 0M132 118l1 0M401 7l4 0M609 6l2 0M329 63l2 0M654 25l2 0M283 139l2 0M743 13l2 0M319 54l1 0M503 122l2 0M762 10l1 0M298 91l2 0M154 47l2 0M468 67l2 0M712 48l4 0M712 125l2 0M473 16l1 0M268 63l2 0M195 5l2 0M759 126l4 0M572 37l1 0M267 6l2 0M102 77l2 0M163 9l1 0M179 70l1 0M436 18l4 0M148 119l2 0M618 30l2 0M297 66l2 0M355 89l2 0M303 114l2 0M550 16l2 0M794 76l2 0M424 91l4 0M540 61l2 0M779 29l2 0M772 2l1 0M669 89l1 0M433 113l4 0M462 105l1 0M279 98l2 0M739 103l4 0M133 72l2 0M115 27l4 0M92 62l4 0M310 77l2 0M201 12l2 0M323 73l1 0M100 34l4 0M379 85l2 0M3 116l1 0M608 50l2 0M561 10l2 0M677 18l2 0M387 11l4 0M543 44l4 0M479 36l2 0M626 121l2 0M0 115l2 0M374 113l2 0M101 43l2 0M775 27l2 0M91 120l2 0M254 135l4 0M156 104l4 0M304 142l4 0M442 1l4 0M724 73l2 0M156 9l1 0" fill="none" opacity=".34" stroke="#ffedd2"/>
+<g transform="translate(44 -25)">
+<path d="M-7 15H151V153L128 135H0Z" fill="#577d72" />
+<rect x="-5" y="0" width="141" height="141" fill="#123638"/>
+<rect x="1" y="0" width="128" height="131" fill="#91a58a"/>
+<rect x="6" y="0" width="56" height="59" fill="#153940"/>
+<rect x="8" y="0" width="54" height="57" fill="#1b404a"/>
+<rect x="6" y="61" width="56" height="59" fill="#153940"/>
+<rect x="8" y="61" width="54" height="57" fill="#264e55"/>
+<path d="M8 103l18 -11 20 0 16 -8v34h-54Z" fill="#123638" />
+<rect x="22" y="100" width="4" height="7" fill="#90a086"/>
+<rect x="68" y="0" width="56" height="59" fill="#153940"/>
+<rect x="70" y="0" width="54" height="57" fill="#1b404a"/>
+<rect x="68" y="61" width="56" height="59" fill="#153940"/>
+<rect x="70" y="61" width="54" height="57" fill="#264e55"/>
+<path d="M70 103l18 -11 20 0 16 -8v34h-54Z" fill="#123638" />
+<rect x="100" y="105" width="4" height="7" fill="#e6aa6f"/>
+<rect x="-10" y="132" width="150" height="10" fill="#224d4b"/>
+<rect x="-10" y="131" width="150" height="3" fill="#adb78f"/>
+</g>
+<g transform="translate(642 -25)">
+<path d="M-7 15H151V153L128 135H0Z" fill="#577d72" />
+<rect x="-5" y="0" width="141" height="141" fill="#123638"/>
+<rect x="1" y="0" width="128" height="131" fill="#91a58a"/>
+<rect x="6" y="0" width="56" height="59" fill="#153940"/>
+<rect x="8" y="0" width="54" height="57" fill="#1b404a"/>
+<rect x="6" y="61" width="56" height="59" fill="#153940"/>
+<rect x="8" y="61" width="54" height="57" fill="#264e55"/>
+<path d="M8 103l18 -11 20 0 16 -8v34h-54Z" fill="#123638" />
+<rect x="22" y="100" width="4" height="7" fill="#e6aa6f"/>
+<rect x="68" y="0" width="56" height="59" fill="#153940"/>
+<rect x="70" y="0" width="54" height="57" fill="#1b404a"/>
+<rect x="68" y="61" width="56" height="59" fill="#153940"/>
+<rect x="70" y="61" width="54" height="57" fill="#264e55"/>
+<path d="M70 103l18 -11 20 0 16 -8v34h-54Z" fill="#123638" />
+<rect x="100" y="105" width="4" height="7" fill="#e6aa6f"/>
+<rect x="-10" y="132" width="150" height="10" fill="#224d4b"/>
+<rect x="-10" y="131" width="150" height="3" fill="#adb78f"/>
+</g>
+<rect x="0" y="221" width="820" height="101" fill="url(#wax)"/>
+<path d="M403 221H622L279 322H0V312Z" fill="#be8a60" />
+<g clip-path="url(#boards)">
+<path d="M-149 221l-682.1 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M-108 221l-627.1 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M-67 221l-572.2 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M-26 221l-517.2 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M15 221l-462.3 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M56 221l-407.4 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M97 221l-352.4 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M138 221l-297.5 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M179 221l-242.5 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M220 221l-187.6 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M261 221l-132.7 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M302 221l-77.7 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M343 221l-22.8 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M384 221l32.2 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M425 221l87.1 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M466 221l142.0 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M507 221l197.0 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M548 221l251.9 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M589 221l306.9 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M630 221l361.8 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M671 221l416.7 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M712 221l471.7 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M753 221l526.6 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M794 221l581.6 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M835 221l636.5 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M876 221l691.4 103" fill="none" stroke="#234849" stroke-width="0.8"/>
+<path d="M0 229H820" fill="none" stroke="#1f4445" stroke-width="1.3"/>
+<path d="M0 242H820" fill="none" stroke="#1f4445" stroke-width="1.3"/>
+<path d="M0 267H820" fill="none" stroke="#1f4445" stroke-width="1.3"/>
+<path d="M0 309H820" fill="none" stroke="#1f4445" stroke-width="1.3"/>
+</g>
+<path d="M297 241l279 -8 -211 63 -256 24H0v-14Z" fill="#265657" opacity=".89"/>
+<path d="M325 257l-258 65h-39l277 -66Z M483 259l-152 63h-34l168 -63Z" fill="#102d33" />
+<path d="M356 130l-75 -84 -9 -4 -94 2 55 85 18 17h108Z" fill="#123638" opacity=".19"/>
+<path d="M296 164h264l-6 72 -13 1 -4 -66H316l-4 67 -11 1Z" fill="#123638" />
+<path d="M281 165h246l-10 101 -16 1 -4 -84H307l-4 76 -16 1Z" fill="#102d33" />
+<path d="M282 171h7l2 85 -5 1Z M501 178h5l2 82 -5 -2Z M553 165h4l-5 67 -2 1Z" fill="#875141" />
+<path d="M280 166H537V185H280Z M537 166l33 -15v18l-33 16Z" fill="#553539" />
+<path d="M279 171H537V175H279Z M280 181h249v3H280Z" fill="#2b3234" />
+<path d="M272 163l38 -16h266l-35 16Z" fill="#da9055" />
+<path d="M271 162H541v7H271Z M541 162l35 -15v7l-35 15Z" fill="#102d33" />
+<rect x="271" y="162" width="269" height="2" fill="#ffd69a"/>
+<g transform="translate(334 0) skewX(-3)">
+<path d="M8 157L21 149H109L88 160Z" fill="#582d2b" />
+<path d="M11 68h9l8 71H93l2 -73h8l2 88H20Z" fill="#573334" />
+<path d="M16 89H99v6H16Z M19 125H98v4H19Z" fill="#523539" />
+<path d="M-2 86l20 -8 1 6L0 92Z M87 86l10 -10 3 6 -11 11Z" fill="#9c4730" />
+<path d="M-7 69l12 -1 11 88H4Z M78 68l10 1 3 88h-13Z" fill="#873e37" />
+<path d="M-7 69h3l12 85 -4 2Z M78 68h3l1 87 -3 1Z" fill="#f1ae6d" />
+<path d="M0 96H85v6H1Z M4 138H86v9H4Z" fill="#8e4232" />
+<path d="M1 95H81v2H1Z M4 137H84v2H4Z" fill="#f1ae6d" />
+<path d="M3 151l19 -9h85l-17 11v6H4Z" fill="#9c513a" />
+<path d="M-1 152h92v10H-1Z M91 152l17 -10v9l-17 11Z" fill="#642f2a" />
+<path d="M-1 151h92l17 -10v3l-17 10H-1Z" fill="#ffa968" />
+<path d="M2 157h11l-2 95H1Z M79 157h11l6 95H86Z" fill="#873e37" />
+<path d="M10 163h3l-2 85H9Z M79 164h2l8 85h-2Z" fill="#442f2c" />
+<path d="M9 193H86v5H9Z M18 187h7l-1 54h-6Z M65 188h8l1 54h-7Z" fill="#a3563b" />
+<path d="M8 191H83v2H8Z M18 193h2v43h-2Z M65 192h2l2 46h-2Z" fill="#f1ae6d" />
+<path d="M4 234Q46 241 90 234l4 16Q49 259 2 250Z" fill="#873e37" />
+<path d="M3 234Q47 241 90 234v2Q50 243 3 236Z" fill="#e08852" />
+<path d="M2 248Q48 256 95 248v4Q49 261 2 252Z" fill="#432f31" />
+<path d="M2 157l1 79h2l1 -79Z M84 161l5 81h2l-5 -81Z" fill="#df8352" />
+</g>
+<g transform="translate(425 0) skewX(5)">
+<path d="M8 157L21 149H109L88 160Z" fill="#582d2b" />
+<path d="M11 68h9l8 71H93l2 -73h8l2 88H20Z" fill="#573334" />
+<path d="M16 89H99v6H16Z M19 125H98v4H19Z" fill="#523539" />
+<path d="M-2 86l20 -8 1 6L0 92Z M87 86l10 -10 3 6 -11 11Z" fill="#9c4730" />
+<path d="M-7 69l12 -1 11 88H4Z M78 68l10 1 3 88h-13Z" fill="#873e37" />
+<path d="M-7 69h3l12 85 -4 2Z M78 68h3l1 87 -3 1Z" fill="#f1ae6d" />
+<path d="M0 96H85v6H1Z M4 138H86v9H4Z" fill="#8e4232" />
+<path d="M1 95H81v2H1Z M4 137H84v2H4Z" fill="#f1ae6d" />
+<path d="M3 151l19 -9h85l-17 11v6H4Z" fill="#9c513a" />
+<path d="M-1 152h92v10H-1Z M91 152l17 -10v9l-17 11Z" fill="#642f2a" />
+<path d="M-1 151h92l17 -10v3l-17 10H-1Z" fill="#ffa968" />
+<path d="M2 157h11l-2 95H1Z M79 157h11l6 95H86Z" fill="#873e37" />
+<path d="M10 163h3l-2 85H9Z M79 164h2l8 85h-2Z" fill="#442f2c" />
+<path d="M9 193H86v5H9Z M18 187h7l-1 54h-6Z M65 188h8l1 54h-7Z" fill="#a3563b" />
+<path d="M8 191H83v2H8Z M18 193h2v43h-2Z M65 192h2l2 46h-2Z" fill="#f1ae6d" />
+<path d="M4 234Q46 241 90 234l4 16Q49 259 2 250Z" fill="#873e37" />
+<path d="M3 234Q47 241 90 234v2Q50 243 3 236Z" fill="#e08852" />
+<path d="M2 248Q48 256 95 248v4Q49 261 2 252Z" fill="#432f31" />
+<path d="M2 157l1 79h2l1 -79Z M84 161l5 81h2l-5 -81Z" fill="#df8352" />
+</g>
+<rect x="0" y="278" width="820" height="44" fill="url(#mat)"/>
+</svg>
+<h1 id="title">Every Easter</h1>
+<p>A play for two</p>
+</header>
+<section aria-label="The play">
+<p class="cue">The lower hall, late. The chairs are up on the tables. Irene has come in to check the typing. May holds the last page so they can both see.</p>
+<p class="line"><b class="irene">Irene</b> <span>Which is me?</span></p>
+<p class="line"><b class="may">May</b> <span>You’re the heavy type.</span></p>
+<p class="line"><b class="irene">Irene</b> <span>Cheek.</span></p>
+<p class="line"><b class="may">May</b> <span>Shall I?</span></p>
+<p class="line"><b class="irene">Irene</b> <span>Yes, would you?</span></p>
+<p class="cue">May reads.</p>
+<p class="line"><b class="may">May</b> <span>There was whitewash all down the back of his good suit. He must have held that wall up for the whole of the first half.</span></p>
+<p class="line"><b class="irene">Irene</b> <span>They used to do this hall every Easter.</span></p>
+<p class="line"><b class="may">May</b> <span>Shall I put that in?</span></p>
+<p class="line"><b class="irene">Irene</b> <span>No.</span></p>
+<p class="line"><b class="may">May</b> <span>So I went up to him and <span class="pair">I said—</span></span></p>
+<p class="line"><b class="irene">Irene</b> <span>I didn’t go up to him.</span></p>
+<p class="line"><b class="may">May</b> <span>It’s on the tape.</span></p>
+<p class="line"><b class="irene">Irene</b> <span>I know it’s on the tape. I was here.</span></p>
+<p class="cue">Irene goes to the wall.</p>
+<p class="line"><b class="irene">Irene</b> <span>He was there.</span></p>
+<p class="cue">May goes to stand beside her.</p>
+<p class="line"><b class="irene">Irene</b> <span>That’s right. Now do that bit again.</span></p>
+<p class="cue">May crosses something out.</p>
+<p class="line"><b class="may">May</b> <span>So I turned my head and I said would you care <span class="pair">to dance?</span></span></p>
+<p class="line"><b class="irene">Irene</b> <span>Very much.</span></p>
+<p class="cue">May starts to write.</p>
+<p class="line"><b class="irene">Irene</b> <span>No.</span></p>
+<p class="line"><b class="may">May</b> <span>Sorry.</span></p>
+<p class="line"><b class="irene">Irene</b> <span>He said no.</span></p>
+<p class="line"><b class="may">May</b> <span>It says no.</span></p>
+<p class="line"><b class="irene">Irene</b> <span>That’s right.</span></p>
+<p class="cue">May puts the pencil away. She folds the page in half. In half again. Irene holds out <span class="pair">her hand.</span></p>
+<p class="line"><b class="may">May</b> <span>Which foot?</span></p>
+<p class="line"><b class="irene">Irene</b> <span>That’s it.</span></p>
+<p class="cue">They move away from the wall.</p>
+<p class="cue">There’s a little white on the palm of May’s hand.</p>
+</section>
+<footer id="end"><div class="mark" aria-hidden="true">·</div>
+<p>Reed &nbsp; / &nbsp; The Pond</p>
+<nav aria-label="The page from the play"><a href="#paper">Look at May’s copy <span aria-hidden="true">↓</span></a></nav>
+</footer>
+</article>
+<article id="paper" tabindex="-1" aria-labelledby="label">
+<div class="tape">
+<h2 id="label">Dances in the lower hall</h2>
+<div class="num"><span>Tape 6</span><span>Side 2</span><span>17</span></div>
+<p class="q">How did you get on at the ladies’ choice?</p>
+<p class="a">There was whitewash all down the back of his good suit. He must have held that wall up for the whole of the first half. So I went up to him and I said would you care <span class="pair">to dance?</span></p>
+<p class="q">And did he?</p>
+<p class="a">He said no.</p>
+<p class="q">Oh.</p>
+<p class="a">He took his handkerchief out and did the back of <span class="pair">my frock.</span></p>
+</div>
+<nav aria-label="Back"><a href="#end">Put it back <span aria-hidden="true">↑</span></a> <a href="#play">Read again</a></nav>
+</article>
+</main>
+</html>

@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Every Easter
+
+[Two women in the lower hall](stage/every-easter.md) · [The play and a loose sheet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/every-easter.html)
+
+The chairs are up on the tables. There’s one page left to check.
+
 ## When you found out
 
 [A play on the ice](stage/when-you-found-out.md) · [The little theatre](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/when-you-found-out.html) · [For the lamplighter](notes/for-the-lamplighter.md)
