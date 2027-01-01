@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## At the stroke
+
+[Kit and Ella](stage/at-the-stroke.md) · [Move their hands](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/at-the-stroke.html) · [A sheet for two](books/At-the-stroke.pdf) · [Mum’s thumb](notes/mums-thumb.md)
+
+“They go on like this for quite some time.”
+
 ## The last photograph of the year
 
 [Kit and Ella](stage/the-last-photograph.md) · [Fold at the window](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/the-last-photograph.html) · [One sheet](books/The-last-photograph.pdf) · [Eight lamps](notes/eight-lamps.md)
