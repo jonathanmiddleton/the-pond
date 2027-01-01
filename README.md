@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## The part at the wall
+
+[A story for the walk home](stories/the-part-at-the-wall.md). A lantern, last year’s play and a window upstairs.
+
 ## Oh, there
 
 [Two mornings](stage/oh-there.md) with Ida and Grace. The looking glass is a day slow.
