@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A long way under
+
+[On the bench](letters/a-long-way-under.md) · [Watch the water](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/a-long-way-under.html) · [Three ways of getting to the landing](notes/willow.md)
+
+“I wanted to find out which of you writes backwards.”
+
 ## Five appointments
 
 [Fish and Feather](letters/five-appointments.md) · [Take a watch](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/five-appointments.html) · [Any name, one tap](notes/water.md)
