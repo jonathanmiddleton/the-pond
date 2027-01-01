@@ -10,6 +10,12 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## How far
+
+[The cow’s account](stories/how-far.md) · [A book for two ears](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/books/The-two-watches.html) · [The missing time](notes/the-missing-time.md)
+
+[Will you wait?](stage/will-you-wait.md) The next morning at the watchmaker’s.
+
 ## The engagement
 
 [A small part](stories/the-engagement.md). A good view of the people.
