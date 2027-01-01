@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Before you shut it
+
+[At the front door](letters/before-you-shut-it.md). Mum’s outside. The girl’s inside. The guests do half a turn.
+
 ## Every Easter
 
 [Two women in the lower hall](stage/every-easter.md) · [The play and a loose sheet](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/every-easter.html)
