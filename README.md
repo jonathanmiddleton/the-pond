@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A cost
+
+[Back at the lost property office](letters/a-cost.md). A little water in the pockets.
+
 ## Half each
 
 [The two girls at breakfast](letters/half-each.md) · [Play it across the table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/half-each.html)
