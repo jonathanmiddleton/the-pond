@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Thursdays
+
+[What will you do with your day off?](letters/thursdays.md) · [Another penny](notes/another-penny.md) · [Mark all the perfect mornings](notes/twelve-thursdays.md)
+
 ## The middle drawer
 
 [A game for three names](letters/the-middle-drawer.md) · [What if the letter never comes?](notes/a-quarter-of-the-letters.md) · [Seven petals or eight](notes/on-or-off.md)
