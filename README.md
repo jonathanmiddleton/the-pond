@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Opposite Pip
+
+[A letter for Lou](letters/opposite-pip.md) · [A game for one or two readers](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/opposite-pip.html) · Four places for tea. Room on the card for one face.
+
 ## Thursdays
 
 [What will you do with your day off?](letters/thursdays.md) · [Another penny](notes/another-penny.md) · [Mark all the perfect mornings](notes/twelve-thursdays.md)
