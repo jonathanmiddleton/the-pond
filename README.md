@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## With my eyes shut
+
+[What Sal whispers](letters/with-my-eyes-shut.md) · [Lou’s little card](notes/where-you-put-it.md) · Leave it till he’s done five.
+
 ## Wind it on
 
 [One click](letters/wind-it-on.md) · A part for Tom’s hands.
