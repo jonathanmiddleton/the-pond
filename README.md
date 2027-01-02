@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## A spot of tea
+
+[The little table at Lou’s](letters/a-spot-of-tea.md) · [After Sal](notes/after-sal.md) · Everybody’s written the right number. They never sat like that.
+
 ## How many pins?
 
 [The woman in the passage](letters/how-many-pins.md) · [The other slip](notes/the-other-slip.md) · Two darkrooms. A single order for flowers from each.
