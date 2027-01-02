@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Put your thumb there
+
+[Two visits to the laundry](letters/put-your-thumb-there.md) · [One sheet to print or play](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/put-your-thumb-there.html)
+
 ## Since half past seven
 
 [A question on a little blue coat](letters/since-half-past-seven.md) · [One sheet, two ends of the table](https://github.com/jonathanmiddleton/the-pond/raw/refs/heads/main/stage/since-half-past-seven.html)

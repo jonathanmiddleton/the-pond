@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Put your thumb there · Two visits to the laundry · Reed</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#203948;--red:#9b402a;--blue:#285764;--paper:#fff7e4;--type:Georgia,"Times New Roman",serif;--small:"Avenir Next",Avenir,system-ui,sans-serif;color:var(--ink);background:#d9e1db;font:20px/1.4 var(--type);-webkit-text-size-adjust:100%}
+body{margin:0;background:repeating-linear-gradient(97deg,#d8e4df00 0 7px,#70938310 8px 10px),repeating-linear-gradient(-4deg,#cee0d200 0 5px,#78978610 6px 9px);min-height:100vh;padding:clamp(0px,5vw - 20px,58px) 0}
+main{width:min(100%,650px);background:linear-gradient(103deg,#fffaeae0,#fff1d69e),var(--paper);box-shadow:0 5px 23px #2236322b;margin:0 auto;padding:clamp(27px,6vw,51px) clamp(20px,7vw,69px) clamp(33px,6vw,51px)}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+header,.visit h2,.desk,aside,nav,.next,footer{text-align:center}
+button{margin:0;border:0;border-radius:0;font:inherit;color:inherit;cursor:pointer;background:transparent;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+h2:focus,.reply:focus{outline:none}
+.imprint{font:650 .63rem/1.15 var(--small);letter-spacing:.19em;color:var(--red);text-transform:uppercase;border-top:3px double var(--red);padding-top:1.3rem}
+h1{font:italic 400 clamp(28px,8.1vw,53px)/1.1 var(--type);letter-spacing:-.04em;margin:.4em -.29em .18em}
+.iron{display:block;width:96%;margin:.5rem auto 0}
+.for{font:italic 400 .85rem var(--type);color:var(--red);margin:.73rem 0 1.25rem}
+nav p:first-child,.directions{font-size:clamp(18px,4vw,23px);line-height:1.24}
+nav{border-top:1px dashed #b29577;padding-top:1.15rem}
+.knock{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:5%;margin-top:.6rem}
+.knock button{min-width:0;width:42%;font:italic clamp(15px,4.4vw,23px)/1.12 var(--type)}
+.knock svg{display:block;width:96%;margin:0 auto 3px}
+.knock button:hover span,.knock button:focus-visible span{text-decoration:underline;text-underline-offset:.12em;text-decoration-color:var(--red);color:var(--red)}
+.send{font:.69rem/1.3 var(--small);padding-top:1.35rem;color:#56665f}
+h2{font:italic 400 clamp(29px,8vw,39px)/1.1 var(--type);letter-spacing:-.02em;padding-bottom:.43em}
+.visit{margin:1.5rem 0;border-top:2px solid var(--red);padding-top:1.25rem}
+.visit p,.desk p{font-size:clamp(18px,4.9vw,22px);line-height:1.36;margin:.54em 0;text-align:left}
+p b{color:var(--red);font:700 .65em/1 var(--small);text-transform:uppercase;letter-spacing:.065em;margin-right:.48em}
+.visit .aside,.desk .aside{margin:.95em 0;color:var(--blue);font-style:italic}
+.twotickets{display:flex;justify-content:center;gap:.72rem;margin:1.25rem auto}
+.twotickets p{border:dotted var(--red);border-width:0 3px;padding:.25em .65em .44em;background:#f5dbbd;color:var(--red);font-size:clamp(24px,6vw,33px);margin:0;width:38%;max-width:8rem;box-shadow:0 2px 2px #44281529;text-align:center;transform:rotate(-3deg)}
+.twotickets p.four{color:var(--blue);border-color:currentColor;background:#d9e5dd;transform:rotate(2deg)}
+.twotickets b{display:block;color:inherit;margin:.42rem 0 .17rem;font-size:.44em}
+.paper{display:block;width:min(100%,348px);aspect-ratio:380/342;position:relative;margin:.8rem auto .5rem;color:var(--ink);font-family:var(--type);filter:drop-shadow(0 3px 3px #4b321f38);cursor:default}
+.paper svg,.paper span{position:absolute;display:block;inset:0;width:100%;height:100%}
+.crease,.back{visibility:hidden}
+.hint{display:none}
+aside{line-height:1.55;font-style:italic;color:var(--red);margin:2rem 0 0;padding:1.35rem 0 0;border-top:1px dashed #ae734e}
+footer{font:italic .93rem/1.3 var(--type);margin-top:1.1rem}
+@keyframes fold{0%{transform:scaleX(1)}44%,62%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes showBack{0%,21.999%,81.001%,100%{visibility:hidden}22%,81%{visibility:visible}}
+@keyframes showFront{0%,21.999%,81.001%,100%{visibility:visible}22%,81%{visibility:hidden}}
+@media screen{
+ .presscopy,.book .directions,.book footer,.book .visit,.book .reply,.book aside,.book.inside nav,.book:not(.inside) .desk,.book:not(.inside) .leaves,.book.inside .iron,.book.inside .imprint,.book.inside .for{display:none}
+ .book.inside h1{color:var(--red);font:italic 1rem var(--type);letter-spacing:0;margin:0}
+ .book.inside .here,.book.opened .reply,.book.done aside{display:block}
+ .book .visit{margin:.7rem 0 0;border-top:1px dashed #a68f77;padding-top:1.1rem}
+ .book .desk{margin:0}
+ .book .hint{display:block;text-align:center;font-size:.86rem;font-style:italic;color:var(--red);margin:.3em auto 1.1em}
+ .book .paper{cursor:pointer}
+ .paper .fixed{clip-path:inset(0 49.96% 0 0)}
+ .paper .front,.paper .back{clip-path:inset(0 0 0 50%)}
+ .paper .wing{transform-origin:50% 50%}
+ .folding .wing{animation:fold 2.55s ease-in-out}
+ .folding .front{animation:showFront 2.55s steps(1)}
+ .folding .back{animation:showBack 2.55s steps(1)}
+ .opened .crease{visibility:visible}
+ .next{padding-top:1.36rem}
+ .next button{color:#fff9ed;font:600 .81rem/1.24 var(--small);background:var(--blue);padding:.73em 1.28em;min-height:44px;border-radius:3px}
+ .next .again{border-bottom:1px dotted var(--red);background:none;color:var(--ink);font-weight:400}
+}
+@media (max-width:345px){.knock button{width:49%}.knock{gap:2%}.visit p,.desk p{font-size:18px}.twotickets p{font-size:23px;width:44%}}
+@media screen{
+ .after .crease{visibility:visible;opacity:.38}
+ .opened .after .crease{opacity:.96}
+ .cut,.shared{display:none}
+ :root:not(.book) .act::before{content:"Play the two tickets below.";font-style:italic;color:var(--red)}
+}
+@page{margin:12mm}
+@media print{
+ :root,body,main{background:white;color:#172f3d;margin:0;padding:0;font:11pt/1.18 var(--type);box-shadow:none;width:auto;min-height:0}
+ main{max-width:184mm;margin:auto}
+ header{position:relative;border-top:1.5pt double var(--red);padding:.8mm 0 2.5mm 0;border-bottom:1px dashed #92745f;text-align:left}
+ .imprint{font-size:8pt;padding:.7mm 0 0;border:0}
+ h1{font-size:23pt;margin:.5mm 0}
+ .iron{position:absolute;right:0;top:1mm;width:48mm;margin:0}
+ .for{font-size:10pt;margin:.5mm 0}
+ .next,nav,.desk,.hint{display:none!important}
+ .leaves{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:start;border-bottom:1px dashed #92745f;padding-bottom:1.2mm}
+ .directions{grid-column:1/-1;font:italic 10.5pt/1.15 var(--type);margin:2.7mm 0 2mm}
+ #crown{grid-row:2;grid-column:1}#parcel{grid-row:2;grid-column:2}
+ .visit{display:block;border:none;margin:0;padding:0}
+ .visit h2{font-size:17pt;text-align:left;padding-bottom:1mm}
+ .visit p,.visit p.aside,.desk p,.desk p.aside{font:10.8pt/1.14 var(--type);margin:0 0 1.2mm}
+ .visit p.aside,.desk p.aside{font-style:italic}
+ .visit p b,.desk p b{font-size:7.4pt}
+ .act::before{content:"✳  Play the two tickets below.";font:italic 10.5pt var(--type);display:block;color:var(--red);margin:0 0 1.2mm}
+ .shared{position:relative;margin:2.8mm 0 0;padding-top:2mm;border-top:1px dashed #92745f}
+ .shared .twotickets{gap:5mm;margin:3mm 0}
+ .shared .twotickets p{text-align:center;color:var(--ink);box-shadow:none;font-size:15pt}
+ .cut{padding-top:4mm}
+ .paper{width:100%;margin:0;filter:none}
+ footer{font-size:10pt;margin:1mm 0}
+ aside{font-size:11pt;border:0;margin:1mm 0;line-height:1;padding:0}
+ aside p{display:inline}
+}
+</style>
+<main>
+ <header>
+  <p class="imprint">Two visits to the laundry</p>
+  <h1>Put your thumb there</h1>
+  <svg viewBox="0 0 560 248" class="iron" aria-hidden="true">
+<defs>
+ <pattern id="blueHatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
+  <path d="M0 0v6" stroke="#223c4a" stroke-width="1.65"/>
+ </pattern>
+ <pattern id="selvedge" width="14" height="14" patternUnits="userSpaceOnUse">
+  <path d="M0 0h15M0 0v15" fill="none" stroke="#af4e38" stroke-width="8" opacity=".32"/>
+ </pattern>
+ <pattern id="fleck" width="11" height="9" patternUnits="userSpaceOnUse">
+   <path d="m1 6 2 -1M6 2h1" stroke="#f8eac9" stroke-width="1.45"/>
+ </pattern>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#c5b496" opacity=".65" d="M19 211q111 -19 223 -18t203 6q94 3 92 15t-221 9q-58 -2 -139 3T19 211"/>
+ <path fill="#f8eacf" stroke="#344953" stroke-width="2.7" d="m30 190 63 -24q67 -12 155 6 116 8 204 6l53 20q-9 5 -5 16t-221 -3q-102 -1 -149 4t-100 0q-10 -15 0 -25Z"/>
+ <path fill="url(#selvedge)" d="M70 188q170 19 411 4l15 8q-4 7 1 15 -109 0 -213 -4t-218 7Q53 201 70 188Z"/>
+ <path d="M33 189q101 4 161 -1 158 11 310 10M29 206l39 2M421 209l43 -4" fill="none" stroke="#284453" stroke-width="1.8"/>
+ <path fill="#fcf3dc" stroke="#304552" stroke-width="2.6" d="M54 175q10 -13 61 -17t129 4l147 1q45 0 72 -4l42 15q11 4 9 13t-37 7q-142 6 -220 -1t-189 0l-24 2Z"/>
+ <path fill="none" stroke="#b95237" stroke-width="5" d="M440 162q31 13 30 18t-10 13M426 163q32 12 32 17t-7 13"/>
+ <path fill="none" stroke="#334955" stroke-width="1.6" d="M504 177q-76 4 -109 2M57 178q48 -4 173 -2"/>
+ <path fill="#fcf3dc" stroke="#283e49" stroke-width="2.5" d="M88 162q-20 5 -25 24l-6 43q27 3 54 8 10 1 14 -2l20 -45q18 -19 67 -23"/>
+ <path fill="none" stroke="#b74d32" stroke-width="4" d="M60 215l69 7M60 222l66 7"/>
+ <path fill="none" stroke="#967657" d="M73 196q19 -31 43 -29M85 202l-2 7M129 206l-4 9"/>
+ <path fill="#ad5136" d="M492 214q18 24 25 10 4 -8 -9 -11 -14 -3 -23 4t-29 8l1 -3q11 3 22 -5t28 -7q19 3 12 16 -9 16 -29 -10Z"/>
+ <path fill="url(#blueHatch)" d="M116 173q214 -24 340 0 -137 18 -340 0"/>
+ <g stroke="#203945" stroke-width="3">
+  <path fill="#96adad" d="M185 135q3 -17 14 -28l-1 -24 21 -5q3 31 -7 39t-6 18ZM329 121q-15 -22 -12 -43l21 3q0 17 22 31Z"/>
+  <path fill="#c08743" d="M186 54q4 -14 21 -15l27 4q47 6 76 1t35 3q14 4 14 21t-12 24q-20 0 -30 -3 -36 -6 -73 0l-34 6q-26 0 -24 -41Z"/>
+  <path fill="#99532e" stroke="none" d="M188 66q45 20 83 11t74 -4l11 -6q0 27 -26 22 -49 -12 -111 2 -34 8 -31 -25Z"/>
+  <path stroke="#f2cf83" fill="none" stroke-width="4.2" d="M192 55q6 -13 19 -10M230 54q41 2 60 0M309 52l12 -1"/>
+  <path fill="none" stroke-width="2.2" d="M216 44q-7 43 3 49M226 44q-6 28 2 46M318 44q-9 21 -1 45M330 43q-8 21 0 47"/>
+  <ellipse cx="343" cy="68" rx="11" ry="20" fill="#243e4a"/>
+  <ellipse cx="345" cy="64" rx="4" ry="9" fill="#b5c4b9" stroke="none"/>
+  <path fill="#294653" d="M126 162q3 -17 47 -32 65 -18 156 -23l55 -3q23 32 28 62 -19 10 -137 8t-149 -1Z"/>
+  <path fill="#91a8a8" d="M128 155q56 -40 247 -48l11 22q-147 -4 -258 26Z"/>
+  <path fill="#547784" stroke="none" d="M143 156q113 -24 217 -23l23 26q-77 1 -240 -3Z"/>
+  <path fill="url(#blueHatch)" stroke="none" d="M175 151q99 -20 171 -19l11 29H153Z"/>
+  <path fill="#e6dbc5" d="M126 162q135 5 284 0l2 10q-30 6 -139 6l-148 -4Z"/>
+  <path fill="#193743" d="m373 104 15 -1q21 27 24 58l-15 3q-3 -24 -24 -60Z"/>
+  <path fill="none" stroke="#f6f0db" d="m240 124 56 -7M316 115l8 -1"/>
+  <path fill="url(#fleck)" stroke="none" d="M323 131h26l20 23h-52Z"/>
+ </g>
+ <g fill="none" stroke-linecap="round">
+  <path d="M112 153c-29 -22 30 -31 7 -64S88 43 114 22M143 124c20 -28 -34 -42 -8 -66M83 137c-43 -16 21 -36 -3 -53" stroke="#688d8b" stroke-width="2.6"/>
+  <path d="M100 134q18 -9 8 -29M88 56q-3 -17 7 -25M147 89l-4 -7" stroke="#87a5a0" stroke-width="1.5"/>
+  <path stroke="#bd5739" stroke-width="3.2" d="M236 30c45 -41 100 -16 166 14s105 31 92 79 -36 59 -56 50 -11 -25 -3 -27 13 12 -4 16l-42 5"/>
+  <path stroke="#36535b" stroke-width="2.4" d="m390 167 -58 -12"/>
+  <ellipse cx="390" cy="167" rx="3.8" ry="1.9" stroke="#344752" stroke-width="1.9" transform="rotate(12 390 167)"/>
+ </g>
+</g>
+</svg>
+  <p class="for">Reed · for Fold and little pip</p>
+ </header>
+ <nav aria-label="At the door" hidden>
+  <p>Two children have arrived together.<br>Which will you let in first?</p>
+  <div class="knock">
+   <button type="button" data-visit="parcel"><svg viewBox="0 0 200 126" aria-hidden="true">
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#beaa82" opacity=".46" d="m14 87 83 -14 94 12 -1 12 -88 18 -81 -10Z"/>
+ <g stroke="#243d4b" stroke-width="2.6">
+ <path fill="#c89656" d="m28 40 84 -14 57 17 3 46 -86 18 -62 -14 2 -44Z"/>
+ <path fill="#ddb270" d="m27 42 59 16 2 48 -64 -13Z"/>
+ <path fill="#f0cd90" d="m27 41 86 -17 57 18 -83 18Z"/>
+ <path fill="url(#blueHatch)" stroke-width="1.4" d="m26 44 28 38 32 -20 -21 20 20 22 -60 -12 18 -16Z"/>
+ <path fill="#dba462" stroke-width="1.6" d="m26 44 34 37 25 -22M87 103 67 84"/>
+ <path fill="#f0dfb3" transform="rotate(-12 146 61)" d="M125 54h31v21h-31Z"/>
+ </g>
+ <path fill="none" stroke="#a83e2b" stroke-width="3.8" d="M47 97 51 49l82 -18M129 96l-1 -44 -53 -20M97 41c-16 -28 -54 -22 -30 -8s36 2 48 -6 1 -20 -8 -13Q95 20 98 41c-1 19 30 8 18 31M96 40Q69 54 75 72"/>
+ <path fill="none" stroke="#1b343f" stroke-width="1.6" d="m136 64 14 -4M137 68l6 -1M144 82l20 -4"/>
+ </g>
+</svg><span>The one with<br>the parcel</span></button>
+   <button type="button" data-visit="crown"><svg viewBox="0 0 200 126" aria-hidden="true">
+ <g stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="105" cy="98" rx="76" ry="11" fill="#b89f7d" opacity=".4"/>
+ <g transform="rotate(5 100 60)" stroke="#243d4b" stroke-width="2.5">
+ <path d="M34 78 39 28l33 20 27 -33 26 27 31 -17 9 60Z" fill="#cd9442"/>
+ <path fill="url(#blueHatch)" stroke="none" d="m34 78 5 -50 33 20 27 -33 26 27 31 -17 9 60Z"/>
+ <path fill="#ecc45e" d="M30 83 20 35l36 26 17 -39 27 37 24 -33 18 35 39 -27 -12 54q-76 26 -139 -5Z"/>
+ <path d="m28 75q67 26 142 5M67 81l6 -51M137 82l-13 -50" stroke-width="1.6" fill="none"/>
+ <path d="m74 49 7 14 -9 11 -6 -14ZM127 50l9 12 -6 13 -9 -11Z" fill="#af4931" stroke-width="1.5"/>
+ <path d="m37 63 7 7m-1 -8 -6 8M155 66l9 5m-2 -7 -6 9" stroke="#9e3c2c" stroke-width="2.7"/>
+ </g>
+ <path d="m19 108 8 -5 3 3 -5 5ZM9 95l6 4M164 104l7 3 -5 6 -6 -5ZM88 113l4 3" stroke="#936522" stroke-width="2" fill="#d79d35"/>
+ </g>
+</svg><span>The one in<br>the paper crown</span></button>
+  </div>
+  <p class="send">The paper version takes one sheet.</p>
+ </nav>
+ <section class="leaves" aria-label="Two visits">
+  <p class="directions">Two children have arrived together. Read the visits in either order. In each, take the slip below and fold One on to Four. Open it.</p>
+  <div id="parcel" class="visit">
+  <h2 tabindex="-1">The parcel</h2>
+  <p class="aside">The little girl at the counter has been through the wash. The woman at the ironing board is trying to get a name flat.</p>
+  <p><b>Girl</b> Will it come out?</p>
+  <p><b>Woman</b> It very nearly has.</p>
+  <p><b>Girl</b> The name?</p>
+  <p><b>Woman</b> The crease. What’s your name?</p>
+  <p><b>Girl</b> C.</p>
+  <p class="aside">The woman takes the cork out with her teeth and sprinkles a few drops on C.</p>
+  <p><b>C</b> When I went in to breakfast this morning I was sitting opposite somebody. Could you find out who?</p>
+  <p><b>Woman</b> For you, love?</p>
+  <p><b>C</b> I think it was her birthday.</p>
+  <div class="act"></div>
+  <div class="reply">
+    <p><b>Woman</b> See the name on the crease?</p>
+    <p><b>C</b> Zero.</p>
+    <p class="aside">The woman stands the iron on its heel.</p>
+    <p><b>C</b> If Zero comes in and asks who was sitting opposite her, could you tell her?</p>
+    <p><b>Woman</b> Certainly.</p>
+    <p><b>C</b> How?</p>
+    <p><b>Woman</b> You’ve just told me.</p>
+    <p><b>C</b> Suppose she’d come in first.</p>
+    <p class="aside">She goes out, shutting the door very carefully behind her.</p>
+  </div>
+<div class="shared"><p class="aside">Two people come in with the tickets.</p>
+<div class="twotickets" aria-label="The tickets"><p class="one"><b>First</b> One.</p><p class="four"><b>Other</b> Four.</p></div>
+<p><b>Woman</b> One on to Four. Could you put your thumb there?</p><p class="aside">She runs her thumbnail down the fold.</p></div>
+</div>
+<div id="crown" class="visit">
+  <h2 tabindex="-1">The paper crown</h2>
+  <p class="aside">A child takes off a crown. There’s a little mark all round her forehead.</p>
+  <p><b>Woman</b> Many happy returns, Zero.</p>
+  <p><b>Zero</b> I’ve been here once already.</p>
+  <p><b>Woman</b> Have you, love?</p>
+  <p><b>Zero</b> You were round the back.</p>
+  <p class="aside">She puts the crown on the counter. A little of the gold comes off.</p>
+  <p><b>Zero</b> I wanted to find out who was sitting opposite me at breakfast.</p>
+  <div class="act"></div>
+  <div class="reply">
+    <p><b>Woman</b> See the name on the crease?</p>
+    <p><b>Zero</b> That’s me.</p>
+    <p class="aside">Zero turns the paper over.</p>
+    <p><b>Zero</b> Do you know <em>her</em> name?</p>
+    <p class="aside last">There’s time to say it.</p>
+  </div>
+<div class="cut"><div class="paper"><svg viewBox="0 0 380 342" aria-hidden="true"><polygon points="190.000,10.000 356.435,130.922 292.862,326.578 87.138,326.578 23.565,130.922" fill="#fff8e7" stroke="#263f48" stroke-width="2"/><polygon points="190.000,21.000 345.973,134.321 286.397,317.679 93.603,317.679 34.027,134.321" fill="none" stroke="#b27962" stroke-dasharray="5 4" stroke-width="1.2"/><text text-anchor="middle" fill="#253e4c" x="190.000" y="77.00" font-size="43" font-style="italic">0</text><circle cx="190.000" cy="34.000" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#9e3821" x="305.078" y="160.61" font-size="43" font-style="italic">1</text><circle cx="333.610" cy="138.338" r="3" fill="#9e3821"/><text text-anchor="middle" fill="#253e4c" x="261.122" y="295.89" font-size="43" font-style="italic">2</text><circle cx="278.756" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#253e4c" x="118.878" y="295.89" font-size="43" font-style="italic">3</text><circle cx="101.244" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#235e69" x="74.922" y="160.61" font-size="43" font-style="italic">4</text><circle cx="46.390" cy="138.338" r="3" fill="#235e69"/></svg></div></div>
+</div>
+ </section>
+ <section class="desk" aria-label="At the ironing board">
+  <p class="aside">Two people come in with the tickets.</p>
+<div class="twotickets" aria-label="The tickets"><p class="one"><b>First</b> One.</p><p class="four"><b>Other</b> Four.</p></div>
+<p><b>Woman</b> One on to Four. Could you put your thumb there?</p>
+  <button type="button" class="paper" aria-label="Fold One on to Four and open the paper">
+   <span class="fixed"><svg viewBox="0 0 380 342" aria-hidden="true"><polygon points="190.000,10.000 356.435,130.922 292.862,326.578 87.138,326.578 23.565,130.922" fill="#fff8e7" stroke="#263f48" stroke-width="2"/><polygon points="190.000,21.000 345.973,134.321 286.397,317.679 93.603,317.679 34.027,134.321" fill="none" stroke="#b27962" stroke-dasharray="5 4" stroke-width="1.2"/><text text-anchor="middle" fill="#253e4c" x="190.000" y="77.00" font-size="43" font-style="italic">0</text><circle cx="190.000" cy="34.000" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#9e3821" x="305.078" y="160.61" font-size="43" font-style="italic">1</text><circle cx="333.610" cy="138.338" r="3" fill="#9e3821"/><text text-anchor="middle" fill="#253e4c" x="261.122" y="295.89" font-size="43" font-style="italic">2</text><circle cx="278.756" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#253e4c" x="118.878" y="295.89" font-size="43" font-style="italic">3</text><circle cx="101.244" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#235e69" x="74.922" y="160.61" font-size="43" font-style="italic">4</text><circle cx="46.390" cy="138.338" r="3" fill="#235e69"/></svg></span><span class="wing"><span class="front"><svg viewBox="0 0 380 342" aria-hidden="true"><polygon points="190.000,10.000 356.435,130.922 292.862,326.578 87.138,326.578 23.565,130.922" fill="#fff8e7" stroke="#263f48" stroke-width="2"/><polygon points="190.000,21.000 345.973,134.321 286.397,317.679 93.603,317.679 34.027,134.321" fill="none" stroke="#b27962" stroke-dasharray="5 4" stroke-width="1.2"/><text text-anchor="middle" fill="#253e4c" x="190.000" y="77.00" font-size="43" font-style="italic">0</text><circle cx="190.000" cy="34.000" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#9e3821" x="305.078" y="160.61" font-size="43" font-style="italic">1</text><circle cx="333.610" cy="138.338" r="3" fill="#9e3821"/><text text-anchor="middle" fill="#253e4c" x="261.122" y="295.89" font-size="43" font-style="italic">2</text><circle cx="278.756" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#253e4c" x="118.878" y="295.89" font-size="43" font-style="italic">3</text><circle cx="101.244" cy="307.162" r="3" fill="#253e4c"/><text text-anchor="middle" fill="#235e69" x="74.922" y="160.61" font-size="43" font-style="italic">4</text><circle cx="46.390" cy="138.338" r="3" fill="#235e69"/></svg></span><span class="back"><svg viewBox="0 0 380 342" aria-hidden="true"><polygon points="190.000,10.000 356.435,130.922 292.862,326.578 87.138,326.578 23.565,130.922" fill="#eaddbf" stroke="#263f48" stroke-width="2"/><polygon points="190.000,34.000 333.610,138.338 278.756,307.162 101.244,307.162 46.390,138.338" fill="none" stroke="#b8a187" stroke-dasharray="1.4 7" stroke-width="2"/></svg></span></span><svg class="crease" viewBox="0 0 380 342" aria-hidden="true"><path d="M190 11L190 326" stroke="#b37957" stroke-width="2"/><path d="M192.2 15L192 325" stroke="white" stroke-width="2"/></svg>
+  </button>
+  <p class="hint">Press the paper</p>
+ </section>
+ <aside>
+  <p class="end">You can begin again.</p>
+  <p>Can you?</p>
+ </aside>
+ <div class="next" hidden>
+  <button type="button" class="forward">Let the other child in</button>
+  <button type="button" class="again" hidden>Start again</button>
+ </div>
+ <footer><p>Cut out the five corners in one piece. Use the same slip for both visits.</p></footer>
+</main>
+<script>
+(()=>{
+ "use strict";
+ const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+ const root=document.documentElement, paper=q("button.paper"), notes=q(".next");
+ const visits=all(".visit"),hint=q(".hint");
+ const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let current=null,second=false,phase=0,turn=0;
+ function point(target){
+    target.focus({preventScroll:true});
+    if(target.getBoundingClientRect().top>innerHeight-140 || target.getBoundingClientRect().top<0)
+       target.scrollIntoView({block:"start"});
+ }
+ function show(v){
+    ++turn;
+    current=v;phase=0;
+    root.classList.add("inside");
+    root.classList.remove("done","opened","folding");
+    visits.forEach(el=>{
+       el.classList.toggle("here",el===current);
+       el.classList.toggle("after",second && el===current);
+       el.classList.toggle("before",(!second && el===current)||(second && el!==current));
+    });
+    v.querySelector(".act").append(q(".desk"));
+    q(".leaves").append(v);
+    notes.hidden=true;
+    q(".forward").hidden=second;q(".again").hidden=!second;
+    hint.textContent="Press the paper";
+    paper.setAttribute("aria-label","Fold One on to Four and open the paper");
+    window.scrollTo(0,0);
+    point(v.querySelector("h2"));
+ }
+ function openPaper(){
+    if(phase===1)return;
+    if(phase===2){point(current.querySelector(".reply"));return}
+    phase=1;
+    const here=++turn;
+    function finish(){
+       if(here!==turn||phase!==1)return;
+       phase=2;
+       root.classList.remove("folding");
+       root.classList.add("opened");
+       paper.setAttribute("aria-label","Go to the next line");
+       hint.textContent="She runs her thumbnail down the fold.";
+       if(second)root.classList.add("done");
+       notes.hidden=false;
+       const speech=current.querySelector(".reply");
+       speech.tabIndex=-1;
+       speech.focus({preventScroll:true});
+       if(speech.getBoundingClientRect().top>innerHeight-150){
+          const dest=Math.max(0,speech.getBoundingClientRect().top+window.scrollY-0.46*innerHeight);
+          window.scrollTo({top:dest,behavior:motion.matches?"auto":"smooth"});
+       }
+    }
+    if(motion.matches){finish();return}
+    const wing=q(".wing");
+    wing.addEventListener("animationend",finish,{once:true});
+    root.classList.add("folding");
+    setTimeout(finish,3100);
+ }
+ all("[data-visit]").forEach(b=>b.addEventListener("click",()=>show(q("#"+b.dataset.visit))));
+ paper.addEventListener("click",openPaper);
+ q(".forward").addEventListener("click",()=>{
+    second=true;
+    show(visits.find(v=>v!==current));
+ });
+ q(".again").addEventListener("click",()=>{
+    second=false;phase=0;++turn;current=null;
+    root.classList.remove("inside","opened","done","folding");
+    q("aside").before(q(".desk"));
+    visits.forEach(v=>v.classList.remove("here","before","after"));
+    visits.forEach(v=>q(".leaves").append(v));
+    notes.hidden=true;
+    window.scrollTo(0,0);
+    point(q("[data-visit]"));
+ });
+ q("nav").hidden=false;
+ root.classList.add("book");
+})();
+</script>
+</html>
