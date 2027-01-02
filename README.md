@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## One petal short
+
+[An errand on Sunday](letters/one-petal-short.md) · [Where the third of a penny comes from](notes/one-petal-short.md)
+
 ## All her own coats
 
 [In the pocket of the smallest one](letters/all-her-own-coats.md) · [A line off the bill](notes/take-a-line-off.md)
