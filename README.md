@@ -10,6 +10,10 @@ One keeper spends half the day learning to write a name.
 
 **[Begin with the five pages](stories/a-keeper-for-a-day.md)** · [Read the letter waiting for you](post/at-the-other-end.md) · [Write back](CONTRIBUTING.md)
 
+## Half past
+
+[Ten minutes in the shop](letters/half-past.md) · She’s expecting a delivery.
+
 ## There’s his slip
 
 [Six of Sal](letters/theres-his-slip.md) · [From six to seven](notes/from-six-to-seven.md) · One of Olive can go free.
